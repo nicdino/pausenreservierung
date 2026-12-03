@@ -60,10 +60,35 @@ Grobe Orientierung, ein ordentlicher Plan kommt noch.
 - Darunter ein Raster aus richtig großen Feldern (3 Spalten, 3 Reihen), z. B. Bier: Pils 0,25, Pils 0,5, Radler 0,25, Radler 0,5
 - Antippen reicht, dann ist es gebucht. Man ist im Stress, deshalb große Felder und sofort zurechtfinden
 
+## Im CaSa Hub gebaut (03.12.2026, Robin)
+
+- Startseite mit vier Bereichen: **Foyer-Veranstaltungen** (bisheriges Tool), **Großveranstaltungen**, **Außerhaus**, **Mondo**. Unten links „Bereich wechseln“.
+- Termine 2027 aus der Jahresübersicht: rot = Mondo („Das Mondo lebt“, 7 Termine), grün = Außerhaus (Schmaus & Braus, 6 Termine), grau und hellblau = Großveranstaltungen (Abibälle, Tagungen, Tangofestival). Mit ??? markierte Termine stehen als „noch unsicher“ drin.
+- Mondo-Tischplan mit **Nicos Tischnummern**, gedreht wie Nicos Skizze (links Theke, rechts Glasfront). Lage aus Robins Maßen. Tisch antippen, Name, Personen und Notiz eintragen, gilt pro Veranstaltung.
+- Mondo-Kasse: Tisch oder Theke wählen, Produkte antippen (gleiche Produkte wie im Foyer), bar oder Karte bezahlt. Bezahlte Rechnungen lassen sich zurückholen. Umsatz pro Veranstaltung.
+- Daten liegen getrennt vom Foyer in `config/areas` (Firestore, keine neue Regel nötig) und lokal in `casahub_areas_v1`.
+- Terrasse ist noch nicht im Plan (Nummern draußen noch offen).
+
+Zuordnung Nicos Nummern zu Robins Maßen:
+
+| Nico | Lage aus Robins Plan | Sicher? |
+|---|---|---|
+| 23, 24, 25, 26 | Paare 5/6, 7/8, 9/10, 11/12 an der Glasfront (je 6 Plätze) | ja |
+| 33, 32 | lange Tafel 1/2 und 3/4 an der Lederbank (je 4 Plätze) | ziemlich |
+| 31, 30 | 18 und 19 | ziemlich |
+| 13, 11, 10, 12 | Hochtisch-Paare 21/22, 23/24, 25/26, 27/28 | wahrscheinlich |
+| 1, 2, 3 | Tische an der grauen Wandbank | wahrscheinlich |
+| 4 | vierter Tisch an der Wandbank, bei Robin nicht drin | geschätzt |
+| 21, 34, 38, 28 | 13, 14, 15, Paar 16/17 | unsicher |
+| 20, 22, 27 | bei Robin nicht drin | geschätzt |
+
+Im Plan sind die geschätzten Tische gestrichelt.
+
 ## Offen / zu klären
 
 - Druckermodell und Anschluss (LAN oder WLAN, feste IP?). Test mit Robin am Montag, 07.12.2026 im Mondo.
-- Tischnummern: Robins Plan (1 bis 19, 21 bis 31, 41 bis 52) passt nicht zu Nicos Skizze (z. B. 20 bis 28 rechts, 30 bis 34 und 38). Klären, welche Nummern im Mondo wirklich auf den Tischen stehen.
+- Nicos Tischnummern gelten. Lage der gestrichelten Tische (4, 20, 21, 22, 27, 28, 34, 38) vor Ort prüfen.
+- Mondo-Kasse: Speisen pro Veranstaltung und kleine Änderungen an den Produkten kommen noch.
 - Ecke B3 bis B6 hinten rechts nachmessen, Theke, Doppelbank und Treppe T12 genauer einmessen.
 - Welches iPad an der Theke, braucht es mehrere Eingabegeräte?
 - Speisekarte pro Veranstaltung: wer pflegt sie ein?

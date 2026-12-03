@@ -800,6 +800,84 @@ table.list td .sz{color:var(--muted)}
 .tmrow button{font:inherit;font-weight:600;border-radius:8px;padding:7px 11px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .tmrow button.ok{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .tmh{margin:6px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+/* ---------- Bereiche: Foyer, Großveranstaltungen, Mondo ---------- */
+body.area-foyer .offarea,body.area-foyer #view-area,body:not(.area-foyer) .foyeronly,body:not(.area-foyer) #evbox,body:not(.area-foyer) .wrap>section:not(#view-area),body:not(.area-foyer) #archbar{display:none!important}
+.m-tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sunk);color:var(--ink);margin-left:6px;vertical-align:2px}.m-tag.q{background:var(--hot-soft);color:var(--hot)}
+.m-evrow{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:8px}
+.m-evrow.past{opacity:.6}.m-evrow .d{font-family:var(--f-ui);font-weight:700;font-size:18px}.m-evrow .d small{display:block;font-weight:600;color:var(--muted);font-size:13px}
+.m-evrow .t b{font-size:18px}.m-evrow .t small{display:block;color:var(--muted)}
+.m-evrow input{width:100%}
+@media (max-width:640px){.m-evrow{grid-template-columns:minmax(0,1fr)}.m-evbtns{justify-content:flex-start}}
+.m-empty{padding:28px;border:2px dashed var(--line);border-radius:var(--r);color:var(--muted);text-align:center;font-size:17px;margin-bottom:14px}
+.m-month{margin:18px 0 8px;font-family:var(--f-ui);font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+#hubstart{position:fixed;inset:0;z-index:150;background:var(--bg);overflow:auto;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.hs-box{width:100%;max-width:1000px;display:grid;gap:24px}
+.hs-head{display:flex;align-items:center;gap:14px}.hs-head img{width:58px;height:58px;object-fit:contain}
+.hs-head h2{margin:0;font-family:var(--f-ui);font-size:32px}.hs-head small{color:var(--muted);font-size:17px}
+.hs-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.hs-tile{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;padding:24px;border:2px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);font:inherit;min-height:220px;cursor:pointer}
+.hs-tile:hover,.hs-tile:focus-visible{border-color:var(--accent)}
+.hs-tile.last{border-color:var(--accent)}
+.hs-tile svg{width:46px;height:46px;color:var(--accent)}
+.hs-tile b{font-family:var(--f-ui);font-size:27px;line-height:1.1}.hs-tile span{color:var(--muted);line-height:1.4}
+.hs-tile em{margin-top:auto;font-style:normal;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--hot)}
+.areabtn{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;background:var(--sunk);padding:9px 12px;font:inherit;color:var(--ink);text-align:left;white-space:nowrap}
+.areabtn:hover{border-color:var(--accent)}
+.areabtn small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.areabtn b{display:block;font-family:var(--f-ui);font-size:17px}
+body.side-mini .areabtn{justify-content:center;padding-inline:0;gap:0}
+@media (max-width:899px){body.side-mini .areabtn{justify-content:flex-start;padding-inline:12px;gap:12px}}
+/* Mondo */
+.m-evbar{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+.m-ev{flex:none;display:flex;flex-direction:column;align-items:flex-start;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.m-ev b{font-family:var(--f-ui);font-size:17px}.m-ev small{color:var(--muted);font-size:13px}
+.m-ev[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.m-ev[aria-pressed="true"] small{color:inherit;opacity:.85}
+.m-planwrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.m-kasse{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+@media (max-width:979px){.m-planwrap,.m-kasse{grid-template-columns:minmax(0,1fr)}}
+.m-plan{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:8px;overflow-x:auto}
+.m-plan svg{display:block;width:100%;min-width:620px;height:auto}
+.mp-floor{fill:var(--surface)}.mp-cut{fill:var(--paper)}
+.mp-wall{stroke:var(--ink);stroke-width:10;stroke-linecap:square}.mp-glass{stroke:#6aa6c8;stroke-width:7}.mp-un{stroke:var(--muted);stroke-width:4;stroke-dasharray:10 10}
+.mp-block{fill:var(--muted);opacity:.55}.mp-theke{fill:var(--ink)}.mp-bench{fill:color-mix(in srgb,var(--hot) 30%,var(--surface))}
+.mp-stair{fill:none;stroke:var(--muted);stroke-width:3}
+.mp-lbl{fill:var(--muted);font-family:var(--f-ui);font-size:28px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.mp-sm{fill:var(--muted);font-family:var(--f-ui);font-size:20px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.mp-t{cursor:pointer}.mp-t:focus{outline:none}.mp-t rect{fill:var(--surface);stroke:var(--ink);stroke-width:4}
+.mp-t text{fill:var(--ink);font-family:var(--f-ui);font-weight:700;pointer-events:none}
+.mp-t .ps{font-weight:600;fill:var(--muted)}
+.mp-t:hover rect,.mp-t:focus-visible rect{stroke:var(--accent);stroke-width:8}
+.mp-t.res rect{fill:var(--accent);stroke:var(--accent)}.mp-t.res text,.mp-t.res .ps{fill:var(--on-accent)}
+.mp-t.ord rect{stroke:var(--hot);stroke-width:12}
+.mp-t.est rect{stroke-dasharray:12 8}
+.mp-t.sel rect{stroke:#f0c419;stroke-width:14;stroke-dasharray:none}
+.legend i.o{border-color:var(--hot);border-width:3px}.legend i.e{border-style:dashed}
+.m-side,.m-bill{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px;position:sticky;top:12px}
+.m-sh{display:flex;justify-content:space-between;align-items:center}.m-h{margin:0;font-family:var(--f-ui);font-size:24px}
+.m-side .sub,.m-bill .sub{margin:0;color:var(--muted)}
+.m-rlist{display:grid;gap:6px}
+.m-rrow{display:flex;gap:12px;align-items:center;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit}
+.m-rrow b{font-family:var(--f-ui);font-size:22px;min-width:34px;color:var(--accent)}.m-rrow small{display:block;color:var(--muted);font-size:13px}
+.m-main{display:flex;width:100%}.m-main button{flex:1;padding:14px;font-size:20px}
+.m-kasse .prods{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.m-kasse .prod{min-height:96px}
+.m-tbtn{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:0 10px;padding:12px 14px;border:2px solid var(--accent);border-radius:12px;background:var(--accent-soft);color:var(--ink);font:inherit}
+.m-tbtn small{grid-column:1;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.m-tbtn b{grid-column:1;font-family:var(--f-ui);font-size:28px;line-height:1.1}
+.m-tbtn span{grid-column:2;grid-row:1/3;color:var(--accent);font-weight:700}
+.m-bill .total{margin-left:0;justify-content:space-between}
+.m-pay{display:grid;grid-template-columns:1fr 1fr;gap:8px}.m-pay button{padding:16px 8px;font-size:19px}
+.m-day{display:flex;flex-direction:column;gap:2px;padding-top:10px;border-top:1px solid var(--line)}.m-day b{font-family:var(--f-ui);font-size:19px}.m-day span{color:var(--muted);font-size:14px}
+.m-paid summary{cursor:pointer;font-weight:600}
+.m-prow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.m-prow small{display:block;color:var(--muted);font-size:13px}.m-prow button{padding:5px 10px;font-size:14px}
+.m-tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
+.m-tg{aspect-ratio:1;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);font-family:var(--f-ui);font-weight:700;font-size:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink);padding:4px;min-width:0}
+.m-tg small{font-size:11px;font-weight:600;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m-tg.res{border-color:var(--accent);border-width:2px}.m-tg.ord{border-color:var(--hot);border-width:3px;background:var(--hot-soft)}
+.m-tg[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.m-tg[aria-pressed="true"] small{color:inherit}
+.m-tg.wide{aspect-ratio:auto;width:100%;flex-direction:row;gap:12px;padding:12px;font-size:20px}
+.m-add{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.m-add .m-grow{flex:1 1 220px}.m-add .btn-solid{padding:12px 18px}
+.m-evbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 </style>
 </head>
 <body>
@@ -832,13 +910,15 @@ table.list td .sz{color:var(--muted)}
   <div id="tmbody"></div>
   <div class="rm-btns"><button class="btn-solid" id="tmclose">Schließen</button></div>
 </div></div>
+<div id="hubstart" hidden><div class="hs-box"><div class="hs-head"><img id="hslogo" alt="CaSa"><div><h2>CaSa Hub</h2><small>Wo arbeitest du heute?</small></div></div><div class="hs-tiles"><button class="hs-tile" data-area="foyer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4Z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg><b>Foyer-Veranstaltungen</b><span>Pausenreservierung, Packliste, Abrechnung und alles wie bisher.</span><em id="hs-n-foyer"></em></button><button class="hs-tile" data-area="gross"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg><b>Großveranstaltungen</b><span>Abibälle, Tagungen, Festivals und Versammlungen.</span><em id="hs-n-gross"></em></button><button class="hs-tile" data-area="aussen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="13" height="10" rx="1.5"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6.5" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><b>Außerhaus</b><span>Catering außer Haus, zum Beispiel Schmaus &amp; Braus.</span><em id="hs-n-aussen"></em></button><button class="hs-tile" data-area="mondo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a3 3 0 0 0 6 0V3M10 3v18"/><path d="M17 3c-2 2-2 7 0 9v9"/></svg><b>Mondo</b><span>Tischplan, Reservierungen und Kasse fürs Restaurant.</span><em id="hs-n-mondo"></em></button></div></div></div>
 <div class="hub" id="hub">
 <aside class="side" id="side" aria-label="Menü">
   <div class="side-head">
     <div class="brand"><img class="logo" id="casalogo" alt="CaSa" width="40" height="40"><div class="lbl"><h1>CaSa Hub</h1><small>Catering Saalbau Witten</small></div></div>
     <button class="sidetog" id="sidetog" aria-label="Menü einklappen" aria-expanded="true" title="Menü einklappen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
-  <nav class="tabs" role="tablist" aria-orientation="vertical">
+  <button class="areabtn" id="areabtn" title="Bereich wechseln"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="lbl"><small>Bereich wechseln</small><b id="areaname">Foyer</b></span></button>
+  <nav class="tabs foyeronly" id="ftabs" role="tablist" aria-orientation="vertical">
     <button role="tab" id="tab-plan" aria-selected="true" data-tab="plan" title="Pausenreservierung"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="lbl">Pausenreservierung</span></button>
     <button role="tab" id="tab-pack" aria-selected="false" data-tab="pack" title="Packliste"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lbl">Packliste</span></button>
     <button role="tab" id="tab-kasse" hidden aria-selected="false" data-tab="kasse" title="Summe"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4H7l6 8-6 8h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Summe</span></button>
@@ -847,11 +927,12 @@ table.list td .sz{color:var(--muted)}
     <button role="tab" id="tab-cal" aria-selected="false" data-tab="cal" title="Kalender"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lbl">Kalender</span></button>
     <button role="tab" id="tab-stat" aria-selected="false" data-tab="stat" title="Statistiken"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="lbl">Statistiken</span></button>
   </nav>
+  <nav class="tabs offarea" id="atabs" role="tablist" aria-orientation="vertical"></nav>
   <div class="side-foot">
-    <button class="sideact" id="cardsbtn2" title="Tischkarten"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lbl">Tischkarten</span></button>
-    <button class="sideact" id="pdfbtn2" title="PDF speichern"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">PDF speichern</span></button>
+    <button class="sideact foyeronly" id="cardsbtn2" title="Tischkarten"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lbl">Tischkarten</span></button>
+    <button class="sideact foyeronly" id="pdfbtn2" title="PDF speichern"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">PDF speichern</span></button>
     <button class="sideact themebtn" id="themebtn" aria-label="Hell oder dunkel umschalten"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="currentColor"/></svg><span class="lbl" id="themetxt">Dunkel</span></button>
-    <button class="sideact danger" id="newevent" title="Neue Veranstaltung"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="lbl">Neue Veranstaltung</span></button>
+    <button class="sideact danger foyeronly" id="newevent" title="Neue Veranstaltung"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="lbl">Neue Veranstaltung</span></button>
     <button class="sideact" id="teambtn" hidden title="Team"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 14.2c2.9.1 5 2.5 5 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lbl">Team</span><span class="badge lbl" id="teamcount" hidden></span></button>
     <button class="sideact" id="loginbtn" hidden title="Konto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l4-4-4-4M14 12H4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl" id="logintxt">Abmelden</span></button>
     <div class="sync"><span class="dot" id="syncdot"></span><span class="lbl" id="synctxt">Lädt…</span></div>
@@ -946,6 +1027,7 @@ table.list td .sz{color:var(--muted)}
       <label class="btn-solid evup"><input type="file" id="evfile" accept="application/pdf,.pdf" hidden>PDF hochladen</label></div>
     <div id="evlist"></div>
   </section>
+  <section id="view-area" hidden></section>
 </div>
 </div>
 <div id="printout"></div>
@@ -1905,6 +1987,7 @@ function renderAll(){
   if(STD_EDITOR){}else $("pagetitle").textContent={plan:"Pausenreservierung",pack:"Packliste",kasse:"Summe",abr:"Abrechnung",ev:"Veranstaltungen",cal:"Kalender",stat:"Statistiken"}[S.tab];if(S.tab==="stat")renderStats();if(S.tab==="ev")renderEvents();if(S.tab==="cal")renderCal();
   renderSummary();renderPlan();renderOrder(false);renderPicker();syncModal();
   if(S.tab==="pack")renderPack();if(S.tab==="kasse")renderKasse();if(S.tab==="abr"&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#abr")))renderAbr();
+  if(AREA!=="foyer")$("pagetitle").textContent=areaTitle();
 }
 
 const KB_MAP={"sheet": "xl/worksheets/sheet1.xml", "event": "C2", "date": "C3", "card": "E5", "invoice": "E6", "sections": [{"title": "Alkoholfreie Getränke", "cats": ["wasser", "soft", "durst"], "rows": [{"row": 11, "name": "Gerolsteiner Sprudel", "price": 2.5, "ids": ["sprudel"], "key": "sprudel"}, {"row": 12, "name": "Gerolsteiner Still", "price": 2.5, "ids": ["naturell"], "key": "naturell"}, {"row": 13, "name": "Apfelschorle", "price": 3.0, "ids": ["schorle"], "key": "schorle"}, {"row": 14, "name": "Coca-Cola", "price": 3.0, "ids": ["cola"], "key": "cola"}, {"row": 15, "name": "Coca-Cola Zero", "price": 3.0, "ids": ["colazero"], "key": "colazero"}, {"row": 16, "name": "Fanta", "price": 3.0, "ids": ["fanta"], "key": "fanta"}, {"row": 17, "name": "Sprite", "price": 3.0, "ids": ["sprite"], "key": "sprite"}, {"row": 18, "name": "Bitter Lemon", "price": 3.0, "ids": ["bitter"], "key": "bitter"}, {"row": 19, "name": "Apfelsaft", "price": 3.0, "ids": ["apfel"], "key": "apfel"}, {"row": 20, "name": "Orangensaft", "price": 3.0, "ids": ["orange"], "key": "orange"}, {"row": 21, "name": "Capri-Sonne", "price": 1.5, "ids": ["capri"], "key": "capri"}, {"row": 22, "name": "Durstlöscher (alle Sorten)", "price": 2.5, "ids": ["d_mango", "d_pfirsich", "d_orange", "d_banane_kirsch", "d_multi"], "key": "d_mango"}], "free": [23, 24, 25]}, {"title": "Bier", "cats": ["bier"], "rows": [{"row": 29, "name": "Bitburger Pils", "price": 4.0, "ids": ["pils"], "key": "pils"}, {"row": 30, "name": "Bitburger Pils alkoholfrei", "price": 4.0, "ids": ["pils0"], "key": "pils0"}, {"row": 31, "name": "Bitburger Radler", "price": 4.0, "ids": ["radler"], "key": "radler"}, {"row": 32, "name": "Bitburger Radler alkoholfrei", "price": 4.0, "ids": ["radler0"], "key": "radler0"}, {"row": 33, "name": "Benediktiner Weißbier", "price": 4.0, "ids": ["weizen"], "key": "weizen"}, {"row": 34, "name": "Benediktiner Weißbier alkoholfrei", "price": 4.0, "ids": ["weizen0"], "key": "weizen0"}, {"row": 35, "name": "Benediktiner Hell alkoholfrei", "price": 4.0, "ids": ["hell0"], "key": "hell0"}], "free": [36, 37, 38]}, {"title": "Heißgetränke", "cats": ["heiss"], "rows": [{"row": 42, "name": "Tasse Kaffee", "price": 3.0, "ids": ["kaffee"], "key": "kaffee"}, {"row": 43, "name": "Espresso", "price": 3.0, "ids": ["espresso"], "key": "espresso"}, {"row": 44, "name": "Doppelter Espresso", "price": 5.0, "ids": ["espresso2"], "key": "espresso2"}, {"row": 45, "name": "Cappuccino", "price": 3.5, "ids": ["cappu"], "key": "cappu"}, {"row": 46, "name": "Latte Macchiato", "price": 4.0, "ids": ["latte"], "key": "latte"}, {"row": 47, "name": "Glas Tee", "price": 2.5, "ids": ["tee"], "key": "tee"}, {"row": 48, "name": "Heiße Schokolade", "price": 3.5, "ids": ["schoko"], "key": "schoko"}, {"row": 49, "name": "Glühwein / Glühapfel alkoholfrei", "price": 6.0, "ids": ["gluehwein", "gluehapfel0"], "key": "gluehwein"}, {"row": 50, "name": "Hot Aperol", "price": 6.0, "ids": ["hotaperol"], "key": "hotaperol"}, {"row": 51, "name": "Filterkaffee", "price": 2.0, "ids": [], "key": "filterkaffee"}], "free": [52, 53]}, {"title": "Wein & Sekt", "cats": ["wein", "aper", "fl"], "rows": [{"row": 57, "name": "Weißwein Chardonnay 0,2 l", "price": 7.0, "ids": ["weiss"], "key": "weiss"}, {"row": 58, "name": "Rotwein Merlot 0,2 l", "price": 7.0, "ids": ["rot"], "key": "rot"}, {"row": 59, "name": "Weißweinschorle Chardonnay 0,2 l", "price": 7.0, "ids": ["weinschorle"], "key": "weinschorle"}, {"row": 60, "name": "Sekt Selection No.1 0,1 l", "price": 5.0, "ids": ["sekt"], "key": "sekt"}, {"row": 60, "name": "Sekt alkoholfrei 0,1 l", "price": 5.0, "ids": ["sekt0"], "key": "sekt0"}, {"row": 61, "name": "Aperol Spritz", "price": 8.5, "ids": ["aperol"], "key": "aperol"}, {"row": 62, "name": "Lillet Wildberry", "price": 8.5, "ids": ["lillet"], "key": "lillet"}, {"row": 63, "name": "Wildberry Spritz alkoholfrei", "price": 7.5, "ids": ["wildberry0"], "key": "wildberry0"}, {"row": 64, "name": "Sekt Selection No.1 Flasche 0,75 l", "price": 32.5, "ids": ["sektfl"], "key": "sektfl"}, {"row": 65, "name": "Rotwein Merlot Flasche 0,75 l", "price": 23.0, "ids": ["rotfl"], "key": "rotfl"}, {"row": 66, "name": "Weißwein Chardonnay Flasche 0,75 l", "price": 23.0, "ids": ["weissfl"], "key": "weissfl"}], "free": [67, 68]}, {"title": "Snacks", "cats": ["snack"], "rows": [{"row": 72, "name": "Brezel", "price": 3.0, "ids": ["brezel"], "key": "brezel"}, {"row": 73, "name": "Kuchen/Muffin/Donut", "price": 2.5, "ids": [], "key": "kuchenmuffindonut"}, {"row": 74, "name": "Pringles (alle Sorten)", "price": 2.5, "ids": ["p_original", "p_paprika", "p_hot", "p_bbq", "p_sco"], "key": "p_original"}, {"row": 75, "name": "Schokoriegel (alle Sorten)", "price": 1.5, "ids": ["twix", "ballisto", "mars", "snickers", "mms"], "key": "twix"}, {"row": 76, "name": "Haribo", "price": 2.5, "ids": ["haribo"], "key": "haribo"}, {"row": 77, "name": "Tic Tac", "price": 2.5, "ids": ["tictac"], "key": "tictac"}], "free": [78, 79, 80]}], "kb": [{"sheet": "xl/worksheets/sheet2.xml", "event": "C2", "date": "C3", "time": "C4", "counts": {"200": "C8", "100": "C9", "50": "C10", "20": "C11", "10": "C12", "5": "C13", "2": "C17", "1": "C18", "0.5": "C19", "0.2": "C20", "0.1": "C21"}}, {"sheet": "xl/worksheets/sheet3.xml", "event": "C2", "date": "C3", "time": "C4", "counts": {"200": "C8", "100": "C9", "50": "C10", "20": "C11", "10": "C12", "5": "C13", "2": "C17", "1": "C18", "0.5": "C19", "0.2": "C20", "0.1": "C21"}}], "roles": {"sec": 10, "item": 11, "free": 23, "sum": 26, "blank": 27, "total": 83, "e79": 85, "e80": 86, "e81": 87, "sign": 88}};
@@ -2217,7 +2300,7 @@ async function downloadHistXlsx(i,btn){const h=(S.history||[])[i];if(!h||!h.abrR
   try{await downloadXlsx(btn)}finally{S.res=keep.res;S.abr=keep.abr;S.event=keep.event}}
 
 /* ---------- Events ---------- */
-document.querySelector("nav.tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;S.tab=b.dataset.tab;S.confirmReset=false;renderAll();sideOpen(false)});
+$("ftabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;S.tab=b.dataset.tab;S.confirmReset=false;renderAll();sideOpen(false)});
 /* Seitenleiste: einklappbar, auf dem Handy als ausfahrbares Menü */
 function sideOpen(o){document.body.classList.toggle("side-open",o);$("scrim").hidden=!o;$("menubtn").setAttribute("aria-expanded",o)}
 function sideMini(m){document.body.classList.toggle("side-mini",m);$("sidetog").setAttribute("aria-expanded",!m);$("sidetog").setAttribute("aria-label",m?"Menü ausklappen":"Menü einklappen");$("sidetog").title=m?"Menü ausklappen":"Menü einklappen";try{localStorage.setItem("casahub_mini",m?"1":"0")}catch(e){}setTimeout(()=>{if(S3&&S3.resize)S3.resize()},260)}
@@ -3124,10 +3207,196 @@ function attachDb(){
   db.doc("config/history").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.history=clone(d.items);if(S.tab==="stat")renderStats()}}},()=>{});
   db.doc("config/events").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.events=clone(d.items);S.evMonth=d.month||"";if(S.tab==="ev")renderEvents()}}},()=>{});
   db.doc("config/event").onSnapshot(snap=>{if(snap.exists){LV().event=clone(snap.data());renderSummary()}},()=>{});
+  db.doc("config/areas").onSnapshot(snap=>{if(snap.exists&&!axT){const d=snap.data();if(d&&d.events){AX=normAX(clone(d));try{localStorage.setItem(AX_LS(),JSON.stringify(AX))}catch(e){}
+    const a=document.activeElement;if(AREA!=="foyer"&&!(a&&a.closest&&a.closest("#view-area form")))renderArea()}}},()=>{});
 }
+/* ---------- Bereiche: Foyer, Großveranstaltungen, Außerhaus, Mondo ----------
+   Daten der neuen Bereiche liegen getrennt vom Foyer: localStorage casahub_areas_v1, online config/areas */
+var AREA="foyer";
+const AREAS={foyer:"Foyer",gross:"Großveranstaltungen",aussen:"Außerhaus",mondo:"Mondo"};
+const AREA_TABS={mondo:[["plan","Tischplan"],["kasse","Kasse"],["ev","Veranstaltungen"]],gross:[["ev","Veranstaltungen"]],aussen:[["ev","Veranstaltungen"]]};
+const AREA_IC={plan:'<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="8" width="4" height="3" fill="currentColor"/><rect x="13" y="8" width="4" height="3" fill="currentColor"/><rect x="7" y="14" width="4" height="3" fill="currentColor"/><rect x="13" y="14" width="4" height="3" fill="currentColor"/>',
+  kasse:'<rect x="3" y="10" width="18" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10V5h10v5M7 15h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  ev:'<rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
+/* Termine 2027 aus der Jahresübersicht (rot = Mondo, grün = Außerhaus, grau und hellblau = Großveranstaltungen). q = in der Liste mit ??? markiert */
+const AREA_EV0={
+  mondo:[["2027-01-16","Jahresauftakt"],["2027-03-20","Frühlingsfest"],["2027-05-26","MayDay"],["2027-07-24","Sommergrillen #1"],["2027-08-28","Sommergrillen #2"],["2027-11-18","Beaujolais Primeur"],["2027-12-11","Wildes Mondo"]].map(([d,t])=>({d,t,s:"Das Mondo lebt"})),
+  aussen:["2027-05-29","2027-06-26","2027-07-31","2027-08-28","2027-09-25","2027-10-23"].map(d=>({d,t:"Schmaus & Braus"})),
+  gross:[{d:"2027-02-02",t:"Sparkassen Gesprächsforum"},{d:"2027-02-13",t:"Turbo_Club",q:1},{d:"2027-03-19",e:"2027-03-21",t:"Tangofestival Rhein-Ruhr"},
+    {d:"2027-05-25",t:"Abiball Willy-Brandt-Gesamtschule",k:"Abiball"},{d:"2027-06-28",t:"Volksbank Vertreterversammlung"},
+    {d:"2027-07-01",t:"Zeugnisvergabe Ruhr-Schiller",k:"Schule"},{d:"2027-07-02",t:"Abiball AMG",k:"Abiball"},{d:"2027-07-03",t:"Abiball Lessing-Schule",k:"Abiball"},
+    {d:"2027-07-09",t:"Abiball Geschwister-Scholl",k:"Abiball"},{d:"2027-07-10",t:"Abiball Holzkamp-Gesamtschule",k:"Abiball"},
+    {d:"2027-07-16",t:"Abiball Friedrich-Harkort-Schule",k:"Abiball"},{d:"2027-07-17",t:"Abiball Gesamtschule Hattingen",k:"Abiball",q:1}]
+};
+Object.keys(AREA_EV0).forEach(a=>AREA_EV0[a].forEach((x,i)=>x.id=a[0]+x.d.replace(/-/g,"")+"_"+i));
+/* Mondo-Tische mit Nicos Nummern. Lage aus Robins Maßen (cm, Mittelpunkt, docs/mondo-tischplan.json).
+   [Nummer, x, y, Breite, Tiefe, Plätze, Lage geschätzt] */
+const MONDO_T=[
+  [23,620,870,80,160,6],[24,870,870,80,160,6],[25,1120,870,80,160,6],[26,1370,870,80,160,6],
+  [33,480,1350,160,80,4],[32,640,1350,160,80,4],[31,1290,1360,80,80,2],[30,1370,1360,80,80,2],
+  [22,470,830,80,80,2,1],[21,470,1010,80,80,2,1],[20,470,1180,80,80,2,1],[34,700,1140,80,80,4,1],[38,1000,1160,80,80,4,1],[27,1490,830,80,80,3,1],[28,1490,1100,80,160,6,1],
+  [13,680,1730,160,60,4],[11,840,1730,160,60,4],[10,680,1860,160,60,4],[12,840,1860,160,60,4],
+  [1,450,2080,80,80,2],[2,565,2080,80,80,2],[3,680,2080,80,80,2],[4,795,2080,80,80,2,1]];
+const MT_BY={};MONDO_T.forEach(t=>MT_BY[t[0]]=t);
+const MT_SORT=MONDO_T.map(t=>t[0]).sort((a,b)=>a-b);
+const AX_LS=()=>DEMO?"casahub_areas_demo":"casahub_areas_v1";
+function normAX(d){d=d&&typeof d==="object"?d:{};const ev=d.events&&typeof d.events==="object"?d.events:{};
+  return {v:1,events:{mondo:Array.isArray(ev.mondo)?ev.mondo:clone(AREA_EV0.mondo),gross:Array.isArray(ev.gross)?ev.gross:clone(AREA_EV0.gross),aussen:Array.isArray(ev.aussen)?ev.aussen:clone(AREA_EV0.aussen)},
+    mres:d.mres&&typeof d.mres==="object"?d.mres:{},mord:d.mord&&typeof d.mord==="object"?d.mord:{},mpaid:d.mpaid&&typeof d.mpaid==="object"?d.mpaid:{}}}
+let AX=normAX(null);
+try{AX=normAX(JSON.parse(localStorage.getItem(AX_LS())||"null"))}catch(e){}
+const AS={tab:{mondo:"plan",gross:"ev",aussen:"ev"},ev:null,sel:null,kt:null,cat:"wasser",edit:null,delq:null};
+let axT=null;
+function axSave(){try{localStorage.setItem(AX_LS(),JSON.stringify(AX))}catch(e){}
+  if(mode==="db"&&db&&!DEMO){clearTimeout(axT);axT=setTimeout(async()=>{axT=null;try{await db.doc("config/areas").set(clone(AX))}catch(e){toast("Speichern hat nicht geklappt.")}},500)}}
+const isoD=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fdS=d=>{const x=new Date(d+"T12:00:00");return isNaN(x)?d:x.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"})};
+const fdW=d=>{const x=new Date(d+"T12:00:00");return isNaN(x)?"":x.toLocaleDateString("de-DE",{weekday:"long"})};
+const evSort=l=>l.slice().sort((a,b)=>(a.d||"").localeCompare(b.d||""));
+const evName=e=>e?(e.s?e.s+" ":"")+e.t:"";
+function mEv(){const l=evSort(AX.events.mondo);if(!l.length)return null;let e=l.find(x=>x.id===AS.ev);if(!e){const t=isoD();e=l.find(x=>(x.e||x.d)>=t)||l[l.length-1];AS.ev=e.id}return e}
+const mRes=id=>AX.mres[id]||{};
+const mOrd=id=>AX.mord[id]||{};
+const billSum=it=>Object.keys(it||{}).reduce((a,k)=>a+(P[k]?P[k].price*it[k]:0),0);
+const billN=it=>Object.keys(it||{}).reduce((a,k)=>a+(+it[k]||0),0);
+const tLabel=n=>n==="T"?"Theke":"Tisch "+n;
+
+function setArea(a){if(!AREAS[a])a="foyer";AREA=a;try{localStorage.setItem("casahub_area",a)}catch(e){}
+  Object.keys(AREAS).forEach(k=>document.body.classList.toggle("area-"+k,k===a));
+  $("areaname").textContent=AREAS[a];$("hubstart").hidden=true;AS.sel=null;AS.edit=null;AS.delq=null;
+  if(a==="foyer"){renderAll();return}
+  if(typeof stop3D==="function")stop3D();
+  renderArea();window.scrollTo(0,0)}
+function showStart(){const last=AREA;
+  Object.keys(AREAS).forEach(k=>{const b=document.querySelector(`.hs-tile[data-area="${k}"]`);if(b)b.classList.toggle("last",k===last);const n=$("hs-n-"+k);if(!n)return;
+    if(k==="foyer"){n.textContent="";return}const t=isoD();const l=evSort(AX.events[k]);const nx=l.find(x=>(x.e||x.d)>=t);
+    n.textContent=l.length?(l.length===1?"1 Termin":l.length+" Termine")+(nx?", nächster am "+fdS(nx.d):""):"Noch nichts drin"});
+  $("hubstart").hidden=false;sideOpen(false);const b=document.querySelector(".hs-tile.last")||document.querySelector(".hs-tile");if(b)b.focus()}
+
+function areaTitle(){return AREA==="mondo"?{plan:"Mondo Tischplan",kasse:"Mondo Kasse",ev:"Mondo Veranstaltungen"}[AS.tab.mondo]||"Mondo":AREAS[AREA]}
+function renderArea(){if(AREA==="foyer")return;
+  const tabs=AREA_TABS[AREA];let tab=AS.tab[AREA];if(!tabs.some(t=>t[0]===tab))tab=AS.tab[AREA]=tabs[0][0];
+  $("atabs").innerHTML=tabs.map(([k,l])=>`<button role="tab" data-atab="${k}" aria-selected="${k===tab}" title="${l}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${AREA_IC[k]}</svg><span class="lbl">${l}</span></button>`).join("");
+  $("pagetitle").textContent=areaTitle();
+  const box=$("view-area");box.hidden=false;
+  box.innerHTML=tab==="plan"?mPlanView():tab==="kasse"?mKasseView():evView(AREA)}
+
+function evBar(){const cur=mEv();const l=evSort(AX.events.mondo);if(!l.length)return `<div class="m-empty">Noch keine Mondo-Veranstaltung. Unter „Veranstaltungen“ eintragen.</div>`;
+  return `<div class="m-evbar" role="group" aria-label="Veranstaltung wählen">${l.map(e=>{const nr=Object.keys(mRes(e.id)).length;return `<button class="m-ev" data-mev="${esc(e.id)}" aria-pressed="${e.id===cur.id}"><b>${esc(e.t)}</b><small>${fdS(e.d)}${nr?`, ${nr} reserviert`:""}</small></button>`}).join("")}</div>`}
+
+/* Tischplan: gedreht wie Nicos Skizze (links Theke, rechts Glasfront). Bildschirm X = 2330 − y, Y = x − 370 */
+function mPlanSvg(opts){const ev=mEv();const R=ev?mRes(ev.id):{};const O=ev?mOrd(ev.id):{};
+  const pts=l=>l.map(([x,y])=>x+","+y).join(" ");
+  const g=`<g transform="matrix(0 1 -1 0 2330 -370)">
+    <polygon class="mp-floor" points="${pts([[390,750],[1580,750],[1580,1470],[390,1470]])}"/>
+    <polygon class="mp-floor" points="${pts([[390,1470],[1580,1470],[1580,2039],[1443,2039],[1443,2291],[928,2291],[928,2181],[390,2181]])}"/>
+    <rect class="mp-block" x="390" y="1470" width="514" height="50"/><rect class="mp-block" x="1100" y="1470" width="480" height="50"/>
+    <rect class="mp-bench" x="395" y="1415" width="370" height="55"/><rect class="mp-bench" x="395" y="2125" width="445" height="56"/><rect class="mp-bench" x="596" y="1760" width="288" height="70"/>
+    <rect class="mp-theke" x="1050" y="1677" width="500" height="254" rx="8"/><rect class="mp-floor" x="1132" y="1748" width="218" height="102"/>
+    <rect class="mp-stair" x="1070" y="2170" width="323" height="119"/>${[1100,1140,1180,1220,1260,1300,1340].map(x=>`<line class="mp-stair" x1="${x}" y1="2170" x2="${x}" y2="2289"/>`).join("")}
+    <rect class="mp-block" x="837" y="2049" width="30" height="30"/><rect class="mp-block" x="1315" y="2049" width="30" height="30"/>
+    <path class="mp-glass" d="M390 750H1580V1470M390 750V1470" fill="none"/>
+    <path class="mp-wall" d="M1580 1599V2039M1058 2291H1443M928 2291V2181H390V1871M390 1606V1520" fill="none"/>
+    <path class="mp-un" d="M1580 2039H1443V2291" fill="none"/></g>`;
+  const lbl=(x,y,t,c)=>`<text class="${c||"mp-lbl"}" x="${2330-y}" y="${x-370}" text-anchor="middle">${t}</text>`;
+  const labels=lbl(1130,1300,"Gastraum")+lbl(1300,2010,"Theke")+lbl(1000,1497,"Durchgang","mp-sm")+lbl(1230,2110,"Treppe","mp-sm")
+    +`<text class="mp-sm" transform="translate(1606 615) rotate(90)" text-anchor="middle">Glasfront</text><text class="mp-sm" x="591" y="12" text-anchor="middle">Eingang</text>`;
+  const tb=MONDO_T.map(([n,x,y,w,h,pl,est])=>{const X=2330-(y+h/2),Y=x-w/2-370,W=h,H=w;const r=R[n];const o=O[n]&&billN(O[n])>0;
+    const cls=["mp-t",r?"res":"",o?"ord":"",est?"est":"",String(AS[opts.selKey])===String(n)?"sel":""].filter(Boolean).join(" ");
+    const fs=Math.min(46,W*0.62);
+    return `<g class="${cls}" data-mt="${n}" tabindex="0" role="button" aria-label="Tisch ${n}, ${pl} Plätze${r?", reserviert für "+esc(r.name):""}"><rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="8"/><text x="${X+W/2}" y="${Y+H/2+fs*0.18}" font-size="${fs}" text-anchor="middle">${n}</text><text class="ps" x="${X+W/2}" y="${Y+H/2+fs*0.18+26}" font-size="20" text-anchor="middle">${r?(+r.pers||pl)+" P.":pl+" Pl."}</text></g>`}).join("");
+  return `<svg viewBox="0 -14 1630 1250" role="group" aria-label="Tischplan Mondo">${g}${labels}${tb}</svg>`}
+
+function mPlanView(){const ev=mEv();if(!ev)return evBar();const R=mRes(ev.id);const nr=Object.keys(R).length;const pers=Object.values(R).reduce((a,r)=>a+(+r.pers||0),0);
+  let side;
+  if(AS.sel!=null&&MT_BY[AS.sel]){const t=MT_BY[AS.sel];const r=R[AS.sel];
+    side=`<div class="m-sh"><h3 class="m-h">Tisch ${t[0]}</h3><button class="ghost" data-mclose>Schließen</button></div>
+      <p class="sub">${t[5]} Plätze${t[6]?", Lage im Plan noch geschätzt":""}</p>
+      <form id="mresform" class="m-rlist">
+        <div class="field"><label for="mr-name">Name</label><input id="mr-name" autocomplete="off" value="${esc(r?r.name:"")}" placeholder="Auf wen läuft der Tisch?"></div>
+        <div class="field"><label for="mr-pers">Personen</label><input id="mr-pers" inputmode="numeric" value="${esc(r?r.pers:t[5])}"></div>
+        <div class="field"><label for="mr-note">Notiz</label><input id="mr-note" autocomplete="off" value="${esc(r?r.note||"":"")}" placeholder="z. B. Telefon, Uhrzeit, Wünsche"></div>
+        <div class="m-main"><button class="btn-solid" type="submit">${r?"Speichern":"Reservieren"}</button></div>
+      </form>
+      ${r?`<button class="ghost danger" data-mdelres>${AS.delq==="res"?"Wirklich löschen? Nochmal tippen":"Reservierung löschen"}</button>`:""}
+      <button class="ghost" data-mgokasse="${t[0]}">Zur Kasse für Tisch ${t[0]}</button>`}
+  else side=`<h3 class="m-h">${esc(ev.t)}</h3><p class="sub">${fdW(ev.d)}, ${fdS(ev.d)}</p>
+      <div class="kpi"><b>${nr} von ${MONDO_T.length}</b><span>Tische reserviert${pers?`, ${pers} Personen`:""}</span></div>
+      <p class="sub">Tisch antippen zum Reservieren.</p>
+      ${nr?`<div class="m-rlist">${Object.keys(R).sort((a,b)=>a-b).map(n=>`<button class="m-rrow" data-mt="${n}"><b>${n}</b><span>${esc(R[n].name)}<small>${esc(R[n].pers||"")} Personen${R[n].note?", "+esc(R[n].note):""}</small></span></button>`).join("")}</div>`:""}`;
+  return evBar()+`<div class="m-planwrap"><div><div class="m-plan">${mPlanSvg({selKey:"sel"})}</div>
+    <div class="legend" style="margin-top:8px"><span><i></i>frei</span><span><i class="r"></i>reserviert</span><span><i class="o"></i>offene Bestellung</span><span><i class="e"></i>Lage geschätzt</span></div></div>
+    <aside class="m-side">${side}</aside></div>`}
+
+function mKasseView(){const ev=mEv();if(!ev)return evBar();const R=mRes(ev.id),O=mOrd(ev.id);const kt=AS.kt;
+  const tbtn=n=>{const o=O[n]&&billN(O[n])>0;const r=R[n];return `<button class="m-tg${r?" res":""}${o?" ord":""}${n==="T"?" wide":""}" data-mkt="${n}" aria-pressed="${String(kt)===String(n)}">${n==="T"?"Theke":n}<small>${o?eur(billSum(O[n])):r?esc(r.name):""}</small></button>`};
+  const cat=CATS.find(c=>c.id===AS.cat)||CATS[0];
+  const tile=k=>{const p=P[k];const q=kt!=null&&O[kt]?(O[kt][k]||0):0;const ic=ICONS[k];
+    return `<button class="prod${q?" on":""}${ic?" hasic":""}" data-madd="${k}">${ic?`<span class="pic" aria-hidden="true">${ic}</span>`:""}<span class="ptx"><span class="pn">${esc(p.name)}</span><span class="pp">${p.size?esc(p.size)+", ":""}<span class="nw">${eur(p.price)}</span></span></span>${q?`<span class="q">${q}</span>`:""}</button>`};
+  const left=`<div class="m-rlist"><div class="m-tgrid">${MT_SORT.map(tbtn).join("")}</div>${tbtn("T")}</div>
+    <div class="cats" role="group" aria-label="Kategorie" style="margin:14px 0 10px">${CATS.map(c=>`<button data-mcat="${c.id}" aria-pressed="${c.id===cat.id}">${esc(c.name)}</button>`).join("")}</div>
+    <div class="prods">${IDS[cat.id].map(tile).join("")}</div>`;
+  const paid=AX.mpaid[ev.id]||[];const sumBar=paid.filter(b=>b.pay==="bar").reduce((a,b)=>a+b.sum,0),sumKarte=paid.filter(b=>b.pay==="karte").reduce((a,b)=>a+b.sum,0);
+  let bill;
+  if(kt==null)bill=`<h3 class="m-h">Rechnung</h3><p class="sub">Erst Tisch oder Theke wählen, dann Produkte antippen.</p>`;
+  else{const it=O[kt]||{};const ks=Object.keys(it).filter(k=>it[k]>0&&P[k]);
+    bill=`<div class="m-tbtn"><small>Rechnung für</small><b>${tLabel(kt)}</b><span>${R[kt]?esc(R[kt].name):""}</span></div>
+      ${ks.length?`<div>${ks.map(k=>`<div class="m-prow"><span>${it[k]}× ${esc(P[k].name)}<small>${eur(P[k].price)} pro Stück</small></span><b class="nw">${eur(P[k].price*it[k])}</b><span class="m-evbtns"><button class="ghost" data-mdec="${k}" aria-label="${esc(P[k].name)} weniger">−</button><button class="ghost" data-madd="${k}" aria-label="${esc(P[k].name)} mehr">+</button></span></div>`).join("")}</div>`:`<p class="sub">Noch nichts gebucht.</p>`}
+      <div class="total"><span>Summe</span><b>${eur(billSum(it))}</b></div>
+      <div class="m-pay"><button class="btn-solid" data-mpay="bar"${ks.length?"":" disabled"}>Bar bezahlt</button><button class="btn-solid" data-mpay="karte"${ks.length?"":" disabled"}>Karte bezahlt</button></div>`}
+  bill+=`<div class="m-day"><b>${esc(ev.t)}: ${eur(sumBar+sumKarte)}</b><span>Bar ${eur(sumBar)}, Karte ${eur(sumKarte)}, ${paid.length} ${paid.length===1?"Rechnung":"Rechnungen"}</span></div>
+    ${paid.length?`<details class="m-paid"><summary>Bezahlte Rechnungen ansehen</summary>${paid.slice().reverse().map(b=>`<div class="m-prow"><span>${tLabel(b.n)}<small>${esc(b.at||"")} Uhr, ${b.pay==="bar"?"bar":"Karte"}</small></span><b class="nw">${eur(b.sum)}</b><button class="ghost" data-mundo="${esc(b.id)}">${AS.delq===b.id?"Sicher?":"Zurückholen"}</button></div>`).join("")}</details>`:""}`;
+  return evBar()+`<div class="m-kasse"><div style="min-width:0">${left}</div><aside class="m-bill">${bill}</aside></div>`}
+
+function evView(a){const l=evSort(AX.events[a]);const t=isoD();let lastM="";
+  const intro=a==="gross"?`<div class="m-empty">Großveranstaltungen wie Abibälle. Hier ist noch nichts eingebaut, bisher nur die Termine.</div>`:a==="aussen"?`<div class="m-empty">Außerhaus-Catering. Hier ist noch nichts eingebaut, bisher nur die Termine.</div>`:"";
+  const rows=l.map(e=>{const m=new Date(e.d+"T12:00:00").toLocaleDateString("de-DE",{month:"long",year:"numeric"});const mh=m!==lastM?`<h4 class="m-month">${m}</h4>`:"";lastM=m;
+    if(AS.edit===e.id)return mh+`<form class="m-evrow" data-mevform="${esc(e.id)}"><input type="date" name="d" value="${esc(e.d)}" aria-label="Datum"><input name="t" value="${esc(e.t)}" aria-label="Titel"><span class="m-evbtns"><button class="btn-solid" type="submit">Speichern</button><button class="ghost" type="button" data-mevcancel>Abbrechen</button></span></form>`;
+    const nr=a==="mondo"?Object.keys(mRes(e.id)).length:0;
+    return mh+`<div class="m-evrow${(e.e||e.d)<t?" past":""}"><span class="d">${fdS(e.d)}${e.e?` bis ${fdS(e.e)}`:""}<small>${fdW(e.d)}</small></span>
+      <span class="t">${e.s?`<small>${esc(e.s)}</small>`:""}<b>${esc(e.t)}</b>${e.k?`<span class="m-tag">${esc(e.k)}</span>`:""}${e.q?`<span class="m-tag q">noch unsicher</span>`:""}${a==="mondo"?`<small>${nr?nr+" Tische reserviert":"Noch keine Reservierung"}</small>`:""}</span>
+      <span class="m-evbtns">${a==="mondo"?`<button class="btn-solid" data-mevopen="${esc(e.id)}">Tischplan</button>`:""}<button class="ghost" data-mevedit="${esc(e.id)}">Ändern</button><button class="ghost danger" data-mevdel="${esc(e.id)}">${AS.delq===e.id?"Sicher?":"Löschen"}</button></span></div>`}).join("");
+  return intro+`<form class="m-add" id="mevadd"><div class="field"><label for="mea-d">Datum</label><input type="date" id="mea-d" required></div><div class="field m-grow"><label for="mea-t">Titel</label><input id="mea-t" autocomplete="off" required placeholder="Name der Veranstaltung"></div><button class="btn-solid" type="submit">Termin eintragen</button></form>`
+    +(rows||`<div class="m-empty">Noch keine Termine.</div>`)}
+
+/* Bedienung */
+document.querySelector(".hs-tiles").addEventListener("click",e=>{const b=e.target.closest("[data-area]");if(b)setArea(b.dataset.area)});
+$("areabtn").addEventListener("click",showStart);
+$("atabs").addEventListener("click",e=>{const b=e.target.closest("[data-atab]");if(!b)return;AS.tab[AREA]=b.dataset.atab;AS.edit=null;AS.delq=null;renderArea();sideOpen(false);window.scrollTo(0,0)});
+$("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closest("["+s+"]");let b;
+  if(b=g("data-mev")){AS.ev=b.dataset.mev;AS.sel=null;AS.kt=null;AS.delq=null;renderArea();return}
+  if(b=g("data-mt")){const n=+b.dataset.mt;AS.sel=AS.sel===n?null:n;AS.delq=null;renderArea();if(AS.sel!=null){const i=$("mr-name");if(i&&!i.value)i.focus()}return}
+  if(g("data-mclose")){AS.sel=null;AS.delq=null;renderArea();return}
+  if(g("data-mdelres")){const ev=mEv();if(AS.delq!=="res"){AS.delq="res";renderArea();return}if(AX.mres[ev.id]){delete AX.mres[ev.id][AS.sel];axSave()}AS.delq=null;toast("Reservierung gelöscht");renderArea();return}
+  if(b=g("data-mgokasse")){AS.kt=+b.dataset.mgokasse;AS.tab.mondo="kasse";AS.sel=null;renderArea();window.scrollTo(0,0);return}
+  if(b=g("data-mkt")){const v=b.dataset.mkt;AS.kt=v==="T"?"T":+v;AS.delq=null;renderArea();return}
+  if(b=g("data-mcat")){AS.cat=b.dataset.mcat;renderArea();return}
+  if(b=g("data-madd")){if(AS.kt==null){toast("Erst Tisch oder Theke wählen");return}const ev=mEv();const k=b.dataset.madd;const O=AX.mord[ev.id]=AX.mord[ev.id]||{};const it=O[AS.kt]=O[AS.kt]||{};it[k]=(it[k]||0)+1;axSave();renderArea();return}
+  if(b=g("data-mdec")){const ev=mEv();const it=(AX.mord[ev.id]||{})[AS.kt];const k=b.dataset.mdec;if(it&&it[k]){it[k]--;if(!it[k])delete it[k];axSave();renderArea()}return}
+  if(b=g("data-mpay")){const ev=mEv();const O=AX.mord[ev.id]||{};const it=O[AS.kt];if(!it||!billN(it))return;const sum=billSum(it);const d=new Date();
+    (AX.mpaid[ev.id]=AX.mpaid[ev.id]||[]).push({id:"b"+d.getTime(),n:AS.kt,items:clone(it),sum,pay:b.dataset.mpay,at:String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")});
+    delete O[AS.kt];axSave();toast(`${tLabel(AS.kt)}: ${eur(sum)} ${b.dataset.mpay==="bar"?"bar":"mit Karte"} bezahlt`);renderArea();return}
+  if(b=g("data-mundo")){const id=b.dataset.mundo;if(AS.delq!==id){AS.delq=id;renderArea();return}const ev=mEv();const L=AX.mpaid[ev.id]||[];const i=L.findIndex(x=>x.id===id);
+    if(i>=0){const x=L.splice(i,1)[0];const O=AX.mord[ev.id]=AX.mord[ev.id]||{};const it=O[x.n]=O[x.n]||{};Object.keys(x.items||{}).forEach(k=>it[k]=(it[k]||0)+x.items[k]);AS.kt=x.n;axSave();toast(`${tLabel(x.n)} ist wieder offen`)}
+    AS.delq=null;renderArea();return}
+  if(b=g("data-mevopen")){AS.ev=b.dataset.mevopen;AS.sel=null;AS.tab.mondo="plan";renderArea();window.scrollTo(0,0);return}
+  if(b=g("data-mevedit")){AS.edit=b.dataset.mevedit;AS.delq=null;renderArea();return}
+  if(g("data-mevcancel")){AS.edit=null;renderArea();return}
+  if(b=g("data-mevdel")){const id=b.dataset.mevdel;if(AS.delq!==id){AS.delq=id;renderArea();return}AX.events[AREA]=AX.events[AREA].filter(x=>x.id!==id);if(AREA==="mondo"){delete AX.mres[id];delete AX.mord[id];delete AX.mpaid[id]}AS.delq=null;axSave();toast("Termin gelöscht");renderArea();return}
+});
+$("view-area").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("g[data-mt]")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
+$("view-area").addEventListener("submit",e=>{e.preventDefault();const f=e.target;
+  if(f.id==="mresform"){const ev=mEv();const name=$("mr-name").value.trim();if(!name){toast("Bitte einen Namen eintragen");$("mr-name").focus();return}
+    (AX.mres[ev.id]=AX.mres[ev.id]||{})[AS.sel]={name,pers:$("mr-pers").value.trim(),note:$("mr-note").value.trim()};axSave();toast(`Tisch ${AS.sel} reserviert für ${name}`);AS.sel=null;renderArea();return}
+  if(f.id==="mevadd"){const d=$("mea-d").value,t=$("mea-t").value.trim();if(!d||!t)return;AX.events[AREA].push({id:"u"+Date.now(),d,t});axSave();toast("Termin eingetragen");renderArea();return}
+  if(f.dataset.mevform){const x=AX.events[AREA].find(y=>y.id===f.dataset.mevform);const d=f.elements.d.value,t=f.elements.t.value.trim();if(x&&d&&t){x.d=d;x.t=t;if(x.e&&x.e<d)delete x.e;axSave()}AS.edit=null;renderArea();return}
+});
+$("hslogo").src=CASA_LOGO;
 /* ---------- Start ---------- */
 function setSync(on,txt){$("syncdot").classList.toggle("on",on);$("synctxt").textContent=txt}
-lsLoad();if(S.abrLoaded){S.abr=Object.assign(newAbr(),S.abrLoaded);delete S.abrLoaded}loadDraft();setSync(false,"Gespeichert auf diesem Gerät");renderAll();
+lsLoad();if(S.abrLoaded){S.abr=Object.assign(newAbr(),S.abrLoaded);delete S.abrLoaded}loadDraft();setSync(false,"Gespeichert auf diesem Gerät");
+{let a="foyer";try{a=localStorage.getItem("casahub_area")||"foyer"}catch(e){}if(!AREAS[a])a="foyer";AREA=a;Object.keys(AREAS).forEach(k=>document.body.classList.toggle("area-"+k,k===a));$("areaname").textContent=AREAS[a];}
+renderAll();if(AREA!=="foyer")renderArea();if(!STD_EDITOR)showStart();
 (async()=>{
   try{
     if(!window.claude||!window.claude.use){if(!STD_EDITOR)fbStart();return}
