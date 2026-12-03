@@ -1,0 +1,7 @@
+# Logbuch
+
+Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
+
+## 03.12.2026, Nico
+- Zusammenarbeit mit Robin eingerichtet: Regeln in `CLAUDE.md`, dieses Logbuch, Planung Mondo in `docs/mondo.md`
+- Offen: Robin braucht Schreibzugriff aufs GitHub-Repo; Mondo-Maße von Robin einpflegen; Bondrucker-Test am 07.12. im Mondo

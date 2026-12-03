@@ -1,6 +1,6 @@
 # CaSa Hub (Catering Saalbau Witten)
 
-Web-App für das Catering im Saalbau Witten. Gebaut und betreut von Nico (Rolle „Developer“ im Tool).
+Web-App für das Catering im Saalbau Witten und im Restaurant Mondo in Witten. Gebaut und betreut von Nico (Rolle „Developer“ im Tool) und Robin (Admin im Tool, entwickelt mit).
 Live unter https://nicdino.github.io/pausenreservierung/ (GitHub Pages aus `main`).
 
 Schreibweise immer und überall **CaSa** (z. B. „CaSa Hub“), nie „Casa“ oder „CASA“.
@@ -22,9 +22,20 @@ Schreibweise immer und überall **CaSa** (z. B. „CaSa Hub“), nie „Casa“ 
 - Die Datei läuft auch als Claude-Artefakt. Firebase startet nur, wenn kein `window.claude` da ist.
 - Im Saalbau läuft das Tool meistens auf demselben Laptop. Kollegen nutzen den GitHub-Pages-Link.
 
+## Zusammenarbeit Nico und Robin
+
+Nico und Robin arbeiten beide mit Claude Code an diesem Repo, jeder in seinen eigenen Sitzungen. Diese Datei ist das gemeinsame Gedächtnis: Claude liest sie bei jedem Start automatisch. Was der eine weiß, muss hier oder in `docs/` stehen, sonst weiß es der andere nicht.
+
+- **Am Anfang jeder Sitzung**: `git pull` auf `main`, dann `docs/logbuch.md` lesen (die letzten Einträge reichen), damit klar ist, was der andere zuletzt gemacht hat.
+- **Am Ende jeder Sitzung** (oder nach einem größeren Schritt): kurzen Eintrag oben in `docs/logbuch.md` (Datum, wer, was, was noch offen ist). Neue dauerhafte Fakten (Maße, Entscheidungen, Geräte, IPs) gehören in diese Datei oder die passende Datei in `docs/`, nicht nur ins Logbuch.
+- **Vor jedem Push**: `git pull --rebase origin main`. Bei Konflikten in `index.html` sauber zusammenführen, nie Änderungen des anderen überschreiben, im Zweifel nachfragen.
+- Kleine Commits mit klarer Nachricht, damit der andere im Verlauf sieht, was passiert ist.
+- Wer gerade woran arbeitet, steht im Logbuch. Nicht gleichzeitig an derselben Stelle in `index.html` bauen.
+- Persönliches Claude-Memory ist pro Konto und wird nicht geteilt. Alles, was beide brauchen, kommt ins Repo.
+
 ## Arbeitsweise
 
-- Änderungen an `index.html` direkt auf `main` committen und pushen, Nico will nichts manuell hochladen.
+- Änderungen an `index.html` direkt auf `main` committen und pushen, Nico und Robin wollen nichts manuell hochladen.
 - Die Datei ist riesig: gezielt mit `grep` suchen und mit kleinen Edits arbeiten, nie komplett neu schreiben.
 - Nach jeder Änderung die Skripte auf Syntaxfehler prüfen (z. B. jeden `<script>`-Block mit `node` und `new Function(...)` parsen).
 - Bestehende Daten der Nutzer nicht kaputt machen: neue Felder immer mit Fallback lesen (`a.kb2.date||a.date` usw.).
@@ -34,13 +45,13 @@ Schreibweise immer und überall **CaSa** (z. B. „CaSa Hub“), nie „Casa“ 
 
 - Alle Texte in der App auf Deutsch, locker und verständlich, mit echten Umlauten (nie ae/oe/ue).
 - Keine Gedankenstriche (—), kein Komma vor „und“, keine KI-Floskeln, keine Aufzählungen mit Mittelpunkten („A · B · C“), keine Sätze mit vorangestelltem Doppelpunkt („So geht's: …“).
-- Antworten an Nico kurz halten, Korrekturen sauber umsetzen ohne lange Erklärungen, bei komplexen Abläufen Schritt für Schritt.
+- Antworten an Nico und Robin kurz halten, Korrekturen sauber umsetzen ohne lange Erklärungen, bei komplexen Abläufen Schritt für Schritt.
 
 ## Offene Ideen
 
 - Monats-PDF-Import: Format an einer echten PDF vom Saalbau prüfen und robust machen.
 - Erklärvideo für die Kollegen (YouTube „nicht gelistet“, mit Kapitel-Timestamps, kostenlose natürliche männliche Stimme, ruhig erzählend, kein ElevenLabs). Kollegen wollen keine schriftliche Anleitung. Bei Fragen zum Tool sind Nico und Robin die Ansprechpartner.
-- Restaurant-Tag: Bestellungen aufnehmen und auf zwei Bondrucker (ESC/POS über LAN) aufteilen, Getränke-Bon an die Theke und Essen-Bon in die Küche.
+- Mondo: Tischreservierung für Veranstaltungen und Bestellungen mit Bondruckern, siehe `docs/mondo.md`.
 - Weitere Abläufe im Saalbau digitalisieren. Ein Kollege baut einen größeren Hub (Veranstaltungen, Mitarbeiter, Schichtplanung, Bestand), die Pausenreservierung soll dort ein Unterpunkt pro Veranstaltung werden.
 - 3D-Modell: genaue Tischplätze vor Ort prüfen, siehe `docs/3d-modell-stand.md`.
 
@@ -49,3 +60,5 @@ Schreibweise immer und überall **CaSa** (z. B. „CaSa Hub“), nie „Casa“ 
 - `docs/firebase-team-sync.md`: Firebase-Setup, Rollen, Sicherheitsregeln
 - `docs/3d-modell-stand.md`: Stand des 3D-Modells vom Foyer und was Nico vor Ort gemessen hat
 - `docs/3d-modell-checkliste.md`: Checkliste fürs Aufnehmen des Foyers (Skizzen, Maße, Fotos)
+- `docs/mondo.md`: Planung Mondo (Reservierung, Bestellungen, Bondrucker)
+- `docs/logbuch.md`: wer hat wann was gemacht, was ist offen
