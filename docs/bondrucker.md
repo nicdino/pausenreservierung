@@ -21,6 +21,8 @@ Stand 03.12.2026. Zwei handelsübliche Bondrucker (80 mm): einer an der Theke (G
 
 ## Montag 07.12.2026: Schritt für Schritt (Epson Thermodrucker)
 
+Ausführliche Anleitung mit allen Klicks: `docs/drucker-einrichten.md`.
+
 Druck-Brücke kann jetzt auch Drucker im Netz suchen und USB-Drucker. Für jeden Epson TM-Drucker (TM-T20, TM-T88, TM-m30 usw.) ist die Druck-Brücke der sicherste Weg, egal ob ePOS geht oder nicht.
 
 Vorher auf dem Laptop (einmal, 5 Minuten):
