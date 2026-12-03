@@ -22,6 +22,8 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - Mondo-Karte mit Preisen aus der Getränkekarte „Das Mondo lebt“ eingetragen, eigene Preise nur fürs Mondo, gleich für alle Mondo-Abende (Änderung gilt für alle Mondo-Abende)
 - Mondo-Gästeliste pro Veranstaltung zum Ausdrucken (nach Namen für den Eingang, nach Tischen zum Eindecken, Hinweis wenn Plätze nicht reichen)
 - Hinweise zu TSE und Finanzamt in docs/mondo.md, offen: mit Steuerberater klären, ob Mondo wie das Foyer ohne Kassensystem laufen darf
+- Druck-Brücke kann jetzt Drucker im Netz suchen und USB-Drucker, Start unter Windows per Doppelklick (`tools/druckbruecke-starten.bat`), Anleitung für Montag in `docs/bondrucker.md`
+- TSE recherchiert (siehe `docs/mondo.md`), Fragen an den Steuerberater notiert
 - Offen: Druckermodelle und IPs beim Test am 07.12.
 - Offen: Firmenname, Steuernummer und Telefon für die Belege, TSE klären
 - Offen: Lage der gestrichelten Tische im Mondo vor Ort prüfen (4, 20, 21, 22, 27, 28, 34, 38); Ecke B3 bis B6 nachmessen; Speisen und kleine Änderungen an den Produkten für die Mondo-Kasse; Terrasse noch ohne Nummern

@@ -19,6 +19,33 @@ Stand 03.12.2026. Zwei handelsübliche Bondrucker (80 mm): einer an der Theke (G
    - Für iPads braucht die Brücke ein Zertifikat (https), das richten wir ein, wenn klar ist, welche Geräte bestellen.
    - Druckt nur an Adressen im eigenen Netz.
 
+## Montag 07.12.2026: Schritt für Schritt (Epson Thermodrucker)
+
+Druck-Brücke kann jetzt auch Drucker im Netz suchen und USB-Drucker. Für jeden Epson TM-Drucker (TM-T20, TM-T88, TM-m30 usw.) ist die Druck-Brücke der sicherste Weg, egal ob ePOS geht oder nicht.
+
+Vorher auf dem Laptop (einmal, 5 Minuten):
+1. Node.js installieren (nodejs.org, LTS, alles mit Weiter).
+2. Den Ordner `tools` aus dem Repo auf den Laptop kopieren (oder Repo als ZIP von GitHub laden).
+3. `druckbruecke-starten.bat` doppelklicken. Schwarzes Fenster muss offen bleiben, solange gedruckt wird.
+
+Vor Ort:
+1. Typenschild am Drucker abfotografieren (Modell, z. B. TM-T20III, und ob er einen Netzwerkanschluss hat).
+2. **Drucker mit Netzwerkkabel am Router** (beste Lösung, vor allem für die Küche):
+   - Drucker einschalten, Laptop im selben WLAN oder Netz.
+   - CaSa Hub, Mondo, Bezahlte Rechnungen, „Drucker“, bei Theke „Drucker im Netz suchen“. Gefundene IP antippen, „Testdruck“. Kommt der Testdruck aus dem falschen Drucker, die andere IP nehmen.
+   - Dasselbe für Küche, dann „Speichern“.
+   - Im Router für beide Drucker eine feste IP einstellen (sonst ändert sich die IP irgendwann und der Druck geht ins Leere).
+3. **Drucker nur per USB am Laptop**:
+   - Epson-Treiber installieren (Epson Advanced Printer Driver für das Modell), Testseite aus Windows drucken.
+   - In Windows: Einstellungen, Drucker, Drucker anklicken, Druckereigenschaften, Freigabe, „Drucker freigeben“, Freigabename z. B. `THEKE`.
+   - Im CaSa Hub Verbindung „USB-Drucker am Laptop über Druck-Brücke“, „Drucker an diesem Laptop anzeigen“, Drucker antippen, „Testdruck“.
+4. Testbestellung an einem Tisch mit einem Getränk und einer Speise, „Bestellung senden“: Getränk muss an der Theke, Speise in der Küche rauskommen.
+5. Umlaute und € auf dem Bon prüfen.
+
+Wenn gar nichts geht: Verbindung „Druckfenster“ lassen, dann druckt man über das normale Fenster und wählt den Drucker selbst aus.
+
+Für iPads statt Laptop braucht die Brücke ein Zertifikat (https), das ist ein späterer Schritt.
+
 ## Was wir noch brauchen (Test 07.12.2026)
 
 - Hersteller und Modell beider Drucker (steht auf dem Typenschild unten oder hinten).

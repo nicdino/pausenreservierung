@@ -879,6 +879,7 @@ body.side-mini .areabtn{justify-content:center;padding-inline:0;gap:0}
 .m-side .sub,.m-bill .sub{margin:0;color:var(--muted)}
 .m-rlist{display:grid;gap:6px}
 .m-resprint{width:100%;min-height:44px}
+.m-prnfound{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.m-prnfound:empty{display:none}.m-prnfound .sub{flex-basis:100%;margin:0}
 .gl-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:14px 0 6px}
 .gl-print{min-height:52px;font-size:18px;padding:12px 22px}
 .gl-h{margin:18px 0 8px;font-size:18px}
@@ -3382,7 +3383,7 @@ const obj=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{};
 /* Belegdaten. Noch von Robin zu prüfen: genauer Firmenname, Anschrift, Steuernummer oder USt-IdNr. */
 const FIRM0={name:"CaSa Catering Saalbau Witten",sub:"Restaurant Mondo",addr:"Bergerstraße 25, 58452 Witten",contact:"casa-witten@gmx.de",stnr:"",ust:"",foot:"Vielen Dank für Ihren Besuch!"};
 /* Bondrucker: mode "dialog" = Druckfenster, "epos" = Epson mit ePOS-Print im Netzwerk, "bridge" = Druck-Brücke (tools/druckbruecke.js) an Port 9100 */
-const PRN0={theke:{mode:"dialog",ip:"",bridge:"http://localhost:9180"},kueche:{mode:"dialog",ip:"",bridge:"http://localhost:9180"},beleg:"theke"};
+const PRN0={theke:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180"},kueche:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180"},beleg:"theke"};
 const DISH0=[];
 /* Mondo-Karte (Getränkekarte „Das Mondo lebt“, Stand 03.12.2026). Eigene Preise, unabhängig von Foyer, Großveranstaltungen und Außerhaus.
    Gilt für alle Mondo-Abende gleich, unabhängig von Foyer und den anderen Bereichen. Änderungen in der Kasse landen in AX.mprod.all. g = Gruppe, d = Beschreibung */
@@ -3586,10 +3587,13 @@ function prevView(){const now=Date.now();
   prevView.sample={dr,fo,rec};prevView.html={theke:orderBon("THEKE",24,dr,"",now),kueche:orderBon("KÜCHE",24,fo,"Essen erst in 30 Minuten servieren",now),beleg:receiptHtml(rec,"beleg"),bew:receiptHtml(rec,"bew")};
   return `<div class="m-tool"><h3 class="m-h">Vorlagen mit Beispieldaten</h3><span class="m-evbtns"><button class="ghost" data-mfirm>Belegdaten ändern</button><button class="btn-solid" data-mprev>Schließen</button></span></div>
     <div class="m-prev">${card("Bon Theke","kommt beim Senden für Getränke",prevView.html.theke,"theke")}${card("Bon Küche","kommt beim Senden für Speisen",prevView.html.kueche,"kueche")}${card("Beleg","Rechnung und Quittung beim Bezahlen",prevView.html.beleg,"beleg")}${card("Bewirtungsbeleg","beim Bezahlen wählbar",prevView.html.bew,"bew")}</div>`}
-function savePrn(f){["theke","kueche"].forEach(k=>{const c=AX.printers[k];c.mode=f.elements[k+"_mode"].value;c.ip=f.elements[k+"_ip"].value.trim();c.bridge=f.elements[k+"_bridge"].value.trim()||PRN0[k].bridge});AX.printers.beleg=f.elements.beleg.value;axSave()}
+function savePrn(f){["theke","kueche"].forEach(k=>{const c=AX.printers[k];c.mode=f.elements[k+"_mode"].value;c.ip=f.elements[k+"_ip"].value.trim();c.usb=f.elements[k+"_usb"].value.trim();c.bridge=f.elements[k+"_bridge"].value.trim()||PRN0[k].bridge});AX.printers.beleg=f.elements.beleg.value;axSave()}
 function prnForm(){const P2=AX.printers;const box=k=>{const c=P2[k];return `<fieldset class="m-prn"><legend>Drucker ${PNAME[k]}</legend><p class="sub">${k==="theke"?"Bekommt alle Getränke":"Bekommt alle Speisen"}</p>
-    <div class="field"><label for="p-${k}-m">Verbindung</label><select id="p-${k}-m" name="${k}_mode"><option value="dialog"${c.mode==="dialog"?" selected":""}>Druckfenster (wie bisher)</option><option value="epos"${c.mode==="epos"?" selected":""}>Epson im Netzwerk (ePOS-Print)</option><option value="bridge"${c.mode==="bridge"?" selected":""}>Netzwerkdrucker über Druck-Brücke</option></select></div>
+    <div class="field"><label for="p-${k}-m">Verbindung</label><select id="p-${k}-m" name="${k}_mode"><option value="dialog"${c.mode==="dialog"?" selected":""}>Druckfenster (wie bisher)</option><option value="epos"${c.mode==="epos"?" selected":""}>Epson im Netzwerk (ePOS-Print)</option><option value="bridge"${c.mode==="bridge"?" selected":""}>Netzwerkdrucker über Druck-Brücke</option><option value="usb"${c.mode==="usb"?" selected":""}>USB-Drucker am Laptop über Druck-Brücke</option></select></div>
     <div class="field"><label for="p-${k}-ip">IP-Adresse vom Drucker</label><input id="p-${k}-ip" name="${k}_ip" value="${esc(c.ip)}" placeholder="z. B. 192.168.178.50" inputmode="decimal" autocomplete="off"></div>
+    <button class="ghost" type="button" data-mprnscan="${k}">Drucker im Netz suchen</button><div class="m-prnfound" id="p-${k}-found" aria-live="polite"></div>
+    <div class="field"><label for="p-${k}-usb">Name vom USB-Drucker (nur bei USB)</label><input id="p-${k}-usb" name="${k}_usb" value="${esc(c.usb||"")}" placeholder="Freigabename in Windows, z. B. THEKE" autocomplete="off"></div>
+    <button class="ghost" type="button" data-mprnusb="${k}">Drucker an diesem Laptop anzeigen</button>
     <div class="field"><label for="p-${k}-b">Adresse der Druck-Brücke</label><input id="p-${k}-b" name="${k}_bridge" value="${esc(c.bridge)}" autocomplete="off"></div>
     <button class="ghost" type="button" data-mprntest="${k}">Testdruck</button></fieldset>`};
   return `<form class="m-firm" id="mprnform"><h3 class="m-h">Bondrucker einrichten</h3><p class="sub">Nach dem Speichern gehen die Bons ohne Druckfenster direkt an den richtigen Drucker. Klappt das nicht, geht das Druckfenster auf.</p>
@@ -3715,12 +3719,12 @@ function escpos(ops){const b=[0x1B,0x40,0x1B,0x74,19];const SZ={0:0,h:0x01,d:0x1
 function eposXml(ops){const x=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));const SZ={0:[1,1],h:[1,2],d:[2,2],t:[3,3]};
   const body=ops.map(op=>{const [w,hh]=SZ[op.z||0];return `<text lang="de" align="${op.a==="c"?"center":op.a==="r"?"right":"left"}" width="${w}" height="${hh}" em="${op.b?"true":"false"}">${x(op.line?"-".repeat(PW):op.s||"")}&#10;</text>`}).join("");
   return `<?xml version="1.0" encoding="utf-8"?><s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><epos-print xmlns="http://www.epson-pos.com/schemas/2011/03/epos-print">${body}<feed line="3"/><cut type="feed"/></epos-print></s:Body></s:Envelope>`}
-async function sendPrinter(k,ops){const c=AX.printers[k];if(!c||c.mode==="dialog")return "dialog";if(!c.ip)throw new Error("keine IP");
+async function sendPrinter(k,ops){const c=AX.printers[k];if(!c||c.mode==="dialog")return "dialog";if(c.mode==="usb"?!c.usb:!c.ip)throw new Error(c.mode==="usb"?"kein Druckername":"keine IP");
   const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),9000);
   try{if(c.mode==="epos"){const r=await fetch(`${location.protocol==="http:"?"http":"https"}://${c.ip}/cgi-bin/epos/service.cgi?devid=local_printer&timeout=8000`,{method:"POST",headers:{"Content-Type":"text/xml; charset=utf-8","If-Modified-Since":"Thu, 01 Jan 1970 00:00:00 GMT","SOAPAction":'""'},body:eposXml(ops),signal:ctl.signal});
       const t=await r.text();if(!/success="true"/.test(t))throw new Error("Drucker meldet Fehler");return "ok"}
     const bytes=escpos(ops);let bin="";bytes.forEach(v=>bin+=String.fromCharCode(v));
-    const r=await fetch(String(c.bridge||PRN0.theke.bridge).replace(/\/+$/,"")+"/print",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ip:c.ip,port:9100,data:btoa(bin)}),signal:ctl.signal});
+    const r=await fetch(String(c.bridge||PRN0.theke.bridge).replace(/\/+$/,"")+"/print",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(c.mode==="usb"?{usb:c.usb,data:btoa(bin)}:{ip:c.ip,port:9100,data:btoa(bin)}),signal:ctl.signal});
     const j=await r.json().catch(()=>({}));if(!j.ok)throw new Error(j.error||"Druck-Brücke meldet Fehler");return "ok"}
   finally{clearTimeout(tm)}}
 const PNAME={theke:"Theke",kueche:"Küche"};
@@ -3818,6 +3822,17 @@ $("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closes
   if(b=g("data-mpvprint")){const k=b.dataset.mpvprint;const x=prevView.html&&prevView.html[k];if(!x)return;const s=prevView.sample;
     printJobs([k==="theke"?{p:"theke",ops:opsOrder("THEKE",24,s.dr,"",Date.now()),html:x}:k==="kueche"?{p:"kueche",ops:opsOrder("KÜCHE",24,s.fo,"Essen erst in 30 Minuten servieren",Date.now()),html:x}:{p:AX.printers.beleg,ops:opsReceipt(s.rec,k),html:x}]);return}
   if(g("data-mprn")){AS.prnEdit=!AS.prnEdit;AS.firmEdit=false;AS.prev=false;renderArea();window.scrollTo(0,0);return}
+  if(b=g("data-mprnscan")){const k=b.dataset.mprnscan;const out=$("p-"+k+"-found");const br=($("p-"+k+"-b").value.trim()||PRN0[k].bridge).replace(/\/+$/,"");
+    out.textContent="Suche läuft, dauert etwa 10 Sekunden …";
+    fetch(br+"/scan").then(r=>r.json()).then(j=>{if(!j.found||!j.found.length){out.textContent="Kein Drucker im Netz gefunden. Ist der Drucker an und mit dem Netzwerkkabel am Router?";return}
+      out.innerHTML=`<p class="sub">Gefunden, zum Übernehmen antippen. Welcher welcher ist, zeigt der Testdruck.</p>`+j.found.map(ip=>`<button class="ghost" type="button" data-mprnpick="${k}" data-ip="${esc(ip)}">${esc(ip)}</button>`).join("")})
+      .catch(()=>{out.textContent="Druck-Brücke nicht erreichbar. Auf dem Laptop „druckbruecke-starten“ doppelklicken und das Fenster offen lassen."});return}
+  if(b=g("data-mprnpick")){const k=b.dataset.mprnpick;$("p-"+k+"-ip").value=b.dataset.ip;const m=$("p-"+k+"-m");if(m.value!=="epos")m.value="bridge";toast("IP übernommen, jetzt Testdruck");return}
+  if(b=g("data-mprnusb")){const k=b.dataset.mprnusb;const out=$("p-"+k+"-found");const br=($("p-"+k+"-b").value.trim()||PRN0[k].bridge).replace(/\/+$/,"");
+    fetch(br+"/printers").then(r=>r.json()).then(j=>{const l=j.printers||[];if(!l.length){out.textContent="Keine Drucker an diesem Laptop gefunden.";return}
+      out.innerHTML=`<p class="sub">Drucker an diesem Laptop. Nur freigegebene lassen sich auswählen.</p>`+l.map(p=>p.share?`<button class="ghost" type="button" data-mprnusbpick="${k}" data-usb="${esc(p.share)}">${esc(p.name)}</button>`:`<span class="sub">${esc(p.name)} (nicht freigegeben)</span>`).join("")})
+      .catch(()=>{out.textContent="Druck-Brücke nicht erreichbar. Auf dem Laptop „druckbruecke-starten“ doppelklicken und das Fenster offen lassen."});return}
+  if(b=g("data-mprnusbpick")){const k=b.dataset.mprnusbpick;$("p-"+k+"-usb").value=b.dataset.usb;$("p-"+k+"-m").value="usb";toast("Drucker übernommen, jetzt Testdruck");return}
   if(b=g("data-mprntest")){const k=b.dataset.mprntest;const f=$("mprnform");if(f)savePrn(f);printJobs([{p:k,ops:opsTest(k),html:`<div class="bon obon"><div class="ob-dest">TESTDRUCK</div><div class="ob-t">${PNAME[k].toUpperCase()}</div></div>`}]);return}
   if(b=g("data-mreprint")){const x=(AX.mpaid[ev.id]||[]).find(y=>y.id===b.dataset.mreprint);if(x)printReceipt(x,b.dataset.bew?"bew":"beleg");return}
   if(b=g("data-mundo")){const id=b.dataset.mundo;if(AS.delq!==id){AS.delq=id;renderArea();return}const L=AX.mpaid[ev.id]||[];const i=L.findIndex(x=>x.id===id);

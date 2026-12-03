@@ -118,6 +118,9 @@ Im Plan sind die geschätzten Tische gestrichelt.
 - Das Foyer hat eine Sonderregelung ohne Kassensystem. Klären, ob sie aufs Mondo ausgeweitet werden kann oder ob das Mondo wie das Foyer mit Kassenbericht (offene Ladenkasse) laufen darf.
 - Der CaSa Hub ist keine zertifizierte Kasse und hat keine TSE. Ohne TSE ist er nur als Hilfe zum Bestellen und für Bons gedacht, die Abrechnung läuft dann über den Kassenbericht. Belege aus dem Hub nicht als Kassenbeleg mit TSE ausgeben.
 - Falls TSE nötig: Cloud-TSE (z. B. fiskaly, Deutsche Fiskal) per Monatsabo statt USB-Stick, kann später angebunden werden.
+- Recherche 03.12.2026: Laut Anwendungserlass zu § 146a AO ist grundsätzlich jedes eingesetzte elektronische Aufzeichnungssystem mit TSE zu schützen, in der Gastronomie auch offene Tischbestellungen. Wie oft man kassiert, spielt keine Rolle. Rein manuelle offene Ladenkasse braucht keine TSE, aber ein lückenloses Kassenbuch mit Anfangs- und Endbestand.
+- Cloud-TSE kostet bei Kassenanbietern etwa 9 bis 20 € im Monat pro Kasse (rund 110 bis 190 € im Jahr), Hardware-Stick einmalig etwa 100 bis 300 €. Eigene TSE-Anbindung im CaSa Hub wäre ein großes Projekt (Server für den Schlüssel, DSFinV-K-Export, Verfahrensdokumentation).
+- Fragen an den Steuerberater: Gilt die Foyer-Sonderregelung auch fürs Mondo? Darf der CaSa Hub als Tischplan und für Bons an Theke und Küche laufen, wenn kassiert wird wie im Foyer (offene Ladenkasse, Kassenbericht)? Muss dann die Bezahlfunktion im Hub aus sein?
 
 ## Offen / zu klären
 
