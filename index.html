@@ -969,6 +969,7 @@ body.m-pos #view-area{position:fixed;inset:0;z-index:50;background:var(--bg);dis
 .pos-p{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:6px;text-align:left;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
 .pos-p:active{transform:scale(.97)}
 .pos-p.on{border-color:var(--accent);background:var(--accent-soft)}
+.pos-p .pd{font-size:13px;color:var(--muted);line-height:1.3}
 .pos-p .pn{font-size:20px;font-weight:700;line-height:1.15;padding-right:30px}.pos-p .pp{font-family:var(--f-ui);font-size:17px;color:var(--muted)}
 .pos-p .q{position:absolute;top:8px;right:8px;min-width:30px;height:30px;border-radius:15px;background:var(--accent);color:var(--on-accent);font-family:var(--f-ui);font-weight:700;font-size:17px;display:grid;place-items:center;padding:0 6px}
 .pos-p .pos-del{position:absolute;bottom:8px;right:8px;width:34px;height:34px;border-radius:17px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:22px}
@@ -3366,12 +3367,29 @@ const obj=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{};
 const FIRM0={name:"CaSa Catering Saalbau Witten",sub:"Restaurant Mondo",addr:"Bergerstraße 25, 58452 Witten",contact:"casa-witten@gmx.de",stnr:"",ust:"",foot:"Vielen Dank für Ihren Besuch!"};
 /* Bondrucker: mode "dialog" = Druckfenster, "epos" = Epson mit ePOS-Print im Netzwerk, "bridge" = Druck-Brücke (tools/druckbruecke.js) an Port 9100 */
 const PRN0={theke:{mode:"dialog",ip:"",bridge:"http://localhost:9180"},kueche:{mode:"dialog",ip:"",bridge:"http://localhost:9180"},beleg:"theke"};
-const DISH0=[{id:"pfefferpotthast",name:"Pfefferpotthast",price:0}];
+const DISH0=[];
+/* Mondo-Karte (Getränkekarte „Das Mondo lebt“, Stand 03.12.2026). Eigene Preise, unabhängig von Foyer, Großveranstaltungen und Außerhaus.
+   Änderungen in der Kasse gelten nur für den jeweiligen Abend (AX.mprod[Veranstaltung]). g = Gruppe, d = Beschreibung */
+const MONDO_P0=[
+  ["afg","sprudel07","Gerolsteiner Sprudel","0,7 l",6.5],["afg","naturell07","Gerolsteiner Naturell","0,7 l",6.5],["afg","sprudel","Gerolsteiner Sprudel","0,25 l",2.5],["afg","naturell","Gerolsteiner Naturell","0,25 l",2.5],
+  ["afg","schorle","Gerolsteiner Apfelschorle","0,25 l",3],["afg","cola","Coca-Cola","0,2 l",3],["afg","colazero","Coca-Cola Zero","0,2 l",3],["afg","fanta","Fanta","0,2 l",3],["afg","sprite","Sprite","0,2 l",3],["afg","bitter","Bitter Lemon","0,2 l",3],
+  ["bier","pils025","Bitburger Pils vom Fass","0,25 l",3],["bier","pils05","Bitburger Pils vom Fass","0,5 l",5],["bier","radler025","Bitburger Radler vom Fass","0,25 l",3],["bier","radler05","Bitburger Radler vom Fass","0,5 l",5],
+  ["bier","pils0","Bitburger Pils alkoholfrei 0,0 %","0,33 l",3.5],["bier","radler0","Bitburger Radler alkoholfrei 0,0 %","0,33 l",3.5],["bier","weizen","Benediktiner Weißbier","0,5 l",5.5],["bier","weizen0","Benediktiner Weißbier alkoholfrei","0,5 l",5.5],
+  ["wein","weiss","Weißwein Chardonnay Pays d’Oc","0,2 l",7],["wein","rot","Rotwein Merlot Pays d’Oc","0,2 l",7],["wein","sekt","Sekt Selection No.1","0,1 l",5],["wein","sekt0","Sekt alkoholfrei","0,1 l",5],
+  ["wein","aperol","Aperol Spritz","",8.5],["wein","lillet","Lillet Wildberry","",8.5],["wein","lillet0","Lillet Spritz alkoholfrei","",8],
+  ["kaffee","kaffee","Kaffee Crema","",3],["kaffee","espresso","Espresso","",3],["kaffee","doppio","Espresso Doppio","",5],["kaffee","cappu","Cappuccino","",3.5],["kaffee","latte","Latte Macchiato","",4],
+  ["menu","pfefferpotthast","Original Westfälisches Pfefferpotthast","",17.9,"Geschmortes Rindergulasch mit Zwiebeln, Salzkartoffeln und Gewürzgurke / Rote Beete"],
+  ["menu","pilzragout","Veganes Pilzragout","",15.9],
+  ["menu","landbrot","Französisches Landbrot mit verschiedenen Dips","",5.9,"Knoblauch-Kräuterbutter, Tomate-Feta, Avocado (vegan)"],
+  ["menu","oliven","Griechische schwarze Oliven ohne Stein","",4.5,"Mit feinen Zwiebelwürfeln und Salz"]
+].map(([g,id,name,size,price,d])=>({g,id,name,size,price,d:d||""}));
+const mProds=ev=>Array.isArray(AX.mprod[ev])?AX.mprod[ev]:MONDO_P0;
+function mProdsEdit(ev){if(!Array.isArray(AX.mprod[ev]))AX.mprod[ev]=clone(MONDO_P0);return AX.mprod[ev]}
 function normAX(d){d=obj(d);const ev=obj(d.events);
   let dishes=Array.isArray(d.dishes)?d.dishes:clone(DISH0);
   Object.keys(obj(d.menu)).forEach(e=>(d.menu[e]||[]).forEach(x=>{if(x&&!dishes.some(y=>y.id===x.id))dishes.push({id:x.id,name:x.name,price:+x.price||0,ev:e})}));
   return {v:3,events:{mondo:Array.isArray(ev.mondo)?ev.mondo:clone(AREA_EV0.mondo),gross:Array.isArray(ev.gross)?ev.gross:clone(AREA_EV0.gross),aussen:Array.isArray(ev.aussen)?ev.aussen:clone(AREA_EV0.aussen)},
-    mres:obj(d.mres),mord:obj(d.mord),mpaid:obj(d.mpaid),mbons:obj(d.mbons),mlay:obj(d.mlay),dishes,firm:Object.assign({},FIRM0,obj(d.firm)),printers:{theke:Object.assign({},PRN0.theke,obj(obj(d.printers).theke)),kueche:Object.assign({},PRN0.kueche,obj(obj(d.printers).kueche)),beleg:obj(d.printers).beleg||PRN0.beleg},rno:+d.rno||0}}
+    mres:obj(d.mres),mord:obj(d.mord),mpaid:obj(d.mpaid),mbons:obj(d.mbons),mlay:obj(d.mlay),mprod:obj(d.mprod),dishes,firm:Object.assign({},FIRM0,obj(d.firm)),printers:{theke:Object.assign({},PRN0.theke,obj(obj(d.printers).theke)),kueche:Object.assign({},PRN0.kueche,obj(obj(d.printers).kueche)),beleg:obj(d.printers).beleg||PRN0.beleg},rno:+d.rno||0}}
 let AX=normAX(null);
 try{AX=normAX(JSON.parse(localStorage.getItem(AX_LS())||"null"))}catch(e){}
 const AS={tab:{mondo:"plan",gross:"ev",aussen:"ev"},ev:null,pos:null,grp:"afg",split:null,resEdit:false,menuEdit:false,dedit:null,ub:null,reg:"in",medit:false,esel:null,edit:null,delq:null};
@@ -3417,12 +3435,12 @@ function mBill(ev,n,make){const O=AX.mord[ev]=obj(AX.mord[ev]);let b=O[n];
 const linesSum=l=>(l||[]).reduce((a,x)=>a+x.price*x.q,0);
 const linesN=l=>(l||[]).reduce((a,x)=>a+x.q,0);
 const pendN=l=>(l||[]).reduce((a,x)=>a+Math.max(0,x.q-(x.s||0)),0);
-const isFood=l=>String(l.k).startsWith("m:");
+const isFood=l=>!!l.f||String(l.k).startsWith("m:");
 const openBill=(ev,n)=>{const b=mBill(ev,n);return b&&linesN(b.lines)>0?b:null};
 function evenShares(total,n){const c=cents(total),base=Math.floor(c/n),r=c-base*n;return Array.from({length:n},(_,i)=>(base+(i<r?1:0))/100)}
 const mDishes=ev=>AX.dishes.filter(d=>!d.ev||d.ev===ev);
 /* Produktgruppen der Mondo-Kasse */
-const MG=[{id:"afg",main:"g",name:"Alkoholfrei"},{id:"bier",main:"g",name:"Bier"},{id:"wein",main:"g",name:"Wein, Sekt & Aperitif"},{id:"menu",main:"s",name:"Speisekarte"},{id:"snack",main:"s",name:"Snacks"}];
+const MG=[{id:"afg",main:"g",name:"Alkoholfrei"},{id:"bier",main:"g",name:"Bier"},{id:"wein",main:"g",name:"Wein, Sekt & Aperitif"},{id:"kaffee",main:"g",name:"Kaffee"},{id:"menu",main:"s",name:"Was auf die Gabel"}];
 function mGrp(p){if(p.cat==="bier")return "bier";if(p.cat==="snack")return "snack";
   if(p.cat==="heiss")return /gluehwein|hotaperol/.test(p.id)?"wein":"afg";
   if(["wein","aper","fl","schnaps"].includes(p.cat))return "wein";return "afg"}
@@ -3560,11 +3578,10 @@ function posView(){const ev=mEv();const n=AS.pos;const t=n!=="T"?mTby(n):null;co
   const grp=MG.find(g=>g.id===AS.grp)||MG[0];const main=grp.main;
   const onBill=k=>lines.filter(x=>x.k===k).reduce((a,x)=>a+x.q,0);
   let tiles;
-  if(grp.id==="menu"){const M=mDishes(ev.id);const de=AS.dedit?AX.dishes.find(d=>d.id===AS.dedit):null;
-    tiles=M.map(d=>{const k="m:"+d.id;const q=onBill(k);return `<button class="pos-p food${q?" on":""}${AS.dedit===d.id?" sel":""}" data-padd="${esc(k)}"><span class="pn">${esc(d.name)}</span><span class="pp">${+d.price?eur(+d.price):`<i class="m-new">Preis fehlt</i>`}${d.ev?", nur heute":""}</span>${q?`<span class="q">${q}</span>`:""}${AS.menuEdit?`<span class="pos-del" data-mdish="${esc(d.id)}" role="button" aria-label="${esc(d.name)} von der Karte nehmen">×</span>`:""}</button>`}).join("")
-      +(AS.menuEdit?`<form class="pos-p pos-form" id="mdishform"><b>${de?"Gericht ändern":"Neues Gericht"}</b><input id="md-name" placeholder="Gericht" autocomplete="off" aria-label="Name vom Gericht" value="${esc(de?de.name:"")}"><input id="md-price" placeholder="Preis, z. B. 14,50" inputmode="decimal" aria-label="Preis" value="${de&&+de.price?String(de.price).replace(".",","):""}"><label class="pos-chk"><input type="checkbox" id="md-ev"${de&&de.ev?" checked":""}> nur an diesem Abend</label><button class="btn-solid" type="submit">${de?"Speichern":"Auf die Karte"}</button></form>`:"")
-      +`<button class="pos-p pos-edit" data-mmenuedit>${AS.menuEdit?"Fertig":"Karte bearbeiten"}</button>`}
-  else tiles=ORDER.filter(k=>mGrp(P[k])===grp.id).map(k=>{const p=P[k];const q=onBill(k);return `<button class="pos-p${q?" on":""}" data-padd="${k}"><span class="pn">${esc(p.name)}</span><span class="pp">${p.size?esc(p.size)+", ":""}${eur(p.price)}</span>${q?`<span class="q">${q}</span>`:""}</button>`}).join("");
+  const PL=mProds(ev.id);const own=Array.isArray(AX.mprod[ev.id]);const de=AS.menuEdit&&AS.dedit?PL.find(p=>p.id===AS.dedit):null;const food=grp.id==="menu";
+  tiles=PL.filter(p=>p.g===grp.id).map(p=>{const k="p:"+p.id;const q=onBill(k);return `<button class="pos-p${food?" food":""}${q?" on":""}${AS.dedit===p.id&&AS.menuEdit?" sel":""}" data-padd="${esc(k)}"><span class="pn">${esc(p.name)}</span>${p.d?`<span class="pd">${esc(p.d)}</span>`:""}<span class="pp">${p.size?esc(p.size)+", ":""}${+p.price?eur(+p.price):`<i class="m-new">Preis fehlt</i>`}</span>${q?`<span class="q">${q}</span>`:""}${AS.menuEdit?`<span class="pos-del" data-mdish="${esc(p.id)}" role="button" aria-label="${esc(p.name)} von der Karte nehmen">×</span>`:""}</button>`}).join("")
+    +(AS.menuEdit?`<form class="pos-p pos-form" id="mdishform"><b>${de?"Ändern":"Neu auf die Karte"}</b><input id="md-name" placeholder="Name" autocomplete="off" aria-label="Name" value="${esc(de?de.name:"")}"><input id="md-size" placeholder="Menge, z. B. 0,2 l" autocomplete="off" aria-label="Menge" value="${esc(de?de.size:"")}"><input id="md-price" placeholder="Preis, z. B. 14,50" inputmode="decimal" aria-label="Preis" value="${de&&+de.price?String(de.price).replace(".",","):""}">${food?`<input id="md-desc" placeholder="Beschreibung" autocomplete="off" aria-label="Beschreibung" value="${esc(de?de.d:"")}">`:""}<button class="btn-solid" type="submit">${de?"Speichern":"Hinzufügen"}</button><small class="sub">Gilt nur für ${esc(ev.t)} am ${fdS(ev.d)}</small></form>`:"")
+    +`<button class="pos-p pos-edit" data-mmenuedit>${AS.menuEdit?"Fertig":"Preise und Karte für diesen Abend ändern"}</button>${AS.menuEdit&&own?`<button class="pos-p pos-edit" data-mprodreset>${AS.delq==="prod"?"Wirklich? Nochmal tippen":"Zurück zur normalen Mondo-Karte"}</button>`:""}`;
   const top=`<div class="pos-top"><button class="ghost pos-back" data-pback aria-label="Zurück zum Tischplan">← Tischplan</button>
     <div class="pos-title"><b>${tLabel(n)}</b><small>${t?t.pl+" Plätze, ":""}${esc(ev.t)}${r?`, reserviert für ${esc(r.name)}${r.pers?" ("+esc(r.pers)+" P.)":""}`:""}</small></div>
     <div class="pos-ago${b&&mins(b.t)>=20&&lines.length?" warn":""}"><small>Zuletzt bedient</small><b id="pos-ago">${b&&lines.length?hm(b.t)+" Uhr, "+agoTxt(b.t):"noch nicht"}</b></div>
@@ -3707,7 +3724,8 @@ $("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closes
   if(g("data-mrot")){const t=mTby(AS.esel);if(t){setLay(t.n,{w:t.h,h:t.w});renderArea()}return}
   if(g("data-mlayreset")){delete AX.mlay[AS.esel];axSave();renderArea();return}
   if(g("data-mlayall")){if(AS.delq!=="lay"){AS.delq="lay";renderArea();return}AX.mlay={};AS.delq=null;AS.esel=null;axSave();toast("Plan zurückgesetzt");renderArea();return}
-  if(b=g("data-mdish")){e.stopPropagation();AX.dishes=AX.dishes.filter(d=>d.id!==b.dataset.mdish);if(AS.dedit===b.dataset.mdish)AS.dedit=null;axSave();renderArea();return}
+  if(g("data-mprodreset")){if(AS.delq!=="prod"){AS.delq="prod";renderArea();return}delete AX.mprod[ev.id];AS.delq=null;AS.dedit=null;axSave();toast("Normale Mondo-Karte für diesen Abend");renderArea();return}
+  if(b=g("data-mdish")){e.stopPropagation();const L=mProdsEdit(ev.id);AX.mprod[ev.id]=L.filter(p=>p.id!==b.dataset.mdish);if(AS.dedit===b.dataset.mdish)AS.dedit=null;axSave();renderArea();return}
   if(b=g("data-mt")){if(Date.now()-dragSkipAt<400)return;const v=b.dataset.mt;
     if(AS.medit&&!AS.pos){if(v!=="T"){AS.esel=+v;AS.delq=null;renderArea()}return}
     openPos(v==="T"?"T":+v);return}
@@ -3716,10 +3734,10 @@ $("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closes
   if(b=g("data-pgrp")){AS.grp=b.dataset.pgrp;renderArea();return}
   if(g("data-mmenuedit")){AS.menuEdit=!AS.menuEdit;AS.dedit=null;renderArea();if(AS.menuEdit){const i=$("md-name");if(i)i.focus()}return}
   if(b=g("data-padd")){const k=b.dataset.padd;
-    if(AS.menuEdit&&k.startsWith("m:")){AS.dedit=k.slice(2);renderArea();const i=$("md-price");if(i)i.focus();return}
+    if(AS.menuEdit&&k.startsWith("p:")){AS.dedit=k.slice(2);renderArea();const i=$("md-price");if(i){i.focus();i.select()}return}
     const bill=mBill(ev.id,AS.pos,true);if(bill.even){toast("Rechnung ist geteilt. Erst „Teilen aufheben“");return}
-    let name,price;if(k.startsWith("m:")){const d=AX.dishes.find(x=>"m:"+x.id===k);if(!d)return;name=d.name;price=+d.price||0}else{const p=P[k];if(!p)return;name=p.name;price=p.price}
-    const l=bill.lines.find(x=>x.k===k&&!x.note);if(l)l.q++;else bill.lines.push({i:uid("l"),k,name,price,q:1,s:0});bill.t=Date.now();axSave();renderArea();return}
+    const p=mProds(ev.id).find(x=>"p:"+x.id===k);if(!p)return;const name=p.name+(p.size?" "+p.size:""),price=+p.price||0,f=p.g==="menu"?1:0;
+    const l=bill.lines.find(x=>x.k===k&&!x.note&&x.price===price);if(l)l.q++;else bill.lines.push({i:uid("l"),k,name,price,q:1,s:0,f});bill.t=Date.now();axSave();renderArea();return}
   if(b=g("data-pdec")){const bill=mBill(ev.id,AS.pos);if(!bill)return;const l=bill.lines.find(x=>x.i===b.dataset.pdec);if(l){l.q--;if((l.s||0)>l.q)l.s=l.q;bill.lines=bill.lines.filter(x=>x.q>0)}closeIfEmpty(ev,AS.pos);axSave();renderArea();return}
   if(b=g("data-pub")){AS.ub=b.dataset.pub;renderArea();const i=$("ub-in");if(i)i.focus();return}
   if(g("data-pubx")){AS.ub=null;renderArea();return}
@@ -3775,7 +3793,7 @@ $("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closes
   if(b=g("data-mevopen")){AS.ev=b.dataset.mevopen;AS.pos=null;AS.tab.mondo="plan";renderArea();window.scrollTo(0,0);return}
   if(b=g("data-mevedit")){AS.edit=b.dataset.mevedit;AS.delq=null;renderArea();return}
   if(g("data-mevcancel")){AS.edit=null;renderArea();return}
-  if(b=g("data-mevdel")){const id=b.dataset.mevdel;if(AS.delq!==id){AS.delq=id;renderArea();return}AX.events[AREA]=AX.events[AREA].filter(x=>x.id!==id);if(AREA==="mondo"){delete AX.mres[id];delete AX.mord[id];delete AX.mpaid[id];delete AX.mbons[id];AX.dishes=AX.dishes.filter(d=>d.ev!==id)}AS.delq=null;axSave();toast("Termin gelöscht");renderArea();return}
+  if(b=g("data-mevdel")){const id=b.dataset.mevdel;if(AS.delq!==id){AS.delq=id;renderArea();return}AX.events[AREA]=AX.events[AREA].filter(x=>x.id!==id);if(AREA==="mondo"){delete AX.mres[id];delete AX.mord[id];delete AX.mpaid[id];delete AX.mbons[id];delete AX.mprod[id];AX.dishes=AX.dishes.filter(d=>d.ev!==id)}AS.delq=null;axSave();toast("Termin gelöscht");renderArea();return}
 });
 /* Tische verschieben im Modus „Plan anpassen“ */
 let mdrag=null;
@@ -3792,10 +3810,10 @@ $("view-area").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&
 $("view-area").addEventListener("submit",e=>{e.preventDefault();const f=e.target;const ev=mEv();
   if(f.id==="mresform"){const name=$("mr-name").value.trim();if(!name){toast("Bitte einen Namen eintragen");$("mr-name").focus();return}
     (AX.mres[ev.id]=AX.mres[ev.id]||{})[AS.pos]={name,pers:$("mr-pers").value.trim(),note:$("mr-note").value.trim()};axSave();toast(`${tLabel(AS.pos)} reserviert für ${name}`);AS.resEdit=false;renderArea();return}
-  if(f.id==="mdishform"){const name=$("md-name").value.trim();const pr=$("md-price").value.replace(/\s|€/g,"").replace(",",".");const price=pr===""?0:parseFloat(pr);const only=$("md-ev").checked;
+  if(f.id==="mdishform"){const name=$("md-name").value.trim();const pr=$("md-price").value.replace(/\s|€/g,"").replace(",",".");const price=pr===""?0:parseFloat(pr);const size=$("md-size").value.trim();const dd=$("md-desc");const desc=dd?dd.value.trim():"";
     if(!name||!(price>=0)){toast("Bitte Name und Preis eintragen");return}
-    const d=AS.dedit?AX.dishes.find(x=>x.id===AS.dedit):null;
-    if(d){d.name=name;d.price=price;if(only)d.ev=ev.id;else delete d.ev}else AX.dishes.push(Object.assign({id:uid("d"),name,price},only?{ev:ev.id}:{}));
+    const L=mProdsEdit(ev.id);const d=AS.dedit?L.find(x=>x.id===AS.dedit):null;
+    if(d){d.name=name;d.price=price;d.size=size;if(dd)d.d=desc}else L.push({g:AS.grp,id:uid("x"),name,size,price,d:desc});toast(`Gespeichert, gilt nur für ${ev.t}`);
     AS.dedit=null;axSave();renderArea();const i=$("md-name");if(i)i.focus();return}
   if(f.dataset.ubform){const bill=mBill(ev.id,AS.pos);const l=bill&&bill.lines.find(x=>x.i===f.dataset.ubform);const note=$("ub-in").value.trim();
     if(l){const sent=(l.s||0)>=l.q;

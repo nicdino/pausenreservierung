@@ -19,8 +19,9 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - Mondo weiter: Plan anpassen (Plätze, Größe, verschieben), kleine Stühle, Terrasse, Theke anklickbar, Reiter Offene und Bezahlte Rechnungen, Pfefferpotthast, Umbuchung, getrennte Bons für Theke und Küche mit Hinweisfeld, Bezahlen mit oder ohne Beleg oder Bewirtungsbeleg. Details in `docs/mondo.md`
 - Vorschau aller Vorlagen (Bon Theke, Bon Küche, Beleg, Bewirtungsbeleg) unter Mondo, Bezahlte Rechnungen, „Vorlagen ansehen“
 - Direktdruck auf die zwei Bondrucker eingebaut (Epson ePOS oder Druck-Brücke `tools/druckbruecke.js`), Einstellung unter Bezahlte Rechnungen, „Drucker“. Tische im Plan etwas größer gezeichnet. Siehe `docs/bondrucker.md`
-- Offen: Druckermodelle und IPs beim Test am 07.12.; neue Speisen- und Getränkekarte mit Preisen kommt von Robin
-- Offen: Preis Pfefferpotthast, Firmenname, Steuernummer und Telefon für die Belege, TSE klären
+- Mondo-Karte mit Preisen aus der Getränkekarte „Das Mondo lebt“ eingetragen, eigene Preise nur fürs Mondo, Änderungen gelten nur für den jeweiligen Abend
+- Offen: Druckermodelle und IPs beim Test am 07.12.
+- Offen: Firmenname, Steuernummer und Telefon für die Belege, TSE klären
 - Offen: Lage der gestrichelten Tische im Mondo vor Ort prüfen (4, 20, 21, 22, 27, 28, 34, 38); Ecke B3 bis B6 nachmessen; Speisen und kleine Änderungen an den Produkten für die Mondo-Kasse; Terrasse noch ohne Nummern
 
 ## 03.12.2026, Nico
