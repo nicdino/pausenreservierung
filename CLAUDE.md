@@ -73,4 +73,5 @@ Nico und Robin arbeiten beide mit Claude Code an diesem Repo, jeder in seinen ei
 - `docs/3d-modell-stand.md`: Stand des 3D-Modells vom Foyer und was Nico vor Ort gemessen hat
 - `docs/3d-modell-checkliste.md`: Checkliste fürs Aufnehmen des Foyers (Skizzen, Maße, Fotos)
 - `docs/mondo.md`: Planung Mondo (Reservierung, Bestellungen, Bondrucker)
+- `docs/mondo-tischplan.json`: Maße und Tischplan vom Mondo (Robin, in cm)
 - `docs/logbuch.md`: wer hat wann was gemacht, was ist offen

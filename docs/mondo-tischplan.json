@@ -1,0 +1,1299 @@
+{
+  "format": "mondo-tischplan",
+  "version": 2,
+  "erstellt": "2026-12-03T20:29:23.125Z",
+  "restaurant": "Restaurant Mondo (Raum 67), Saalbau Witten",
+  "einheit": "cm",
+  "koordinaten": "Nullpunkt = obere linke Ecke der Terrasse, x nach rechts, y nach unten. Tische: Mittelpunkt (x,y); drehung 0 = Breite waagerecht.",
+  "raeume": [
+    {
+      "id": "terrasse",
+      "name": "Terrasse",
+      "flaeche_m2": 178,
+      "umriss": [
+        [
+          0,
+          0
+        ],
+        [
+          1820,
+          0
+        ],
+        [
+          1820,
+          740
+        ],
+        [
+          1780,
+          740
+        ],
+        [
+          1780,
+          1470
+        ],
+        [
+          1580,
+          1470
+        ],
+        [
+          1580,
+          750
+        ],
+        [
+          390,
+          750
+        ],
+        [
+          390,
+          1446
+        ],
+        [
+          0,
+          1446
+        ]
+      ]
+    },
+    {
+      "id": "gastraum",
+      "name": "Gastraum",
+      "flaeche_m2": 85.7,
+      "umriss": [
+        [
+          390,
+          750
+        ],
+        [
+          1580,
+          750
+        ],
+        [
+          1580,
+          1470
+        ],
+        [
+          390,
+          1470
+        ]
+      ]
+    },
+    {
+      "id": "theke",
+      "name": "Theke & Hochtische",
+      "flaeche_m2": 82.4,
+      "umriss": [
+        [
+          390,
+          1520
+        ],
+        [
+          1580,
+          1520
+        ],
+        [
+          1580,
+          2039
+        ],
+        [
+          1443,
+          2039
+        ],
+        [
+          1443,
+          2291
+        ],
+        [
+          928,
+          2291
+        ],
+        [
+          928,
+          2181
+        ],
+        [
+          390,
+          2181
+        ]
+      ]
+    }
+  ],
+  "waende": [
+    {
+      "id": "T1",
+      "raum": "terrasse",
+      "beschreibung": "Terrasse Außenkante oben (Steinbank)",
+      "von": [
+        0,
+        0
+      ],
+      "nach": [
+        1820,
+        0
+      ],
+      "laenge_cm": 1820,
+      "quelle": "gemessen",
+      "offen": false
+    },
+    {
+      "id": "T2",
+      "raum": "terrasse",
+      "beschreibung": "Hauswand rechts",
+      "von": [
+        1820,
+        0
+      ],
+      "nach": [
+        1820,
+        740
+      ],
+      "laenge_cm": 740,
+      "quelle": "gemessen",
+      "offen": false
+    },
+    {
+      "id": "T3",
+      "raum": "terrasse",
+      "beschreibung": "Versprung an der Hauswand",
+      "von": [
+        1780,
+        740
+      ],
+      "nach": [
+        1820,
+        740
+      ],
+      "laenge_cm": 40,
+      "quelle": "errechnet",
+      "offen": false
+    },
+    {
+      "id": "T4",
+      "raum": "terrasse",
+      "beschreibung": "Rechts neben dem Gastraum",
+      "von": [
+        1780,
+        740
+      ],
+      "nach": [
+        1780,
+        1470
+      ],
+      "laenge_cm": 730,
+      "quelle": "gemessen",
+      "offen": false
+    },
+    {
+      "id": "T5",
+      "raum": "terrasse",
+      "beschreibung": "Unten rechts an der Hausecke",
+      "von": [
+        1580,
+        1470
+      ],
+      "nach": [
+        1780,
+        1470
+      ],
+      "laenge_cm": 200,
+      "quelle": "gemessen",
+      "offen": true
+    },
+    {
+      "id": "T6",
+      "raum": "terrasse",
+      "beschreibung": "Unten links zum Eingang",
+      "von": [
+        0,
+        1446
+      ],
+      "nach": [
+        390,
+        1446
+      ],
+      "laenge_cm": 390,
+      "quelle": "gemessen",
+      "offen": true
+    },
+    {
+      "id": "T7",
+      "raum": "terrasse",
+      "beschreibung": "Terrasse Außenkante links (Steinbank)",
+      "von": [
+        0,
+        0
+      ],
+      "nach": [
+        0,
+        1446
+      ],
+      "laenge_cm": 1446,
+      "quelle": "gemessen",
+      "offen": false
+    },
+    {
+      "id": "G1",
+      "raum": "gastraum",
+      "beschreibung": "Glasfront zur Terrasse (4 Türen)",
+      "von": [
+        390,
+        750
+      ],
+      "nach": [
+        1580,
+        750
+      ],
+      "laenge_cm": 1190,
+      "quelle": "gemessen",
+      "offen": false
+    },
+    {
+      "id": "G2",
+      "raum": "gastraum",
+      "beschreibung": "Glasfront rechts",
+      "von": [
+        1580,
+        750
+      ],
+      "nach": [
+        1580,
+        1470
+      ],
+      "laenge_cm": 720,
+      "quelle": "gemessen",
+      "offen": false
+    },
+    {
+      "id": "G3",
+      "raum": "gastraum",
+      "beschreibung": "Trennwand rechts (50 cm)",
+      "von": [
+        1100,
+        1470
+      ],
+      "nach": [
+        1580,
+        1470
+      ],
+      "laenge_cm": 480,
+      "quelle": "gemessen",
+      "offen": false
+    },
+    {
+      "id": "G4",
+      "raum": "gastraum",
+      "beschreibung": "Durchgang zur Theke",
+      "von": [
+        904,
+        1470
+      ],
+      "nach": [
+        1100,
+        1470
+      ],
+      "laenge_cm": 196,
+      "quelle": "gemessen",
+      "offen": true
+    },
+    {
+      "id": "G5",
+      "raum": "gastraum",
+      "beschreibung": "Trennwand links mit Fenster (50 cm)",
+      "von": [
+        390,
+        1470
+      ],
+      "nach": [
+        904,
+        1470
+      ],
+      "laenge_cm": 514,
+      "quelle": "errechnet",
+      "offen": false
+    },
+    {
+      "id": "G6",
+      "raum": "gastraum",
+      "beschreibung": "Glasfront links",
+      "von": [
+        390,
+        750
+      ],
+      "nach": [
+        390,
+        1470
+      ],
+      "laenge_cm": 720,
+      "quelle": "gemessen",
+      "offen": false
+    },
+    {
+      "id": "B1",
+      "raum": "theke",
+      "beschreibung": "Durchgang zum Treppenhaus T10",
+      "von": [
+        1580,
+        1520
+      ],
+      "nach": [
+        1580,
+        1599
+      ],
+      "laenge_cm": 79,
+      "quelle": "gemessen",
+      "offen": true
+    },
+    {
+      "id": "B2",
+      "raum": "theke",
+      "beschreibung": "Wand rechts (Lager)",
+      "von": [
+        1580,
+        1599
+      ],
+      "nach": [
+        1580,
+        2039
+      ],
+      "laenge_cm": 440,
+      "quelle": "gemessen",
+      "offen": false
+    },
+    {
+      "id": "B7",
+      "raum": "theke",
+      "beschreibung": "Wand an der Treppe T12",
+      "von": [
+        1058,
+        2291
+      ],
+      "nach": [
+        1443,
+        2291
+      ],
+      "laenge_cm": 385,
+      "quelle": "gemessen",
+      "offen": false
+    },
+    {
+      "id": "B8",
+      "raum": "theke",
+      "beschreibung": "Durchgang zu WC / T11",
+      "von": [
+        928,
+        2291
+      ],
+      "nach": [
+        1058,
+        2291
+      ],
+      "laenge_cm": 130,
+      "quelle": "gemessen",
+      "offen": true
+    },
+    {
+      "id": "B9",
+      "raum": "theke",
+      "beschreibung": "Wand am Nebenraum",
+      "von": [
+        928,
+        2181
+      ],
+      "nach": [
+        928,
+        2291
+      ],
+      "laenge_cm": 110,
+      "quelle": "gemessen",
+      "offen": false
+    },
+    {
+      "id": "B10",
+      "raum": "theke",
+      "beschreibung": "Wand oben am Nebenraum",
+      "von": [
+        390,
+        2181
+      ],
+      "nach": [
+        928,
+        2181
+      ],
+      "laenge_cm": 538,
+      "quelle": "gemessen",
+      "offen": false
+    },
+    {
+      "id": "B11",
+      "raum": "theke",
+      "beschreibung": "Wand links unten",
+      "von": [
+        390,
+        1871
+      ],
+      "nach": [
+        390,
+        2181
+      ],
+      "laenge_cm": 310,
+      "quelle": "gemessen",
+      "offen": false
+    },
+    {
+      "id": "B12",
+      "raum": "theke",
+      "beschreibung": "Eingang (Tür)",
+      "von": [
+        390,
+        1606
+      ],
+      "nach": [
+        390,
+        1871
+      ],
+      "laenge_cm": 265,
+      "quelle": "gemessen",
+      "offen": true
+    },
+    {
+      "id": "B13",
+      "raum": "theke",
+      "beschreibung": "Wand links oben",
+      "von": [
+        390,
+        1520
+      ],
+      "nach": [
+        390,
+        1606
+      ],
+      "laenge_cm": 86,
+      "quelle": "gemessen",
+      "offen": false
+    }
+  ],
+  "einbauten": [
+    {
+      "typ": "theke",
+      "name": "Theke (ungefähr)",
+      "pfad": "M1050 1677H1550V1931H1350V1850H1132V1748H1350V1677M1050 1677V1931H1350"
+    },
+    {
+      "typ": "bank",
+      "name": "Doppelbank (ungefähr)",
+      "rect": [
+        596,
+        1760,
+        288,
+        70
+      ]
+    },
+    {
+      "typ": "treppe",
+      "name": "Treppe T12 (ungefähr)",
+      "rect": [
+        1070,
+        2170,
+        323,
+        119
+      ]
+    },
+    {
+      "typ": "saeule",
+      "name": "Säule",
+      "rect": [
+        837,
+        2049,
+        30,
+        30
+      ]
+    },
+    {
+      "typ": "saeule",
+      "name": "Säule",
+      "rect": [
+        1315,
+        2049,
+        30,
+        30
+      ]
+    },
+    {
+      "typ": "steinbank",
+      "name": "Steinbank 50 cm (T1)",
+      "rect": [
+        0,
+        0,
+        1820,
+        50
+      ]
+    },
+    {
+      "typ": "steinbank",
+      "name": "Steinbank 50 cm (T7)",
+      "rect": [
+        0,
+        50,
+        50,
+        1396
+      ]
+    },
+    {
+      "typ": "trennwand",
+      "name": "Trennwand 50 cm links (mit Fenster)",
+      "rect": [
+        390,
+        1470,
+        514,
+        50
+      ]
+    },
+    {
+      "typ": "trennwand",
+      "name": "Trennwand 50 cm rechts",
+      "rect": [
+        1100,
+        1470,
+        480,
+        50
+      ]
+    },
+    {
+      "typ": "sitzbank",
+      "name": "Lederbank Gastraum (an der Trennwand)",
+      "rect": [
+        395,
+        1415,
+        370,
+        55
+      ]
+    },
+    {
+      "typ": "sitzbank",
+      "name": "Graue Wandbank Theke (an B10)",
+      "rect": [
+        395,
+        2125,
+        445,
+        56
+      ]
+    },
+    {
+      "typ": "nicht_gemessen",
+      "name": "Ecke B3–B6, nicht gemessen",
+      "umriss": [
+        [
+          1443,
+          2039
+        ],
+        [
+          1580,
+          2039
+        ],
+        [
+          1580,
+          2291
+        ],
+        [
+          1443,
+          2291
+        ]
+      ]
+    }
+  ],
+  "tischgroessen": [
+    {
+      "groesse": "80x60",
+      "breite_cm": 80,
+      "tiefe_cm": 60,
+      "standard_plaetze": 2
+    },
+    {
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "standard_plaetze": 4
+    },
+    {
+      "groesse": "80x120",
+      "breite_cm": 80,
+      "tiefe_cm": 120,
+      "standard_plaetze": 4
+    }
+  ],
+  "tische": [
+    {
+      "id": "t1",
+      "nr": 1,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 2,
+      "stuehle": 1,
+      "stuhlseiten": "t",
+      "gruppe": "Lange Tafel",
+      "x": 440,
+      "y": 1350,
+      "drehung": 0,
+      "raum": "gastraum",
+      "besetzt": false
+    },
+    {
+      "id": "t2",
+      "nr": 2,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 2,
+      "stuehle": 1,
+      "stuhlseiten": "t",
+      "gruppe": "Lange Tafel",
+      "x": 520,
+      "y": 1350,
+      "drehung": 0,
+      "raum": "gastraum",
+      "besetzt": false
+    },
+    {
+      "id": "t3",
+      "nr": 3,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 2,
+      "stuehle": 1,
+      "stuhlseiten": "t",
+      "gruppe": "Lange Tafel",
+      "x": 600,
+      "y": 1350,
+      "drehung": 0,
+      "raum": "gastraum",
+      "besetzt": false
+    },
+    {
+      "id": "t4",
+      "nr": 4,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 2,
+      "stuehle": 1,
+      "stuhlseiten": "t",
+      "gruppe": "Lange Tafel",
+      "x": 680,
+      "y": 1350,
+      "drehung": 0,
+      "raum": "gastraum",
+      "besetzt": false
+    },
+    {
+      "id": "t5",
+      "nr": 5,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 3,
+      "stuehle": 3,
+      "stuhlseiten": "lr",
+      "gruppe": "Paar 5/6",
+      "x": 620,
+      "y": 830,
+      "drehung": 0,
+      "raum": "gastraum",
+      "besetzt": false
+    },
+    {
+      "id": "t6",
+      "nr": 6,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 3,
+      "stuehle": 3,
+      "stuhlseiten": "rl",
+      "gruppe": "Paar 5/6",
+      "x": 620,
+      "y": 910,
+      "drehung": 0,
+      "raum": "gastraum",
+      "besetzt": false
+    },
+    {
+      "id": "t7",
+      "nr": 7,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 3,
+      "stuehle": 3,
+      "stuhlseiten": "lr",
+      "gruppe": "Paar 7/8",
+      "x": 870,
+      "y": 830,
+      "drehung": 0,
+      "raum": "gastraum",
+      "besetzt": false
+    },
+    {
+      "id": "t8",
+      "nr": 8,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 3,
+      "stuehle": 3,
+      "stuhlseiten": "rl",
+      "gruppe": "Paar 7/8",
+      "x": 870,
+      "y": 910,
+      "drehung": 0,
+      "raum": "gastraum",
+      "besetzt": false
+    },
+    {
+      "id": "t9",
+      "nr": 9,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 3,
+      "stuehle": 3,
+      "stuhlseiten": "lr",
+      "gruppe": "Paar 9/10",
+      "x": 1120,
+      "y": 830,
+      "drehung": 0,
+      "raum": "gastraum",
+      "besetzt": false
+    },
+    {
+      "id": "t10",
+      "nr": 10,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 3,
+      "stuehle": 3,
+      "stuhlseiten": "rl",
+      "gruppe": "Paar 9/10",
+      "x": 1120,
+      "y": 910,
+      "drehung": 0,
+      "raum": "gastraum",
+      "besetzt": false
+    },
+    {
+      "id": "t11",
+      "nr": 11,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 3,
+      "stuehle": 3,
+      "stuhlseiten": "lr",
+      "gruppe": "Paar 11/12",
+      "x": 1370,
+      "y": 830,
+      "drehung": 0,
+      "raum": "gastraum",
+      "besetzt": false
+    },
+    {
+      "id": "t12",
+      "nr": 12,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 3,
+      "stuehle": 3,
+      "stuhlseiten": "rl",
+      "gruppe": "Paar 11/12",
+      "x": 1370,
+      "y": 910,
+      "drehung": 0,
+      "raum": "gastraum",
+      "besetzt": false
+    },
+    {
+      "id": "t13",
+      "nr": 13,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 2,
+      "stuehle": 2,
+      "stuhlseiten": "tb",
+      "gruppe": "",
+      "x": 470,
+      "y": 1010,
+      "drehung": 0,
+      "raum": "gastraum",
+      "besetzt": true
+    },
+    {
+      "id": "t14",
+      "nr": 14,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 4,
+      "stuehle": 4,
+      "stuhlseiten": "",
+      "gruppe": "",
+      "x": 700,
+      "y": 1140,
+      "drehung": 0,
+      "raum": "gastraum",
+      "besetzt": false
+    },
+    {
+      "id": "t15",
+      "nr": 15,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 4,
+      "stuehle": 4,
+      "stuhlseiten": "",
+      "gruppe": "",
+      "x": 1000,
+      "y": 1160,
+      "drehung": 0,
+      "raum": "gastraum",
+      "besetzt": false
+    },
+    {
+      "id": "t16",
+      "nr": 16,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 3,
+      "stuehle": 3,
+      "stuhlseiten": "lr",
+      "gruppe": "Paar 16/17",
+      "x": 1490,
+      "y": 1060,
+      "drehung": 0,
+      "raum": "gastraum",
+      "besetzt": false
+    },
+    {
+      "id": "t17",
+      "nr": 17,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 3,
+      "stuehle": 3,
+      "stuhlseiten": "rl",
+      "gruppe": "Paar 16/17",
+      "x": 1490,
+      "y": 1140,
+      "drehung": 0,
+      "raum": "gastraum",
+      "besetzt": false
+    },
+    {
+      "id": "t18",
+      "nr": 18,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 2,
+      "stuehle": 2,
+      "stuhlseiten": "tb",
+      "gruppe": "Paar 18/19",
+      "x": 1290,
+      "y": 1360,
+      "drehung": 0,
+      "raum": "gastraum",
+      "besetzt": false
+    },
+    {
+      "id": "t19",
+      "nr": 19,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 2,
+      "stuehle": 2,
+      "stuhlseiten": "tb",
+      "gruppe": "Paar 18/19",
+      "x": 1370,
+      "y": 1360,
+      "drehung": 0,
+      "raum": "gastraum",
+      "besetzt": false
+    },
+    {
+      "id": "t21",
+      "nr": 21,
+      "groesse": "80x60",
+      "breite_cm": 80,
+      "tiefe_cm": 60,
+      "plaetze": 2,
+      "stuehle": 1,
+      "stuhlseiten": "t",
+      "gruppe": "Hochtisch 21/22",
+      "x": 640,
+      "y": 1730,
+      "drehung": 0,
+      "raum": "theke",
+      "besetzt": false
+    },
+    {
+      "id": "t22",
+      "nr": 22,
+      "groesse": "80x60",
+      "breite_cm": 80,
+      "tiefe_cm": 60,
+      "plaetze": 2,
+      "stuehle": 1,
+      "stuhlseiten": "t",
+      "gruppe": "Hochtisch 21/22",
+      "x": 720,
+      "y": 1730,
+      "drehung": 0,
+      "raum": "theke",
+      "besetzt": false
+    },
+    {
+      "id": "t23",
+      "nr": 23,
+      "groesse": "80x60",
+      "breite_cm": 80,
+      "tiefe_cm": 60,
+      "plaetze": 2,
+      "stuehle": 1,
+      "stuhlseiten": "t",
+      "gruppe": "Hochtisch 23/24",
+      "x": 800,
+      "y": 1730,
+      "drehung": 0,
+      "raum": "theke",
+      "besetzt": false
+    },
+    {
+      "id": "t24",
+      "nr": 24,
+      "groesse": "80x60",
+      "breite_cm": 80,
+      "tiefe_cm": 60,
+      "plaetze": 2,
+      "stuehle": 1,
+      "stuhlseiten": "t",
+      "gruppe": "Hochtisch 23/24",
+      "x": 880,
+      "y": 1730,
+      "drehung": 0,
+      "raum": "theke",
+      "besetzt": false
+    },
+    {
+      "id": "t25",
+      "nr": 25,
+      "groesse": "80x60",
+      "breite_cm": 80,
+      "tiefe_cm": 60,
+      "plaetze": 2,
+      "stuehle": 1,
+      "stuhlseiten": "b",
+      "gruppe": "Hochtisch 25/26",
+      "x": 640,
+      "y": 1860,
+      "drehung": 0,
+      "raum": "theke",
+      "besetzt": false
+    },
+    {
+      "id": "t26",
+      "nr": 26,
+      "groesse": "80x60",
+      "breite_cm": 80,
+      "tiefe_cm": 60,
+      "plaetze": 2,
+      "stuehle": 1,
+      "stuhlseiten": "b",
+      "gruppe": "Hochtisch 25/26",
+      "x": 720,
+      "y": 1860,
+      "drehung": 0,
+      "raum": "theke",
+      "besetzt": false
+    },
+    {
+      "id": "t27",
+      "nr": 27,
+      "groesse": "80x60",
+      "breite_cm": 80,
+      "tiefe_cm": 60,
+      "plaetze": 2,
+      "stuehle": 1,
+      "stuhlseiten": "b",
+      "gruppe": "Hochtisch 27/28",
+      "x": 800,
+      "y": 1860,
+      "drehung": 0,
+      "raum": "theke",
+      "besetzt": false
+    },
+    {
+      "id": "t28",
+      "nr": 28,
+      "groesse": "80x60",
+      "breite_cm": 80,
+      "tiefe_cm": 60,
+      "plaetze": 2,
+      "stuehle": 1,
+      "stuhlseiten": "b",
+      "gruppe": "Hochtisch 27/28",
+      "x": 880,
+      "y": 1860,
+      "drehung": 0,
+      "raum": "theke",
+      "besetzt": false
+    },
+    {
+      "id": "t29",
+      "nr": 29,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 3,
+      "stuehle": 2,
+      "stuhlseiten": "t",
+      "gruppe": "Wandbank",
+      "x": 460,
+      "y": 2080,
+      "drehung": 0,
+      "raum": "theke",
+      "besetzt": false
+    },
+    {
+      "id": "t30",
+      "nr": 30,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 3,
+      "stuehle": 2,
+      "stuhlseiten": "t",
+      "gruppe": "Wandbank",
+      "x": 600,
+      "y": 2080,
+      "drehung": 0,
+      "raum": "theke",
+      "besetzt": false
+    },
+    {
+      "id": "t31",
+      "nr": 31,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 3,
+      "stuehle": 2,
+      "stuhlseiten": "t",
+      "gruppe": "Wandbank",
+      "x": 740,
+      "y": 2080,
+      "drehung": 0,
+      "raum": "theke",
+      "besetzt": false
+    },
+    {
+      "id": "t41",
+      "nr": 41,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 4,
+      "stuehle": 4,
+      "stuhlseiten": "",
+      "gruppe": "",
+      "x": 300,
+      "y": 300,
+      "drehung": 0,
+      "raum": "terrasse",
+      "besetzt": false
+    },
+    {
+      "id": "t42",
+      "nr": 42,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 4,
+      "stuehle": 4,
+      "stuhlseiten": "",
+      "gruppe": "",
+      "x": 600,
+      "y": 300,
+      "drehung": 0,
+      "raum": "terrasse",
+      "besetzt": false
+    },
+    {
+      "id": "t43",
+      "nr": 43,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 4,
+      "stuehle": 4,
+      "stuhlseiten": "",
+      "gruppe": "",
+      "x": 900,
+      "y": 300,
+      "drehung": 0,
+      "raum": "terrasse",
+      "besetzt": false
+    },
+    {
+      "id": "t44",
+      "nr": 44,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 4,
+      "stuehle": 4,
+      "stuhlseiten": "",
+      "gruppe": "",
+      "x": 1200,
+      "y": 300,
+      "drehung": 0,
+      "raum": "terrasse",
+      "besetzt": false
+    },
+    {
+      "id": "t45",
+      "nr": 45,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 4,
+      "stuehle": 4,
+      "stuhlseiten": "",
+      "gruppe": "",
+      "x": 1500,
+      "y": 300,
+      "drehung": 0,
+      "raum": "terrasse",
+      "besetzt": false
+    },
+    {
+      "id": "t46",
+      "nr": 46,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 4,
+      "stuehle": 4,
+      "stuhlseiten": "",
+      "gruppe": "",
+      "x": 450,
+      "y": 550,
+      "drehung": 0,
+      "raum": "terrasse",
+      "besetzt": false
+    },
+    {
+      "id": "t47",
+      "nr": 47,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 4,
+      "stuehle": 4,
+      "stuhlseiten": "",
+      "gruppe": "",
+      "x": 750,
+      "y": 550,
+      "drehung": 0,
+      "raum": "terrasse",
+      "besetzt": false
+    },
+    {
+      "id": "t48",
+      "nr": 48,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 4,
+      "stuehle": 4,
+      "stuhlseiten": "",
+      "gruppe": "",
+      "x": 1050,
+      "y": 550,
+      "drehung": 0,
+      "raum": "terrasse",
+      "besetzt": false
+    },
+    {
+      "id": "t49",
+      "nr": 49,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 4,
+      "stuehle": 4,
+      "stuhlseiten": "",
+      "gruppe": "",
+      "x": 1350,
+      "y": 550,
+      "drehung": 0,
+      "raum": "terrasse",
+      "besetzt": false
+    },
+    {
+      "id": "t50",
+      "nr": 50,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 4,
+      "stuehle": 4,
+      "stuhlseiten": "",
+      "gruppe": "",
+      "x": 220,
+      "y": 900,
+      "drehung": 0,
+      "raum": "terrasse",
+      "besetzt": false
+    },
+    {
+      "id": "t51",
+      "nr": 51,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 4,
+      "stuehle": 4,
+      "stuhlseiten": "",
+      "gruppe": "",
+      "x": 220,
+      "y": 1130,
+      "drehung": 0,
+      "raum": "terrasse",
+      "besetzt": false
+    },
+    {
+      "id": "t52",
+      "nr": 52,
+      "groesse": "80x80",
+      "breite_cm": 80,
+      "tiefe_cm": 80,
+      "plaetze": 4,
+      "stuehle": 4,
+      "stuhlseiten": "",
+      "gruppe": "",
+      "x": 220,
+      "y": 1360,
+      "drehung": 0,
+      "raum": "terrasse",
+      "besetzt": false
+    }
+  ],
+  "veranstaltungen": [],
+  "pausen_regel": "Tische für die Theaterpause: persönlich beim Pauseneinlass oder per Mail (casa-witten@gmx.de), nur bis 24 Stunden vor Veranstaltungsbeginn.",
+  "reservierungen": []
+}
