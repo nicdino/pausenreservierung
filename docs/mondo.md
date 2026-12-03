@@ -88,6 +88,19 @@ Zuordnung Nicos Nummern zu Robins Maßen:
 
 Im Plan sind die geschätzten Tische gestrichelt.
 
+## Kasse, Bons und Belege (03.12.2026, Robin)
+
+- Reiter im Mondo: Tischplan, Offene Rechnungen, Bezahlte Rechnungen, Veranstaltungen.
+- Tischplan oben rechts „Plan anpassen“: Tisch antippen und Plätze oder Größe ändern, drehen, ziehen zum Verschieben. Gilt für alle Abende (`mlay` in `config/areas`). Kleine Stühle an den Tischen innen, an Bankseiten keine.
+- Terrasse als eigene Ansicht (Innen oder Terrasse), Tische 41 bis 52 nach Robins Plan, ohne Stühle. Die Theke im Plan ist anklickbar (Verkauf ohne Tisch).
+- Tischlage nach Robin: 33/32 und 31/30 rücken Richtung Durchgang zusammen, 20 oben links in der Ecke, neuer Tisch 29 mit 4 Plätzen zwischen 30 und der Wand.
+- Speisen: Pfefferpotthast ist schon drin (Preis fehlt noch). Gerichte gelten für alle Abende oder nur für einen.
+- Umbuchung: Bei einem Gericht auf der Rechnung „Umbuchung“ antippen und Wunsch eintragen (z. B. ohne Gewürzgurken, dafür mehr Kartoffeln). Steht auf Rechnung und Küchen-Bon. Nach dem Senden steht „UMBUCHUNG“ auf dem neuen Bon.
+- „Bestellung senden“ druckt alles Neue: Getränke als Bon für die Theke, Speisen als Bon für die Küche. Darauf nur groß die Tischnummer, Uhrzeit, Anzahl und Name, dazu der Hinweis zur Bestellung (Textfeld, z. B. Essen erst in 30 Minuten). Vorerst über den Druckdialog, später direkt an die zwei Bondrucker.
+- Bezahlen: bar oder Karte, dann ohne Beleg, mit Beleg (Rechnung mit Nummer und MwSt, Speisen 7 %, Getränke 19 %) oder Bewirtungsbeleg (mit Feldern für Gäste, Anlass, Trinkgeld, Unterschrift). Belege lassen sich unter „Bezahlte Rechnungen“ nachdrucken.
+- Belegdaten unter „Bezahlte Rechnungen“ änderbar. Vorläufig: CaSa Catering Saalbau Witten, Restaurant Mondo, Bergerstraße 25, 58452 Witten, casa-witten@gmx.de. Es fehlen genauer Firmenname mit Rechtsform, Steuernummer oder USt-IdNr. und Telefon.
+- Hinweis: Für eine echte Kasse in Deutschland braucht es eine zertifizierte TSE (Kassensicherungsverordnung). Das hier ist erstmal eine Vorlage, vor dem echten Einsatz klären.
+
 ## Offen / zu klären
 
 - Druckermodell und Anschluss (LAN oder WLAN, feste IP?). Test mit Robin am Montag, 07.12.2026 im Mondo.

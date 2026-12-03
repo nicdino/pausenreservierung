@@ -530,6 +530,16 @@ table.list td .sz{color:var(--muted)}
   #printout .bon-s,#printout .bon-x{display:flex;justify-content:space-between;border-top:1px dashed #000;margin-top:2mm;padding-top:2mm;font-size:12pt}
   #printout .bon-x{font-weight:700;font-size:13pt}
   #printout .bon-f{text-align:center;margin-top:4mm}
+  #printout .bon-r{display:flex;justify-content:space-between;gap:4mm;font-size:10pt}
+  #printout .bon-vat{margin-top:1mm;font-size:9.5pt}
+  #printout .bew{margin-top:4mm;border-top:2px solid #000;padding-top:2mm;font-size:10pt}#printout .bew p{margin:2.5mm 0 1mm}
+  #printout .bew-l{border-bottom:1px solid #000;height:6mm}#printout .bew-sig{height:12mm}#printout .bew-s{display:inline-block;width:30mm;border-bottom:1px solid #000}
+  #printout .ob-dest{font-size:11pt;font-weight:700;letter-spacing:.2em;text-align:center;border:2px solid #000;padding:1mm}
+  #printout .ob-t{font-size:34pt;font-weight:700;text-align:center;line-height:1.1;margin-top:2mm}
+  #printout .ob-time{font-size:14pt;text-align:center;margin-bottom:3mm;border-bottom:2px solid #000;padding-bottom:2mm}
+  #printout .obon td{font-size:15pt;font-weight:700;padding:1.5mm 1mm}#printout .obon td.ob-q{width:14mm}
+  #printout .ob-n{font-size:13pt;font-weight:400;font-style:italic}
+  #printout .ob-note{margin-top:3mm;border:2px dashed #000;padding:2mm;font-size:13pt;font-weight:700}
   #printout h1{font-family:var(--f-ui);font-size:20pt;margin:0}
   #printout .meta{color:#555;margin:2px 0 10px}
   #printout h2{font-family:var(--f-ui);font-size:16pt;border-bottom:2px solid #000;margin:16px 0 6px;padding-bottom:2px}
@@ -892,6 +902,33 @@ body.side-mini .areabtn{justify-content:center;padding-inline:0;gap:0}
 .m-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .m-theke{padding:14px;font-size:19px}
 .m-rrow.warn{border-color:var(--hot);background:var(--hot-soft)}
+.mp-ch{fill:var(--muted);opacity:.7}
+.mp-thk.act{cursor:pointer}.mp-thk.act:hover .mp-theke{fill:var(--accent)}.mp-thk.ord .mp-theke{stroke:var(--hot);stroke-width:14}
+.mp-thl{fill:var(--bg);font-family:var(--f-ui);font-size:34px;font-weight:700;letter-spacing:.08em;pointer-events:none}
+#mplansvg.editing{touch-action:none}#mplansvg.editing .mp-t{cursor:grab}
+.m-tool{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.m-tool .seg button{padding:10px 20px;font-size:17px}.m-editbtn{padding:11px 18px;font-size:17px}
+.m-kpis .kpi{text-align:left;font:inherit;color:inherit;cursor:pointer}
+.m-new{font-style:normal;font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--hot-soft);color:var(--hot);white-space:nowrap}
+.m-ed{display:grid;gap:10px;padding:12px;border:1.5px solid var(--accent);border-radius:12px;background:var(--accent-soft)}
+.m-edn{font-family:var(--f-ui);font-size:24px}.m-edl{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.m-edrow{display:flex;align-items:center;gap:12px}.m-edrow span{flex:1;font-weight:600}.m-edrow .ghost{padding:8px 16px;font-size:20px}.m-edrow b{font-family:var(--f-ui);font-size:24px;min-width:30px;text-align:center}
+.m-sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.m-sizes button{padding:9px 4px;font-size:15px}.m-sizes button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.m-sumbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.m-sumbar .kpi{flex:1 1 150px}
+.m-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.m-card{display:flex;flex-direction:column;gap:6px;text-align:left;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.m-card:hover{border-color:var(--accent)}.m-card.warn{border-color:var(--hot);background:var(--hot-soft)}
+.m-card .m-ch{display:flex;justify-content:space-between;font-family:var(--f-ui);font-size:22px}.m-card small{color:var(--muted)}.m-card .m-cl{font-size:14px;color:var(--muted);line-height:1.4}
+.pos-note{display:block;font-style:normal;font-weight:600;color:var(--accent);font-size:14px}
+.pos-line.ubl{grid-template-columns:46px minmax(0,1fr)}.pos-ub{grid-column:1/-1;display:grid;gap:8px}.pos-ub input{width:100%}
+.pos-send{padding:16px;font-size:20px;background:var(--ink);color:var(--bg)}
+#pos-onote{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.pos-p.sel{outline:3px solid #f0c419}
+.pos-kinds .pos-choice{padding:20px}.pos-kinds .pos-choice>b{font-size:24px}
+.m-firmbtn{align-self:center;padding:12px 16px}
+.m-firm{display:grid;gap:12px;max-width:760px;padding:18px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.m-firmgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.m-firmgrid input{width:100%}
+.pos-chk{display:flex;align-items:center;gap:8px;font-size:15px}.pos-form b{font-family:var(--f-ui);font-size:18px}
 /* Mondo-Kasse im Vollbild */
 body.m-pos .side,body.m-pos header.top,body.m-pos .scrim,body.m-pos .demobar{display:none!important}
 body.m-pos #view-area{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
@@ -925,7 +962,7 @@ body.m-pos #view-area{position:fixed;inset:0;z-index:50;background:var(--bg);dis
 .pos-lines{overflow:auto;min-height:0}.pos-pad{padding:14px 16px}
 .pos-line{display:grid;grid-template-columns:46px minmax(0,1fr) auto auto;gap:8px;align-items:center;width:100%;padding:10px 16px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left}
 .pos-line .q{font-family:var(--f-ui);font-weight:700;font-size:20px}.pos-line small{display:block;color:var(--muted);font-size:13px}.pos-line b{font-family:var(--f-ui);font-size:18px;white-space:nowrap}
-.pos-line .ghost{padding:8px 14px;font-size:20px}
+.pos-line .ghost{padding:6px 14px;font-size:16px}.pos-line>.m-evbtns{grid-column:2/-1;justify-content:flex-start}.pos-line:not(.tap){grid-template-columns:46px minmax(0,1fr) auto}
 .pos-line.tap{grid-template-columns:46px minmax(0,1fr) auto;cursor:pointer}.pos-line.tap:hover{background:var(--sunk)}
 .pos-line.sel{background:var(--accent-soft)}
 .pos-parthead{padding:10px 16px 6px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border-bottom:2px solid var(--accent);margin-top:10px}
@@ -3277,8 +3314,8 @@ function attachDb(){
    Daten der neuen Bereiche liegen getrennt vom Foyer: localStorage casahub_areas_v1, online config/areas */
 var AREA="foyer";
 const AREAS={foyer:"Foyer",gross:"Großveranstaltungen",aussen:"Außerhaus",mondo:"Mondo"};
-const AREA_TABS={mondo:[["plan","Tischplan"],["ev","Veranstaltungen"]],gross:[["ev","Veranstaltungen"]],aussen:[["ev","Veranstaltungen"]]};
-const AREA_IC={plan:'<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="8" width="4" height="3" fill="currentColor"/><rect x="13" y="8" width="4" height="3" fill="currentColor"/><rect x="7" y="14" width="4" height="3" fill="currentColor"/><rect x="13" y="14" width="4" height="3" fill="currentColor"/>',
+const AREA_TABS={mondo:[["plan","Tischplan"],["open","Offene Rechnungen"],["paid","Bezahlte Rechnungen"],["ev","Veranstaltungen"]],gross:[["ev","Veranstaltungen"]],aussen:[["ev","Veranstaltungen"]]};
+const AREA_IC={open:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',paid:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',plan:'<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="8" width="4" height="3" fill="currentColor"/><rect x="13" y="8" width="4" height="3" fill="currentColor"/><rect x="7" y="14" width="4" height="3" fill="currentColor"/><rect x="13" y="14" width="4" height="3" fill="currentColor"/>',
   kasse:'<rect x="3" y="10" width="18" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10V5h10v5M7 15h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   ev:'<rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
 /* Termine 2027 aus der Jahresübersicht (rot = Mondo, grün = Außerhaus, grau und hellblau = Großveranstaltungen). q = in der Liste mit ??? markiert */
@@ -3292,26 +3329,37 @@ const AREA_EV0={
     {d:"2027-07-16",t:"Abiball Friedrich-Harkort-Schule",k:"Abiball"},{d:"2027-07-17",t:"Abiball Gesamtschule Hattingen",k:"Abiball",q:1}]
 };
 Object.keys(AREA_EV0).forEach(a=>AREA_EV0[a].forEach((x,i)=>x.id=a[0]+x.d.replace(/-/g,"")+"_"+i));
-/* Mondo-Tische mit Nicos Nummern. Lage aus Robins Maßen (cm, Mittelpunkt, docs/mondo-tischplan.json).
-   [Nummer, x, y, Breite, Tiefe, Plätze, Lage geschätzt]. 30 bis 33 gleich groß, vor 30 und 31 eine Bank (2 auf der Bank, 2 am Tisch) */
-const MONDO_T=[
-  [23,620,870,80,160,6],[24,870,870,80,160,6],[25,1120,870,80,160,6],[26,1370,870,80,160,6],
-  [33,480,1350,160,80,4],[32,640,1350,160,80,4],[31,1250,1350,160,80,4],[30,1410,1350,160,80,4],
-  [22,470,830,80,80,2,1],[21,470,1010,80,80,4,1],[20,470,1180,80,80,2,1],[34,700,1140,80,80,4,1],[38,1000,1160,80,80,4,1],[27,1490,830,80,80,3,1],[28,1490,1100,80,160,4,1],
-  [13,680,1730,160,60,4],[11,840,1730,160,60,4],[10,680,1860,160,60,4],[12,840,1860,160,60,4],
-  [1,450,2080,80,80,2],[2,565,2080,80,80,2],[3,680,2080,80,80,2],[4,795,2080,80,80,2,1]];
-const MT_BY={};MONDO_T.forEach(t=>MT_BY[t[0]]=t);
+/* Mondo-Tische mit Nicos Nummern (Terrasse vorerst mit Robins Nummern 41 bis 52). Lage aus Robins Maßen in cm, Mittelpunkt.
+   w = Ausdehnung in x, h = in y, pl = Plätze, est = Lage geschätzt, b = Seite mit Bank (dort keine Stühle), r = Bereich.
+   Wünsche Robin: 30 bis 33 gleich groß mit je 4 Plätzen, vor 30 und 31 eine Bank, 29 zwischen 30 und Wand, 20 oben links in der Ecke */
+const MT0=[
+  {n:23,x:620,y:870,w:80,h:160,pl:6},{n:24,x:870,y:870,w:80,h:160,pl:6},{n:25,x:1120,y:870,w:80,h:160,pl:6},{n:26,x:1370,y:870,w:80,h:160,pl:6},
+  {n:20,x:440,y:1350,w:80,h:80,pl:2,est:1},{n:33,x:570,y:1350,w:160,h:80,pl:4,b:"+y"},{n:32,x:730,y:1350,w:160,h:80,pl:4,b:"+y"},
+  {n:31,x:1180,y:1350,w:160,h:80,pl:4,b:"+y"},{n:30,x:1340,y:1350,w:160,h:80,pl:4,b:"+y"},{n:29,x:1500,y:1350,w:80,h:80,pl:4},
+  {n:22,x:470,y:830,w:80,h:80,pl:2,est:1},{n:21,x:470,y:1010,w:80,h:80,pl:4,est:1},{n:34,x:700,y:1140,w:80,h:80,pl:4,est:1},{n:38,x:1000,y:1160,w:80,h:80,pl:4,est:1},
+  {n:27,x:1490,y:830,w:80,h:80,pl:3,est:1},{n:28,x:1490,y:1100,w:80,h:160,pl:4,est:1},
+  {n:13,x:680,y:1730,w:160,h:60,pl:4,b:"+y"},{n:11,x:840,y:1730,w:160,h:60,pl:4,b:"+y"},{n:10,x:680,y:1860,w:160,h:60,pl:4,b:"-y"},{n:12,x:840,y:1860,w:160,h:60,pl:4,b:"-y"},
+  {n:1,x:450,y:2080,w:80,h:80,pl:2,b:"+y"},{n:2,x:565,y:2080,w:80,h:80,pl:2,b:"+y"},{n:3,x:680,y:2080,w:80,h:80,pl:2,b:"+y"},{n:4,x:795,y:2080,w:80,h:80,pl:2,b:"+y",est:1},
+  ...[[41,300,300],[42,600,300],[43,900,300],[44,1200,300],[45,1500,300],[46,450,550],[47,750,550],[48,1050,550],[49,1350,550],[50,220,900],[51,220,1130],[52,220,1360]].map(([n,x,y])=>({n,x,y,w:80,h:80,pl:4,r:"ter"}))];
+MT0.forEach(t=>{t.r=t.r||"in"});
 const AX_LS=()=>DEMO?"casahub_areas_demo":"casahub_areas_v1";
 const obj=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{};
+/* Belegdaten. Noch von Robin zu prüfen: genauer Firmenname, Anschrift, Steuernummer oder USt-IdNr. */
+const FIRM0={name:"CaSa Catering Saalbau Witten",sub:"Restaurant Mondo",addr:"Bergerstraße 25, 58452 Witten",contact:"casa-witten@gmx.de",stnr:"",ust:"",foot:"Vielen Dank für Ihren Besuch!"};
+const DISH0=[{id:"pfefferpotthast",name:"Pfefferpotthast",price:0}];
 function normAX(d){d=obj(d);const ev=obj(d.events);
-  return {v:2,events:{mondo:Array.isArray(ev.mondo)?ev.mondo:clone(AREA_EV0.mondo),gross:Array.isArray(ev.gross)?ev.gross:clone(AREA_EV0.gross),aussen:Array.isArray(ev.aussen)?ev.aussen:clone(AREA_EV0.aussen)},
-    mres:obj(d.mres),mord:obj(d.mord),mpaid:obj(d.mpaid),menu:obj(d.menu)}}
+  let dishes=Array.isArray(d.dishes)?d.dishes:clone(DISH0);
+  Object.keys(obj(d.menu)).forEach(e=>(d.menu[e]||[]).forEach(x=>{if(x&&!dishes.some(y=>y.id===x.id))dishes.push({id:x.id,name:x.name,price:+x.price||0,ev:e})}));
+  return {v:3,events:{mondo:Array.isArray(ev.mondo)?ev.mondo:clone(AREA_EV0.mondo),gross:Array.isArray(ev.gross)?ev.gross:clone(AREA_EV0.gross),aussen:Array.isArray(ev.aussen)?ev.aussen:clone(AREA_EV0.aussen)},
+    mres:obj(d.mres),mord:obj(d.mord),mpaid:obj(d.mpaid),mbons:obj(d.mbons),mlay:obj(d.mlay),dishes,firm:Object.assign({},FIRM0,obj(d.firm)),rno:+d.rno||0}}
 let AX=normAX(null);
 try{AX=normAX(JSON.parse(localStorage.getItem(AX_LS())||"null"))}catch(e){}
-const AS={tab:{mondo:"plan",gross:"ev",aussen:"ev"},ev:null,pos:null,grp:"afg",split:null,resEdit:false,menuEdit:false,edit:null,delq:null};
+const AS={tab:{mondo:"plan",gross:"ev",aussen:"ev"},ev:null,pos:null,grp:"afg",split:null,resEdit:false,menuEdit:false,dedit:null,ub:null,reg:"in",medit:false,esel:null,edit:null,delq:null};
 let axT=null;
 function axSave(){try{localStorage.setItem(AX_LS(),JSON.stringify(AX))}catch(e){}
   if(mode==="db"&&db&&!DEMO){clearTimeout(axT);axT=setTimeout(async()=>{axT=null;try{await db.doc("config/areas").set(clone(AX))}catch(e){toast("Speichern hat nicht geklappt.")}},500)}}
+function mT(){return MT0.map(t=>Object.assign({},t,obj(AX.mlay[t.n])))}
+const mTby=n=>mT().find(t=>t.n===n);
 const isoD=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const fdS=d=>{const x=new Date(d+"T12:00:00");return isNaN(x)?d:x.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"})};
 const fdW=d=>{const x=new Date(d+"T12:00:00");return isNaN(x)?"":x.toLocaleDateString("de-DE",{weekday:"long"})};
@@ -3323,16 +3371,21 @@ function mEv(){const l=evSort(AX.events.mondo);if(!l.length)return null;let e=l.
 const mRes=id=>obj(AX.mres[id]);
 const tLabel=n=>n==="T"?"Theke":"Tisch "+n;
 const cents=v=>Math.round(v*100);
-/* Rechnung eines Tisches: {lines:[{k,name,price,q}], t: zuletzt bedient, o: geöffnet, even: {n,done:[]}} */
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+/* Rechnung eines Tisches: {lines:[{i,k,name,price,q,s (schon als Bon raus),note,ub}], t: zuletzt bedient, o: geöffnet, on: Hinweis zur Bestellung, even: {n,done}} */
 function linesFrom(items){return Object.keys(obj(items)).filter(k=>P[k]&&items[k]>0).map(k=>({k,name:P[k].name,price:P[k].price,q:items[k]}))}
+function normLines(l){return (l||[]).map(x=>Object.assign({i:uid("l"),s:x.q},x))}
 function mBill(ev,n,make){const O=AX.mord[ev]=obj(AX.mord[ev]);let b=O[n];
   if(b&&!Array.isArray(b.lines))b=O[n]={lines:linesFrom(b),t:Date.now(),o:Date.now()};
+  if(b)b.lines=normLines(b.lines);
   if(!b&&make)b=O[n]={lines:[],t:Date.now(),o:Date.now()};return b||null}
 const linesSum=l=>(l||[]).reduce((a,x)=>a+x.price*x.q,0);
 const linesN=l=>(l||[]).reduce((a,x)=>a+x.q,0);
+const pendN=l=>(l||[]).reduce((a,x)=>a+Math.max(0,x.q-(x.s||0)),0);
+const isFood=l=>String(l.k).startsWith("m:");
 const openBill=(ev,n)=>{const b=mBill(ev,n);return b&&linesN(b.lines)>0?b:null};
 function evenShares(total,n){const c=cents(total),base=Math.floor(c/n),r=c-base*n;return Array.from({length:n},(_,i)=>(base+(i<r?1:0))/100)}
-
+const mDishes=ev=>AX.dishes.filter(d=>!d.ev||d.ev===ev);
 /* Produktgruppen der Mondo-Kasse */
 const MG=[{id:"afg",main:"g",name:"Alkoholfrei"},{id:"bier",main:"g",name:"Bier"},{id:"wein",main:"g",name:"Wein, Sekt & Aperitif"},{id:"menu",main:"s",name:"Speisekarte"},{id:"snack",main:"s",name:"Snacks"}];
 function mGrp(p){if(p.cat==="bier")return "bier";if(p.cat==="snack")return "snack";
@@ -3341,7 +3394,7 @@ function mGrp(p){if(p.cat==="bier")return "bier";if(p.cat==="snack")return "snac
 
 function setArea(a){if(!AREAS[a])a="foyer";AREA=a;try{localStorage.setItem("casahub_area",a)}catch(e){}
   Object.keys(AREAS).forEach(k=>document.body.classList.toggle("area-"+k,k===a));
-  $("areaname").textContent=AREAS[a];$("hubstart").hidden=true;AS.pos=null;AS.split=null;AS.edit=null;AS.delq=null;posMode(false);
+  $("areaname").textContent=AREAS[a];$("hubstart").hidden=true;AS.pos=null;AS.split=null;AS.edit=null;AS.delq=null;AS.medit=false;posMode(false);
   if(a==="foyer"){renderAll();return}
   if(typeof stop3D==="function")stop3D();
   renderArea();window.scrollTo(0,0)}
@@ -3351,92 +3404,142 @@ function showStart(){const last=AREA;
     n.textContent=l.length?(l.length===1?"1 Termin":l.length+" Termine")+(nx?", nächster am "+fdS(nx.d):""):"Noch nichts drin"});
   $("hubstart").hidden=false;sideOpen(false);const b=document.querySelector(".hs-tile.last")||document.querySelector(".hs-tile");if(b)b.focus()}
 function posMode(on){document.body.classList.toggle("m-pos",!!on)}
-function areaTitle(){return AREA==="mondo"?(AS.tab.mondo==="ev"?"Mondo Veranstaltungen":"Mondo Tischplan"):AREAS[AREA]}
+function areaTitle(){return AREA==="mondo"?({plan:"Mondo Tischplan",open:"Offene Rechnungen",paid:"Bezahlte Rechnungen",ev:"Mondo Veranstaltungen"}[AS.tab.mondo]||"Mondo"):AREAS[AREA]}
 function renderArea(){if(AREA==="foyer")return;
   const tabs=AREA_TABS[AREA];let tab=AS.tab[AREA];if(!tabs.some(t=>t[0]===tab))tab=AS.tab[AREA]=tabs[0][0];
-  $("atabs").innerHTML=tabs.map(([k,l])=>`<button role="tab" data-atab="${k}" aria-selected="${k===tab}" title="${l}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${AREA_IC[k]}</svg><span class="lbl">${l}</span></button>`).join("");
+  const ev=AREA==="mondo"?mEv():null;
+  $("atabs").innerHTML=tabs.map(([k,l])=>{const c=k==="open"&&ev?mT().concat([{n:"T"}]).filter(t=>openBill(ev.id,t.n)).length:0;return `<button role="tab" data-atab="${k}" aria-selected="${k===tab}" title="${l}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${AREA_IC[k]}</svg><span class="lbl">${l}</span>${c?`<span class="badge">${c}</span>`:""}</button>`}).join("");
   $("pagetitle").textContent=areaTitle();
   const box=$("view-area");box.hidden=false;
   const keep=[...box.querySelectorAll("[data-keepscroll]")].map(el=>[el.dataset.keepscroll,el.scrollTop]);
-  const pos=AREA==="mondo"&&tab==="plan"&&AS.pos!=null&&mEv();posMode(pos);
-  box.innerHTML=pos?posView():tab==="plan"?mPlanView():evView(AREA);
+  const pos=AREA==="mondo"&&AS.pos!=null&&ev;posMode(pos);
+  box.innerHTML=pos?posView():AREA!=="mondo"||tab==="ev"?evView(AREA):tab==="plan"?mPlanView():tab==="open"?openView():paidView();
   keep.forEach(([k,v])=>{const el=box.querySelector(`[data-keepscroll="${k}"]`);if(el)el.scrollTop=v})}
 
 function evBar(){const cur=mEv();const l=evSort(AX.events.mondo);if(!l.length)return `<div class="m-empty">Noch keine Mondo-Veranstaltung. Unter „Veranstaltungen“ eintragen.</div>`;
   return `<div class="m-evbar" role="group" aria-label="Veranstaltung wählen">${l.map(e=>{const nr=Object.keys(mRes(e.id)).length;return `<button class="m-ev" data-mev="${esc(e.id)}" aria-pressed="${e.id===cur.id}"><b>${esc(e.t)}</b><small>${fdS(e.d)}${nr?`, ${nr} reserviert`:""}</small></button>`}).join("")}</div>`}
-function mPlanSvg(){const ev=mEv();const R=ev?mRes(ev.id):{};
-  const pts=l=>l.map(([x,y])=>x+","+y).join(" ");
-  const g=`<g transform="matrix(0 1 -1 0 2330 -370)">
-    <polygon class="mp-floor" points="${pts([[390,750],[1580,750],[1580,1470],[390,1470]])}"/>
+
+/* Tischplan, gedreht wie Nicos Skizze (links Theke, rechts Glasfront). Bildschirm X = 2330 − y, Y = x − 370 */
+function chairsOf(t){if(t.r!=="in")return "";const lx=t.w>=t.h;const nA=Math.ceil(t.pl/2),nB=t.pl-nA;
+  const sides=lx?["-y","+y"]:["-x","+x"];let plan;
+  if(t.b&&sides.includes(t.b)){const open=sides.find(s=>s!==t.b);plan=[[open,nA]]}else plan=[[sides[0],nA],[sides[1],nB]];
+  const L=lx?t.w:t.h,cw=Math.min(24,L/Math.max(1,nA)-6),cd=14,gap=5;let out="";
+  plan.forEach(([s,k])=>{for(let i=0;i<k;i++){const a=-L/2+L*(i+0.5)/k;
+    if(lx){const y=s==="-y"?t.y-t.h/2-gap-cd:t.y+t.h/2+gap;out+=`<rect class="mp-ch" x="${t.x+a-cw/2}" y="${y}" width="${cw}" height="${cd}" rx="4"/>`}
+    else{const x=s==="-x"?t.x-t.w/2-gap-cd:t.x+t.w/2+gap;out+=`<rect class="mp-ch" x="${x}" y="${t.y+a-cw/2}" width="${cd}" height="${cw}" rx="4"/>`}}});
+  return `<g data-ch="${t.n}">${out}</g>`}
+function mPlanSvg(){const ev=mEv();const R=ev?mRes(ev.id):{};const reg=AS.reg;const T=mT().filter(t=>t.r===reg);
+  const pts=l=>l.map(([x,y])=>x+","+y).join(" ");const thb=ev&&openBill(ev.id,"T");
+  let g,labels,vb;
+  if(reg==="in"){vb="0 -14 1630 1250";
+    g=`<polygon class="mp-floor" points="${pts([[390,750],[1580,750],[1580,1470],[390,1470]])}"/>
     <polygon class="mp-floor" points="${pts([[390,1470],[1580,1470],[1580,2039],[1443,2039],[1443,2291],[928,2291],[928,2181],[390,2181]])}"/>
     <rect class="mp-block" x="390" y="1470" width="514" height="50"/><rect class="mp-block" x="1100" y="1470" width="480" height="50"/>
-    <rect class="mp-bench" x="395" y="1415" width="370" height="55"/><rect class="mp-bench" x="395" y="2125" width="445" height="56"/><rect class="mp-bench" x="596" y="1760" width="288" height="70"/><rect class="mp-bench" x="1170" y="1415" width="320" height="55"/>
-    <rect class="mp-theke" x="1050" y="1677" width="500" height="254" rx="8"/><rect class="mp-floor" x="1132" y="1748" width="218" height="102"/>
+    <rect class="mp-bench" x="395" y="1415" width="370" height="55"/><rect class="mp-bench" x="395" y="2125" width="445" height="56"/><rect class="mp-bench" x="596" y="1760" width="288" height="70"/><rect class="mp-bench" x="1100" y="1415" width="320" height="55"/>
+    <g class="mp-thk${thb?" ord":""}${AS.medit?"":" act"}" data-mt="T" role="button" aria-label="Theke, Bestellung ohne Tisch"><rect class="mp-theke" x="1050" y="1677" width="500" height="254" rx="8"/><rect class="mp-floor" x="1132" y="1748" width="218" height="102"/></g>
     <rect class="mp-stair" x="1070" y="2170" width="323" height="119"/>${[1100,1140,1180,1220,1260,1300,1340].map(x=>`<line class="mp-stair" x1="${x}" y1="2170" x2="${x}" y2="2289"/>`).join("")}
     <rect class="mp-block" x="837" y="2049" width="30" height="30"/><rect class="mp-block" x="1315" y="2049" width="30" height="30"/>
     <path class="mp-glass" d="M390 750H1580V1470M390 750V1470" fill="none"/>
     <path class="mp-wall" d="M1580 1599V2039M1058 2291H1443M928 2291V2181H390V1871M390 1606V1520" fill="none"/>
-    <path class="mp-un" d="M1580 2039H1443V2291" fill="none"/></g>`;
-  const lbl=(x,y,t,c)=>`<text class="${c||"mp-lbl"}" x="${2330-y}" y="${x-370}" text-anchor="middle">${t}</text>`;
-  const labels=lbl(1130,1300,"Gastraum")+lbl(1300,2010,"Theke")+lbl(1000,1497,"Durchgang","mp-sm")+lbl(1230,2110,"Treppe","mp-sm")
-    +`<text class="mp-sm" transform="translate(1606 615) rotate(90)" text-anchor="middle">Glasfront</text><text class="mp-sm" x="591" y="12" text-anchor="middle">Eingang</text>`;
-  const tb=MONDO_T.map(([n,x,y,w,h,pl,est])=>{const X=2330-(y+h/2),Y=x-w/2-370,W=h,H=w;const r=R[n];const b=ev&&openBill(ev.id,n);const m=b?mins(b.t):null;
-    const cls=["mp-t",r?"res":"",b?"ord":"",b&&m>=20?"warn":"",est?"est":""].filter(Boolean).join(" ");
-    const fs=Math.min(46,W*0.62);const sub=b?(m<1?"jetzt":m+" Min."):r?(+r.pers||pl)+" P.":pl+" Pl.";
-    return `<g class="${cls}" data-mt="${n}" tabindex="0" role="button" aria-label="Tisch ${n}, ${pl} Plätze${r?", reserviert für "+esc(r.name):""}${b?", zuletzt bedient "+agoTxt(b.t):""}"><rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="8"/><text x="${X+W/2}" y="${Y+H/2+fs*0.18}" font-size="${fs}" text-anchor="middle">${n}</text><text class="ps" x="${X+W/2}" y="${Y+H/2+fs*0.18+26}" font-size="${b?22:20}" text-anchor="middle">${sub}</text></g>`}).join("");
-  return `<svg viewBox="0 -14 1630 1250" role="group" aria-label="Tischplan Mondo">${g}${labels}${tb}</svg>`}
-
-function paidList(ev){const paid=AX.mpaid[ev.id]||[];const s=p=>paid.filter(b=>b.pay===p).reduce((a,b)=>a+b.sum,0);
-  return `<div class="m-day"><b>Umsatz ${eur(s("bar")+s("karte"))}</b><span>Bar ${eur(s("bar"))}, Karte ${eur(s("karte"))}, ${paid.length} ${paid.length===1?"Zahlung":"Zahlungen"}</span></div>
-    ${paid.length?`<details class="m-paid"><summary>Bezahlte Rechnungen ansehen</summary>${paid.slice().reverse().map(b=>`<div class="m-prow"><span>${tLabel(b.n)}<small>${esc(b.at||"")} Uhr, ${b.pay==="bar"?"bar":"Karte"}${b.note?", "+esc(b.note):""}</small></span><b class="nw">${eur(b.sum)}</b><button class="ghost" data-mundo="${esc(b.id)}">${AS.delq===b.id?"Sicher?":"Zurückholen"}</button></div>`).join("")}</details>`:""}`}
-
+    <path class="mp-un" d="M1580 2039H1443V2291" fill="none"/>`;
+    const lbl=(x,y,t,c)=>`<text class="${c||"mp-lbl"}" x="${2330-y}" y="${x-370}" text-anchor="middle">${t}</text>`;
+    labels=lbl(1150,1250,"Gastraum")+`<text class="mp-thl" x="${2330-1804}" y="${1450-370+12}" text-anchor="middle">THEKE${thb?" "+eur(linesSum(thb.lines)):""}</text>`+lbl(1000,1497,"Durchgang","mp-sm")+lbl(1230,2110,"Treppe","mp-sm")
+      +`<text class="mp-sm" transform="translate(1606 615) rotate(90)" text-anchor="middle">Glasfront</text><text class="mp-sm" x="591" y="12" text-anchor="middle">Eingang</text>`}
+  else{vb="-20 -20 1860 1510";
+    g=`<polygon class="mp-floor" points="${pts([[0,0],[1820,0],[1820,740],[1780,740],[1780,1470],[1580,1470],[1580,750],[390,750],[390,1446],[0,1446]])}"/>
+    <rect class="mp-bench" x="0" y="0" width="1820" height="50"/><rect class="mp-bench" x="0" y="50" width="50" height="1396"/>
+    <rect class="mp-block" x="390" y="750" width="1190" height="720"/><path class="mp-glass" d="M390 1446V750H1580V1470" fill="none"/>`;
+    labels=`<text class="mp-lbl" x="985" y="1120" text-anchor="middle">Gastraum</text><text class="mp-lbl" x="1680" y="1000" text-anchor="middle" transform="rotate(90 1680 1000)">Terrasse</text>`}
+  const rot=reg==="in";
+  const tb=T.map(t=>{const {n,pl,est}=t;const X=rot?2330-(t.y+t.h/2):t.x-t.w/2,Y=rot?t.x-t.w/2-370:t.y-t.h/2,W=rot?t.h:t.w,H=rot?t.w:t.h;const r=R[n];const b=ev&&openBill(ev.id,n);const m=b?mins(b.t):null;
+    const cls=["mp-t",r?"res":"",b?"ord":"",b&&m>=20?"warn":"",est?"est":"",AS.medit&&AS.esel===n?"sel":""].filter(Boolean).join(" ");
+    const fs=Math.min(46,W*0.62,H*0.55);const sub=AS.medit?pl+" Pl.":b?(m<1?"jetzt":m+" Min."):r?(+r.pers||pl)+" P.":pl+" Pl.";
+    return `<g class="${cls}" data-mt="${n}" tabindex="0" role="button" aria-label="Tisch ${n}, ${pl} Plätze${r?", reserviert für "+esc(r.name):""}${b?", zuletzt bedient "+agoTxt(b.t):""}"><rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="8"/><text x="${X+W/2}" y="${Y+H/2+fs*0.18}" font-size="${fs}" text-anchor="middle">${n}</text>${H>=60?`<text class="ps" x="${X+W/2}" y="${Y+H/2+fs*0.18+24}" font-size="${b?22:19}" text-anchor="middle">${sub}</text>`:""}</g>`}).join("");
+  return `<svg id="mplansvg" class="${AS.medit?"editing":""}" viewBox="${vb}" role="group" aria-label="Tischplan Mondo"><g${rot?' transform="matrix(0 1 -1 0 2330 -370)"':""}>${g}${T.map(chairsOf).join("")}</g>${labels}${tb}</svg>`}
+const SIZES=[[60,80],[80,80],[120,80],[160,80],[80,120],[80,160]]; /* Breite × Höhe so wie im Plan zu sehen */
+function editPanel(){const t=AS.esel!=null?mTby(AS.esel):null;
+  let h=`<div class="m-sh"><h3 class="m-h">Plan anpassen</h3><button class="btn-solid" data-medit>Fertig</button></div><p class="sub">Tisch antippen zum Ändern, ziehen zum Verschieben.</p>`;
+  if(t){const rt=t.r==="in";const sw=rt?t.h:t.w,sh=rt?t.w:t.h;
+    h+=`<div class="m-ed"><b class="m-edn">Tisch ${t.n}</b>
+      <div class="m-edrow"><span>Plätze</span><button class="ghost" data-mpl="-1" aria-label="Ein Platz weniger">−</button><b>${t.pl}</b><button class="ghost" data-mpl="1" aria-label="Ein Platz mehr">+</button></div>
+      <span class="m-edl">Größe in cm</span><div class="m-sizes">${SIZES.map(([w,hh])=>`<button class="ghost" data-msize="${w}x${hh}" aria-pressed="${sw===w&&sh===hh}">${w} × ${hh}</button>`).join("")}</div>
+      <div class="m-pay"><button class="ghost" data-mrot>Drehen</button><button class="ghost" data-mlayreset>Wie vorher</button></div></div>`}
+  h+=`<button class="ghost danger" data-mlayall>${AS.delq==="lay"?"Wirklich alles zurücksetzen?":"Ganzen Plan zurücksetzen"}</button>`;return h}
 function mPlanView(){const ev=mEv();if(!ev)return evBar();const R=mRes(ev.id);const nr=Object.keys(R).length;const pers=Object.values(R).reduce((a,r)=>a+(+r.pers||0),0);
-  const open=[...MONDO_T.map(t=>t[0]),"T"].map(n=>[n,openBill(ev.id,n)]).filter(x=>x[1]).sort((a,b)=>a[1].t-b[1].t);
-  const side=`<h3 class="m-h">${esc(ev.t)}</h3><p class="sub">${fdW(ev.d)}, ${fdS(ev.d)}</p>
-      <div class="m-kpis"><div class="kpi"><b>${open.length}</b><span>offene Tische</span></div><div class="kpi"><b>${nr}</b><span>reserviert${pers?`, ${pers} P.`:""}</span></div></div>
+  const open=mT().concat([{n:"T"}]).map(t=>[t.n,openBill(ev.id,t.n)]).filter(x=>x[1]).sort((a,b)=>a[1].t-b[1].t);
+  const paid=AX.mpaid[ev.id]||[];const ps=paid.reduce((a,b)=>a+b.sum,0);
+  const side=AS.medit?editPanel():`<h3 class="m-h">${esc(ev.t)}</h3><p class="sub">${fdW(ev.d)}, ${fdS(ev.d)}</p>
+      <div class="m-kpis"><button class="kpi" data-atab2="open"><b>${open.length}</b><span>offene Rechnungen</span></button><button class="kpi" data-atab2="paid"><b>${eur(ps)}</b><span>bezahlt</span></button></div>
       <button class="btn-solid m-theke" data-mt="T">Theke ohne Tisch</button>
-      ${open.length?`<div class="m-rlist"><h4 class="m-month">Offen, am längsten wartend zuerst</h4>${open.map(([n,b])=>`<button class="m-rrow${mins(b.t)>=20?" warn":""}" data-mt="${n}"><b>${n==="T"?"T":n}</b><span>${eur(linesSum(b.lines))}<small>zuletzt ${hm(b.t)} Uhr, ${agoTxt(b.t)}</small></span></button>`).join("")}</div>`:`<p class="sub">Tisch antippen, dann geht die Kasse auf.</p>`}
-      ${nr?`<div class="m-rlist"><h4 class="m-month">Reservierungen</h4>${Object.keys(R).sort((a,b)=>a-b).map(n=>`<button class="m-rrow" data-mt="${n}"><b>${n}</b><span>${esc(R[n].name)}<small>${esc(R[n].pers||"")} Personen${R[n].note?", "+esc(R[n].note):""}</small></span></button>`).join("")}</div>`:""}
-      ${paidList(ev)}`;
-  return evBar()+`<div class="m-planwrap"><div><div class="m-plan">${mPlanSvg()}</div>
+      ${open.length?`<div class="m-rlist"><h4 class="m-month">Offen, am längsten wartend zuerst</h4>${open.map(([n,b])=>`<button class="m-rrow${mins(b.t)>=20?" warn":""}" data-mt="${n}"><b>${n==="T"?"T":n}</b><span>${eur(linesSum(b.lines))}${pendN(b.lines)?` <i class="m-new">${pendN(b.lines)} noch nicht gesendet</i>`:""}<small>zuletzt ${hm(b.t)} Uhr, ${agoTxt(b.t)}</small></span></button>`).join("")}</div>`:`<p class="sub">Tisch antippen, dann geht die Kasse auf.</p>`}
+      ${nr?`<div class="m-rlist"><h4 class="m-month">Reservierungen${pers?`, ${pers} Personen`:""}</h4>${Object.keys(R).sort((a,b)=>a-b).map(n=>`<button class="m-rrow" data-mt="${n}"><b>${n}</b><span>${esc(R[n].name)}<small>${esc(R[n].pers||"")} Personen${R[n].note?", "+esc(R[n].note):""}</small></span></button>`).join("")}</div>`:""}`;
+  return evBar()+`<div class="m-tool"><div class="seg" role="group" aria-label="Bereich"><button data-mreg="in" aria-pressed="${AS.reg==="in"}">Innen</button><button data-mreg="ter" aria-pressed="${AS.reg==="ter"}">Terrasse</button></div>
+      <button class="${AS.medit?"btn-solid":"ghost"} m-editbtn" data-medit>${AS.medit?"Fertig":"Plan anpassen"}</button></div>
+    <div class="m-planwrap"><div><div class="m-plan">${mPlanSvg()}</div>
     <div class="legend" style="margin-top:8px"><span><i></i>frei</span><span><i class="r"></i>reserviert</span><span><i class="o"></i>offen, Minuten seit letzter Bedienung</span><span><i class="w"></i>über 20 Min.</span><span><i class="e"></i>Lage geschätzt</span></div></div>
     <aside class="m-side">${side}</aside></div>`}
 
+function openView(){const ev=mEv();if(!ev)return evBar();const open=mT().concat([{n:"T"}]).map(t=>[t.n,openBill(ev.id,t.n)]).filter(x=>x[1]).sort((a,b)=>a[1].t-b[1].t);
+  const tot=open.reduce((a,[,b])=>a+linesSum(b.lines),0);
+  return evBar()+`<div class="m-sumbar"><div class="kpi"><b>${open.length}</b><span>offene Rechnungen</span></div><div class="kpi"><b>${eur(tot)}</b><span>noch offen</span></div></div>`
+    +(open.length?`<div class="m-cards">${open.map(([n,b])=>{const p=pendN(b.lines);const m=mins(b.t);return `<button class="m-card${m>=20?" warn":""}" data-mt="${n}"><span class="m-ch"><b>${tLabel(n)}</b><b>${eur(linesSum(b.lines))}</b></span>
+      <small>zuletzt bedient ${hm(b.t)} Uhr, ${agoTxt(b.t)}</small>${p?`<i class="m-new">${p} noch nicht gesendet</i>`:""}
+      <span class="m-cl">${b.lines.map(l=>`${l.q}× ${esc(l.name)}`).join("<br>")}</span></button>`}).join("")}</div>`:`<div class="m-empty">Keine offenen Rechnungen.</div>`)}
+
+function firmForm(){const F=AX.firm;const f=(k,l,ph)=>`<div class="field"><label for="fi-${k}">${l}</label><input id="fi-${k}" name="${k}" value="${esc(F[k]||"")}" placeholder="${ph||""}" autocomplete="off"></div>`;
+  return `<form class="m-firm" id="mfirmform"><h3 class="m-h">Daten auf den Belegen</h3><p class="sub">Steht oben auf jedem Beleg und Bewirtungsbeleg.</p>
+    <div class="m-firmgrid">${f("name","Firmenname")}${f("sub","Zweite Zeile","z. B. Restaurant Mondo")}${f("addr","Anschrift")}${f("contact","Telefon oder E-Mail")}${f("stnr","Steuernummer","fehlt noch")}${f("ust","USt-IdNr.","falls vorhanden")}${f("foot","Text unten")}</div>
+    <div class="m-pay"><button class="btn-solid" type="submit">Speichern</button><button class="ghost" type="button" data-mfirm>Schließen</button></div></form>`}
+function paidView(){const ev=mEv();if(!ev)return evBar();if(AS.firmEdit)return firmForm();const paid=AX.mpaid[ev.id]||[];const s=p=>paid.filter(b=>b.pay===p).reduce((a,b)=>a+b.sum,0);
+  return evBar()+`<div class="m-sumbar"><div class="kpi"><b>${eur(s("bar")+s("karte"))}</b><span>Umsatz</span></div><div class="kpi"><b>${eur(s("bar"))}</b><span>bar</span></div><div class="kpi"><b>${eur(s("karte"))}</b><span>Karte</span></div><div class="kpi"><b>${paid.length}</b><span>Zahlungen</span></div><button class="ghost m-firmbtn" data-mfirm>Belegdaten${AX.firm.stnr||AX.firm.ust?"":` <i class="m-new">Steuernummer fehlt</i>`}</button></div>`
+    +(paid.length?paid.slice().reverse().map(b=>`<div class="m-evrow"><span class="d">${esc(b.at||"")} Uhr<small>${b.pay==="bar"?"bar":"Karte"}</small></span>
+      <span class="t"><b>${tLabel(b.n)}: ${eur(b.sum)}</b>${b.note?`<span class="m-tag">${esc(b.note)}</span>`:""}<small>${(b.lines||[]).map(l=>`${l.q}× ${esc(l.name)}`).join(", ")}</small></span>
+      <span class="m-evbtns"><button class="ghost" data-mreprint="${esc(b.id)}">Beleg</button><button class="ghost" data-mreprint="${esc(b.id)}" data-bew="1">Bewirtungsbeleg</button><button class="ghost" data-mundo="${esc(b.id)}">${AS.delq===b.id?"Sicher?":"Zurückholen"}</button></span></div>`).join(""):`<div class="m-empty">Noch nichts bezahlt.</div>`)}
+
 /* Kasse im Vollbild für einen Tisch */
-function posView(){const ev=mEv();const n=AS.pos;const t=MT_BY[n];const r=n!=="T"?mRes(ev.id)[n]:null;const b=mBill(ev.id,n);const lines=b?b.lines.filter(x=>x.q>0):[];const total=linesSum(lines);
-  const sp=AS.split;const lockAdd=!!(b&&b.even);
+function lineHtml(l,mode){const p=Math.max(0,l.q-(l.s||0));
+  const info=`<span>${esc(l.name)}${p&&mode==="normal"?` <i class="m-new">${p===l.q?"neu":p+" neu"}</i>`:""}${l.note?`<em class="pos-note">${l.ub?"Umbuchung: ":""}${esc(l.note)}</em>`:""}<small>${eur(l.price)}</small></span>`;
+  if(mode!=="normal")return info;
+  if(AS.ub===l.i)return `<div class="pos-line ubl"><span class="q">${l.q}×</span><span>${esc(l.name)}</span><form class="pos-ub" data-ubform="${esc(l.i)}"><input id="ub-in" value="${esc(l.note||"")}" placeholder="z. B. ohne Gewürzgurken, dafür mehr Kartoffeln" aria-label="Umbuchung" autocomplete="off"><div class="m-pay"><button class="btn-solid" type="submit">Übernehmen</button><button class="ghost" type="button" data-pubx>Abbrechen</button></div>${l.q>1?`<small class="sub">Gilt für 1 Portion.</small>`:""}</form></div>`;
+  return `<div class="pos-line"><span class="q">${l.q}×</span>${info}<b>${eur(l.price*l.q)}</b><span class="m-evbtns">${isFood(l)?`<button class="ghost" data-pub="${esc(l.i)}">Umbuchung</button>`:""}<button class="ghost" data-pdec="${esc(l.i)}" aria-label="${esc(l.name)} eins weniger">−</button></span></div>`}
+function posView(){const ev=mEv();const n=AS.pos;const t=n!=="T"?mTby(n):null;const r=n!=="T"?mRes(ev.id)[n]:null;const b=mBill(ev.id,n);const lines=b?b.lines.filter(x=>x.q>0):[];const total=linesSum(lines);
+  const sp=AS.split;const lockAdd=!!(b&&b.even);const pend=pendN(lines);
   const grp=MG.find(g=>g.id===AS.grp)||MG[0];const main=grp.main;
-  const onBill=k=>{const l=lines.find(x=>x.k===k);return l?l.q:0};
+  const onBill=k=>lines.filter(x=>x.k===k).reduce((a,x)=>a+x.q,0);
   let tiles;
-  if(grp.id==="menu"){const M=AX.menu[ev.id]||[];
-    tiles=M.map(d=>{const k="m:"+d.id;const q=onBill(k);return `<button class="pos-p${q?" on":""}" data-padd="${esc(k)}"><span class="pn">${esc(d.name)}</span><span class="pp">${eur(+d.price||0)}</span>${q?`<span class="q">${q}</span>`:""}${AS.menuEdit?`<span class="pos-del" data-mdish="${esc(d.id)}" role="button" aria-label="${esc(d.name)} von der Karte nehmen">×</span>`:""}</button>`}).join("")
-      +(AS.menuEdit?`<form class="pos-p pos-form" id="mdishform"><input id="md-name" placeholder="Gericht" autocomplete="off" aria-label="Name vom Gericht"><input id="md-price" placeholder="Preis, z. B. 14,50" inputmode="decimal" aria-label="Preis"><button class="btn-solid" type="submit">Auf die Karte</button></form>`:"")
-      +`<button class="pos-p pos-edit" data-mmenuedit>${AS.menuEdit?"Fertig":M.length?"Karte bearbeiten":"Speisekarte für diesen Abend eintragen"}</button>`}
+  if(grp.id==="menu"){const M=mDishes(ev.id);const de=AS.dedit?AX.dishes.find(d=>d.id===AS.dedit):null;
+    tiles=M.map(d=>{const k="m:"+d.id;const q=onBill(k);return `<button class="pos-p food${q?" on":""}${AS.dedit===d.id?" sel":""}" data-padd="${esc(k)}"><span class="pn">${esc(d.name)}</span><span class="pp">${+d.price?eur(+d.price):`<i class="m-new">Preis fehlt</i>`}${d.ev?", nur heute":""}</span>${q?`<span class="q">${q}</span>`:""}${AS.menuEdit?`<span class="pos-del" data-mdish="${esc(d.id)}" role="button" aria-label="${esc(d.name)} von der Karte nehmen">×</span>`:""}</button>`}).join("")
+      +(AS.menuEdit?`<form class="pos-p pos-form" id="mdishform"><b>${de?"Gericht ändern":"Neues Gericht"}</b><input id="md-name" placeholder="Gericht" autocomplete="off" aria-label="Name vom Gericht" value="${esc(de?de.name:"")}"><input id="md-price" placeholder="Preis, z. B. 14,50" inputmode="decimal" aria-label="Preis" value="${de&&+de.price?String(de.price).replace(".",","):""}"><label class="pos-chk"><input type="checkbox" id="md-ev"${de&&de.ev?" checked":""}> nur an diesem Abend</label><button class="btn-solid" type="submit">${de?"Speichern":"Auf die Karte"}</button></form>`:"")
+      +`<button class="pos-p pos-edit" data-mmenuedit>${AS.menuEdit?"Fertig":"Karte bearbeiten"}</button>`}
   else tiles=ORDER.filter(k=>mGrp(P[k])===grp.id).map(k=>{const p=P[k];const q=onBill(k);return `<button class="pos-p${q?" on":""}" data-padd="${k}"><span class="pn">${esc(p.name)}</span><span class="pp">${p.size?esc(p.size)+", ":""}${eur(p.price)}</span>${q?`<span class="q">${q}</span>`:""}</button>`}).join("");
   const top=`<div class="pos-top"><button class="ghost pos-back" data-pback aria-label="Zurück zum Tischplan">← Tischplan</button>
-    <div class="pos-title"><b>${tLabel(n)}</b><small>${t?t[5]+" Plätze, ":""}${esc(ev.t)}${r?`, reserviert für ${esc(r.name)}${r.pers?" ("+esc(r.pers)+" P.)":""}`:""}</small></div>
+    <div class="pos-title"><b>${tLabel(n)}</b><small>${t?t.pl+" Plätze, ":""}${esc(ev.t)}${r?`, reserviert für ${esc(r.name)}${r.pers?" ("+esc(r.pers)+" P.)":""}`:""}</small></div>
     <div class="pos-ago${b&&mins(b.t)>=20&&lines.length?" warn":""}"><small>Zuletzt bedient</small><b id="pos-ago">${b&&lines.length?hm(b.t)+" Uhr, "+agoTxt(b.t):"noch nicht"}</b></div>
     ${lines.length?`<button class="ghost" data-pserved>Jetzt bedient</button>`:""}${n!=="T"?`<button class="ghost" data-pres>${r?"Reservierung":"Reservieren"}</button>`:""}</div>`;
   const left=`<div class="pos-main"><div class="pos-mainseg" role="group" aria-label="Getränke oder Speisen"><button data-pmain="g" aria-pressed="${main==="g"}">Getränke</button><button data-pmain="s" aria-pressed="${main==="s"}">Speisen</button></div>
     <div class="pos-sub" role="group" aria-label="Kategorie">${MG.filter(g=>g.main===main).map(g=>`<button data-pgrp="${g.id}" aria-pressed="${g.id===grp.id}">${esc(g.name)}</button>`).join("")}</div>
     <div class="pos-grid${lockAdd?" off":""}" data-keepscroll="grid">${tiles||`<p class="sub">Hier ist noch nichts drin.</p>`}</div></div>`;
   let bill;
-  if(AS.resEdit&&n!=="T")bill=`<div class="pos-bhead"><b>${r?"Reservierung":"Reservieren"}</b></div><form id="mresform" class="pos-res">
+  if(AS.payAsk&&lines.length){const a=AS.payAsk;const amt=a.share!=null&&b.even?evenShares(total,b.even.n)[a.share]:a.part&&sp&&sp.part?linesSum(lines.map(l=>({...l,q:Math.min(l.q,sp.part[l.i]||0)}))):total;
+    bill=`<div class="pos-bhead"><b>${a.pay==="bar"?"Bar":"Karte"}: ${eur(amt)}</b><small>Welcher Beleg?</small></div>
+      <div class="pos-lines pos-pad pos-kinds"><button class="pos-choice" data-pkind="none"><b>Ohne Beleg</b><span>Nur abrechnen</span></button><button class="pos-choice" data-pkind="beleg"><b>Mit Beleg</b><span>Rechnung mit MwSt drucken</span></button><button class="pos-choice" data-pkind="bew"><b>Bewirtungsbeleg</b><span>Mit Feldern für Anlass, Gäste und Unterschrift</span></button></div>
+      <div class="pos-foot"><div class="pos-acts"><button class="ghost" data-pkindx>Zurück</button></div></div>`}
+  else if(AS.resEdit&&n!=="T")bill=`<div class="pos-bhead"><b>${r?"Reservierung":"Reservieren"}</b></div><form id="mresform" class="pos-res">
       <div class="field"><label for="mr-name">Name</label><input id="mr-name" autocomplete="off" value="${esc(r?r.name:"")}" placeholder="Auf wen läuft der Tisch?"></div>
-      <div class="field"><label for="mr-pers">Personen</label><input id="mr-pers" inputmode="numeric" value="${esc(r?r.pers:t[5])}"></div>
+      <div class="field"><label for="mr-pers">Personen</label><input id="mr-pers" inputmode="numeric" value="${esc(r?r.pers:t.pl)}"></div>
       <div class="field"><label for="mr-note">Notiz</label><input id="mr-note" autocomplete="off" value="${esc(r?r.note||"":"")}" placeholder="z. B. Telefon, Uhrzeit, Wünsche"></div>
       <div class="m-pay"><button class="btn-solid" type="submit">Speichern</button><button class="ghost" type="button" data-pres>Abbrechen</button></div>
       ${r?`<button class="ghost danger" type="button" data-mdelres>${AS.delq==="res"?"Wirklich löschen? Nochmal tippen":"Reservierung löschen"}</button>`:""}</form>`;
   else if(b&&b.even){const sh=evenShares(total,b.even.n);const done=b.even.done||[];
     bill=`<div class="pos-bhead"><b>Durch ${b.even.n} geteilt</b><small>${eur(total)} gesamt</small></div>
       <div class="pos-lines" data-keepscroll="lines">${sh.map((v,i)=>`<div class="pos-share${done.includes(i)?" done":""}"><span>Anteil ${i+1}<small>${done.includes(i)?"bezahlt":"offen"}</small></span><b>${eur(v)}</b>${done.includes(i)?"":`<span class="m-evbtns"><button class="ghost" data-pshare="${i}" data-pay="bar">Bar</button><button class="ghost" data-pshare="${i}" data-pay="karte">Karte</button></span>`}</div>`).join("")}</div>
-      <div class="pos-foot"><div class="pos-acts"><button class="ghost" data-pprint="even">Alle Bons drucken</button><button class="ghost" data-pevenoff${done.length?" disabled":""}>Teilen aufheben</button></div></div>`}
-  else if(sp&&sp.mode==="items"){const part=lines.map(l=>({...l,q:Math.min(l.q,sp.part[l.k]||0)})).filter(l=>l.q>0);const ps=linesSum(part);
+      <div class="pos-foot"><div class="pos-acts"><button class="ghost" data-pprint="even">Alle Belege drucken</button><button class="ghost" data-pevenoff${done.length?" disabled":""}>Teilen aufheben</button></div></div>`}
+  else if(sp&&sp.mode==="items"){const pq=l=>Math.min(l.q,sp.part[l.i]||0);const part=lines.map(l=>({...l,q:pq(l)})).filter(l=>l.q>0);const ps=linesSum(part);
     bill=`<div class="pos-bhead"><b>Getrennt zahlen</b><small>Antippen, was diese Person zahlt</small></div>
-      <div class="pos-lines" data-keepscroll="lines">${lines.map(l=>{const rest=l.q-(Math.min(l.q,sp.part[l.k]||0));return rest>0?`<button class="pos-line tap" data-ppart="${esc(l.k)}"><span class="q">${rest}×</span><span>${esc(l.name)}</span><b>${eur(l.price*rest)}</b></button>`:""}).join("")}
-        <div class="pos-parthead">Diese Person zahlt</div>${part.length?part.map(l=>`<button class="pos-line tap sel" data-punpart="${esc(l.k)}"><span class="q">${l.q}×</span><span>${esc(l.name)}</span><b>${eur(l.price*l.q)}</b></button>`).join(""):`<p class="sub pos-pad">Noch nichts ausgewählt.</p>`}</div>
+      <div class="pos-lines" data-keepscroll="lines">${lines.map(l=>{const rest=l.q-pq(l);return rest>0?`<button class="pos-line tap" data-ppart="${esc(l.i)}"><span class="q">${rest}×</span>${lineHtml(l,"split")}<b>${eur(l.price*rest)}</b></button>`:""}).join("")}
+        <div class="pos-parthead">Diese Person zahlt</div>${part.length?part.map(l=>`<button class="pos-line tap sel" data-punpart="${esc(l.i)}"><span class="q">${l.q}×</span>${lineHtml(l,"split")}<b>${eur(l.price*l.q)}</b></button>`).join(""):`<p class="sub pos-pad">Noch nichts ausgewählt.</p>`}</div>
       <div class="pos-foot"><div class="total"><span>Teilsumme</span><b>${eur(ps)}</b></div>
-        <div class="pos-acts"><button class="ghost" data-pprint="part"${part.length?"":" disabled"}>Bon drucken</button><button class="ghost" data-psplitoff>Fertig</button></div>
+        <div class="pos-acts"><button class="ghost" data-pprint="part"${part.length?"":" disabled"}>Beleg drucken</button><button class="ghost" data-psplitoff>Fertig</button></div>
         <div class="m-pay"><button class="btn-solid" data-ppay="bar" data-part="1"${part.length?"":" disabled"}>Bar bezahlt</button><button class="btn-solid" data-ppay="karte" data-part="1"${part.length?"":" disabled"}>Karte bezahlt</button></div></div>`}
   else if(sp&&sp.mode==="choose")bill=`<div class="pos-bhead"><b>Rechnung teilen</b><small>${eur(total)} gesamt</small></div>
       <div class="pos-lines pos-pad"><button class="pos-choice" data-psplit="items"><b>Jeder zahlt seine Sachen</b><span>Positionen antippen und einzeln abrechnen</span></button>
@@ -3445,22 +3548,44 @@ function posView(){const ev=mEv();const n=AS.pos;const t=MT_BY[n];const r=n!=="T
           <p class="sub">je ${eur(evenShares(total,sp.n)[0])}</p><button class="btn-solid" data-psplit="even">Durch ${sp.n} teilen</button></div></div>
       <div class="pos-foot"><div class="pos-acts"><button class="ghost" data-psplitoff>Abbrechen</button></div></div>`;
   else bill=`<div class="pos-bhead"><b>Rechnung</b><small>${lines.length?linesN(lines)+" Positionen":""}</small></div>
-      <div class="pos-lines" data-keepscroll="lines">${lines.length?lines.map(l=>`<div class="pos-line"><span class="q">${l.q}×</span><span>${esc(l.name)}<small>${eur(l.price)}</small></span><b>${eur(l.price*l.q)}</b><button class="ghost" data-pdec="${esc(l.k)}" aria-label="${esc(l.name)} eins weniger">−</button></div>`).join(""):`<p class="sub pos-pad">Noch nichts gebucht. Links antippen.</p>`}</div>
+      <div class="pos-lines" data-keepscroll="lines">${lines.length?lines.map(l=>lineHtml(l,"normal")).join(""):`<p class="sub pos-pad">Noch nichts gebucht. Links antippen.</p>`}</div>
       <div class="pos-foot"><div class="total"><span>Gesamt</span><b>${eur(total)}</b></div>
-        <div class="pos-acts"><button class="ghost" data-psplit="choose"${lines.length?"":" disabled"}>Teilen</button><button class="ghost" data-pprint="all"${lines.length?"":" disabled"}>Drucken</button></div>
+        ${pend?`<textarea id="pos-onote" rows="2" placeholder="Hinweis zur Bestellung, z. B. Essen erst in 30 Minuten servieren" aria-label="Hinweis zur Bestellung">${esc(b.on||"")}</textarea>
+        <button class="btn-solid pos-send" data-psend>Bestellung senden (${pend})</button>`:""}
+        <div class="pos-acts"><button class="ghost" data-psplit="choose"${lines.length?"":" disabled"}>Teilen</button><button class="ghost" data-pprint="all"${lines.length?"":" disabled"}>Beleg drucken</button></div>
         <div class="m-pay"><button class="btn-solid" data-ppay="bar"${lines.length?"":" disabled"}>Bar bezahlt</button><button class="btn-solid" data-ppay="karte"${lines.length?"":" disabled"}>Karte bezahlt</button></div></div>`;
   return top+`<div class="pos-body">${left}<aside class="pos-bill">${bill}</aside></div>`}
 
-/* Bons drucken (erstmal über den Browser, Bondrucker kommt später) */
+/* Drucken über den Browser. Später gehen die Bestell-Bons direkt an zwei Bondrucker: Getränke an die Theke, Speisen in die Küche */
+function doPrint(html){$("printout").innerHTML=html;document.body.classList.add("print-bons");setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove("print-bons"),500)},50)}
 function printBons(bons){const ev=mEv();const now=new Date();
-  $("printout").innerHTML=bons.map(b=>`<div class="bon"><div class="bon-h">CaSa Mondo</div><div class="bon-m">${esc(ev?ev.t:"")}, ${ev?fdS(ev.d):""}<br>${esc(b.title)}, ${hm(now)} Uhr</div>
-    <table>${b.lines.map(l=>`<tr><td>${l.q}×</td><td>${esc(l.name)}</td><td class="r">${eur(l.price*l.q)}</td></tr>`).join("")}</table>
-    <div class="bon-s"><span>Summe</span><b>${eur(linesSum(b.lines))}</b></div>${b.extra?`<div class="bon-x"><span>${esc(b.extra[0])}</span><b>${eur(b.extra[1])}</b></div>`:""}<div class="bon-f">Vielen Dank!</div></div>`).join("");
-  document.body.classList.add("print-bons");setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove("print-bons"),500)},50)}
+  doPrint(bons.map(b=>`<div class="bon"><div class="bon-h">CaSa Mondo</div><div class="bon-m">${esc(ev?ev.t:"")}, ${ev?fdS(ev.d):""}<br>${esc(b.title)}, ${hm(now)} Uhr</div>
+    <table>${b.lines.map(l=>`<tr><td>${l.q}×</td><td>${esc(l.name)}${l.note?`<br><i>${esc(l.note)}</i>`:""}</td><td class="r">${eur(l.price*l.q)}</td></tr>`).join("")}</table>
+    <div class="bon-s"><span>Summe</span><b>${eur(linesSum(b.lines))}</b></div>${b.extra?`<div class="bon-x"><span>${esc(b.extra[0])}</span><b>${eur(b.extra[1])}</b></div>`:""}<div class="bon-f">Vielen Dank!</div></div>`).join(""))}
+function orderBon(dest,n,items,note,ts){return `<div class="bon obon"><div class="ob-dest">${dest}</div><div class="ob-t">${n==="T"?"THEKE":"TISCH "+n}</div><div class="ob-time">${hm(ts)} Uhr</div>
+  <table>${items.map(l=>`<tr><td class="ob-q">${l.q}×</td><td>${l.ub?"<b>UMBUCHUNG</b><br>":""}${esc(l.name)}${l.note?`<div class="ob-n">${esc(l.note)}</div>`:""}</td></tr>`).join("")}</table>${note?`<div class="ob-note">${esc(note)}</div>`:""}</div>`}
 
-function payLines(ev,n,lines,pay,note){const d=new Date();const sum=linesSum(lines);
-  (AX.mpaid[ev.id]=AX.mpaid[ev.id]||[]).push({id:"b"+d.getTime()+Math.random().toString(36).slice(2,5),n,lines:clone(lines),sum,pay,at:hm(d),note:note||""});return sum}
-function takeLines(b,part){b.lines.forEach(l=>{const q=Math.min(l.q,part[l.k]||0);l.q-=q});b.lines=b.lines.filter(l=>l.q>0)}
+const vatRate=l=>isFood(l)||(P[l.k]&&P[l.k].cat==="snack")?7:19;
+function vatSplit(lines,sum){const g={7:0,19:0};(lines||[]).forEach(l=>g[vatRate(l)]+=l.price*l.q);const base=g[7]+g[19];if(sum!=null&&base>0){const f=sum/base;g[7]=Math.round(g[7]*f*100)/100;g[19]=Math.round((sum-g[7])*100)/100}return g}
+function payLines(ev,n,lines,pay,note,vatBase){const d=new Date();const sum=linesSum(lines);AX.rno=(AX.rno||0)+1;
+  const rec={id:uid("b"),no:AX.rno,n,lines:clone(lines),sum,pay,at:hm(d),ts:d.getTime(),note:note||"",vat:vatSplit(vatBase||lines,sum)};
+  (AX.mpaid[ev.id]=AX.mpaid[ev.id]||[]).push(rec);return rec}
+/* Beleg nach dem Bezahlen: normal oder als Bewirtungsbeleg */
+function receiptHtml(rec,kind){const F=AX.firm;const ev=mEv();const d=new Date(rec.ts||Date.now());const dS=d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"});
+  const V=rec.vat||vatSplit(rec.lines,rec.sum);const vr=r=>{const g=V[r]||0;if(!g)return "";const net=g/(1+r/100);return `<tr><td>MwSt ${r} %</td><td class="r">netto ${eur(net)}</td><td class="r">${eur(g-net)}</td></tr>`};
+  const head=`<div class="bon-h">${esc(F.name)}</div><div class="bon-m">${F.sub?esc(F.sub)+"<br>":""}${esc(F.addr)}${F.contact?"<br>"+esc(F.contact):""}<br>${F.stnr?"Steuernummer "+esc(F.stnr):F.ust?"":"Steuernummer: bitte eintragen"}${F.ust?(F.stnr?"<br>":"")+"USt-IdNr. "+esc(F.ust):""}</div>`;
+  const meta=`<div class="bon-r"><span>${kind==="bew"?"Bewirtungsbeleg":"Rechnung"} Nr. ${String(rec.no||0).padStart(5,"0")}</span><span>${dS}, ${esc(rec.at||hm(d))} Uhr</span></div><div class="bon-r"><span>${tLabel(rec.n)}${ev?", "+esc(ev.t):""}</span></div>`;
+  const body=`<table>${(rec.lines||[]).map(l=>`<tr><td>${l.q}×</td><td>${esc(l.name)}${l.note?`<br><i>${esc(l.note)}</i>`:""}</td><td class="r">${eur(l.price*l.q)}</td></tr>`).join("")}</table>
+    <div class="bon-x"><span>Gesamt</span><b>${eur(rec.sum)}</b></div><table class="bon-vat">${vr(19)}${vr(7)}</table>
+    <div class="bon-r"><span>Bezahlt ${rec.pay==="bar"?"bar":"mit Karte"}</span><span>${eur(rec.sum)}</span></div>`;
+  const bew=kind!=="bew"?"":`<div class="bew"><b>Angaben zum Nachweis von Bewirtungsaufwendungen (§ 4 Abs. 5 Satz 1 Nr. 2 EStG)</b>
+    <p>Tag der Bewirtung: ${dS}</p><p>Ort der Bewirtung: ${esc(F.sub?F.sub+", ":"")}${esc(F.addr)}</p>
+    <p>Bewirtete Person(en):</p><div class="bew-l"></div><div class="bew-l"></div><div class="bew-l"></div>
+    <p>Anlass der Bewirtung:</p><div class="bew-l"></div><div class="bew-l"></div>
+    <p>Trinkgeld: <span class="bew-s"></span></p><p>Gesamtbetrag: <span class="bew-s"></span></p>
+    <p>Ort, Datum:</p><div class="bew-l"></div><p>Unterschrift des Bewirtenden:</p><div class="bew-l bew-sig"></div></div>`;
+  return `<div class="bon">${head}${meta}${body}${bew}<div class="bon-f">${esc(F.foot||"")}</div></div>`}
+function printReceipt(rec,kind){doPrint(receiptHtml(rec,kind))}
 function closeIfEmpty(ev,n){const b=mBill(ev.id,n);if(b&&!linesN(b.lines)){delete AX.mord[ev.id][n];return true}return false}
 function evView(a){const l=evSort(AX.events[a]);const t=isoD();let lastM="";
   const intro=a==="gross"?`<div class="m-empty">Großveranstaltungen wie Abibälle. Hier ist noch nichts eingebaut, bisher nur die Termine.</div>`:a==="aussen"?`<div class="m-empty">Außerhaus-Catering. Hier ist noch nichts eingebaut, bisher nur die Termine.</div>`:"";
@@ -3476,20 +3601,43 @@ function evView(a){const l=evSort(AX.events[a]);const t=isoD();let lastM="";
 /* Bedienung */
 document.querySelector(".hs-tiles").addEventListener("click",e=>{const b=e.target.closest("[data-area]");if(b)setArea(b.dataset.area)});
 $("areabtn").addEventListener("click",showStart);
-$("atabs").addEventListener("click",e=>{const b=e.target.closest("[data-atab]");if(!b)return;AS.tab[AREA]=b.dataset.atab;AS.pos=null;AS.edit=null;AS.delq=null;renderArea();sideOpen(false);window.scrollTo(0,0)});
-function openPos(n){AS.pos=n;AS.split=null;AS.resEdit=false;AS.menuEdit=false;AS.delq=null;const ev=mEv();const b=ev&&mBill(ev.id,n);if(b&&b.even)AS.split=null;renderArea()}
+function goTab(t){AS.tab[AREA]=t;AS.pos=null;AS.edit=null;AS.delq=null;AS.medit=false;renderArea();sideOpen(false);window.scrollTo(0,0)}
+$("atabs").addEventListener("click",e=>{const b=e.target.closest("[data-atab]");if(b)goTab(b.dataset.atab)});
+function openPos(n){AS.payAsk=null;AS.pos=n;AS.split=null;AS.resEdit=false;AS.menuEdit=false;AS.dedit=null;AS.ub=null;AS.delq=null;renderArea()}
+function setLay(n,patch){const base=MT0.find(t=>t.n===n);if(!base)return;AX.mlay[n]=Object.assign({},obj(AX.mlay[n]),patch);axSave()}
+let dragSkipAt=0;
 $("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closest("["+s+"]");let b;const ev=mEv();
   if(b=g("data-mev")){AS.ev=b.dataset.mev;AS.pos=null;AS.delq=null;renderArea();return}
-  if(b=g("data-mdish")){e.stopPropagation();const M=AX.menu[ev.id]||[];AX.menu[ev.id]=M.filter(d=>d.id!==b.dataset.mdish);axSave();renderArea();return}
-  if(b=g("data-mt")){const v=b.dataset.mt;openPos(v==="T"?"T":+v);return}
-  if(g("data-pback")){AS.pos=null;AS.split=null;AS.resEdit=false;renderArea();window.scrollTo(0,0);return}
+  if(b=g("data-atab2")){goTab(b.dataset.atab2);return}
+  if(b=g("data-mreg")){AS.reg=b.dataset.mreg;AS.esel=null;renderArea();return}
+  if(g("data-medit")){AS.medit=!AS.medit;AS.esel=null;AS.delq=null;renderArea();return}
+  if(b=g("data-mpl")){const t=mTby(AS.esel);if(t){setLay(t.n,{pl:Math.max(1,Math.min(16,t.pl+ +b.dataset.mpl))});renderArea()}return}
+  if(b=g("data-msize")){const t=mTby(AS.esel);if(t){const [sw,sh]=b.dataset.msize.split("x").map(Number);setLay(t.n,t.r==="in"?{w:sh,h:sw}:{w:sw,h:sh});renderArea()}return}
+  if(g("data-mrot")){const t=mTby(AS.esel);if(t){setLay(t.n,{w:t.h,h:t.w});renderArea()}return}
+  if(g("data-mlayreset")){delete AX.mlay[AS.esel];axSave();renderArea();return}
+  if(g("data-mlayall")){if(AS.delq!=="lay"){AS.delq="lay";renderArea();return}AX.mlay={};AS.delq=null;AS.esel=null;axSave();toast("Plan zurückgesetzt");renderArea();return}
+  if(b=g("data-mdish")){e.stopPropagation();AX.dishes=AX.dishes.filter(d=>d.id!==b.dataset.mdish);if(AS.dedit===b.dataset.mdish)AS.dedit=null;axSave();renderArea();return}
+  if(b=g("data-mt")){if(Date.now()-dragSkipAt<400)return;const v=b.dataset.mt;
+    if(AS.medit&&!AS.pos){if(v!=="T"){AS.esel=+v;AS.delq=null;renderArea()}return}
+    openPos(v==="T"?"T":+v);return}
+  if(g("data-pback")){AS.pos=null;AS.split=null;AS.resEdit=false;AS.ub=null;renderArea();window.scrollTo(0,0);return}
   if(b=g("data-pmain")){const m=b.dataset.pmain;if((MG.find(x=>x.id===AS.grp)||{}).main!==m)AS.grp=MG.find(x=>x.main===m).id;renderArea();return}
   if(b=g("data-pgrp")){AS.grp=b.dataset.pgrp;renderArea();return}
-  if(g("data-mmenuedit")){AS.menuEdit=!AS.menuEdit;renderArea();if(AS.menuEdit){const i=$("md-name");if(i)i.focus()}return}
-  if(b=g("data-padd")){const k=b.dataset.padd;const bill=mBill(ev.id,AS.pos,true);if(bill.even){toast("Rechnung ist geteilt. Erst „Teilen aufheben“");return}
-    let name,price;if(k.startsWith("m:")){const d=(AX.menu[ev.id]||[]).find(x=>"m:"+x.id===k);if(!d)return;name=d.name;price=+d.price||0}else{const p=P[k];if(!p)return;name=p.name;price=p.price}
-    const l=bill.lines.find(x=>x.k===k);if(l)l.q++;else bill.lines.push({k,name,price,q:1});bill.t=Date.now();axSave();renderArea();return}
-  if(b=g("data-pdec")){const bill=mBill(ev.id,AS.pos);if(!bill)return;const l=bill.lines.find(x=>x.k===b.dataset.pdec);if(l){l.q--;bill.lines=bill.lines.filter(x=>x.q>0)}closeIfEmpty(ev,AS.pos);axSave();renderArea();return}
+  if(g("data-mmenuedit")){AS.menuEdit=!AS.menuEdit;AS.dedit=null;renderArea();if(AS.menuEdit){const i=$("md-name");if(i)i.focus()}return}
+  if(b=g("data-padd")){const k=b.dataset.padd;
+    if(AS.menuEdit&&k.startsWith("m:")){AS.dedit=k.slice(2);renderArea();const i=$("md-price");if(i)i.focus();return}
+    const bill=mBill(ev.id,AS.pos,true);if(bill.even){toast("Rechnung ist geteilt. Erst „Teilen aufheben“");return}
+    let name,price;if(k.startsWith("m:")){const d=AX.dishes.find(x=>"m:"+x.id===k);if(!d)return;name=d.name;price=+d.price||0}else{const p=P[k];if(!p)return;name=p.name;price=p.price}
+    const l=bill.lines.find(x=>x.k===k&&!x.note);if(l)l.q++;else bill.lines.push({i:uid("l"),k,name,price,q:1,s:0});bill.t=Date.now();axSave();renderArea();return}
+  if(b=g("data-pdec")){const bill=mBill(ev.id,AS.pos);if(!bill)return;const l=bill.lines.find(x=>x.i===b.dataset.pdec);if(l){l.q--;if((l.s||0)>l.q)l.s=l.q;bill.lines=bill.lines.filter(x=>x.q>0)}closeIfEmpty(ev,AS.pos);axSave();renderArea();return}
+  if(b=g("data-pub")){AS.ub=b.dataset.pub;renderArea();const i=$("ub-in");if(i)i.focus();return}
+  if(g("data-pubx")){AS.ub=null;renderArea();return}
+  if(g("data-psend")){const bill=mBill(ev.id,AS.pos);if(!bill)return;const ni=$("pos-onote");if(ni)bill.on=ni.value.trim();
+    const items=bill.lines.filter(l=>l.q>(l.s||0)).map(l=>({name:l.name,q:l.q-(l.s||0),note:l.note||"",ub:!!l.ub,food:isFood(l)}));if(!items.length)return;
+    const ts=Date.now();const dr=items.filter(x=>!x.food),fo=items.filter(x=>x.food);const note=bill.on||"";
+    doPrint((dr.length?orderBon("THEKE",AS.pos,dr,note,ts):"")+(fo.length?orderBon("KÜCHE",AS.pos,fo,note,ts):""));
+    const L=AX.mbons[ev.id]=AX.mbons[ev.id]||[];if(dr.length)L.push({n:AS.pos,dest:"theke",at:ts,items:dr,note});if(fo.length)L.push({n:AS.pos,dest:"kueche",at:ts,items:fo,note});if(L.length>300)L.splice(0,L.length-300);
+    bill.lines.forEach(l=>{l.s=l.q;delete l.ub});bill.on="";bill.t=ts;axSave();toast(dr.length&&fo.length?"Bons für Theke und Küche":fo.length?"Bon für die Küche":"Bon für die Theke");renderArea();return}
   if(g("data-pserved")){const bill=mBill(ev.id,AS.pos);if(bill){bill.t=Date.now();axSave();toast("Als bedient markiert")}renderArea();return}
   if(g("data-pres")){AS.resEdit=!AS.resEdit;AS.delq=null;renderArea();if(AS.resEdit){const i=$("mr-name");if(i&&!i.value)i.focus()}return}
   if(g("data-mdelres")){if(AS.delq!=="res"){AS.delq="res";renderArea();return}if(AX.mres[ev.id]){delete AX.mres[ev.id][AS.pos];axSave()}AS.delq=null;AS.resEdit=false;toast("Reservierung gelöscht");renderArea();return}
@@ -3503,44 +3651,70 @@ $("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closes
   if(g("data-pevenoff")){const bill=mBill(ev.id,AS.pos);if(bill)delete bill.even;axSave();renderArea();return}
   if(b=g("data-ppart")){const k=b.dataset.ppart;AS.split.part[k]=(AS.split.part[k]||0)+1;renderArea();return}
   if(b=g("data-punpart")){const k=b.dataset.punpart;AS.split.part[k]=Math.max(0,(AS.split.part[k]||0)-1);renderArea();return}
-  if(b=g("data-pshare")){const bill=mBill(ev.id,AS.pos);if(!bill||!bill.even)return;const i=+b.dataset.pshare;const n=bill.even.n;const v=evenShares(linesSum(bill.lines),n)[i];
-    payLines(ev,AS.pos,[{k:"anteil",name:`Anteil ${i+1} von ${n}`,price:v,q:1}],b.dataset.pay,`Anteil ${i+1} von ${n}`);bill.even.done=[...(bill.even.done||[]),i];
-    if(bill.even.done.length>=n){delete AX.mord[ev.id][AS.pos];toast(`${tLabel(AS.pos)} komplett bezahlt`);AS.pos=null}else toast(`Anteil ${i+1}: ${eur(v)} bezahlt`);
-    axSave();renderArea();return}
-  if(b=g("data-ppay")){const bill=mBill(ev.id,AS.pos);if(!bill)return;const pay=b.dataset.ppay;let sum;
-    if(b.dataset.part){const part=AS.split.part;const lines=bill.lines.map(l=>({...l,q:Math.min(l.q,part[l.k]||0)})).filter(l=>l.q>0);if(!lines.length)return;
-      sum=payLines(ev,AS.pos,lines,pay,"Teilrechnung");takeLines(bill,part);AS.split.part={};if(closeIfEmpty(ev,AS.pos)){AS.split=null;AS.pos=null}}
-    else{sum=payLines(ev,AS.pos,bill.lines.filter(l=>l.q>0),pay);delete AX.mord[ev.id][AS.pos];AS.pos=null}
-    axSave();toast(`${eur(sum)} ${pay==="bar"?"bar":"mit Karte"} bezahlt`);renderArea();if(AS.pos==null)window.scrollTo(0,0);return}
+  if(b=g("data-pshare")){AS.payAsk={pay:b.dataset.pay,share:+b.dataset.pshare};renderArea();return}
+  if(b=g("data-ppay")){AS.payAsk={pay:b.dataset.ppay,part:!!b.dataset.part};renderArea();return}
+  if(g("data-pkindx")){AS.payAsk=null;renderArea();return}
+  if(b=g("data-pkind")){const a=AS.payAsk;AS.payAsk=null;const kind=b.dataset.pkind;const bill=mBill(ev.id,AS.pos);if(!a||!bill){renderArea();return}const pay=a.pay;let rec;
+    if(a.share!=null){if(!bill.even){renderArea();return}const i=a.share,n=bill.even.n;const v=evenShares(linesSum(bill.lines),n)[i];
+      rec=payLines(ev,AS.pos,[{i:uid("l"),k:"anteil",name:`Anteil ${i+1} von ${n}`,price:v,q:1,s:1}],pay,`Anteil ${i+1} von ${n}`,bill.lines);bill.even.done=[...(bill.even.done||[]),i];
+      if(bill.even.done.length>=n){delete AX.mord[ev.id][AS.pos];AS.pos=null}}
+    else if(a.part){const part=AS.split.part;const lines=bill.lines.map(l=>({...l,q:Math.min(l.q,part[l.i]||0)})).filter(l=>l.q>0);if(!lines.length){renderArea();return}
+      rec=payLines(ev,AS.pos,lines,pay,"Teilrechnung");bill.lines.forEach(l=>{const q=Math.min(l.q,part[l.i]||0);l.q-=q;if((l.s||0)>l.q)l.s=l.q});bill.lines=bill.lines.filter(l=>l.q>0);AS.split.part={};
+      if(closeIfEmpty(ev,AS.pos)){AS.split=null;AS.pos=null}}
+    else{rec=payLines(ev,AS.pos,bill.lines.filter(l=>l.q>0),pay);delete AX.mord[ev.id][AS.pos];AS.pos=null}
+    axSave();toast(`${eur(rec.sum)} ${pay==="bar"?"bar":"mit Karte"} bezahlt`);if(kind!=="none")printReceipt(rec,kind);renderArea();if(AS.pos==null)window.scrollTo(0,0);return}
   if(b=g("data-pprint")){const bill=mBill(ev.id,AS.pos);if(!bill)return;const w=b.dataset.pprint;const title=tLabel(AS.pos);
     if(w==="all")printBons([{title,lines:bill.lines}]);
-    else if(w==="part"){const part=AS.split.part;printBons([{title:title+", Teilrechnung",lines:bill.lines.map(l=>({...l,q:Math.min(l.q,part[l.k]||0)})).filter(l=>l.q>0)}])}
+    else if(w==="part"){const part=AS.split.part;printBons([{title:title+", Teilrechnung",lines:bill.lines.map(l=>({...l,q:Math.min(l.q,part[l.i]||0)})).filter(l=>l.q>0)}])}
     else if(w==="even"&&bill.even){const sh=evenShares(linesSum(bill.lines),bill.even.n);printBons(sh.map((v,i)=>({title:`${title}, Anteil ${i+1} von ${sh.length}`,lines:bill.lines,extra:[`Anteil ${i+1} von ${sh.length}`,v]})))}
     return}
+  if(g("data-mfirm")){AS.firmEdit=!AS.firmEdit;renderArea();return}
+  if(b=g("data-mreprint")){const x=(AX.mpaid[ev.id]||[]).find(y=>y.id===b.dataset.mreprint);if(x)printReceipt(x,b.dataset.bew?"bew":"beleg");return}
   if(b=g("data-mundo")){const id=b.dataset.mundo;if(AS.delq!==id){AS.delq=id;renderArea();return}const L=AX.mpaid[ev.id]||[];const i=L.findIndex(x=>x.id===id);
     if(i>=0){const x=L.splice(i,1)[0];const bill=mBill(ev.id,x.n,true);
       const m=/^Anteil (\d+)/.exec(x.note||"");if(m&&bill.even)bill.even.done=(bill.even.done||[]).filter(j=>j!==+m[1]-1);
-      else (x.lines||linesFrom(x.items)).forEach(l=>{const y=bill.lines.find(z=>z.k===l.k&&z.price===l.price);if(y)y.q+=l.q;else bill.lines.push({...l})});
+      else (x.lines||linesFrom(x.items)).forEach(l=>{const y=bill.lines.find(z=>z.k===l.k&&z.price===l.price&&(z.note||"")===(l.note||""));if(y){y.q+=l.q;y.s=(y.s||0)+l.q}else bill.lines.push({...l,i:uid("l"),s:l.q})});
       bill.t=Date.now();axSave();toast(`${tLabel(x.n)} ist wieder offen`)}
     AS.delq=null;renderArea();return}
   if(b=g("data-mevopen")){AS.ev=b.dataset.mevopen;AS.pos=null;AS.tab.mondo="plan";renderArea();window.scrollTo(0,0);return}
   if(b=g("data-mevedit")){AS.edit=b.dataset.mevedit;AS.delq=null;renderArea();return}
   if(g("data-mevcancel")){AS.edit=null;renderArea();return}
-  if(b=g("data-mevdel")){const id=b.dataset.mevdel;if(AS.delq!==id){AS.delq=id;renderArea();return}AX.events[AREA]=AX.events[AREA].filter(x=>x.id!==id);if(AREA==="mondo"){delete AX.mres[id];delete AX.mord[id];delete AX.mpaid[id];delete AX.menu[id]}AS.delq=null;axSave();toast("Termin gelöscht");renderArea();return}
+  if(b=g("data-mevdel")){const id=b.dataset.mevdel;if(AS.delq!==id){AS.delq=id;renderArea();return}AX.events[AREA]=AX.events[AREA].filter(x=>x.id!==id);if(AREA==="mondo"){delete AX.mres[id];delete AX.mord[id];delete AX.mpaid[id];delete AX.mbons[id];AX.dishes=AX.dishes.filter(d=>d.ev!==id)}AS.delq=null;axSave();toast("Termin gelöscht");renderArea();return}
 });
+/* Tische verschieben im Modus „Plan anpassen“ */
+let mdrag=null;
+const svgPt=(svg,e)=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+$("view-area").addEventListener("pointerdown",e=>{if(!AS.medit||AS.pos!=null)return;const el=e.target.closest("g.mp-t[data-mt]");const svg=$("mplansvg");if(!el||!svg)return;
+  const n=+el.dataset.mt;const t=mTby(n);if(!t)return;const p=svgPt(svg,e);mdrag={n,t,el,ch:svg.querySelector(`[data-ch="${n}"]`),sx:p.x,sy:p.y,dx:0,dy:0,moved:false,svg,pid:e.pointerId}});
+$("view-area").addEventListener("pointermove",e=>{if(!mdrag)return;const p=svgPt(mdrag.svg,e);const X=p.x-mdrag.sx,Y=p.y-mdrag.sy;if(!mdrag.moved&&Math.hypot(X,Y)<8)return;if(!mdrag.moved){try{mdrag.svg.setPointerCapture(mdrag.pid)}catch(_){}}mdrag.moved=true;
+  mdrag.el.setAttribute("transform",`translate(${X} ${Y})`);if(mdrag.t.r==="in"){mdrag.dx=Y;mdrag.dy=-X}else{mdrag.dx=X;mdrag.dy=Y}if(mdrag.ch)mdrag.ch.setAttribute("transform",`translate(${mdrag.dx} ${mdrag.dy})`)});
+const dragEnd=()=>{if(!mdrag)return;const d=mdrag;mdrag=null;if(!d.moved)return;dragSkipAt=Date.now();
+  const r5=v=>Math.round(v/5)*5;setLay(d.n,{x:r5(d.t.x+d.dx),y:r5(d.t.y+d.dy)});AS.esel=d.n;renderArea()};
+$("view-area").addEventListener("pointerup",dragEnd);$("view-area").addEventListener("pointercancel",dragEnd);
+$("view-area").addEventListener("input",e=>{if(e.target.id==="pos-onote"){const ev=mEv();const bill=ev&&mBill(ev.id,AS.pos);if(bill){bill.on=e.target.value;clearTimeout(e.target._t);e.target._t=setTimeout(axSave,600)}}});
 $("view-area").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("g[data-mt]")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
 $("view-area").addEventListener("submit",e=>{e.preventDefault();const f=e.target;const ev=mEv();
   if(f.id==="mresform"){const name=$("mr-name").value.trim();if(!name){toast("Bitte einen Namen eintragen");$("mr-name").focus();return}
     (AX.mres[ev.id]=AX.mres[ev.id]||{})[AS.pos]={name,pers:$("mr-pers").value.trim(),note:$("mr-note").value.trim()};axSave();toast(`${tLabel(AS.pos)} reserviert für ${name}`);AS.resEdit=false;renderArea();return}
-  if(f.id==="mdishform"){const name=$("md-name").value.trim();const price=parseFloat($("md-price").value.replace(/\s|€/g,"").replace(",","."));if(!name||!(price>=0)){toast("Bitte Name und Preis eintragen");return}
-    (AX.menu[ev.id]=AX.menu[ev.id]||[]).push({id:"d"+Date.now(),name,price});axSave();renderArea();const i=$("md-name");if(i)i.focus();return}
+  if(f.id==="mdishform"){const name=$("md-name").value.trim();const pr=$("md-price").value.replace(/\s|€/g,"").replace(",",".");const price=pr===""?0:parseFloat(pr);const only=$("md-ev").checked;
+    if(!name||!(price>=0)){toast("Bitte Name und Preis eintragen");return}
+    const d=AS.dedit?AX.dishes.find(x=>x.id===AS.dedit):null;
+    if(d){d.name=name;d.price=price;if(only)d.ev=ev.id;else delete d.ev}else AX.dishes.push(Object.assign({id:uid("d"),name,price},only?{ev:ev.id}:{}));
+    AS.dedit=null;axSave();renderArea();const i=$("md-name");if(i)i.focus();return}
+  if(f.dataset.ubform){const bill=mBill(ev.id,AS.pos);const l=bill&&bill.lines.find(x=>x.i===f.dataset.ubform);const note=$("ub-in").value.trim();
+    if(l){const sent=(l.s||0)>=l.q;
+      if(l.q>1&&note!==(l.note||"")){const takeSent=(l.q-(l.s||0))<=0;l.q--;if(takeSent)l.s--;if((l.s||0)>l.q)l.s=l.q;bill.lines.splice(bill.lines.indexOf(l)+1,0,{i:uid("l"),k:l.k,name:l.name,price:l.price,q:1,s:0,note,ub:takeSent});}
+      else{l.note=note;if(sent){l.s=0;l.ub=true}}
+      bill.t=Date.now();axSave()}
+    AS.ub=null;renderArea();return}
+  if(f.id==="mfirmform"){Object.keys(FIRM0).forEach(k=>{if(f.elements[k])AX.firm[k]=f.elements[k].value.trim()});axSave();AS.firmEdit=false;toast("Belegdaten gespeichert");renderArea();return}
   if(f.id==="mevadd"){const d=$("mea-d").value,t=$("mea-t").value.trim();if(!d||!t)return;AX.events[AREA].push({id:"u"+Date.now(),d,t});axSave();toast("Termin eingetragen");renderArea();return}
   if(f.dataset.mevform){const x=AX.events[AREA].find(y=>y.id===f.dataset.mevform);const d=f.elements.d.value,t=f.elements.t.value.trim();if(x&&d&&t){x.d=d;x.t=t;if(x.e&&x.e<d)delete x.e;axSave()}AS.edit=null;renderArea();return}
 });
 /* Minuten seit der letzten Bedienung laufen mit */
-setInterval(()=>{if(AREA!=="mondo"||document.hidden)return;const a=document.activeElement;if(a&&a.closest&&a.closest("#view-area form"))return;
+setInterval(()=>{if(AREA!=="mondo"||document.hidden||mdrag)return;const a=document.activeElement;if(a&&a.closest&&a.closest("#view-area form,#view-area textarea"))return;
   if(AS.pos!=null){const ev=mEv();const b=ev&&openBill(ev.id,AS.pos);const el=$("pos-ago");if(el&&b)el.textContent=hm(b.t)+" Uhr, "+agoTxt(b.t);return}
-  if(AS.tab.mondo==="plan")renderArea()},30000);
+  if(AS.tab.mondo==="plan"||AS.tab.mondo==="open")renderArea()},30000);
 $("hslogo").src=CASA_LOGO;
 /* ---------- Start ---------- */
 function setSync(on,txt){$("syncdot").classList.toggle("on",on);$("synctxt").textContent=txt}
