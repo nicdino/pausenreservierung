@@ -104,7 +104,15 @@ Im Plan sind die geschätzten Tische gestrichelt.
 
 - Eigene Mondo-Karte nach der Getränkekarte „Das Mondo lebt“ (`MONDO_P0` in `index.html`). Preise sind unabhängig von Foyer, Großveranstaltungen und Außerhaus.
 - Gruppen in der Kasse: Alkoholfrei, Bier, Wein/Sekt/Aperitif, Kaffee und „Was auf die Gabel“ (Pfefferpotthast 17,90 €, Veganes Pilzragout 15,90 €, Landbrot mit Dips 5,90 €, Oliven 4,50 €).
-- „Preise und Karte für diesen Abend ändern“ in der Kasse: Änderungen gelten nur für diese Veranstaltung (`mprod` in `config/areas`). „Zurück zur normalen Mondo-Karte“ setzt den Abend zurück.
+- Die Mondo-Preise sind bei jeder Mondo-Veranstaltung gleich, aber unabhängig von Foyer, Großveranstaltungen und Außerhaus. „Mondo-Preise und Karte ändern“ in der Kasse ändert sie für alle Mondo-Abende (`mprod.all` in `config/areas`). „Zurück zur ursprünglichen Karte“ holt die Preise aus der Getränkekarte zurück.
+
+## Kasse und Finanzamt (Stand 03.12.2026, keine Steuerberatung)
+
+- Mondo wird nur an wenigen Abenden im Jahr bewirtet (etwa 3). Ob dafür eine elektronische Kasse mit TSE nötig ist, mit dem Steuerberater klären.
+- Grundsatz: Wer ein elektronisches Kassensystem benutzt, braucht eine TSE und muss die Kasse beim Finanzamt melden (seit 2025 über ELSTER). Wer offen ohne Kassensystem arbeitet (offene Ladenkasse mit Kassenbericht), braucht keine TSE.
+- Das Foyer hat eine Sonderregelung ohne Kassensystem. Klären, ob sie aufs Mondo ausgeweitet werden kann oder ob das Mondo wie das Foyer mit Kassenbericht (offene Ladenkasse) laufen darf.
+- Der CaSa Hub ist keine zertifizierte Kasse und hat keine TSE. Ohne TSE ist er nur als Hilfe zum Bestellen und für Bons gedacht, die Abrechnung läuft dann über den Kassenbericht. Belege aus dem Hub nicht als Kassenbeleg mit TSE ausgeben.
+- Falls TSE nötig: Cloud-TSE (z. B. fiskaly, Deutsche Fiskal) per Monatsabo statt USB-Stick, kann später angebunden werden.
 
 ## Offen / zu klären
 
