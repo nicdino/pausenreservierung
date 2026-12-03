@@ -24,14 +24,26 @@ Schreibweise immer und überall **CaSa** (z. B. „CaSa Hub“), nie „Casa“ 
 
 ## Zusammenarbeit Nico und Robin
 
-Nico und Robin arbeiten beide mit Claude Code an diesem Repo, jeder in seinen eigenen Sitzungen. Diese Datei ist das gemeinsame Gedächtnis: Claude liest sie bei jedem Start automatisch. Was der eine weiß, muss hier oder in `docs/` stehen, sonst weiß es der andere nicht.
+Nico und Robin arbeiten beide mit Claude Code an diesem Repo, jeder in seinen eigenen Sitzungen. Diese Datei ist das gemeinsame Gedächtnis: Claude liest sie bei jedem Start automatisch. Was der eine weiß, muss hier oder in `docs/` stehen, sonst weiß es der andere nicht. Beide sollen mit Claude gleich arbeiten, egal wer gerade dran ist.
 
-- **Am Anfang jeder Sitzung**: `git pull` auf `main`, dann `docs/logbuch.md` lesen (die letzten Einträge reichen), damit klar ist, was der andere zuletzt gemacht hat.
-- **Am Ende jeder Sitzung** (oder nach einem größeren Schritt): kurzen Eintrag oben in `docs/logbuch.md` (Datum, wer, was, was noch offen ist). Neue dauerhafte Fakten (Maße, Entscheidungen, Geräte, IPs) gehören in diese Datei oder die passende Datei in `docs/`, nicht nur ins Logbuch.
-- **Vor jedem Push**: `git pull --rebase origin main`. Bei Konflikten in `index.html` sauber zusammenführen, nie Änderungen des anderen überschreiben, im Zweifel nachfragen.
-- Kleine Commits mit klarer Nachricht, damit der andere im Verlauf sieht, was passiert ist.
-- Wer gerade woran arbeitet, steht im Logbuch. Nicht gleichzeitig an derselben Stelle in `index.html` bauen.
+### Start jeder Sitzung
+- `git pull --rebase origin main`, dann die obersten Einträge in `docs/logbuch.md` lesen.
+- Kurz sagen, was der andere zuletzt gemacht hat und was offen ist, wenn es für die Aufgabe wichtig ist.
+- Ist nicht klar, wer gerade schreibt (Nico oder Robin), einmal fragen, damit das Logbuch stimmt.
+
+### Während der Sitzung (alles soll fast live beim anderen ankommen)
+- Nach jedem fertigen Schritt sofort committen und pushen, nicht bis zum Ende sammeln. Vor jedem Push `git pull --rebase origin main`.
+- Mit jedem Push ohne Nachfrage einen kurzen Eintrag oben in `docs/logbuch.md` ergänzen (Datum, wer, was, was offen ist). Ein Eintrag pro Tag und Person reicht, neue Punkte kommen in den bestehenden Eintrag.
+- Neue dauerhafte Fakten (Maße, Entscheidungen, Geräte, IP-Adressen, Wünsche vom Chef) sofort in diese Datei oder die passende Datei in `docs/` schreiben und pushen, nicht nur ins Logbuch.
+- Wenn länger nichts gepusht wurde (zum Beispiel nach einer längeren Planung ohne Code), von selbst fragen: „Soll ich das Logbuch aktualisieren und hochladen?“
+- Bevor sich das Thema ändert oder die Person sich verabschiedet, prüfen, ob alles gepusht ist, und sonst nachholen.
+
+### Konflikte vermeiden
+- Bei Konflikten in `index.html` sauber zusammenführen, nie Änderungen des anderen überschreiben, im Zweifel nachfragen.
+- Wer gerade woran arbeitet, steht im Logbuch. Arbeitet der andere laut Logbuch gerade an derselben Stelle, vorher Bescheid sagen.
+- Kleine Commits mit klarer Nachricht auf Deutsch, damit der andere im Verlauf sieht, was passiert ist.
 - Persönliches Claude-Memory ist pro Konto und wird nicht geteilt. Alles, was beide brauchen, kommt ins Repo.
+- Robin kennt sich mit GitHub und Technik nicht aus. Fachbegriffe vermeiden oder kurz erklären, Git-Kram einfach selbst erledigen.
 
 ## Arbeitsweise
 
