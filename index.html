@@ -943,6 +943,7 @@ body.side-mini .areabtn{justify-content:center;padding-inline:0;gap:0}
 .m-prev .obon td{font-size:18px;font-weight:700;padding:4px 2px}.m-prev .obon td.ob-q{width:44px}.m-prev .ob-n{font-size:15px;font-weight:400;font-style:italic}
 .m-prev .ob-note{margin-top:8px;border:2px dashed #000;padding:6px;font-size:15px;font-weight:700}
 .m-firm{display:grid;gap:12px;max-width:760px;padding:18px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.m-prn{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;margin:0}.m-prn legend{font-family:var(--f-ui);font-weight:700;font-size:19px;padding:0 6px}.m-prn select,.m-prn input{width:100%}
 .m-firmgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.m-firmgrid input{width:100%}
 .pos-chk{display:flex;align-items:center;gap:8px;font-size:15px}.pos-form b{font-family:var(--f-ui);font-size:18px}
 /* Mondo-Kasse im Vollbild */
@@ -3363,12 +3364,14 @@ const AX_LS=()=>DEMO?"casahub_areas_demo":"casahub_areas_v1";
 const obj=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{};
 /* Belegdaten. Noch von Robin zu prüfen: genauer Firmenname, Anschrift, Steuernummer oder USt-IdNr. */
 const FIRM0={name:"CaSa Catering Saalbau Witten",sub:"Restaurant Mondo",addr:"Bergerstraße 25, 58452 Witten",contact:"casa-witten@gmx.de",stnr:"",ust:"",foot:"Vielen Dank für Ihren Besuch!"};
+/* Bondrucker: mode "dialog" = Druckfenster, "epos" = Epson mit ePOS-Print im Netzwerk, "bridge" = Druck-Brücke (tools/druckbruecke.js) an Port 9100 */
+const PRN0={theke:{mode:"dialog",ip:"",bridge:"http://localhost:9180"},kueche:{mode:"dialog",ip:"",bridge:"http://localhost:9180"},beleg:"theke"};
 const DISH0=[{id:"pfefferpotthast",name:"Pfefferpotthast",price:0}];
 function normAX(d){d=obj(d);const ev=obj(d.events);
   let dishes=Array.isArray(d.dishes)?d.dishes:clone(DISH0);
   Object.keys(obj(d.menu)).forEach(e=>(d.menu[e]||[]).forEach(x=>{if(x&&!dishes.some(y=>y.id===x.id))dishes.push({id:x.id,name:x.name,price:+x.price||0,ev:e})}));
   return {v:3,events:{mondo:Array.isArray(ev.mondo)?ev.mondo:clone(AREA_EV0.mondo),gross:Array.isArray(ev.gross)?ev.gross:clone(AREA_EV0.gross),aussen:Array.isArray(ev.aussen)?ev.aussen:clone(AREA_EV0.aussen)},
-    mres:obj(d.mres),mord:obj(d.mord),mpaid:obj(d.mpaid),mbons:obj(d.mbons),mlay:obj(d.mlay),dishes,firm:Object.assign({},FIRM0,obj(d.firm)),rno:+d.rno||0}}
+    mres:obj(d.mres),mord:obj(d.mord),mpaid:obj(d.mpaid),mbons:obj(d.mbons),mlay:obj(d.mlay),dishes,firm:Object.assign({},FIRM0,obj(d.firm)),printers:{theke:Object.assign({},PRN0.theke,obj(obj(d.printers).theke)),kueche:Object.assign({},PRN0.kueche,obj(obj(d.printers).kueche)),beleg:obj(d.printers).beleg||PRN0.beleg},rno:+d.rno||0}}
 let AX=normAX(null);
 try{AX=normAX(JSON.parse(localStorage.getItem(AX_LS())||"null"))}catch(e){}
 const AS={tab:{mondo:"plan",gross:"ev",aussen:"ev"},ev:null,pos:null,grp:"afg",split:null,resEdit:false,menuEdit:false,dedit:null,ub:null,reg:"in",medit:false,esel:null,edit:null,delq:null};
@@ -3475,7 +3478,7 @@ function mPlanSvg(){const ev=mEv();const R=ev?mRes(ev.id):{};const reg=AS.reg;co
     <path class="mp-wall" d="M1580 1599V2039M1058 2291H1443M928 2291V2181H390V1871M390 1606V1520" fill="none"/>
     <path class="mp-un" d="M1580 2039H1443V2291" fill="none"/>`;
     const lbl=(x,y,t,c)=>`<text class="${c||"mp-lbl"}" x="${2330-y}" y="${x-370}" text-anchor="middle">${t}</text>`;
-    labels=lbl(1150,1250,"Gastraum")+`<text class="mp-thl" x="${2330-1804}" y="${1450-370+12}" text-anchor="middle">THEKE${thb?" "+eur(linesSum(thb.lines)):""}</text>`+lbl(1000,1497,"Durchgang","mp-sm")+lbl(1230,2110,"Treppe","mp-sm")
+    labels=lbl(1150,1150,"Gastraum")+`<text class="mp-thl" x="${2330-1804}" y="${1450-370+12}" text-anchor="middle">THEKE${thb?" "+eur(linesSum(thb.lines)):""}</text>`+lbl(1000,1497,"Durchgang","mp-sm")+lbl(1230,2110,"Treppe","mp-sm")
       +`<text class="mp-sm" transform="translate(1606 615) rotate(90)" text-anchor="middle">Glasfront</text><text class="mp-sm" x="591" y="12" text-anchor="middle">Eingang</text>`}
   else{vb="-20 -20 1860 1510";
     g=`<polygon class="mp-floor" points="${pts([[0,0],[1820,0],[1820,740],[1780,740],[1780,1470],[1580,1470],[1580,750],[390,750],[390,1446],[0,1446]])}"/>
@@ -3483,11 +3486,11 @@ function mPlanSvg(){const ev=mEv();const R=ev?mRes(ev.id):{};const reg=AS.reg;co
     <rect class="mp-block" x="390" y="750" width="1190" height="720"/><path class="mp-glass" d="M390 1446V750H1580V1470" fill="none"/>`;
     labels=`<text class="mp-lbl" x="985" y="1120" text-anchor="middle">Gastraum</text><text class="mp-lbl" x="1680" y="1000" text-anchor="middle" transform="rotate(90 1680 1000)">Terrasse</text>`}
   const rot=reg==="in";
-  const tb=T.map(t=>{const {n,pl,est}=t;const X=rot?2330-(t.y+t.h/2):t.x-t.w/2,Y=rot?t.x-t.w/2-370:t.y-t.h/2,W=rot?t.h:t.w,H=rot?t.w:t.h;const r=R[n];const b=ev&&openBill(ev.id,n);const m=b?mins(b.t):null;
+  const SC=1.12;const tb=T.map(t0=>{const t=Object.assign({},t0,{w:t0.w*SC,h:t0.h*SC});const {n,pl,est}=t;const X=rot?2330-(t.y+t.h/2):t.x-t.w/2,Y=rot?t.x-t.w/2-370:t.y-t.h/2,W=rot?t.h:t.w,H=rot?t.w:t.h;const r=R[n];const b=ev&&openBill(ev.id,n);const m=b?mins(b.t):null;
     const cls=["mp-t",r?"res":"",b?"ord":"",b&&m>=20?"warn":"",est?"est":"",AS.medit&&AS.esel===n?"sel":""].filter(Boolean).join(" ");
     const fs=Math.min(46,W*0.62,H*0.55);const sub=AS.medit?pl+" Pl.":b?(m<1?"jetzt":m+" Min."):r?(+r.pers||pl)+" P.":pl+" Pl.";
     return `<g class="${cls}" data-mt="${n}" tabindex="0" role="button" aria-label="Tisch ${n}, ${pl} Plätze${r?", reserviert für "+esc(r.name):""}${b?", zuletzt bedient "+agoTxt(b.t):""}"><rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="8"/><text x="${X+W/2}" y="${Y+H/2+fs*0.18}" font-size="${fs}" text-anchor="middle">${n}</text>${H>=60?`<text class="ps" x="${X+W/2}" y="${Y+H/2+fs*0.18+24}" font-size="${b?22:19}" text-anchor="middle">${sub}</text>`:""}</g>`}).join("");
-  return `<svg id="mplansvg" class="${AS.medit?"editing":""}" viewBox="${vb}" role="group" aria-label="Tischplan Mondo"><g${rot?' transform="matrix(0 1 -1 0 2330 -370)"':""}>${g}${T.map(chairsOf).join("")}</g>${labels}${tb}</svg>`}
+  return `<svg id="mplansvg" class="${AS.medit?"editing":""}" viewBox="${vb}" role="group" aria-label="Tischplan Mondo"><g${rot?' transform="matrix(0 1 -1 0 2330 -370)"':""}>${g}${T.map(t=>chairsOf(Object.assign({},t,{w:t.w*1.12,h:t.h*1.12}))).join("")}</g>${labels}${tb}</svg>`}
 const SIZES=[[60,80],[80,80],[120,80],[160,80],[80,120],[80,160]]; /* Breite × Höhe so wie im Plan zu sehen */
 function editPanel(){const t=AS.esel!=null?mTby(AS.esel):null;
   let h=`<div class="m-sh"><h3 class="m-h">Plan anpassen</h3><button class="btn-solid" data-medit>Fertig</button></div><p class="sub">Tisch antippen zum Ändern, ziehen zum Verschieben.</p>`;
@@ -3527,11 +3530,21 @@ function prevView(){const now=Date.now();
   const rec={no:1,n:24,lines,sum:linesSum(lines),pay:"karte",at:hm(now),ts:now,vat:vatSplit(lines,linesSum(lines))};
   const card=(t,s,html,k)=>`<div class="m-pv"><div class="m-pvh"><b>${t}</b><small>${s}</small></div><div class="m-pvb">${html}</div><button class="ghost" data-mpvprint="${k}">Probe drucken</button></div>`;
   const dr=[{name:"Bitburger Pils",q:2},{name:"Coca-Cola",q:1}],fo=[{name:"Pfefferpotthast",q:1,note:"ohne Gewürzgurken, dafür mehr Kartoffeln"}];
-  prevView.html={theke:orderBon("THEKE",24,dr,"",now),kueche:orderBon("KÜCHE",24,fo,"Essen erst in 30 Minuten servieren",now),beleg:receiptHtml(rec,"beleg"),bew:receiptHtml(rec,"bew")};
+  prevView.sample={dr,fo,rec};prevView.html={theke:orderBon("THEKE",24,dr,"",now),kueche:orderBon("KÜCHE",24,fo,"Essen erst in 30 Minuten servieren",now),beleg:receiptHtml(rec,"beleg"),bew:receiptHtml(rec,"bew")};
   return `<div class="m-tool"><h3 class="m-h">Vorlagen mit Beispieldaten</h3><span class="m-evbtns"><button class="ghost" data-mfirm>Belegdaten ändern</button><button class="btn-solid" data-mprev>Schließen</button></span></div>
     <div class="m-prev">${card("Bon Theke","kommt beim Senden für Getränke",prevView.html.theke,"theke")}${card("Bon Küche","kommt beim Senden für Speisen",prevView.html.kueche,"kueche")}${card("Beleg","Rechnung und Quittung beim Bezahlen",prevView.html.beleg,"beleg")}${card("Bewirtungsbeleg","beim Bezahlen wählbar",prevView.html.bew,"bew")}</div>`}
-function paidView(){const ev=mEv();if(!ev)return evBar();if(AS.firmEdit)return firmForm();if(AS.prev)return prevView();const paid=AX.mpaid[ev.id]||[];const s=p=>paid.filter(b=>b.pay===p).reduce((a,b)=>a+b.sum,0);
-  return evBar()+`<div class="m-sumbar"><div class="kpi"><b>${eur(s("bar")+s("karte"))}</b><span>Umsatz</span></div><div class="kpi"><b>${eur(s("bar"))}</b><span>bar</span></div><div class="kpi"><b>${eur(s("karte"))}</b><span>Karte</span></div><div class="kpi"><b>${paid.length}</b><span>Zahlungen</span></div><button class="ghost m-firmbtn" data-mprev>Vorlagen ansehen</button><button class="ghost m-firmbtn" data-mfirm>Belegdaten${AX.firm.stnr||AX.firm.ust?"":` <i class="m-new">Steuernummer fehlt</i>`}</button></div>`
+function savePrn(f){["theke","kueche"].forEach(k=>{const c=AX.printers[k];c.mode=f.elements[k+"_mode"].value;c.ip=f.elements[k+"_ip"].value.trim();c.bridge=f.elements[k+"_bridge"].value.trim()||PRN0[k].bridge});AX.printers.beleg=f.elements.beleg.value;axSave()}
+function prnForm(){const P2=AX.printers;const box=k=>{const c=P2[k];return `<fieldset class="m-prn"><legend>Drucker ${PNAME[k]}</legend><p class="sub">${k==="theke"?"Bekommt alle Getränke":"Bekommt alle Speisen"}</p>
+    <div class="field"><label for="p-${k}-m">Verbindung</label><select id="p-${k}-m" name="${k}_mode"><option value="dialog"${c.mode==="dialog"?" selected":""}>Druckfenster (wie bisher)</option><option value="epos"${c.mode==="epos"?" selected":""}>Epson im Netzwerk (ePOS-Print)</option><option value="bridge"${c.mode==="bridge"?" selected":""}>Netzwerkdrucker über Druck-Brücke</option></select></div>
+    <div class="field"><label for="p-${k}-ip">IP-Adresse vom Drucker</label><input id="p-${k}-ip" name="${k}_ip" value="${esc(c.ip)}" placeholder="z. B. 192.168.178.50" inputmode="decimal" autocomplete="off"></div>
+    <div class="field"><label for="p-${k}-b">Adresse der Druck-Brücke</label><input id="p-${k}-b" name="${k}_bridge" value="${esc(c.bridge)}" autocomplete="off"></div>
+    <button class="ghost" type="button" data-mprntest="${k}">Testdruck</button></fieldset>`};
+  return `<form class="m-firm" id="mprnform"><h3 class="m-h">Bondrucker einrichten</h3><p class="sub">Nach dem Speichern gehen die Bons ohne Druckfenster direkt an den richtigen Drucker. Klappt das nicht, geht das Druckfenster auf.</p>
+    <div class="m-firmgrid">${box("theke")}${box("kueche")}</div>
+    <div class="field"><label for="p-beleg">Belege und Bewirtungsbelege drucken auf</label><select id="p-beleg" name="beleg"><option value="theke"${P2.beleg==="theke"?" selected":""}>Drucker Theke</option><option value="kueche"${P2.beleg==="kueche"?" selected":""}>Drucker Küche</option><option value="dialog"${P2.beleg==="dialog"?" selected":""}>Druckfenster</option></select></div>
+    <div class="m-pay"><button class="btn-solid" type="submit">Speichern</button><button class="ghost" type="button" data-mprn>Schließen</button></div></form>`}
+function paidView(){const ev=mEv();if(!ev)return evBar();if(AS.firmEdit)return firmForm();if(AS.prnEdit)return prnForm();if(AS.prev)return prevView();const paid=AX.mpaid[ev.id]||[];const s=p=>paid.filter(b=>b.pay===p).reduce((a,b)=>a+b.sum,0);
+  return evBar()+`<div class="m-sumbar"><div class="kpi"><b>${eur(s("bar")+s("karte"))}</b><span>Umsatz</span></div><div class="kpi"><b>${eur(s("bar"))}</b><span>bar</span></div><div class="kpi"><b>${eur(s("karte"))}</b><span>Karte</span></div><div class="kpi"><b>${paid.length}</b><span>Zahlungen</span></div><button class="ghost m-firmbtn" data-mprev>Vorlagen ansehen</button><button class="ghost m-firmbtn" data-mprn>Drucker</button><button class="ghost m-firmbtn" data-mfirm>Belegdaten${AX.firm.stnr||AX.firm.ust?"":` <i class="m-new">Steuernummer fehlt</i>`}</button></div>`
     +(paid.length?paid.slice().reverse().map(b=>`<div class="m-evrow"><span class="d">${esc(b.at||"")} Uhr<small>${b.pay==="bar"?"bar":"Karte"}</small></span>
       <span class="t"><b>${tLabel(b.n)}: ${eur(b.sum)}</b>${b.note?`<span class="m-tag">${esc(b.note)}</span>`:""}<small>${(b.lines||[]).map(l=>`${l.q}× ${esc(l.name)}`).join(", ")}</small></span>
       <span class="m-evbtns"><button class="ghost" data-mreprint="${esc(b.id)}">Beleg</button><button class="ghost" data-mreprint="${esc(b.id)}" data-bew="1">Bewirtungsbeleg</button><button class="ghost" data-mundo="${esc(b.id)}">${AS.delq===b.id?"Sicher?":"Zurückholen"}</button></span></div>`).join(""):`<div class="m-empty">Noch nichts bezahlt.</div>`)}
@@ -3625,7 +3638,45 @@ function receiptHtml(rec,kind){const F=AX.firm;const ev=mEv();const d=new Date(r
     <p>Trinkgeld: <span class="bew-s"></span></p><p>Gesamtbetrag: <span class="bew-s"></span></p>
     <p>Ort, Datum:</p><div class="bew-l"></div><p>Unterschrift des Bewirtenden:</p><div class="bew-l bew-sig"></div></div>`;
   return `<div class="bon">${head}${meta}${body}${bew}<div class="bon-f">${esc(F.foot||"")}</div></div>`}
-function printReceipt(rec,kind){doPrint(receiptHtml(rec,kind))}
+function printReceipt(rec,kind){printJobs([{p:AX.printers.beleg,ops:opsReceipt(rec,kind),html:receiptHtml(rec,kind)}])}
+/* Druckaufträge als einfache Zeilen: {s,a:"c"|"r",b:fett,z:0 normal|"h" doppelt hoch|"d" doppelt|"t" dreifach}, {line:1} */
+const PW=42;
+const lr=(l,r,w)=>{w=w||PW;l=String(l);r=String(r);return l.slice(0,Math.max(0,w-r.length-1)).padEnd(w-r.length)+r};
+function opsOrder(dest,n,items,note,ts){const o=[{a:"c",b:1,s:"*** "+dest+" ***"},{a:"c",b:1,z:"t",s:n==="T"?"THEKE":"TISCH "+n},{a:"c",z:"d",s:hm(ts)+" Uhr"},{line:1}];
+  items.forEach(l=>{if(l.ub)o.push({b:1,s:"UMBUCHUNG"});o.push({b:1,z:"d",s:l.q+"x "+l.name});if(l.note)o.push({z:"h",s:"  > "+l.note})});
+  if(note)o.push({line:1},{b:1,z:"h",s:"Hinweis: "+note});return o}
+function opsReceipt(rec,kind){const F=AX.firm;const ev=mEv();const d=new Date(rec.ts||Date.now());const dS=d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"});
+  const o=[{a:"c",b:1,z:"d",s:F.name}];[F.sub,F.addr,F.contact,F.stnr?"Steuernummer "+F.stnr:"",F.ust?"USt-IdNr. "+F.ust:""].filter(Boolean).forEach(s=>o.push({a:"c",s}));
+  o.push({line:1},{b:1,s:lr((kind==="bew"?"Bewirtungsbeleg":"Rechnung")+" Nr. "+String(rec.no||0).padStart(5,"0"),dS)},{s:lr(tLabel(rec.n)+(ev?", "+ev.t:""),(rec.at||hm(d))+" Uhr")},{line:1});
+  (rec.lines||[]).forEach(l=>{o.push({s:lr(l.q+"x "+l.name,eur(l.price*l.q))});if(l.note)o.push({s:"   "+l.note})});
+  o.push({line:1},{b:1,z:"h",s:lr("Gesamt",eur(rec.sum))});
+  const V=rec.vat||vatSplit(rec.lines,rec.sum);[19,7].forEach(r=>{const g=V[r]||0;if(!g)return;const net=g/(1+r/100);o.push({s:lr(`MwSt ${r} % (netto ${eur(net)})`,eur(g-net))})});
+  o.push({s:lr("Bezahlt "+(rec.pay==="bar"?"bar":"mit Karte"),eur(rec.sum))});
+  if(kind==="bew"){const u="_".repeat(PW);o.push({line:1},{b:1,s:"Angaben zum Nachweis von Bewirtungs-"},{b:1,s:"aufwendungen (§ 4 Abs. 5 Satz 1 Nr. 2 EStG)"},{s:""},{s:"Tag der Bewirtung: "+dS},{s:"Ort: "+(F.sub?F.sub+", ":"")+F.addr},{s:""},{s:"Bewirtete Person(en):"},{s:""},{s:u},{s:""},{s:u},{s:""},{s:u},{s:"Anlass der Bewirtung:"},{s:""},{s:u},{s:""},{s:u},{s:""},{s:"Trinkgeld:      ________________"},{s:""},{s:"Gesamtbetrag:   ________________"},{s:""},{s:"Ort, Datum:"},{s:""},{s:u},{s:"Unterschrift des Bewirtenden:"},{s:""},{s:""},{s:u})}
+  if(F.foot)o.push({s:""},{a:"c",s:F.foot});return o}
+const opsTest=k=>[{a:"c",b:1,z:"d",s:"Testdruck"},{a:"c",z:"t",b:1,s:k==="kueche"?"KÜCHE":"THEKE"},{a:"c",s:new Date().toLocaleString("de-DE")},{line:1},{s:"Umlaute: ä ö ü Ä Ö Ü ß €"},{s:"Wenn das hier lesbar ist, passt alles."}];
+const CP858={"ä":0x84,"ö":0x94,"ü":0x81,"Ä":0x8E,"Ö":0x99,"Ü":0x9A,"ß":0xE1,"€":0xD5,"é":0x82,"è":0x8A,"à":0x85,"§":0xF5,"°":0xF8,"×":0x78,"–":0x2D,"—":0x2D,"„":0x22,"“":0x22,"”":0x22,"’":0x27,"\u00a0":0x20,"\u202f":0x20};
+function escpos(ops){const b=[0x1B,0x40,0x1B,0x74,19];const SZ={0:0,h:0x01,d:0x11,t:0x22};
+  ops.forEach(op=>{const s=op.line?"-".repeat(PW):String(op.s||"");b.push(0x1B,0x61,op.a==="c"?1:op.a==="r"?2:0,0x1B,0x45,op.b?1:0,0x1D,0x21,SZ[op.z||0]);
+    for(const ch of s){const c=ch.charCodeAt(0);b.push(c<128?c:(CP858[ch]!=null?CP858[ch]:0x3F))}b.push(0x0A)});
+  b.push(0x1D,0x21,0,0x1B,0x45,0,0x1B,0x61,0,0x1B,0x64,4,0x1D,0x56,66,0);return b}
+function eposXml(ops){const x=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));const SZ={0:[1,1],h:[1,2],d:[2,2],t:[3,3]};
+  const body=ops.map(op=>{const [w,hh]=SZ[op.z||0];return `<text lang="de" align="${op.a==="c"?"center":op.a==="r"?"right":"left"}" width="${w}" height="${hh}" em="${op.b?"true":"false"}">${x(op.line?"-".repeat(PW):op.s||"")}&#10;</text>`}).join("");
+  return `<?xml version="1.0" encoding="utf-8"?><s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><epos-print xmlns="http://www.epson-pos.com/schemas/2011/03/epos-print">${body}<feed line="3"/><cut type="feed"/></epos-print></s:Body></s:Envelope>`}
+async function sendPrinter(k,ops){const c=AX.printers[k];if(!c||c.mode==="dialog")return "dialog";if(!c.ip)throw new Error("keine IP");
+  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),9000);
+  try{if(c.mode==="epos"){const r=await fetch(`${location.protocol==="http:"?"http":"https"}://${c.ip}/cgi-bin/epos/service.cgi?devid=local_printer&timeout=8000`,{method:"POST",headers:{"Content-Type":"text/xml; charset=utf-8","If-Modified-Since":"Thu, 01 Jan 1970 00:00:00 GMT","SOAPAction":'""'},body:eposXml(ops),signal:ctl.signal});
+      const t=await r.text();if(!/success="true"/.test(t))throw new Error("Drucker meldet Fehler");return "ok"}
+    const bytes=escpos(ops);let bin="";bytes.forEach(v=>bin+=String.fromCharCode(v));
+    const r=await fetch(String(c.bridge||PRN0.theke.bridge).replace(/\/+$/,"")+"/print",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ip:c.ip,port:9100,data:btoa(bin)}),signal:ctl.signal});
+    const j=await r.json().catch(()=>({}));if(!j.ok)throw new Error(j.error||"Druck-Brücke meldet Fehler");return "ok"}
+  finally{clearTimeout(tm)}}
+const PNAME={theke:"Theke",kueche:"Küche"};
+async function printJobs(jobs){let dlg="";
+  for(const j of jobs){if(j.p==="dialog"||!AX.printers[j.p]){dlg+=j.html;continue}
+    try{const r=await sendPrinter(j.p,j.ops);if(r==="dialog")dlg+=j.html}
+    catch(e){dlg+=j.html;toast(`Drucker ${PNAME[j.p]} nicht erreicht (${e.name==="AbortError"?"keine Antwort":e.message}). Druckfenster geht auf.`)}}
+  if(dlg)doPrint(dlg)}
 function closeIfEmpty(ev,n){const b=mBill(ev.id,n);if(b&&!linesN(b.lines)){delete AX.mord[ev.id][n];return true}return false}
 function evView(a){const l=evSort(AX.events[a]);const t=isoD();let lastM="";
   const intro=a==="gross"?`<div class="m-empty">Großveranstaltungen wie Abibälle. Hier ist noch nichts eingebaut, bisher nur die Termine.</div>`:a==="aussen"?`<div class="m-empty">Außerhaus-Catering. Hier ist noch nichts eingebaut, bisher nur die Termine.</div>`:"";
@@ -3675,7 +3726,7 @@ $("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closes
   if(g("data-psend")){const bill=mBill(ev.id,AS.pos);if(!bill)return;const ni=$("pos-onote");if(ni)bill.on=ni.value.trim();
     const items=bill.lines.filter(l=>l.q>(l.s||0)).map(l=>({name:l.name,q:l.q-(l.s||0),note:l.note||"",ub:!!l.ub,food:isFood(l)}));if(!items.length)return;
     const ts=Date.now();const dr=items.filter(x=>!x.food),fo=items.filter(x=>x.food);const note=bill.on||"";
-    doPrint((dr.length?orderBon("THEKE",AS.pos,dr,note,ts):"")+(fo.length?orderBon("KÜCHE",AS.pos,fo,note,ts):""));
+    const jobs=[];if(dr.length)jobs.push({p:"theke",ops:opsOrder("THEKE",AS.pos,dr,note,ts),html:orderBon("THEKE",AS.pos,dr,note,ts)});if(fo.length)jobs.push({p:"kueche",ops:opsOrder("KÜCHE",AS.pos,fo,note,ts),html:orderBon("KÜCHE",AS.pos,fo,note,ts)});printJobs(jobs);
     const L=AX.mbons[ev.id]=AX.mbons[ev.id]||[];if(dr.length)L.push({n:AS.pos,dest:"theke",at:ts,items:dr,note});if(fo.length)L.push({n:AS.pos,dest:"kueche",at:ts,items:fo,note});if(L.length>300)L.splice(0,L.length-300);
     bill.lines.forEach(l=>{l.s=l.q;delete l.ub});bill.on="";bill.t=ts;axSave();toast(dr.length&&fo.length?"Bons für Theke und Küche":fo.length?"Bon für die Küche":"Bon für die Theke");renderArea();return}
   if(g("data-pserved")){const bill=mBill(ev.id,AS.pos);if(bill){bill.t=Date.now();axSave();toast("Als bedient markiert")}renderArea();return}
@@ -3710,7 +3761,10 @@ $("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closes
     return}
   if(g("data-mfirm")){AS.firmEdit=!AS.firmEdit;renderArea();return}
   if(g("data-mprev")){AS.prev=!AS.prev;AS.firmEdit=false;renderArea();window.scrollTo(0,0);return}
-  if(b=g("data-mpvprint")){const x=prevView.html&&prevView.html[b.dataset.mpvprint];if(x)doPrint(x);return}
+  if(b=g("data-mpvprint")){const k=b.dataset.mpvprint;const x=prevView.html&&prevView.html[k];if(!x)return;const s=prevView.sample;
+    printJobs([k==="theke"?{p:"theke",ops:opsOrder("THEKE",24,s.dr,"",Date.now()),html:x}:k==="kueche"?{p:"kueche",ops:opsOrder("KÜCHE",24,s.fo,"Essen erst in 30 Minuten servieren",Date.now()),html:x}:{p:AX.printers.beleg,ops:opsReceipt(s.rec,k),html:x}]);return}
+  if(g("data-mprn")){AS.prnEdit=!AS.prnEdit;AS.firmEdit=false;AS.prev=false;renderArea();window.scrollTo(0,0);return}
+  if(b=g("data-mprntest")){const k=b.dataset.mprntest;const f=$("mprnform");if(f)savePrn(f);printJobs([{p:k,ops:opsTest(k),html:`<div class="bon obon"><div class="ob-dest">TESTDRUCK</div><div class="ob-t">${PNAME[k].toUpperCase()}</div></div>`}]);return}
   if(b=g("data-mreprint")){const x=(AX.mpaid[ev.id]||[]).find(y=>y.id===b.dataset.mreprint);if(x)printReceipt(x,b.dataset.bew?"bew":"beleg");return}
   if(b=g("data-mundo")){const id=b.dataset.mundo;if(AS.delq!==id){AS.delq=id;renderArea();return}const L=AX.mpaid[ev.id]||[];const i=L.findIndex(x=>x.id===id);
     if(i>=0){const x=L.splice(i,1)[0];const bill=mBill(ev.id,x.n,true);
@@ -3749,6 +3803,7 @@ $("view-area").addEventListener("submit",e=>{e.preventDefault();const f=e.target
       else{l.note=note;if(sent){l.s=0;l.ub=true}}
       bill.t=Date.now();axSave()}
     AS.ub=null;renderArea();return}
+  if(f.id==="mprnform"){savePrn(f);AS.prnEdit=false;toast("Drucker gespeichert");renderArea();return}
   if(f.id==="mfirmform"){Object.keys(FIRM0).forEach(k=>{if(f.elements[k])AX.firm[k]=f.elements[k].value.trim()});axSave();AS.firmEdit=false;toast("Belegdaten gespeichert");renderArea();return}
   if(f.id==="mevadd"){const d=$("mea-d").value,t=$("mea-t").value.trim();if(!d||!t)return;AX.events[AREA].push({id:"u"+Date.now(),d,t});axSave();toast("Termin eingetragen");renderArea();return}
   if(f.dataset.mevform){const x=AX.events[AREA].find(y=>y.id===f.dataset.mevform);const d=f.elements.d.value,t=f.elements.t.value.trim();if(x&&d&&t){x.d=d;x.t=t;if(x.e&&x.e<d)delete x.e;axSave()}AS.edit=null;renderArea();return}
