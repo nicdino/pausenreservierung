@@ -523,6 +523,11 @@ table.list td .sz{color:var(--muted)}
   html,body{min-height:0!important;height:auto!important;padding:0!important}
   #printout{display:block}
   body.print-bons #printout{font-family:"Courier New",monospace;font-size:10.5pt}
+  #printout .glp h2{font-size:17pt;margin:0 0 1mm}#printout .glp>p{margin:0 0 3mm;font-size:10pt}
+  #printout .gl-h{font-size:13pt;margin:5mm 0 2mm}
+  #printout .gl{width:100%;border-collapse:collapse;font-size:11pt}#printout .gl th,#printout .gl td{border:1px solid #000;padding:1.6mm 2mm;text-align:left;vertical-align:top}
+  #printout .gl th{background:#eee;font-size:9.5pt}#printout .gl td.c{text-align:center}#printout .gl td.ck{text-align:center;font-size:14pt;width:10mm}
+  #printout .gl tr.more td{background:#f3e2c4}#printout .gl tr{break-inside:avoid}#printout .gl tfoot td{border:0}
   #printout .bon{width:72mm;break-after:page;padding:2mm 0}
   #printout .bon-h{font-size:15pt;font-weight:700;text-align:center}
   #printout .bon-m{text-align:center;margin:2mm 0 3mm;border-bottom:1px dashed #000;padding-bottom:2mm}
@@ -873,6 +878,16 @@ body.side-mini .areabtn{justify-content:center;padding-inline:0;gap:0}
 .m-sh{display:flex;justify-content:space-between;align-items:center}.m-h{margin:0;font-family:var(--f-ui);font-size:24px}
 .m-side .sub,.m-bill .sub{margin:0;color:var(--muted)}
 .m-rlist{display:grid;gap:6px}
+.m-resprint{width:100%;min-height:44px}
+.gl-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:14px 0 6px}
+.gl-print{min-height:52px;font-size:18px;padding:12px 22px}
+.gl-h{margin:18px 0 8px;font-size:18px}
+.gl{width:100%;border-collapse:collapse;font-size:16px}
+.gl th{text-align:left;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted,#777);padding:6px 8px;border-bottom:2px solid var(--line,#ccc)}
+.gl td{padding:9px 8px;border-bottom:1px solid var(--line,#ddd);vertical-align:top}
+.gl td.c,.gl th:nth-child(n){white-space:nowrap}.gl td.c{text-align:center}
+.gl tr.more td{background:color-mix(in srgb,#e8a33d 18%,transparent)}
+.gl tfoot td{border-bottom:0;padding-top:12px}
 .m-rrow{display:flex;gap:12px;align-items:center;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit}
 .m-rrow b{font-family:var(--f-ui);font-size:22px;min-width:34px;color:var(--accent)}.m-rrow small{display:block;color:var(--muted);font-size:13px}
 .m-main{display:flex;width:100%}.m-main button{flex:1;padding:14px;font-size:20px}
@@ -2057,6 +2072,7 @@ function buildCards(){
 }
 function setPageMargin(m){let st=document.getElementById("pagestyle");if(!st){st=document.createElement("style");st.id="pagestyle";document.head.appendChild(st)}st.textContent="@page{size:A4;margin:"+m+"}"}
 function buildPrint(){
+  if(document.body.classList.contains("print-list")||document.body.classList.contains("print-bons"))return;
   if(S.printMode==="karten"){setPageMargin("0");buildCards();return}
   setPageMargin("10mm");
   const ev=S.event.name?esc(S.event.name):"Pausenreservierung";
@@ -3333,8 +3349,8 @@ function attachDb(){
    Daten der neuen Bereiche liegen getrennt vom Foyer: localStorage casahub_areas_v1, online config/areas */
 var AREA="foyer";
 const AREAS={foyer:"Foyer",gross:"Großveranstaltungen",aussen:"Außerhaus",mondo:"Mondo"};
-const AREA_TABS={mondo:[["plan","Tischplan"],["open","Offene Rechnungen"],["paid","Bezahlte Rechnungen"],["ev","Veranstaltungen"]],gross:[["ev","Veranstaltungen"]],aussen:[["ev","Veranstaltungen"]]};
-const AREA_IC={open:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',paid:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',plan:'<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="8" width="4" height="3" fill="currentColor"/><rect x="13" y="8" width="4" height="3" fill="currentColor"/><rect x="7" y="14" width="4" height="3" fill="currentColor"/><rect x="13" y="14" width="4" height="3" fill="currentColor"/>',
+const AREA_TABS={mondo:[["plan","Tischplan"],["res","Gästeliste"],["open","Offene Rechnungen"],["paid","Bezahlte Rechnungen"],["ev","Veranstaltungen"]],gross:[["ev","Veranstaltungen"]],aussen:[["ev","Veranstaltungen"]]};
+const AREA_IC={res:'<path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.5" fill="currentColor"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/><circle cx="4" cy="18" r="1.5" fill="currentColor"/>',open:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',paid:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',plan:'<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="8" width="4" height="3" fill="currentColor"/><rect x="13" y="8" width="4" height="3" fill="currentColor"/><rect x="7" y="14" width="4" height="3" fill="currentColor"/><rect x="13" y="14" width="4" height="3" fill="currentColor"/>',
   kasse:'<rect x="3" y="10" width="18" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10V5h10v5M7 15h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   ev:'<rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
 /* Termine 2027 aus der Jahresübersicht (rot = Mondo, grün = Außerhaus, grau und hellblau = Großveranstaltungen). q = in der Liste mit ??? markiert */
@@ -3457,7 +3473,7 @@ function showStart(){const last=AREA;
     n.textContent=l.length?(l.length===1?"1 Termin":l.length+" Termine")+(nx?", nächster am "+fdS(nx.d):""):"Noch nichts drin"});
   $("hubstart").hidden=false;sideOpen(false);const b=document.querySelector(".hs-tile.last")||document.querySelector(".hs-tile");if(b)b.focus()}
 function posMode(on){document.body.classList.toggle("m-pos",!!on)}
-function areaTitle(){return AREA==="mondo"?({plan:"Mondo Tischplan",open:"Offene Rechnungen",paid:"Bezahlte Rechnungen",ev:"Mondo Veranstaltungen"}[AS.tab.mondo]||"Mondo"):AREAS[AREA]}
+function areaTitle(){return AREA==="mondo"?({plan:"Mondo Tischplan",res:"Gästeliste",open:"Offene Rechnungen",paid:"Bezahlte Rechnungen",ev:"Mondo Veranstaltungen"}[AS.tab.mondo]||"Mondo"):AREAS[AREA]}
 function renderArea(){if(AREA==="foyer")return;
   const tabs=AREA_TABS[AREA];let tab=AS.tab[AREA];if(!tabs.some(t=>t[0]===tab))tab=AS.tab[AREA]=tabs[0][0];
   const ev=AREA==="mondo"?mEv():null;
@@ -3466,7 +3482,7 @@ function renderArea(){if(AREA==="foyer")return;
   const box=$("view-area");box.hidden=false;
   const keep=[...box.querySelectorAll("[data-keepscroll]")].map(el=>[el.dataset.keepscroll,el.scrollTop]);
   const pos=AREA==="mondo"&&AS.pos!=null&&ev;posMode(pos);
-  box.innerHTML=pos?posView():AREA!=="mondo"||tab==="ev"?evView(AREA):tab==="plan"?mPlanView():tab==="open"?openView():paidView();
+  box.innerHTML=pos?posView():AREA!=="mondo"||tab==="ev"?evView(AREA):tab==="plan"?mPlanView():tab==="res"?resView():tab==="open"?openView():paidView();
   keep.forEach(([k,v])=>{const el=box.querySelector(`[data-keepscroll="${k}"]`);if(el)el.scrollTop=v})}
 
 function evBar(){const cur=mEv();const l=evSort(AX.events.mondo);if(!l.length)return `<div class="m-empty">Noch keine Mondo-Veranstaltung. Unter „Veranstaltungen“ eintragen.</div>`;
@@ -3525,13 +3541,32 @@ function mPlanView(){const ev=mEv();if(!ev)return evBar();const R=mRes(ev.id);co
       <div class="m-kpis"><button class="kpi" data-atab2="open"><b>${open.length}</b><span>offene Rechnungen</span></button><button class="kpi" data-atab2="paid"><b>${eur(ps)}</b><span>bezahlt</span></button></div>
       <button class="btn-solid m-theke" data-mt="T">Theke ohne Tisch</button>
       ${open.length?`<div class="m-rlist"><h4 class="m-month">Offen, am längsten wartend zuerst</h4>${open.map(([n,b])=>`<button class="m-rrow${mins(b.t)>=20?" warn":""}" data-mt="${n}"><b>${n==="T"?"T":n}</b><span>${eur(linesSum(b.lines))}${pendN(b.lines)?` <i class="m-new">${pendN(b.lines)} noch nicht gesendet</i>`:""}<small>zuletzt ${hm(b.t)} Uhr, ${agoTxt(b.t)}</small></span></button>`).join("")}</div>`:`<p class="sub">Tisch antippen, dann geht die Kasse auf.</p>`}
-      ${nr?`<div class="m-rlist"><h4 class="m-month">Reservierungen${pers?`, ${pers} Personen`:""}</h4>${Object.keys(R).sort((a,b)=>a-b).map(n=>`<button class="m-rrow" data-mt="${n}"><b>${n}</b><span>${esc(R[n].name)}<small>${esc(R[n].pers||"")} Personen${R[n].note?", "+esc(R[n].note):""}</small></span></button>`).join("")}</div>`:""}`;
+      ${nr?`<div class="m-rlist"><h4 class="m-month">Reservierungen${pers?`, ${pers} Personen`:""}</h4><button class="ghost m-resprint" data-mresprint>Gästeliste drucken</button>${Object.keys(R).sort((a,b)=>a-b).map(n=>`<button class="m-rrow" data-mt="${n}"><b>${n}</b><span>${esc(R[n].name)}<small>${esc(R[n].pers||"")} Personen${R[n].note?", "+esc(R[n].note):""}</small></span></button>`).join("")}</div>`:""}`;
   return evBar()+`<div class="m-tool"><div class="seg" role="group" aria-label="Bereich"><button data-mreg="in" aria-pressed="${AS.reg==="in"}">Innen</button><button data-mreg="ter" aria-pressed="${AS.reg==="ter"}">Terrasse</button></div>
       <button class="${AS.medit?"btn-solid":"ghost"} m-editbtn" data-medit>${AS.medit?"Fertig":"Plan anpassen"}</button></div>
     <div class="m-planwrap"><div><div class="m-plan">${mPlanSvg()}</div>
     <div class="legend" style="margin-top:8px"><span><i></i>frei</span><span><i class="r"></i>reserviert</span><span><i class="o"></i>offen, Minuten seit letzter Bedienung</span><span><i class="w"></i>über 20 Min.</span><span><i class="e"></i>Lage geschätzt</span></div></div>
     <aside class="m-side">${side}</aside></div>`}
 
+/* Gästeliste: Reservierungen pro Veranstaltung, nach Name (Eingang) und nach Tisch (Eindecken) */
+function resRows(ev){const R=mRes(ev.id);return Object.keys(R).map(n=>{const t=mTby(isNaN(+n)?n:+n);const r=R[n];const p=+r.pers||0;const pl=t?t.pl:0;
+  return {n:isNaN(+n)?n:+n,name:r.name||"",pers:p,note:r.note||"",pl,ter:t&&t.r==="ter",more:pl&&p>pl?p-pl:0}})}
+function resTables(ev,print){const L=resRows(ev);const byN=L.slice().sort((a,b)=>a.name.localeCompare(b.name,"de"));const byT=L.slice().sort((a,b)=>(a.ter-b.ter)||(+a.n-+b.n));
+  const tl=r=>tLabel(r.n)+(r.ter?" (Terrasse)":"");const ck=print?`<td class="ck">☐</td>`:"";
+  const sumP=L.reduce((a,r)=>a+r.pers,0);
+  return `<h3 class="gl-h">Für den Eingang, nach Namen</h3>
+  <table class="gl"><thead><tr>${print?"<th>Da</th>":""}<th>Name</th><th>Personen</th><th>Tisch</th><th>Hinweis</th></tr></thead><tbody>${byN.map(r=>`<tr>${ck}<td><b>${esc(r.name)}</b></td><td class="c">${r.pers||"?"}</td><td><b>${tl(r)}</b></td><td>${esc(r.note)}</td></tr>`).join("")}</tbody></table>
+  <h3 class="gl-h">Zum Eindecken, nach Tischen</h3>
+  <table class="gl"><thead><tr>${print?"<th>Fertig</th>":""}<th>Tisch</th><th>Personen</th><th>Plätze</th><th>Name</th><th>Umstellen und Hinweis</th></tr></thead><tbody>${byT.map(r=>`<tr${r.more?' class="more"':""}>${ck}<td><b>${tl(r)}</b></td><td class="c"><b>${r.pers||"?"}</b></td><td class="c">${r.pl||""}</td><td>${esc(r.name)}</td><td>${r.more?`<b>${r.more} ${r.more===1?"Platz":"Plätze"} zu wenig, Tisch dazustellen</b>${r.note?"<br>":""}`:""}${esc(r.note)}</td></tr>`).join("")}</tbody>
+  <tfoot><tr>${print?"<td></td>":""}<td><b>${L.length} ${L.length===1?"Tisch":"Tische"}</b></td><td class="c"><b>${sumP}</b></td><td colspan="3">Personen insgesamt</td></tr></tfoot></table>`}
+function resView(){const ev=mEv();if(!ev)return evBar();const L=resRows(ev);
+  if(!L.length)return evBar()+`<div class="m-empty">Für ${esc(ev.t)} ist noch nichts reserviert. Im Tischplan einen Tisch antippen und „Reservieren“ wählen.</div>`;
+  const more=L.filter(r=>r.more).length;
+  return evBar()+`<div class="gl-top"><div><h3 class="m-h">Gästeliste ${esc(ev.t)}</h3><p class="sub">${fdW(ev.d)}, ${fdS(ev.d)}. ${L.length} ${L.length===1?"Reservierung":"Reservierungen"}, ${L.reduce((a,r)=>a+r.pers,0)} Personen${more?`. Bei ${more===1?"einem Tisch":more+" Tischen"} reichen die Plätze nicht.`:""}</p></div>
+    <button class="btn-solid gl-print" data-mresprint>Gästeliste drucken</button></div>${resTables(ev,false)}`}
+function printResList(){const ev=mEv();if(!ev)return;if(!resRows(ev).length){toast("Noch keine Reservierungen");return}
+  $("printout").innerHTML=`<div class="glp"><h2>Gästeliste Mondo, ${esc(ev.t)}</h2><p>${fdW(ev.d)}, ${fdS(ev.d)}. Gedruckt am ${fdS(isoD())} um ${hm(Date.now())} Uhr</p>${resTables(ev,true)}</div>`;
+  document.body.classList.add("print-list");setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove("print-list"),500)},50)}
 function openView(){const ev=mEv();if(!ev)return evBar();const open=mT().concat([{n:"T"}]).map(t=>[t.n,openBill(ev.id,t.n)]).filter(x=>x[1]).sort((a,b)=>a[1].t-b[1].t);
   const tot=open.reduce((a,[,b])=>a+linesSum(b.lines),0);
   return evBar()+`<div class="m-sumbar"><div class="kpi"><b>${open.length}</b><span>offene Rechnungen</span></div><div class="kpi"><b>${eur(tot)}</b><span>noch offen</span></div></div>`
@@ -3729,6 +3764,7 @@ $("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closes
   if(b=g("data-mt")){if(Date.now()-dragSkipAt<400)return;const v=b.dataset.mt;
     if(AS.medit&&!AS.pos){if(v!=="T"){AS.esel=+v;AS.delq=null;renderArea()}return}
     openPos(v==="T"?"T":+v);return}
+  if(g("data-mresprint")){printResList();return}
   if(g("data-pback")){AS.pos=null;AS.split=null;AS.resEdit=false;AS.ub=null;renderArea();window.scrollTo(0,0);return}
   if(b=g("data-pmain")){const m=b.dataset.pmain;if((MG.find(x=>x.id===AS.grp)||{}).main!==m)AS.grp=MG.find(x=>x.main===m).id;renderArea();return}
   if(b=g("data-pgrp")){AS.grp=b.dataset.pgrp;renderArea();return}

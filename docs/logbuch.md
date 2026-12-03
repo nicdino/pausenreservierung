@@ -20,6 +20,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - Vorschau aller Vorlagen (Bon Theke, Bon Küche, Beleg, Bewirtungsbeleg) unter Mondo, Bezahlte Rechnungen, „Vorlagen ansehen“
 - Direktdruck auf die zwei Bondrucker eingebaut (Epson ePOS oder Druck-Brücke `tools/druckbruecke.js`), Einstellung unter Bezahlte Rechnungen, „Drucker“. Tische im Plan etwas größer gezeichnet. Siehe `docs/bondrucker.md`
 - Mondo-Karte mit Preisen aus der Getränkekarte „Das Mondo lebt“ eingetragen, eigene Preise nur fürs Mondo, gleich für alle Mondo-Abende (Änderung gilt für alle Mondo-Abende)
+- Mondo-Gästeliste pro Veranstaltung zum Ausdrucken (nach Namen für den Eingang, nach Tischen zum Eindecken, Hinweis wenn Plätze nicht reichen)
 - Hinweise zu TSE und Finanzamt in docs/mondo.md, offen: mit Steuerberater klären, ob Mondo wie das Foyer ohne Kassensystem laufen darf
 - Offen: Druckermodelle und IPs beim Test am 07.12.
 - Offen: Firmenname, Steuernummer und Telefon für die Belege, TSE klären

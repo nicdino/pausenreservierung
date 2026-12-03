@@ -106,6 +106,11 @@ Im Plan sind die geschätzten Tische gestrichelt.
 - Gruppen in der Kasse: Alkoholfrei, Bier, Wein/Sekt/Aperitif, Kaffee und „Was auf die Gabel“ (Pfefferpotthast 17,90 €, Veganes Pilzragout 15,90 €, Landbrot mit Dips 5,90 €, Oliven 4,50 €).
 - Die Mondo-Preise sind bei jeder Mondo-Veranstaltung gleich, aber unabhängig von Foyer, Großveranstaltungen und Außerhaus. „Mondo-Preise und Karte ändern“ in der Kasse ändert sie für alle Mondo-Abende (`mprod.all` in `config/areas`). „Zurück zur ursprünglichen Karte“ holt die Preise aus der Getränkekarte zurück.
 
+## Gästeliste (03.12.2026, Robin)
+
+- Reiter „Gästeliste“ im Mondo: alle Reservierungen der gewählten Veranstaltung. Oben nach Namen sortiert für den Eingang (Name, Personen, Tisch, Hinweis), darunter nach Tischen zum Eindecken mit Plätzen am Tisch. Sind mehr Personen reserviert als Plätze da sind, steht „x Plätze zu wenig, Tisch dazustellen“.
+- „Gästeliste drucken“ (auch im Tischplan bei den Reservierungen) druckt A4 mit Ankreuzkästchen „Da“ und „Fertig“.
+
 ## Kasse und Finanzamt (Stand 03.12.2026, keine Steuerberatung)
 
 - Mondo wird nur an wenigen Abenden im Jahr bewirtet (etwa 3). Ob dafür eine elektronische Kasse mit TSE nötig ist, mit dem Steuerberater klären.
