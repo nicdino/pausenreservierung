@@ -60,6 +60,26 @@ Ziel: Getränke-Bons kommen ohne Druckfenster an der Theke raus, Speisen-Bons in
 6. Beim passenden Kasten **Drucker an diesem Laptop anzeigen** tippen und den Epson antippen. Die Verbindung springt auf „USB-Drucker am Laptop über Druck-Brücke“.
 7. **Testdruck**, dann **Speichern**.
 
+### Weg C: Nur Kabel, ohne WLAN und ohne Router (schlechtes WLAN im Mondo)
+
+Epson-Bondrucker haben meist nur **eine** Netzwerkbuchse und reichen nichts weiter. Darum kommt ein kleiner **Netzwerk-Switch** dazwischen (Verteiler mit 5 Buchsen, ab etwa 15 €, z. B. TP-Link oder Netgear, braucht eine Steckdose). Ein Kabel vom Laptop, eins zum Drucker Theke, das lange Kabel zum Drucker Küche, alles in den Switch. Hat der Laptop keine Netzwerkbuchse, braucht er einen USB-Netzwerkadapter (etwa 15 €).
+
+Weil kein Router da ist, verteilt niemand Adressen. Darum bekommen alle Geräte feste Adressen:
+
+| Gerät | Adresse |
+|---|---|
+| Laptop (Netzwerkkabel) | 192.168.192.10 |
+| Drucker Theke | 192.168.192.21 |
+| Drucker Küche | 192.168.192.22 |
+
+1. Laptop: Einstellungen, Netzwerk und Internet, Ethernet, IP-Zuweisung **Bearbeiten**, **Manuell**, IPv4 an, IP-Adresse `192.168.192.10`, Subnetzmaske `255.255.255.0`, **Gateway und DNS leer lassen**, Speichern. (Leeres Gateway ist wichtig, sonst sucht der Laptop das Internet über das Kabel.)
+2. Epson-Drucker ohne Router nehmen nach etwa einer Minute meist von selbst die Adresse `192.168.192.168`. Darum die Drucker **einzeln** einrichten: erst nur Drucker Theke am Switch, einschalten, eine Minute warten.
+3. Im Browser `http://192.168.192.168` öffnen (Einstellungsseite vom Drucker). Unter TCP/IP die feste Adresse `192.168.192.21`, Maske `255.255.255.0` eintragen, speichern, Drucker neu starten. Fragt die Seite nach einem Passwort: Benutzer `epson`, Passwort `epson` oder die Seriennummer vom Typenschild. Geht die Seite nicht auf: Selbsttest drucken (Drucker aus, Vorschubtaste halten, einschalten), dort steht die aktuelle Adresse. Sonst Programm „EpsonNet Config“ von epson.de nehmen.
+4. Dann Drucker Küche anschließen und genauso auf `192.168.192.22` stellen.
+5. Im CaSa Hub wie bei Weg A: „Drucker im Netz suchen“ findet jetzt `.21` und `.22`, Testdruck, Speichern.
+
+**Internet für den CaSa Hub:** Drucken läuft komplett übers Kabel, ganz ohne WLAN. Der CaSa Hub selbst (Anmelden, Abgleich mit den Kollegen) braucht Internet. Den Laptop zusätzlich im WLAN lassen, auch wenn es schwach ist. Bricht es weg, arbeitet der Hub auf dem Laptop weiter und gleicht nach, sobald wieder Netz da ist. Vor der Veranstaltung den Hub einmal mit Internet öffnen und anmelden. Alternativ Handy als Hotspot.
+
 ## Teil 3: Testen
 1. Im Mondo-Tischplan einen Tisch antippen.
 2. Ein Getränk (z. B. Pils) und eine Speise (z. B. Oliven) dazu tippen.

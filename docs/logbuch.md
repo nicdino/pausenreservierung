@@ -24,6 +24,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - Hinweise zu TSE und Finanzamt in docs/mondo.md, offen: mit Steuerberater klären, ob Mondo wie das Foyer ohne Kassensystem laufen darf
 - Druck-Brücke kann jetzt Drucker im Netz suchen und USB-Drucker, Start unter Windows per Doppelklick (`tools/druckbruecke-starten.bat`), Anleitung für Montag in `docs/bondrucker.md`
 - Komplette Anleitung Drucker einrichten in `docs/drucker-einrichten.md`, in `CLAUDE.md` vermerkt, dass Claude sie Nico beim nächsten Start zeigt
+- Mondo-WLAN ist schlecht: Anleitung „Nur Kabel“ ergänzt (Switch, feste Adressen 192.168.192.10/.21/.22), WLAN nur noch fürs Internet vom Hub
 - TSE recherchiert (siehe `docs/mondo.md`), Fragen an den Steuerberater notiert
 - Offen: Druckermodelle und IPs beim Test am 07.12.
 - Offen: Firmenname, Steuernummer und Telefon für die Belege, TSE klären
