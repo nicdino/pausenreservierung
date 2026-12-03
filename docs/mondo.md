@@ -65,7 +65,11 @@ Grobe Orientierung, ein ordentlicher Plan kommt noch.
 - Startseite mit vier Bereichen: **Foyer-Veranstaltungen** (bisheriges Tool), **Großveranstaltungen**, **Außerhaus**, **Mondo**. Unten links „Bereich wechseln“.
 - Termine 2027 aus der Jahresübersicht: rot = Mondo („Das Mondo lebt“, 7 Termine), grün = Außerhaus (Schmaus & Braus, 6 Termine), grau und hellblau = Großveranstaltungen (Abibälle, Tagungen, Tangofestival). Mit ??? markierte Termine stehen als „noch unsicher“ drin.
 - Mondo-Tischplan mit **Nicos Tischnummern**, gedreht wie Nicos Skizze (links Theke, rechts Glasfront). Lage aus Robins Maßen. Tisch antippen, Name, Personen und Notiz eintragen, gilt pro Veranstaltung.
-- Mondo-Kasse: Tisch oder Theke wählen, Produkte antippen (gleiche Produkte wie im Foyer), bar oder Karte bezahlt. Bezahlte Rechnungen lassen sich zurückholen. Umsatz pro Veranstaltung.
+- Mondo-Kasse (Wunsch Robin): Grundlage ist immer der Tischplan. Tisch antippen öffnet die Kasse im Vollbild mit großen Feldern. Oben **Getränke** (Alkoholfrei, Bier, Wein/Sekt/Aperitif) und **Speisen** (Speisekarte pro Veranstaltung, direkt in der Kasse eintragbar, dazu Snacks). Rechts die Rechnung in Zeilen mit Gesamtsumme.
+- Teilen: „Jeder zahlt seine Sachen“ (Positionen antippen, einzeln bar oder Karte abrechnen) oder „Gleichmäßig teilen“ (durch 2 bis 20, jeder Anteil einzeln bezahlt). Bons drucken geht vorerst über den Browser, der Bondrucker kommt nach dem Test.
+- Auf jedem Tisch im Plan stehen die Minuten seit der letzten Bedienung (jede Buchung oder „Jetzt bedient“), ab 20 Minuten orange. Daneben eine Liste der offenen Tische, am längsten wartend zuerst. „Theke ohne Tisch“ für Verkauf direkt an der Theke.
+- Reservieren geht über den Knopf „Reservieren“ in der Kasse des Tisches.
+- Plätze (Robin): 23 bis 26 je 6, 21 und 28 je 4, 30 bis 33 gleich groß mit je 4 (vor 30 und 31 eine Bank, 2 auf der Bank und 2 am Tisch).
 - Daten liegen getrennt vom Foyer in `config/areas` (Firestore, keine neue Regel nötig) und lokal in `casahub_areas_v1`.
 - Terrasse ist noch nicht im Plan (Nummern draußen noch offen).
 
