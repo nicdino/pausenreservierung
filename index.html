@@ -3307,8 +3307,9 @@ function attachDb(){
   db.doc("config/history").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.history=clone(d.items);if(S.tab==="stat")renderStats()}}},()=>{});
   db.doc("config/events").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.events=clone(d.items);S.evMonth=d.month||"";if(S.tab==="ev")renderEvents()}}},()=>{});
   db.doc("config/event").onSnapshot(snap=>{if(snap.exists){LV().event=clone(snap.data());renderSummary()}},()=>{});
-  db.doc("config/areas").onSnapshot(snap=>{if(snap.exists&&!axT){const d=snap.data();if(d&&d.events){AX=normAX(clone(d));try{localStorage.setItem(AX_LS(),JSON.stringify(AX))}catch(e){}
-    const a=document.activeElement;if(AREA!=="foyer"&&!(a&&a.closest&&a.closest("#view-area form")))renderArea()}}},()=>{});
+  db.doc("config/areas").onSnapshot(snap=>{if(!snap.exists)return;const d=snap.data();if(!d||!d.events)return;
+    AX=normAX(AXB||axT?merge3(AXB||{},AX,clone(d)):clone(d));AXB=clone(d);try{localStorage.setItem(AX_LS(),JSON.stringify(AX))}catch(e){}
+    axRerender()},()=>{});
 }
 /* ---------- Bereiche: Foyer, Großveranstaltungen, Außerhaus, Mondo ----------
    Daten der neuen Bereiche liegen getrennt vom Foyer: localStorage casahub_areas_v1, online config/areas */
@@ -3355,9 +3356,24 @@ function normAX(d){d=obj(d);const ev=obj(d.events);
 let AX=normAX(null);
 try{AX=normAX(JSON.parse(localStorage.getItem(AX_LS())||"null"))}catch(e){}
 const AS={tab:{mondo:"plan",gross:"ev",aussen:"ev"},ev:null,pos:null,grp:"afg",split:null,resEdit:false,menuEdit:false,dedit:null,ub:null,reg:"in",medit:false,esel:null,edit:null,delq:null};
-let axT=null;
+let axT=null,AXB=null;
+/* Mehrere Geräte gleichzeitig: nie das ganze Dokument blind überschreiben, sondern die eigenen Änderungen
+   mit dem Stand vom Server zusammenführen (AXB = letzter bekannter Serverstand). Bei echtem Konflikt am selben Feld gewinnt das eigene Gerät. */
+const isO=x=>x&&typeof x==="object"&&!Array.isArray(x);
+function merge3(b,l,r){
+  if(isO(l)&&isO(r)&&(b===undefined||isO(b))){const B=b||{},o={};
+    new Set([...Object.keys(B),...Object.keys(l),...Object.keys(r)]).forEach(k=>{const v=merge3(B[k],l[k],r[k]);if(v!==undefined)o[k]=v});return o}
+  return JSON.stringify(l)===JSON.stringify(b)?r:l}
+function axRerender(){const a=document.activeElement;if(AREA!=="foyer"&&!(a&&a.closest&&a.closest("#view-area form")))renderArea()}
 function axSave(){try{localStorage.setItem(AX_LS(),JSON.stringify(AX))}catch(e){}
-  if(mode==="db"&&db&&!DEMO){clearTimeout(axT);axT=setTimeout(async()=>{axT=null;try{await db.doc("config/areas").set(clone(AX))}catch(e){toast("Speichern hat nicht geklappt.")}},500)}}
+  if(mode==="db"&&db&&!DEMO){clearTimeout(axT);axT=setTimeout(async()=>{
+    const ref=db.doc("config/areas");let r=null;
+    try{const s=await ref.get({source:"server"});if(s.exists)r=s.data()}catch(e){}
+    const before=JSON.stringify(AX);
+    if(r&&r.events)AX=normAX(merge3(AXB||{},AX,r));
+    axT=null;
+    try{await ref.set(clone(AX));AXB=clone(AX);try{localStorage.setItem(AX_LS(),JSON.stringify(AX))}catch(e){}}catch(e){toast("Speichern hat nicht geklappt.")}
+    if(JSON.stringify(AX)!==before)axRerender()},500)}}
 function mT(){return MT0.map(t=>Object.assign({},t,obj(AX.mlay[t.n])))}
 const mTby=n=>mT().find(t=>t.n===n);
 const isoD=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};

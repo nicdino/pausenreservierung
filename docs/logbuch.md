@@ -2,6 +2,13 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 03.12.2026, Nico (abends)
+- Robins Mondo-Stand angesehen. Foyer und Mondo sind sauber getrennt (Foyer in `res/*` und `config/*`, die neuen Bereiche nur in `config/areas`)
+- Speichern von `config/areas` sicher gemacht: vorher hat jedes Gerät das ganze Dokument überschrieben, zwei iPads im Mondo oder jemand, der gleichzeitig Termine bei Großveranstaltungen ändert, hätten sich gegenseitig Bestellungen gelöscht. Jetzt werden die Änderungen mit dem Serverstand zusammengeführt (`merge3` in `axSave` und im Snapshot). Bitte nicht wieder auf einfaches `set()` umbauen
+- Offen für Robin: die Mondo-Kasse nutzt dieselbe Produktliste und dieselben Preise wie das Foyer (`P`). Wenn im Mondo andere Preise oder Produkte gelten sollen, eigene Mondo-Produktliste in `config/areas` anlegen, damit eine Preisänderung im Mondo nicht ins Foyer durchschlägt
+- Noch eine Grenze: tippen zwei Geräte gleichzeitig am selben Tisch, gewinnt das zuletzt speichernde Gerät für diesen Tisch
+- Offen für Robin: die Belegnummer (`AX.rno`) wird pro Gerät hochgezählt. Kassieren zwei Geräte im selben Moment, können zwei Belege dieselbe Nummer bekommen. Für Bewirtungsbelege besser Nummer mit Gerätekürzel oder nur an einem Gerät kassieren
+
 ## 03.12.2026, Robin
 - Mondo-Maße und Tischplan eingetragen: `docs/mondo-tischplan.json`, Zusammenfassung in `docs/mondo.md` (42 Tische, 125 Plätze auf Terrasse, Gastraum und Theke)
 - CaSa Hub als Claude-Artefakt zum Ausprobieren (eigener Speicher, nicht mit dem Live-Tool verbunden)

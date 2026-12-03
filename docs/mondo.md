@@ -70,7 +70,7 @@ Grobe Orientierung, ein ordentlicher Plan kommt noch.
 - Auf jedem Tisch im Plan stehen die Minuten seit der letzten Bedienung (jede Buchung oder „Jetzt bedient“), ab 20 Minuten orange. Daneben eine Liste der offenen Tische, am längsten wartend zuerst. „Theke ohne Tisch“ für Verkauf direkt an der Theke.
 - Reservieren geht über den Knopf „Reservieren“ in der Kasse des Tisches.
 - Plätze (Robin): 23 bis 26 je 6, 21 und 28 je 4, 30 bis 33 gleich groß mit je 4 (vor 30 und 31 eine Bank, 2 auf der Bank und 2 am Tisch).
-- Daten liegen getrennt vom Foyer in `config/areas` (Firestore, keine neue Regel nötig) und lokal in `casahub_areas_v1`.
+- Daten liegen getrennt vom Foyer in `config/areas` (Firestore, keine neue Regel nötig) und lokal in `casahub_areas_v1`. Beim Speichern wird mit dem Serverstand zusammengeführt (`merge3`), damit mehrere Geräte gleichzeitig arbeiten können, ohne sich etwas zu löschen.
 - Terrasse ist noch nicht im Plan (Nummern draußen noch offen).
 
 Zuordnung Nicos Nummern zu Robins Maßen:
