@@ -5,10 +5,6 @@ Live unter https://nicdino.github.io/pausenreservierung/ (GitHub Pages aus `main
 
 Schreibweise immer und überall **CaSa** (z. B. „CaSa Hub“), nie „Casa“ oder „CASA“.
 
-## Für Nico beim nächsten Start zeigen (von Robin, 03.12.2026)
-
-Sobald Nico eine Sitzung startet: ihm zuerst `docs/drucker-einrichten.md` zeigen (alle Schritte von Node.js installieren bis zum Testbon, für den Druckertest am Montag 07.12.2026 im Mondo). Außerdem die offenen Fragen zur TSE in `docs/mondo.md` (Abschnitt „Kasse und Finanzamt“) erwähnen. Wenn Nico es gesehen hat, diesen Abschnitt entfernen.
-
 ## Was das Tool macht
 
 - **Pausenreservierung**: Gäste reservieren in der Stunde vor der Vorstellung einen Tisch für die Pause und zahlen direkt (bar oder Karte). In der Pause stehen die Getränke schon auf dem Tisch. Tischplan unten und oben (Galerie), als 3D-Plan vom Foyer, Bestellfenster direkt am Tisch, Sitztreppe und Theke als reservierbare Zonen.

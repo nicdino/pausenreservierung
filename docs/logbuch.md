@@ -2,6 +2,9 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 04.12.2026, Nico
+- Drucker-Anleitung (`docs/drucker-einrichten.md`) und TSE-Fragen gesehen, Hinweis „Für Nico beim nächsten Start zeigen“ aus `CLAUDE.md` entfernt
+
 ## 03.12.2026, Nico (abends)
 - Robins Mondo-Stand angesehen. Foyer und Mondo sind sauber getrennt (Foyer in `res/*` und `config/*`, die neuen Bereiche nur in `config/areas`)
 - Speichern von `config/areas` sicher gemacht: vorher hat jedes Gerät das ganze Dokument überschrieben, zwei iPads im Mondo oder jemand, der gleichzeitig Termine bei Großveranstaltungen ändert, hätten sich gegenseitig Bestellungen gelöscht. Jetzt werden die Änderungen mit dem Serverstand zusammengeführt (`merge3` in `axSave` und im Snapshot). Bitte nicht wieder auf einfaches `set()` umbauen
