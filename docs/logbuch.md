@@ -6,6 +6,8 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - Foyer hat jetzt eine eigene Kasse (Menüpunkt „Kasse“) im Stil der Mondo-Kasse mit den Foyer-Preisen, Aperol und Glühwein ganz vorne, Snacks schon drin. Verkäufe zählen direkt in den Kassenbericht unter Abrechnung, mit Rückgeld und Storno. Drucker kommt später
 - Mondo: Reiter „Abrechnung“ mit Kassenbericht, Kassenbestand 1 und 2, gleiche Excel-Vorlage wie im Foyer, dazu Drucken als PDF
 - Prinzip der Foyer-Abrechnung (Schubladen zählen ohne Kasse, alles über die Kasse bei Veranstaltungen ohne Pause) in `CLAUDE.md` festgehalten. Kassenbericht bleibt immer gleich, die Kasse füllt ihn nur. Kasse warnt, wenn es Pausenreservierungen gibt
+- Kasse geht jetzt auch an Abenden mit Pause. Dann zählt alles aus der Pause automatisch mit, auch Wein- und Sektgläser, es wird nichts mehr gezählt. Ohne Kasse bleibt alles wie vorher
+- Packliste hat den neuen Reiter „Auffüllen“: was nach der Veranstaltung zurück in die Theke muss (ohne die Flaschen aus dem Kühlhaus der Pause), mit Flaschen-Hinweis bei Wein und Sekt, druckbar
 - Offen: Drucker für die Foyer-Kasse; ob Snacks im Foyer verkauft werden
 
 ## 04.12.2026, Nico
