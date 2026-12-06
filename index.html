@@ -527,6 +527,7 @@ table.list td .sz{color:var(--muted)}
   #printout .gl-h{font-size:13pt;margin:5mm 0 2mm}
   #printout .gl{width:100%;border-collapse:collapse;font-size:11pt}#printout .gl th,#printout .gl td{border:1px solid #000;padding:1.6mm 2mm;text-align:left;vertical-align:top}
   #printout .gl th{background:#eee;font-size:9.5pt}#printout .gl td.c{text-align:center}#printout .gl td.ck{text-align:center;font-size:14pt;width:10mm}
+  #printout .m-abrtab{table-layout:fixed}#printout .m-abrtab th:first-child{width:52%}
   #printout .gl tr.more td{background:#f3e2c4}#printout .gl tr{break-inside:avoid}#printout .gl tfoot td{border:0}
   #printout .bon{width:72mm;break-after:page;padding:2mm 0}
   #printout .bon-h{font-size:15pt;font-weight:700;text-align:center}
@@ -879,6 +880,21 @@ body.side-mini .areabtn{justify-content:center;padding-inline:0;gap:0}
 .m-side .sub,.m-bill .sub{margin:0;color:var(--muted)}
 .m-rlist{display:grid;gap:6px}
 .m-resprint{width:100%;min-height:44px}
+body.f-pos .side,body.f-pos header.top,body.f-pos .scrim,body.f-pos .demobar,body.f-pos #archbar{display:none!important}
+body.f-pos #view-fpos{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+body.f-pos .toast{z-index:60}
+.fp-main{grid-template-rows:auto minmax(0,1fr)}
+.fp-grps{flex-wrap:wrap}.fp-grps button{flex:1 1 150px;font-size:20px;padding:16px 10px}
+.fp-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));grid-auto-rows:minmax(124px,auto)}
+.fp-grid .pos-p .pn{font-size:22px}.fp-grid .pos-p .pp{font-size:19px}
+.fp-line>.m-evbtns{gap:8px}.fp-line .ghost{padding:8px 18px;font-size:20px}
+.fp-total b{font-size:34px}
+.fp-given{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.fp-given>span{color:var(--muted);margin-right:4px}.fp-given button{flex:1;padding:10px 6px;font-size:18px}.fp-given button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fp-chgrow{display:flex;justify-content:space-between;align-items:baseline;padding:8px 12px;border-radius:10px;background:var(--accent-soft);font-size:18px}.fp-chgrow b{font-family:var(--f-ui);font-size:28px}
+.fp-pay{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px}.fp-pay button{padding:20px 6px;font-size:24px;display:flex;flex-direction:column;align-items:center;line-height:1.1}.fp-pay small{font-size:14px;font-weight:600;opacity:.85}
+.fp-last{display:grid;gap:4px;justify-items:center;text-align:center;padding:30px 16px}.fp-last small{color:var(--muted)}.fp-last>b{font-family:var(--f-ui);font-size:44px}.fp-chg{font-size:20px}.fp-chg b{font-family:var(--f-ui);font-size:30px}
+.m-abrtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.m-abrtop .btn-solid,.m-abrtop .ghost{min-height:48px}
+.m-abrwarn{margin:0 0 10px}.m-abrtab{table-layout:fixed}.m-abrtab th:first-child{width:52%}.m-abrform{margin:0}form.kpi.kin label{display:grid;gap:4px}
 .m-prnfound{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.m-prnfound:empty{display:none}.m-prnfound .sub{flex-basis:100%;margin:0}
 .gl-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:14px 0 6px}
 .gl-print{min-height:52px;font-size:18px;padding:12px 22px}
@@ -1054,6 +1070,7 @@ button.pos-choice{cursor:pointer}button.pos-choice:hover{border-color:var(--acce
   <button class="areabtn" id="areabtn" title="Bereich wechseln"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="lbl"><small>Bereich wechseln</small><b id="areaname">Foyer</b></span></button>
   <nav class="tabs foyeronly" id="ftabs" role="tablist" aria-orientation="vertical">
     <button role="tab" id="tab-plan" aria-selected="true" data-tab="plan" title="Pausenreservierung"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="lbl">Pausenreservierung</span></button>
+    <button role="tab" id="tab-fpos" aria-selected="false" data-fpos title="Kasse"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10V5h10v5M7 15h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Kasse</span></button>
     <button role="tab" id="tab-pack" aria-selected="false" data-tab="pack" title="Packliste"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lbl">Packliste</span></button>
     <button role="tab" id="tab-kasse" hidden aria-selected="false" data-tab="kasse" title="Summe"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4H7l6 8-6 8h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Summe</span></button>
     <button role="tab" id="tab-abr" aria-selected="false" data-tab="abr" title="Abrechnung (Excel)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M9 9v11M15 9v11" stroke="currentColor" stroke-width="2"/></svg><span class="lbl">Abrechnung</span></button>
@@ -1162,6 +1179,7 @@ button.pos-choice{cursor:pointer}button.pos-choice:hover{border-color:var(--acce
     <div id="evlist"></div>
   </section>
   <section id="view-area" hidden></section>
+  <section id="view-fpos" hidden></section>
 </div>
 </div>
 <div id="printout"></div>
@@ -2133,7 +2151,7 @@ const DENOMS=[{v:200,k:"n"},{v:100,k:"n"},{v:50,k:"n"},{v:20,k:"n"},{v:10,k:"n"}
 const NOTE_COL={200:"#e7c34a",100:"#5fa86a",50:"#e88a3a",20:"#4f7fc9",10:"#d2555a",5:"#9aa0a6"};
 const ID2ROW={};KB_MAP.sections.forEach((sec,si)=>sec.rows.forEach(r=>{r.sec=si;r.ids.forEach(id=>ID2ROW[id]=r.key)}));
 const CAT2SEC={};KB_MAP.sections.forEach((sec,si)=>sec.cats.forEach(c=>CAT2SEC[c]=si));
-function newAbr(){return {date:"",card1:"",card2:"",invoice:"",cnt:{},log:[],start:500,target:500,kb1:{time:"",n:{}},kb2:{time:"",lock:{}},sub:"bericht"}}
+function newAbr(){return {date:"",card1:"",card2:"",invoice:"",cnt:{},log:[],start:500,target:500,kb1:{time:"",n:{}},kb2:{time:"",lock:{}},sub:"bericht",sales:[]}}
 S.abr=newAbr();
 const dkey=v=>String(v);
 const isoToday=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
@@ -2146,6 +2164,8 @@ const eurIn=v=>v===""||v==null?"":String(v);
 function abrRows(){
   const secs=KB_MAP.sections.map((s,si)=>({title:s.title,rows:s.rows.map(r=>{const p=r.ids.length&&P[r.ids[0]];return {key:r.key,name:r.name,price:p?p.price:r.price,row:r.row,sec:si}})}));
   (S.custom||[]).forEach(c=>{const p=P[c.id];if(!p)return;const si=CAT2SEC[p.cat];if(si==null)return;secs[si].rows.push({key:"c:"+c.id,name:p.name,price:p.price,custom:c.id,sec:si})});
+  /* Aus der Foyer-Kasse: Produkte ohne eigene Zeile in der Vorlage (0,1-l-Wein, Schnaps) */
+  Object.keys(S.abr.cnt||{}).filter(k=>k.startsWith("x:")).forEach(k=>{const p=P[k.slice(2)];if(!p)return;let si=CAT2SEC[p.cat];if(si==null)si=CAT2SEC.wein;secs[si].rows.push({key:k,name:p.name+(p.size&&!p.name.includes(p.size)?" "+p.size:""),price:p.price,sec:si})});
   return secs;
 }
 /* Kühlhaus-Ware aus der Pausenreservierung */
@@ -2162,9 +2182,9 @@ function abrTotals(){const pc=pauseCounts();let sum=0;const secs=abrRows().map(s
 function kbSum(n){return DENOMS.reduce((a,d)=>a+(+n[dkey(d.v)]||0)*Math.round(d.v*100),0)/100}
 
 /* Vorschlag für Kassenbestand 2: genau auf das Ziel, Münzen und 5er/10er bleiben drin, sonst lieber kleine Scheine */
-function kb2Proposal(){
-  const have=S.abr.kb1.n;const T=Math.round(pnum(S.abr.target)*10);
-  const lock=(S.abr.kb2&&S.abr.kb2.lock)||{};
+function kb2Proposal(a){a=a||S.abr;
+  const have=a.kb1.n;const T=Math.round(pnum(a.target)*10);
+  const lock=(a.kb2&&a.kb2.lock)||{};
   const items=DENOMS.map(d=>{const k=dkey(d.v);const n=Math.max(0,Math.floor(+have[k]||0));const L=k in lock?Math.min(n,Math.max(0,+lock[k]||0)):null;
     return {v:Math.round(d.v*10),n,lo:L==null?0:L,w:d.k==="c"?1e6:d.v<=10?1e3:({20:3,50:2,100:1,200:0})[d.v],hi:L==null?n:L}});
   const NEG=-1e18;let dp=new Float64Array(T+1).fill(NEG);dp[0]=0;const choice=[];
@@ -2176,7 +2196,7 @@ function kb2Proposal(){
   const keep={};let s=best;for(let i=items.length-1;i>=0;i--){const c=choice[i][s];keep[dkey(DENOMS[i].v)]=c;s-=c*items[i].v}
   return {keep,reached:best/10,exact:best===T};
 }
-function kb2Counts(){return kb2Proposal().keep}
+function kb2Counts(a){return kb2Proposal(a).keep}
 /* Was nach Kassenbestand 2 wirklich in der Kasse bleibt, ist der Anfangsbestand der nächsten Veranstaltung */
 function kb2Total(){if(!(kbSum(S.abr.kb1.n)>0))return null;const t=kbSum(kb2Counts());return t>0?Math.round(t*100)/100:null}
 
@@ -2397,29 +2417,29 @@ function buildSheet1(xml,t){
 }
 const xDate=iso=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||"");if(!m)return null;return Math.round((Date.UTC(+m[1],+m[2]-1,+m[3])-Date.UTC(1899,11,30))/864e5)};
 const xTime=hm=>{const m=/^(\d{1,2}):(\d{2})/.exec(hm||"");return m?((+m[1])*60+(+m[2]))/1440:null};
-async function buildXlsx(){
-  ensureDate();const a=S.abr;const t=abrTotals();
+async function buildXlsx(ctx){
+  if(!ctx){ensureDate();ctx={a:S.abr,t:abrTotals(),name:S.event.name||"",foyer:true}}const a=ctx.a,t=ctx.t;
   const zip=await JSZip.loadAsync(KB_TPL,{base64:true});
   const s1=xSheet(buildSheet1(await zip.file(KB_MAP.sheet).async("string"),t));
-  s1.str(KB_MAP.event,S.event.name||"");s1.num(KB_MAP.date,xDate(a.date));
-  s1.num(KB_MAP.card,(a.card1===""&&a.card2===""&&!a.card)?"":t.card);s1.num(KB_MAP.invoice,a.invoice===""?"":pnum(a.invoice));
+  s1.str(KB_MAP.event,ctx.name);s1.num(KB_MAP.date,xDate(a.date));
+  s1.num(KB_MAP.card,ctx.foyer&&(a.card1===""&&a.card2===""&&!a.card)?"":t.card);s1.num(KB_MAP.invoice,a.invoice===""||a.invoice==null?"":pnum(a.invoice));
   const over=0;
   s1.calc();zip.file(KB_MAP.sheet,s1.xml());
-  const kbn=[a.kb1.n,kb2Counts()];const times=[a.kb1.time,a.kb2.time];
+  const kbn=[a.kb1.n,kb2Counts(a)];const times=[a.kb1.time,a.kb2.time];
   for(let i=0;i<2;i++){const m=KB_MAP.kb[i];const sx=xSheet(await zip.file(m.sheet).async("string"));
-    sx.str(m.event,(i===1?a.kb2.event:"")||S.event.name||"");sx.num(m.date,xDate(i===1&&a.kb2.date?a.kb2.date:a.date));sx.num(m.time,xTime(times[i]||(i===0&&!kbSum(a.kb1.n)?"":roundHalf())));
+    sx.str(m.event,(i===1?a.kb2.event:"")||ctx.name);sx.num(m.date,xDate(i===1&&a.kb2.date?a.kb2.date:a.date));sx.num(m.time,xTime(times[i]||(i===0&&!kbSum(a.kb1.n)?"":roundHalf())));
     DENOMS.forEach(d=>{const v=+kbn[i][dkey(d.v)]||0;sx.num(m.counts[dkey(d.v)],v||"")});
     sx.calc();zip.file(m.sheet,sx.xml())}
   {const wb=await zip.file("xl/workbook.xml").async("string");zip.file("xl/workbook.xml",wb.replace(/<workbookProtection[^>]*\/>|<workbookProtection[\s\S]*?<\/workbookProtection>/g,"").replace(/<fileSharing[^>]*\/>/g,""))}
   const blob=await zip.generateAsync({type:"blob",mimeType:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",compression:"DEFLATE"});
   return {blob,over};
 }
-function xlsxName(){const ev=(S.event.name||"").replace(/[^\wäöüÄÖÜß.\- ]+/g,"").trim().replace(/\s+/g,"_").replace(/[._-]+$/,"");return `Kassenbericht_${deDate(S.abr.date)||deDate(isoToday())}${ev?"_"+ev:""}.xlsx`}
-async function downloadXlsx(btnArg){
+function xlsxName(ctx){const ev=(ctx?ctx.name:S.event.name||"").replace(/[^\wäöüÄÖÜß.\- ]+/g,"").trim().replace(/\s+/g,"_").replace(/[._-]+$/,"");return `Kassenbericht_${deDate(ctx?ctx.a.date:S.abr.date)||deDate(isoToday())}${ev?"_"+ev:""}.xlsx`}
+async function downloadXlsx(btnArg,ctx){
   const btn=btnArg||$("abr-dl");btn.disabled=true;const old=btn.textContent;btn.textContent="Wird erstellt…";
   try{
     if(typeof JSZip==="undefined")throw new Error("nozip");
-    const {blob,over}=await buildXlsx();const name=xlsxName();
+    const {blob,over}=await buildXlsx(ctx);const name=xlsxName(ctx);
     if(over)toast(over+" eigene Produkte passten nicht mehr in die Tabelle.");
     let dl=null;if(window.claude&&window.claude.use){try{dl=await window.claude.use("downloads")}catch(e){dl=null}}
     if(dl){try{await dl.save({filename:name,data:blob});toast("Kassenbericht gespeichert")}catch(e){if(e&&e.code==="declined")toast("Download abgebrochen");else toast("Download hat hier nicht geklappt.")}}
@@ -3338,7 +3358,7 @@ function attachDb(){
   },()=>{});
   db.doc("config/stdlayout").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.tables))S.std=clone(d)}},()=>{});
   db.doc("config/products").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.custom=clone(d.items);buildProducts(S.custom);renderAll();if(S.addOpen)renderAddForm()}}},()=>{});
-  db.doc("config/abr").onSnapshot(snap=>{if(snap.exists&&!abrT){const d=snap.data();if(d&&typeof d==="object"){const sub=LV().abr.sub;LV().abr=Object.assign(newAbr(),clone(d));LV().abr.sub=sub;if(S.tab==="abr"&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#abr")))renderAbr()}}},()=>{});
+  db.doc("config/abr").onSnapshot(snap=>{if(snap.exists&&!abrT){const d=snap.data();if(d&&typeof d==="object"){const sub=LV().abr.sub;LV().abr=Object.assign(newAbr(),clone(d));LV().abr.sub=sub;if(typeof FP!=="undefined"&&FP.open&&!ARCH())fposRender();if(S.tab==="abr"&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#abr")))renderAbr()}}},()=>{});
   db.doc("config/history").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.history=clone(d.items);if(S.tab==="stat")renderStats()}}},()=>{});
   db.doc("config/events").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.events=clone(d.items);S.evMonth=d.month||"";if(S.tab==="ev")renderEvents()}}},()=>{});
   db.doc("config/event").onSnapshot(snap=>{if(snap.exists){LV().event=clone(snap.data());renderSummary()}},()=>{});
@@ -3350,8 +3370,8 @@ function attachDb(){
    Daten der neuen Bereiche liegen getrennt vom Foyer: localStorage casahub_areas_v1, online config/areas */
 var AREA="foyer";
 const AREAS={foyer:"Foyer",gross:"Großveranstaltungen",aussen:"Außerhaus",mondo:"Mondo"};
-const AREA_TABS={mondo:[["plan","Tischplan"],["res","Gästeliste"],["open","Offene Rechnungen"],["paid","Bezahlte Rechnungen"],["ev","Veranstaltungen"]],gross:[["ev","Veranstaltungen"]],aussen:[["ev","Veranstaltungen"]]};
-const AREA_IC={res:'<path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.5" fill="currentColor"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/><circle cx="4" cy="18" r="1.5" fill="currentColor"/>',open:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',paid:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',plan:'<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="8" width="4" height="3" fill="currentColor"/><rect x="13" y="8" width="4" height="3" fill="currentColor"/><rect x="7" y="14" width="4" height="3" fill="currentColor"/><rect x="13" y="14" width="4" height="3" fill="currentColor"/>',
+const AREA_TABS={mondo:[["plan","Tischplan"],["res","Gästeliste"],["open","Offene Rechnungen"],["paid","Bezahlte Rechnungen"],["abr","Abrechnung"],["ev","Veranstaltungen"]],gross:[["ev","Veranstaltungen"]],aussen:[["ev","Veranstaltungen"]]};
+const AREA_IC={abr:'<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M9 9v11M15 9v11" stroke="currentColor" stroke-width="2"/>',res:'<path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.5" fill="currentColor"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/><circle cx="4" cy="18" r="1.5" fill="currentColor"/>',open:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',paid:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',plan:'<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="8" width="4" height="3" fill="currentColor"/><rect x="13" y="8" width="4" height="3" fill="currentColor"/><rect x="7" y="14" width="4" height="3" fill="currentColor"/><rect x="13" y="14" width="4" height="3" fill="currentColor"/>',
   kasse:'<rect x="3" y="10" width="18" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10V5h10v5M7 15h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   ev:'<rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
 /* Termine 2027 aus der Jahresübersicht (rot = Mondo, grün = Außerhaus, grau und hellblau = Großveranstaltungen). q = in der Liste mit ??? markiert */
@@ -3406,7 +3426,7 @@ function normAX(d){d=obj(d);const ev=obj(d.events);
   let dishes=Array.isArray(d.dishes)?d.dishes:clone(DISH0);
   Object.keys(obj(d.menu)).forEach(e=>(d.menu[e]||[]).forEach(x=>{if(x&&!dishes.some(y=>y.id===x.id))dishes.push({id:x.id,name:x.name,price:+x.price||0,ev:e})}));
   return {v:3,events:{mondo:Array.isArray(ev.mondo)?ev.mondo:clone(AREA_EV0.mondo),gross:Array.isArray(ev.gross)?ev.gross:clone(AREA_EV0.gross),aussen:Array.isArray(ev.aussen)?ev.aussen:clone(AREA_EV0.aussen)},
-    mres:obj(d.mres),mord:obj(d.mord),mpaid:obj(d.mpaid),mbons:obj(d.mbons),mlay:obj(d.mlay),mprod:obj(d.mprod),dishes,firm:Object.assign({},FIRM0,obj(d.firm)),printers:{theke:Object.assign({},PRN0.theke,obj(obj(d.printers).theke)),kueche:Object.assign({},PRN0.kueche,obj(obj(d.printers).kueche)),beleg:obj(d.printers).beleg||PRN0.beleg},rno:+d.rno||0}}
+    mres:obj(d.mres),mord:obj(d.mord),mpaid:obj(d.mpaid),mbons:obj(d.mbons),mlay:obj(d.mlay),mprod:obj(d.mprod),mabr:obj(d.mabr),dishes,firm:Object.assign({},FIRM0,obj(d.firm)),printers:{theke:Object.assign({},PRN0.theke,obj(obj(d.printers).theke)),kueche:Object.assign({},PRN0.kueche,obj(obj(d.printers).kueche)),beleg:obj(d.printers).beleg||PRN0.beleg},rno:+d.rno||0}}
 let AX=normAX(null);
 try{AX=normAX(JSON.parse(localStorage.getItem(AX_LS())||"null"))}catch(e){}
 const AS={tab:{mondo:"plan",gross:"ev",aussen:"ev"},ev:null,pos:null,grp:"afg",split:null,resEdit:false,menuEdit:false,dedit:null,ub:null,reg:"in",medit:false,esel:null,edit:null,delq:null};
@@ -3462,7 +3482,7 @@ function mGrp(p){if(p.cat==="bier")return "bier";if(p.cat==="snack")return "snac
   if(p.cat==="heiss")return /gluehwein|hotaperol/.test(p.id)?"wein":"afg";
   if(["wein","aper","fl","schnaps"].includes(p.cat))return "wein";return "afg"}
 
-function setArea(a){if(!AREAS[a])a="foyer";AREA=a;try{localStorage.setItem("casahub_area",a)}catch(e){}
+function setArea(a){if(!AREAS[a])a="foyer";if(typeof FP!=="undefined"&&FP.open){FP.open=false;document.body.classList.remove("f-pos");$("view-fpos").hidden=true}AREA=a;try{localStorage.setItem("casahub_area",a)}catch(e){}
   Object.keys(AREAS).forEach(k=>document.body.classList.toggle("area-"+k,k===a));
   $("areaname").textContent=AREAS[a];$("hubstart").hidden=true;AS.pos=null;AS.split=null;AS.edit=null;AS.delq=null;AS.medit=false;posMode(false);
   if(a==="foyer"){renderAll();return}
@@ -3474,7 +3494,7 @@ function showStart(){const last=AREA;
     n.textContent=l.length?(l.length===1?"1 Termin":l.length+" Termine")+(nx?", nächster am "+fdS(nx.d):""):"Noch nichts drin"});
   $("hubstart").hidden=false;sideOpen(false);const b=document.querySelector(".hs-tile.last")||document.querySelector(".hs-tile");if(b)b.focus()}
 function posMode(on){document.body.classList.toggle("m-pos",!!on)}
-function areaTitle(){return AREA==="mondo"?({plan:"Mondo Tischplan",res:"Gästeliste",open:"Offene Rechnungen",paid:"Bezahlte Rechnungen",ev:"Mondo Veranstaltungen"}[AS.tab.mondo]||"Mondo"):AREAS[AREA]}
+function areaTitle(){return AREA==="mondo"?({plan:"Mondo Tischplan",res:"Gästeliste",abr:"Mondo Abrechnung",open:"Offene Rechnungen",paid:"Bezahlte Rechnungen",ev:"Mondo Veranstaltungen"}[AS.tab.mondo]||"Mondo"):AREAS[AREA]}
 function renderArea(){if(AREA==="foyer")return;
   const tabs=AREA_TABS[AREA];let tab=AS.tab[AREA];if(!tabs.some(t=>t[0]===tab))tab=AS.tab[AREA]=tabs[0][0];
   const ev=AREA==="mondo"?mEv():null;
@@ -3483,7 +3503,7 @@ function renderArea(){if(AREA==="foyer")return;
   const box=$("view-area");box.hidden=false;
   const keep=[...box.querySelectorAll("[data-keepscroll]")].map(el=>[el.dataset.keepscroll,el.scrollTop]);
   const pos=AREA==="mondo"&&AS.pos!=null&&ev;posMode(pos);
-  box.innerHTML=pos?posView():AREA!=="mondo"||tab==="ev"?evView(AREA):tab==="plan"?mPlanView():tab==="res"?resView():tab==="open"?openView():paidView();
+  box.innerHTML=pos?posView():AREA!=="mondo"||tab==="ev"?evView(AREA):tab==="plan"?mPlanView():tab==="res"?resView():tab==="abr"?mAbrView():tab==="open"?openView():paidView();
   keep.forEach(([k,v])=>{const el=box.querySelector(`[data-keepscroll="${k}"]`);if(el)el.scrollTop=v})}
 
 function evBar(){const cur=mEv();const l=evSort(AX.events.mondo);if(!l.length)return `<div class="m-empty">Noch keine Mondo-Veranstaltung. Unter „Veranstaltungen“ eintragen.</div>`;
@@ -3745,6 +3765,168 @@ function evView(a){const l=evSort(AX.events[a]);const t=isoD();let lastM="";
   return intro+`<form class="m-add" id="mevadd"><div class="field"><label for="mea-d">Datum</label><input type="date" id="mea-d" required></div><div class="field m-grow"><label for="mea-t">Titel</label><input id="mea-t" autocomplete="off" required placeholder="Name der Veranstaltung"></div><button class="btn-solid" type="submit">Termin eintragen</button></form>`
     +(rows||`<div class="m-empty">Noch keine Termine.</div>`)}
 
+
+/* ---------- Mondo-Abrechnung: Kassenbericht, Kassenbestand 1 und 2, Excel wie im Foyer ----------
+   AX.mabr[Veranstaltung] = {date, invoice, start, startFrom, target, kb1:{time,n}, kb2:{time,lock,event,date}}
+   Umsatz kommt automatisch aus den bezahlten Rechnungen (AX.mpaid). */
+function mAbrN(a){if(!isO(a.kb1))a.kb1={time:"",n:{}};if(!isO(a.kb1.n))a.kb1.n={};if(!isO(a.kb2))a.kb2={time:"",lock:{}};if(!isO(a.kb2.lock))a.kb2.lock={};
+  if(a.start==null)a.start=500;if(a.target==null)a.target=500;if(a.invoice==null)a.invoice="";return a}
+function mAbr(ev){let a=AX.mabr[ev.id];
+  if(!isO(a)){a={date:ev.d,invoice:"",start:500,startFrom:"",target:500,kb1:{time:"",n:{}},kb2:{time:"",lock:{},event:"",date:""}};
+    const prev=evSort(AX.events.mondo).filter(x=>x.d<ev.d&&isO(AX.mabr[x.id])&&kbSum(obj(obj(AX.mabr[x.id].kb1).n))>0).pop();
+    if(prev){const v=kbSum(kb2Counts(mAbrN(AX.mabr[prev.id])));if(v>0){a.start=Math.round(v*100)/100;a.startFrom=prev.t}}
+    AX.mabr[ev.id]=a}
+  return mAbrN(a)}
+const mNextEv=ev=>evSort(AX.events.mondo).find(x=>x.d>ev.d&&x.id!==ev.id);
+function mTotals(ev,a){const recs=AX.mpaid[ev.id]||[];const PL=mProds(ev.id);const by={};
+  const secs=MG.map(g=>({id:g.id,title:g.id==="menu"?"Speisen":g.id==="afg"?"Alkoholfreie Getränke":g.name,rows:[],sum:0}));let card=0,total=0;
+  recs.forEach(r=>{if(r.pay==="karte")card+=+r.sum||0;
+    const L=r.el||(r.lines||linesFrom(r.items)||[]).filter(l=>l.k!=="anteil");
+    L.forEach(l=>{const q=+l.q||0;if(!q)return;const price=+l.price||0;const k=String(l.k||"");let g="afg";
+      if(k.startsWith("p:")){const id=k.slice(2);const p=PL.find(x=>x.id===id)||MONDO_P0.find(x=>x.id===id);g=p?p.g:(isFood(l)?"menu":"afg")}
+      else if(isFood(l))g="menu";else if(P[k]){g=mGrp(P[k]);if(!MG.some(x=>x.id===g))g="menu"}
+      const key=g+"|"+l.name+"|"+price;let row=by[key];if(!row){row=by[key]={key,name:l.name,price,tot:0};secs.find(x=>x.id===g).rows.push(row)}row.tot+=q})});
+  secs.forEach(x=>{x.sum=x.rows.reduce((v,r)=>v+r.price*r.tot,0);total+=x.sum});
+  const inv=pnum(a.invoice);return {secs:secs.filter(x=>x.rows.length),sum:total,card,inv,bar:total-card-inv}}
+function mAbrCtx(ev){const a=mAbr(ev);const nx=mNextEv(ev);
+  const aa=Object.assign({},a,{date:a.date||ev.d,kb2:Object.assign({},a.kb2,{event:a.kb2.event||(nx?nx.t:""),date:a.kb2.date||(nx?nx.d:"")})});
+  return {a:aa,t:mTotals(ev,a),name:"Mondo "+ev.t}}
+function mAbrView(){const ev=mEv();if(!ev)return evBar();const a=mAbr(ev);const t=mTotals(ev,a);const sub=AS.mabrSub||"bericht";const nx=mNextEv(ev);
+  const open=mT().concat([{n:"T"}]).filter(x=>openBill(ev.id,x.n)).length;
+  let h=evBar()+`<div class="m-abrtop"><div class="seg" role="group" aria-label="Abrechnung">${[["bericht","Kassenbericht"],["kb1","Kassenbestand 1"],["kb2","Kassenbestand 2"]].map(([k,l])=>`<button data-mabrsub="${k}" aria-pressed="${sub===k}">${l}</button>`).join("")}</div>
+    <button class="btn-solid" data-mabrdl>Excel herunterladen</button><button class="ghost" data-mabrprint>Drucken oder PDF</button></div>`;
+  if(open)h+=`<p class="warn m-abrwarn">${open===1?"Ein Tisch hat":open+" Tische haben"} noch eine offene Rechnung. Die zählt erst, wenn sie bezahlt ist.</p>`;
+  if(sub==="bericht"){
+    h+=`<form class="abr-meta m-abrform"><label><span>Veranstaltung</span><input value="${esc(ev.t)}" disabled></label><label><span>Datum</span><input type="date" data-mabrf="date" value="${esc(a.date||ev.d)}"></label></form>
+    <div class="kpis abr-kpis abr-money"><div class="kpi"><span>Gesamtumsatz</span><b class="num">${eur(t.sum)}</b></div>
+      <div class="kpi"><span>Karte</span><b class="num">${eur(t.card)}</b><small>aus der Kasse</small></div>
+      <form class="kpi kin m-abrform"><label><span>Rechnung</span><input class="num" data-mabrf="invoice" inputmode="decimal" value="${esc(eurIn(a.invoice))}" placeholder="0,00"></label></form>
+      <div class="kpi"><span>Bar</span><b class="num" id="mabr-bar">${eur(t.bar)}</b></div></div>`;
+    h+=t.secs.length?t.secs.map(x=>`<h3 class="gl-h">${esc(x.title)}</h3><table class="gl m-abrtab"><thead><tr><th>Artikel</th><th>Preis</th><th>Anzahl</th><th>Summe</th></tr></thead><tbody>${x.rows.map(r=>`<tr><td>${esc(r.name)}</td><td class="c">${eur(r.price)}</td><td class="c"><b>${r.tot}</b></td><td class="c">${eur(r.price*r.tot)}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="2"><b>Summe ${esc(x.title)}</b></td><td class="c"><b>${x.rows.reduce((v,r)=>v+r.tot,0)}</b></td><td class="c"><b>${eur(x.sum)}</b></td></tr></tfoot></table>`).join("")
+      :`<div class="m-empty">Noch nichts bezahlt. Alles, was im Mondo bezahlt wird, landet automatisch hier.</div>`;
+  }else if(sub==="kb1"){const total=kbSum(a.kb1.n);const soll=pnum(a.start)+t.bar;const diff=Math.round((total-soll)*100)/100;
+    h+=`<form class="abr-meta m-abrform"><label><span>Datum</span><input value="${esc(fdS(a.date||ev.d))}" disabled></label><label><span>Uhrzeit</span><span class="trow"><input type="time" data-mabrf="kb1.time" value="${esc(a.kb1.time)}" step="1800"><button class="ghost" type="button" data-mabrnow="kb1">Jetzt</button></span></label>
+      <label><span>Anfangsbestand vorher</span><input class="num" data-mabrf="start" inputmode="decimal" value="${esc(eurIn(a.start))}">${a.startFrom?`<small class="sub">übernommen aus Kassenbestand 2 von „${esc(a.startFrom)}“</small>`:""}</label></form>
+      <p class="hint abr-tip">Jeden Schein und jede Münze zählen und die Anzahl eintragen.</p>
+      <form class="m-cashform"><button type="submit" hidden disabled></button>${cashGrid("mkb1",a.kb1.n,true)}</form>
+      <div class="kpis abr-kpis"><div class="kpi"><span>Gezählt</span><b class="num" id="mkb1-sum">${eur(total)}</b></div>
+      <div class="kpi"><span>Soll (Anfang + Bar)</span><b class="num">${eur(soll)}</b></div>
+      <div class="kpi ${total?(diff>-0.005?"ok":"bad"):""}" id="mkb1-dk"><span>Differenz</span><b class="num" id="mkb1-diff">${total?(diff>0?"+":"")+eur(diff):"–"}</b></div></div>`;
+  }else{const have=a.kb1.n;const tot1=kbSum(have);const prop=kb2Proposal(a);const keep=prop.keep;const lock=a.kb2.lock||{};const out={};let outSum=0;
+    DENOMS.forEach(d=>{const k=dkey(d.v);const o=Math.max(0,(+have[k]||0)-(+keep[k]||0));if(o){out[k]=o;outSum+=o*d.v}});const keepSum=kbSum(keep);
+    h+=`<form class="abr-meta m-abrform"><label><span>Nächste Veranstaltung</span><input data-mabrf="kb2.event" value="${esc(a.kb2.event||(nx?nx.t:""))}" placeholder="Name der nächsten Veranstaltung"></label><label><span>Datum</span><input type="date" data-mabrf="kb2.date" value="${esc(a.kb2.date||(nx?nx.d:""))}"></label>
+      <label><span>Uhrzeit</span><span class="trow"><input type="time" data-mabrf="kb2.time" value="${esc(a.kb2.time)}" step="1800"><button class="ghost" type="button" data-mabrnow="kb2">Jetzt</button></span></label>
+      <label><span>Soll für nächstes Mal in der Kasse</span><span class="tstep"><button class="ghost" type="button" data-mabrtstep="-100" aria-label="100 Euro weniger">−100</button><input class="num" data-mabrf="target" inputmode="decimal" value="${esc(eurIn(a.target))}"><button class="ghost" type="button" data-mabrtstep="100" aria-label="100 Euro mehr">+100</button></span></label></form>`;
+    if(!tot1)h+=`<div class="empty">Zähl zuerst die Kasse unter „Kassenbestand 1“. Dann steht hier, was raus muss.</div>`;
+    else h+=`<div class="block take"><h3>1. Aus der Kasse nehmen</h3>
+        ${outSum?`<div class="tlist">${DENOMS.filter(d=>out[dkey(d.v)]).map(d=>{const o=out[dkey(d.v)];return `<div class="trow2"><div class="cimg ${d.k==="c"?"coin":""}">${denomSvg(d)}</div><span class="tn">${d.k==="n"?`${d.v}-€-Schein`:d.v>=1?`${d.v}-€-Münze`:`${Math.round(d.v*100)}-Cent-Münze`}</span><b class="tc num">${o} Stück</b><span class="ts num">${eur(o*d.v)}</span></div>`}).join("")}
+          <div class="ttot"><span>Zusammen raus</span><b class="num">${eur(outSum)}</b></div></div>`:`<p class="sub">Nichts rausnehmen.</p>`}
+        ${prop.over?`<p class="warn">Mit deinen Festlegungen sind schon mehr als ${eur(pnum(a.target))} drin. Nimm eine Festlegung zurück oder setz das Soll hoch.</p>`:!prop.exact?(tot1<pnum(a.target)?`<p class="warn">Es sind nur ${eur(tot1)} in der Kasse, also weniger als ${eur(pnum(a.target))}. Alles bleibt drin.</p>`:`<p class="warn">Genau ${eur(pnum(a.target))} geht mit diesem Geld nicht. So bleiben ${eur(prop.reached)} drin.</p>`):""}</div>
+      <div class="block"><h3>2. Das bleibt drin (${eur(keepSum)})</h3><p class="sub">Münzen bleiben drin, dann 5er und 10er, der Rest mit möglichst kleinen Scheinen. Du kannst jede Anzahl ändern.${Object.keys(lock).length?` <button class="linkbtn" type="button" data-mabrreset>Alle Änderungen zurücksetzen</button>`:""}</p>
+        <form class="m-cashform"><button type="submit" hidden disabled></button>${cashGrid("mkb2",keep,true,{have,lock})}</form></div>`;
+  }
+  return h}
+function mSetCash(which,dv,v){const ev=mEv();if(!ev)return;const a=mAbr(ev);const k=dkey(+dv);
+  if(which==="mkb2"){a.kb2.lock[k]=Math.min(v,+a.kb1.n[k]||0);if(!a.kb2.time)a.kb2.time=roundHalf();axSave();
+    const ae=document.activeElement;const wasIn=ae&&ae.matches&&ae.matches("[data-cin]");renderArea();
+    if(wasIn){const ni=document.querySelector(`#view-area .cash[data-d="${dv}"] [data-cin]`);if(ni){ni.focus();const L=ni.value.length;try{ni.setSelectionRange(L,L)}catch(e){}}}return}
+  if(v>0)a.kb1.n[k]=v;else delete a.kb1.n[k];if(!a.kb1.time)a.kb1.time=roundHalf();axSave();
+  const cash=document.querySelector(`#view-area .cash[data-d="${dv}"]`);if(cash){const s2=cash.querySelector("[data-csum]");if(s2)s2.innerHTML=v?eur(v*(+dv)):"&nbsp;"}
+  const t=mTotals(ev,a);const total=kbSum(a.kb1.n);const soll=pnum(a.start)+t.bar;const diff=Math.round((total-soll)*100)/100;
+  if($("mkb1-sum"))$("mkb1-sum").textContent=eur(total);if($("mkb1-diff"))$("mkb1-diff").textContent=total?(diff>0?"+":"")+eur(diff):"–";if($("mkb1-dk"))$("mkb1-dk").className="kpi "+(total?(diff>-0.005?"ok":"bad"):"")}
+function printMAbr(){const ev=mEv();if(!ev)return;const c=mAbrCtx(ev);const a=c.a,t=c.t;const keep=kb2Counts(a);
+  const cashT=(n,title)=>`<h3 class="gl-h">${title}</h3><table class="gl"><thead><tr><th>Schein oder Münze</th><th>Anzahl</th><th>Summe</th></tr></thead><tbody>${DENOMS.map(d=>{const q=+n[dkey(d.v)]||0;return `<tr><td>${dName(d)}</td><td class="c">${q||""}</td><td class="c">${q?eur(q*d.v):""}</td></tr>`}).join("")}</tbody><tfoot><tr><td><b>Zusammen</b></td><td></td><td class="c"><b>${eur(kbSum(n))}</b></td></tr></tfoot></table>`;
+  const soll=pnum(a.start)+t.bar,tot1=kbSum(a.kb1.n);
+  $("printout").innerHTML=`<div class="glp"><h2>Kassenbericht ${esc(c.name)}</h2><p>${fdW(a.date)}, ${fdS(a.date)}. Gedruckt am ${fdS(isoD())} um ${hm(Date.now())} Uhr</p>
+    ${t.secs.map(x=>`<h3 class="gl-h">${esc(x.title)}</h3><table class="gl m-abrtab"><thead><tr><th>Artikel</th><th>Preis</th><th>Anzahl</th><th>Summe</th></tr></thead><tbody>${x.rows.map(r=>`<tr><td>${esc(r.name)}</td><td class="c">${eur(r.price)}</td><td class="c">${r.tot}</td><td class="c">${eur(r.price*r.tot)}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="3"><b>Summe ${esc(x.title)}</b></td><td class="c"><b>${eur(x.sum)}</b></td></tr></tfoot></table>`).join("")}
+    <h3 class="gl-h">Einnahmen</h3><table class="gl"><tbody><tr><td>Gesamtumsatz</td><td class="c"><b>${eur(t.sum)}</b></td></tr><tr><td>Karte</td><td class="c">${eur(t.card)}</td></tr><tr><td>Rechnung</td><td class="c">${eur(t.inv)}</td></tr><tr><td><b>Bar</b></td><td class="c"><b>${eur(t.bar)}</b></td></tr></tbody></table>
+    ${tot1?cashT(a.kb1.n,`Kassenbestand 1${a.kb1.time?", "+esc(a.kb1.time)+" Uhr":""}`)+`<table class="gl"><tbody><tr><td>Anfangsbestand</td><td class="c">${eur(pnum(a.start))}</td></tr><tr><td>Soll (Anfang + Bar)</td><td class="c">${eur(soll)}</td></tr><tr><td><b>Differenz</b></td><td class="c"><b>${(tot1-soll>0?"+":"")+eur(Math.round((tot1-soll)*100)/100)}</b></td></tr></tbody></table>`
+      +cashT(keep,`Kassenbestand 2, bleibt drin für ${esc(a.kb2.event||"die nächste Veranstaltung")}${a.kb2.date?" am "+fdS(a.kb2.date):""}`):""}
+    <p style="margin-top:12mm">Unterschrift: ______________________________</p></div>`;
+  document.body.classList.add("print-list");setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove("print-list"),500)},50)}
+function mAbrClick(T,g){let b;const ev=mEv();if(!ev)return false;
+  if(b=g("data-mabrsub")){AS.mabrSub=b.dataset.mabrsub;renderArea();return true}
+  const cash=T.closest(".cash");
+  if(cash&&(g("data-cinc")||g("data-cdec"))){const inp=cash.querySelector("[data-cin]");if(!inp)return true;const v=Math.max(0,(parseInt(inp.value,10)||0)+(g("data-cinc")?1:-1));inp.value=v||"";mSetCash(inp.dataset.cin,cash.dataset.d,v);return true}
+  if(b=g("data-unlock")){const a=mAbr(ev);delete a.kb2.lock[b.dataset.unlock];axSave();renderArea();return true}
+  if(b=g("data-mabrnow")){const a=mAbr(ev);a[b.dataset.mabrnow].time=roundHalf();axSave();renderArea();return true}
+  if(b=g("data-mabrtstep")){const a=mAbr(ev);a.target=String(Math.max(0,pnum(a.target)+(+b.dataset.mabrtstep)));axSave();renderArea();return true}
+  if(g("data-mabrreset")){const a=mAbr(ev);a.kb2.lock={};axSave();renderArea();return true}
+  if(b=g("data-mabrdl")){downloadXlsx(b,mAbrCtx(ev));return true}
+  if(g("data-mabrprint")){printMAbr();return true}
+  return false}
+$("view-area").addEventListener("input",e=>{const T=e.target;if(AREA!=="mondo")return;const ev=mEv();if(!ev)return;
+  if(T.matches("[data-cin]")&&/^mkb[12]$/.test(T.dataset.cin)){if(T.dataset.cin==="mkb1"){T.value=T.value.replace(/\D/g,"");mSetCash("mkb1",T.closest(".cash").dataset.d,parseInt(T.value,10)||0)}return}
+  if(T.dataset&&T.dataset.mabrf){const a=mAbr(ev);const path=T.dataset.mabrf.split(".");let o=a;while(path.length>1)o=o[path.shift()];o[path[0]]=T.value;if(T.dataset.mabrf==="start")a.startFrom="";axSave();
+    if(T.dataset.mabrf==="invoice"&&$("mabr-bar"))$("mabr-bar").textContent=eur(mTotals(ev,a).bar)}});
+$("view-area").addEventListener("change",e=>{const T=e.target;if(AREA!=="mondo")return;
+  if(T.matches("[data-cin]")&&T.dataset.cin==="mkb2"){mSetCash("mkb2",T.closest(".cash").dataset.d,parseInt(T.value,10)||0);return}
+  if(T.dataset&&/^(start|target)$/.test(T.dataset.mabrf||""))renderArea()});
+
+/* ---------- Foyer-Kasse: groß und übersichtlich, mit den Foyer-Preisen ----------
+   Jeder Verkauf zählt direkt in den Kassenbericht der Abrechnung (S.abr.cnt), Karte in „Karte Gerät 1/2“.
+   Verkäufe stehen in S.abr.sales und lassen sich stornieren. Drucker kommt später. */
+const FP={open:false,grp:"aper",lines:[],given:0,view:"sell",delq:null,last:null};
+const FGLUEH=["gluehwein","hotaperol","gluehapfel0"];
+const FG=[{id:"aper",name:"Aperol & Glühwein",ids:()=>[...(IDS.aper||[]),...FGLUEH]},{id:"afg",name:"Alkoholfrei",ids:()=>[...(IDS.wasser||[]),...(IDS.soft||[]),...(IDS.durst||[])]},
+  {id:"bier",name:"Bier",ids:()=>IDS.bier||[]},{id:"wein",name:"Wein & Sekt",ids:()=>[...(IDS.wein||[]),...(IDS.fl||[])]},
+  {id:"heiss",name:"Kaffee & Tee",ids:()=>(IDS.heiss||[]).filter(i=>!FGLUEH.includes(i))},{id:"snack",name:"Snacks",ids:()=>IDS.snack||[]},{id:"schnaps",name:"Schnaps",ids:()=>IDS.schnaps||[]}];
+const kbKey=id=>{const p=P[id];if(!p)return null;return p.custom?"c:"+id:(ID2ROW[id]||"x:"+id)};
+const fIn=v=>(Math.round(v*100)/100).toFixed(2).replace(".",",");
+const fpSum=()=>FP.lines.reduce((a,l)=>a+(P[l.id]?P[l.id].price:0)*l.q,0);
+const fpPayName=p=>p==="bar"?"Bar":p==="k1"?"Karte Gerät 1":"Karte Gerät 2";
+function fposView(){const g=FG.find(x=>x.id===FP.grp)||FG[0];const lines=FP.lines.filter(l=>P[l.id]&&l.q>0);const total=fpSum();const sales=S.abr.sales||[];
+  const done=sales.reduce((a,x)=>a+x.sum,0);const onBon=id=>(lines.find(l=>l.id===id)||{}).q||0;
+  const tiles=g.ids().filter(id=>P[id]).map(id=>{const p=P[id];const q=onBon(id);return `<button class="pos-p${q?" on":""}" data-fpadd="${esc(id)}"><span class="pn">${esc(p.name)}</span><span class="pp">${p.size?esc(p.size)+", ":""}${eur(p.price)}</span>${q?`<span class="q">${q}</span>`:""}</button>`}).join("");
+  const top=`<div class="pos-top"><button class="ghost pos-back" data-fpx>← Zurück</button>
+    <div class="pos-title"><b>Kasse Foyer</b><small>${esc(S.event.name||"Noch keine Veranstaltung eingetragen")}${ARCH()?", Archiv, hier wird nichts gespeichert":""}</small></div>
+    <div class="pos-ago"><small>Bisher kassiert</small><b>${eur(done)}, ${sales.length} ${sales.length===1?"Verkauf":"Verkäufe"}</b></div>
+    <button class="ghost" data-fplist>${FP.view==="list"?"Zur Kasse":"Letzte Verkäufe"}</button></div>`;
+  const left=`<div class="pos-main fp-main"><div class="pos-sub fp-grps" role="group" aria-label="Kategorie">${FG.map(x=>`<button data-fpgrp="${x.id}" aria-pressed="${x.id===g.id}">${esc(x.name)}</button>`).join("")}</div>
+    <div class="pos-grid fp-grid" data-keepscroll="fgrid">${tiles||`<p class="sub">Hier ist noch nichts drin.</p>`}</div></div>`;
+  let bill;
+  if(FP.view==="list"){const L=sales.slice().reverse();
+    bill=`<div class="pos-bhead"><b>Letzte Verkäufe</b><small>${eur(done)}</small></div>
+      <div class="pos-lines" data-keepscroll="flist">${L.length?L.map(x=>`<div class="pos-share"><span>${hm(x.ts)} Uhr, ${fpPayName(x.pay)}<small>${x.l.map(([id,q])=>`${q}× ${esc(P[id]?P[id].name:id)}`).join(", ")}</small></span><b>${eur(x.sum)}</b><button class="ghost" data-fpstorno="${esc(x.id)}">${FP.delq===x.id?"Wirklich?":"Storno"}</button></div>`).join(""):`<p class="sub pos-pad">Noch nichts verkauft.</p>`}</div>
+      <div class="pos-foot"><p class="sub">Alles zählt automatisch im Kassenbericht unter Abrechnung. Storno nimmt es dort wieder raus.</p><button class="btn-solid" data-fplist>Zur Kasse</button></div>`}
+  else{const gv=[5,10,20,50,100].filter(v=>v>=total).slice(0,4);const chg=FP.given?FP.given-total:0;
+    bill=`<div class="pos-bhead"><b>Bon</b><small>${lines.length?lines.reduce((a,l)=>a+l.q,0)+" Stück":""}</small></div>
+      <div class="pos-lines" data-keepscroll="fbon">${lines.length?lines.map(l=>{const p=P[l.id];return `<div class="pos-line fp-line"><span class="q">${l.q}×</span><span>${esc(p.name)}<small>${p.size?esc(p.size)+", ":""}${eur(p.price)}</small></span><b>${eur(p.price*l.q)}</b><span class="m-evbtns"><button class="ghost" data-fpdec="${esc(l.id)}" aria-label="${esc(p.name)} eins weniger">−</button><button class="ghost" data-fpinc="${esc(l.id)}" aria-label="${esc(p.name)} eins mehr">+</button></span></div>`}).join("")
+        :FP.last?`<div class="fp-last"><small>Letzter Verkauf</small><b>${eur(FP.last.sum)}</b><span>${fpPayName(FP.last.pay)}</span>${FP.last.chg>0?`<span class="fp-chg">Rückgeld <b>${eur(FP.last.chg)}</b></span>`:""}</div>`:`<p class="sub pos-pad">Links antippen, was verkauft wird.</p>`}</div>
+      <div class="pos-foot"><div class="total fp-total"><span>Gesamt</span><b>${eur(total)}</b></div>
+        ${total>0&&gv.length?`<div class="fp-given"><span>Gegeben</span>${gv.map(v=>`<button class="ghost${FP.given===v?" on":""}" data-fpgiven="${v}">${v} €</button>`).join("")}</div>`:""}
+        ${FP.given&&total>0?`<div class="fp-chgrow">Rückgeld <b>${eur(chg)}</b></div>`:""}
+        <div class="fp-pay"><button class="btn-solid" data-fppay="bar"${lines.length?"":" disabled"}>Bar</button><button class="btn-solid" data-fppay="k1"${lines.length?"":" disabled"}>Karte<small>Gerät 1</small></button><button class="btn-solid" data-fppay="k2"${lines.length?"":" disabled"}>Karte<small>Gerät 2</small></button></div>
+        ${lines.length?`<button class="ghost" data-fpclear>Bon leeren</button>`:""}</div>`}
+  return top+`<div class="pos-body">${left}<aside class="pos-bill">${bill}</aside></div>`}
+function fposRender(){const box=$("view-fpos");const keep=[...box.querySelectorAll("[data-keepscroll]")].map(el=>[el.dataset.keepscroll,el.scrollTop]);
+  box.innerHTML=fposView();keep.forEach(([k,v])=>{const el=box.querySelector(`[data-keepscroll="${k}"]`);if(el)el.scrollTop=v})}
+function fposOpen(){if(AREA!=="foyer")return;FP.open=true;FP.view="sell";document.body.classList.add("f-pos");$("view-fpos").hidden=false;sideOpen(false);fposRender()}
+function fposClose(){FP.open=false;FP.delq=null;document.body.classList.remove("f-pos");$("view-fpos").hidden=true;renderAll()}
+function fposPay(pay){const lines=FP.lines.filter(l=>P[l.id]&&l.q>0);if(!lines.length)return;if(ARCH()){archBlock();return}
+  ensureDate();const a=S.abr;const sum=fpSum();
+  lines.forEach(l=>{const k=kbKey(l.id);if(!k)return;a.cnt[k]=(a.cnt[k]||0)+l.q;if(!a.cnt[k])delete a.cnt[k]});
+  if(pay==="k1")a.card1=fIn(pnum(a.card1)+sum);if(pay==="k2")a.card2=fIn(pnum(a.card2)+sum);
+  (a.sales=a.sales||[]).push({id:uid("v"),ts:Date.now(),l:lines.map(l=>[l.id,l.q,P[l.id].price]),sum,pay});
+  FP.last={sum,pay,chg:pay==="bar"&&FP.given?FP.given-sum:0};FP.lines=[];FP.given=0;saveAbr();
+  toast(`${eur(sum)} ${pay==="bar"?"bar":"mit Karte"} kassiert${FP.last.chg>0?", Rückgeld "+eur(FP.last.chg):""}`);fposRender()}
+function fposStorno(id){if(ARCH()){archBlock();return}const a=S.abr;const L=a.sales||[];const i=L.findIndex(x=>x.id===id);if(i<0)return;const x=L.splice(i,1)[0];
+  x.l.forEach(([pid,q])=>{const k=kbKey(pid);if(!k)return;a.cnt[k]=(a.cnt[k]||0)-q;if(!a.cnt[k])delete a.cnt[k]});
+  if(x.pay==="k1")a.card1=fIn(Math.max(0,pnum(a.card1)-x.sum));if(x.pay==="k2")a.card2=fIn(Math.max(0,pnum(a.card2)-x.sum));
+  saveAbr();toast(`Storniert: ${eur(x.sum)}`)}
+$("tab-fpos").addEventListener("click",fposOpen);
+$("view-fpos").addEventListener("click",e=>{const T=e.target;const g=s=>T.closest("["+s+"]");let b;
+  if(g("data-fpx")){fposClose();return}
+  if(g("data-fplist")){FP.view=FP.view==="list"?"sell":"list";FP.delq=null;fposRender();return}
+  if(b=g("data-fpgrp")){FP.grp=b.dataset.fpgrp;fposRender();const gr=document.querySelector("#view-fpos .fp-grid");if(gr)gr.scrollTop=0;return}
+  if(b=g("data-fpadd")||g("data-fpinc")){const id=b.dataset.fpadd||b.dataset.fpinc;const l=FP.lines.find(x=>x.id===id);if(l)l.q++;else FP.lines.push({id,q:1});FP.view="sell";FP.given=0;fposRender();return}
+  if(b=g("data-fpdec")){const l=FP.lines.find(x=>x.id===b.dataset.fpdec);if(l){l.q--;FP.lines=FP.lines.filter(x=>x.q>0)}FP.given=0;fposRender();return}
+  if(b=g("data-fpgiven")){const v=+b.dataset.fpgiven;FP.given=FP.given===v?0:v;fposRender();return}
+  if(g("data-fpclear")){FP.lines=[];FP.given=0;fposRender();return}
+  if(b=g("data-fppay")){fposPay(b.dataset.fppay);return}
+  if(b=g("data-fpstorno")){const id=b.dataset.fpstorno;if(FP.delq!==id){FP.delq=id;fposRender();return}FP.delq=null;fposStorno(id);fposRender();return}
+});
+
 /* Bedienung */
 document.querySelector(".hs-tiles").addEventListener("click",e=>{const b=e.target.closest("[data-area]");if(b)setArea(b.dataset.area)});
 $("areabtn").addEventListener("click",showStart);
@@ -3755,6 +3937,7 @@ function setLay(n,patch){const base=MT0.find(t=>t.n===n);if(!base)return;AX.mlay
 let dragSkipAt=0;
 $("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closest("["+s+"]");let b;const ev=mEv();
   if(b=g("data-mev")){AS.ev=b.dataset.mev;AS.pos=null;AS.delq=null;renderArea();return}
+  if(AREA==="mondo"&&AS.tab.mondo==="abr"&&AS.pos==null&&mAbrClick(T,g))return;
   if(b=g("data-atab2")){goTab(b.dataset.atab2);return}
   if(b=g("data-mreg")){AS.reg=b.dataset.mreg;AS.esel=null;renderArea();return}
   if(g("data-medit")){AS.medit=!AS.medit;AS.esel=null;AS.delq=null;renderArea();return}
@@ -3806,7 +3989,7 @@ $("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closes
   if(b=g("data-pkind")){const a=AS.payAsk;AS.payAsk=null;const kind=b.dataset.pkind;const bill=mBill(ev.id,AS.pos);if(!a||!bill){renderArea();return}const pay=a.pay;let rec;
     if(a.share!=null){if(!bill.even){renderArea();return}const i=a.share,n=bill.even.n;const v=evenShares(linesSum(bill.lines),n)[i];
       rec=payLines(ev,AS.pos,[{i:uid("l"),k:"anteil",name:`Anteil ${i+1} von ${n}`,price:v,q:1,s:1}],pay,`Anteil ${i+1} von ${n}`,bill.lines);bill.even.done=[...(bill.even.done||[]),i];
-      if(bill.even.done.length>=n){delete AX.mord[ev.id][AS.pos];AS.pos=null}}
+      if(bill.even.done.length>=n){rec.el=clone(bill.lines.filter(l=>l.q>0));rec.en=n;delete AX.mord[ev.id][AS.pos];AS.pos=null}}
     else if(a.part){const part=AS.split.part;const lines=bill.lines.map(l=>({...l,q:Math.min(l.q,part[l.i]||0)})).filter(l=>l.q>0);if(!lines.length){renderArea();return}
       rec=payLines(ev,AS.pos,lines,pay,"Teilrechnung");bill.lines.forEach(l=>{const q=Math.min(l.q,part[l.i]||0);l.q-=q;if((l.s||0)>l.q)l.s=l.q});bill.lines=bill.lines.filter(l=>l.q>0);AS.split.part={};
       if(closeIfEmpty(ev,AS.pos)){AS.split=null;AS.pos=null}}
@@ -3837,7 +4020,9 @@ $("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closes
   if(b=g("data-mreprint")){const x=(AX.mpaid[ev.id]||[]).find(y=>y.id===b.dataset.mreprint);if(x)printReceipt(x,b.dataset.bew?"bew":"beleg");return}
   if(b=g("data-mundo")){const id=b.dataset.mundo;if(AS.delq!==id){AS.delq=id;renderArea();return}const L=AX.mpaid[ev.id]||[];const i=L.findIndex(x=>x.id===id);
     if(i>=0){const x=L.splice(i,1)[0];const bill=mBill(ev.id,x.n,true);
-      const m=/^Anteil (\d+)/.exec(x.note||"");if(m&&bill.even)bill.even.done=(bill.even.done||[]).filter(j=>j!==+m[1]-1);
+      const m=/^Anteil (\d+)/.exec(x.note||"");
+      if(x.el&&x.en){bill.lines=normLines(clone(x.el));const i=m?+m[1]-1:x.en-1;bill.even={n:x.en,done:[...Array(x.en).keys()].filter(j=>j!==i)}}
+      else if(m&&bill.even)bill.even.done=(bill.even.done||[]).filter(j=>j!==+m[1]-1);
       else (x.lines||linesFrom(x.items)).forEach(l=>{const y=bill.lines.find(z=>z.k===l.k&&z.price===l.price&&(z.note||"")===(l.note||""));if(y){y.q+=l.q;y.s=(y.s||0)+l.q}else bill.lines.push({...l,i:uid("l"),s:l.q})});
       bill.t=Date.now();axSave();toast(`${tLabel(x.n)} ist wieder offen`)}
     AS.delq=null;renderArea();return}

@@ -8,6 +8,7 @@ Schreibweise immer und überall **CaSa** (z. B. „CaSa Hub“), nie „Casa“ 
 ## Was das Tool macht
 
 - **Pausenreservierung**: Gäste reservieren in der Stunde vor der Vorstellung einen Tisch für die Pause und zahlen direkt (bar oder Karte). In der Pause stehen die Getränke schon auf dem Tisch. Tischplan unten und oben (Galerie), als 3D-Plan vom Foyer, Bestellfenster direkt am Tisch, Sitztreppe und Theke als reservierbare Zonen.
+- **Kasse (Foyer)**: große Kasse wie im Mondo mit den Foyer-Preisen (Aperol & Glühwein, Alkoholfrei, Bier, Wein & Sekt, Kaffee & Tee, Snacks, Schnaps). Bon antippen, Gegeben und Rückgeld, Bar oder Karte Gerät 1/2. Jeder Verkauf zählt direkt in den Kassenbericht der Abrechnung (`S.abr.cnt`, Karte in `card1`/`card2`, Verkäufe in `S.abr.sales` mit Storno). Noch ohne Drucker.
 - **Packliste**: was pro Tisch und insgesamt eingedeckt werden muss (Gläser, Flaschen zum Einschenken), Tischkarten und PDF drucken.
 - **Summe**: Umsatz der Pausenreservierung.
 - **Abrechnung**: Kassenbericht (Anzahl pro Produkt, Karte Gerät 1/2, Rechnung, Bar), Kassenbestand 1 (Kasse zählen) und Kassenbestand 2 (was für die nächste Veranstaltung drin bleibt, eigenes Datum und eigene Veranstaltung). Download als Excel auf Basis der eingebetteten Vorlage (`KB_MAP` / `KB_TPL`). Normalerweise sind zu Beginn 500 € in der Kasse.

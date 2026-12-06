@@ -111,6 +111,14 @@ Im Plan sind die geschätzten Tische gestrichelt.
 - Reiter „Gästeliste“ im Mondo: alle Reservierungen der gewählten Veranstaltung. Oben nach Namen sortiert für den Eingang (Name, Personen, Tisch, Hinweis), darunter nach Tischen zum Eindecken mit Plätzen am Tisch. Sind mehr Personen reserviert als Plätze da sind, steht „x Plätze zu wenig, Tisch dazustellen“.
 - „Gästeliste drucken“ (auch im Tischplan bei den Reservierungen) druckt A4 mit Ankreuzkästchen „Da“ und „Fertig“.
 
+## Abrechnung am Ende der Veranstaltung (06.12.2026, Robin)
+
+- Reiter „Abrechnung“ im Mondo, wie im Foyer: Kassenbericht, Kassenbestand 1 (Kasse zählen) und Kassenbestand 2 (was für die nächste Veranstaltung drin bleibt, Standard 500 €).
+- Kassenbericht kommt automatisch aus den bezahlten Rechnungen, nach Gruppen (Alkoholfrei, Bier, Wein/Sekt/Aperitif, Kaffee, Speisen). Karte aus der Kasse, Rechnung von Hand, Bar = Rest.
+- „Excel herunterladen“ nutzt dieselbe Excel-Vorlage wie das Foyer (`buildXlsx(ctx)`), „Drucken oder PDF“ druckt alles auf A4.
+- Anfangsbestand wird aus Kassenbestand 2 der letzten Mondo-Veranstaltung übernommen. Daten in `config/areas` unter `mabr`.
+- Gleichmäßig geteilte Rechnungen: beim letzten Anteil werden die Produkte mitgespeichert (`el`), damit sie im Kassenbericht zählen.
+
 ## Kasse und Finanzamt (Stand 03.12.2026, keine Steuerberatung)
 
 - Mondo wird nur an wenigen Abenden im Jahr bewirtet (etwa 3). Ob dafür eine elektronische Kasse mit TSE nötig ist, mit dem Steuerberater klären.

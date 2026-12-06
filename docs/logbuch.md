@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 06.12.2026, Robin
+- Foyer hat jetzt eine eigene Kasse (Menüpunkt „Kasse“) im Stil der Mondo-Kasse mit den Foyer-Preisen, Aperol und Glühwein ganz vorne, Snacks schon drin. Verkäufe zählen direkt in den Kassenbericht unter Abrechnung, mit Rückgeld und Storno. Drucker kommt später
+- Mondo: Reiter „Abrechnung“ mit Kassenbericht, Kassenbestand 1 und 2, gleiche Excel-Vorlage wie im Foyer, dazu Drucken als PDF
+- Offen: Drucker für die Foyer-Kasse; ob Snacks im Foyer verkauft werden
+
 ## 04.12.2026, Nico
 - Drucker-Anleitung (`docs/drucker-einrichten.md`) und TSE-Fragen gesehen, Hinweis „Für Nico beim nächsten Start zeigen“ aus `CLAUDE.md` entfernt
 
