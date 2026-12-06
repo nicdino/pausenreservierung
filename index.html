@@ -2695,18 +2695,21 @@ async function pdfLines(buf){const lib=await pdfLib();const doc=await lib.getDoc
     rows.sort((a,b)=>b.y-a.y).forEach(r=>{let t="",end=null;r.items.sort((a,b)=>a.x-b.x).forEach(i=>{if(end!=null&&i.x-end>2.5&&!/\s$/.test(t)&&!/^\s/.test(i.s))t+=" ";t+=i.s;end=i.x+i.w});out.push(t.replace(/\s+/g," ").trim())})}
   return out.filter(Boolean)}
 const WD="Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag";
-function parseEvents(lines){const blocks=[];const re=new RegExp(`^(${WD})\\s*,?\\s*(\\d{1,2})\\s*\\.\\s*(\\d{1,2})\\s*\\.\\s*(\\d{4})\\s*(.*)$`);
+function parseEvents(lines){const blocks=[];const re=new RegExp(`^(${WD})\\s*,?\\s*(\\d{1,2})\\s*\\.\\s*(\\d{1,2})\\s*\\.?\\s*(\\d{4}|\\d{2}(?!\\s*[:.]\\d))?\\s*(.*)$`);
+  /* Jahr steht oft nur in der Überschrift („Termine Dezember 2026“), hinter dem Datum fehlt es dann */
+  const yHead=+(((lines.find(l=>/\b20\d{2}\b/.test(l)&&!re.test(l))||"").match(/\b(20\d{2})\b/)||[])[1]||0);
+  const yOf=(mo,y)=>{if(y)return y.length===2?"20"+y:y;if(yHead)return String(yHead);const n=new Date();let yy=n.getFullYear();if(+mo<n.getMonth()+1-6)yy++;return String(yy)};
   lines.forEach(l=>{const m=l.match(re);if(m)blocks.push({m,rest:[]});else if(blocks.length)blocks[blocks.length-1].rest.push(l)});
   const tm=(txt,lab)=>{const m=txt.match(new RegExp(lab+"\\s*:?\\s*(\\d{1,2})\\s*[:.]\\s*(\\d{2})","i"));return m?m[1].padStart(2,"0")+":"+m[2]:""};
   return blocks.map(({m,rest})=>{const head=m[5].trim();const all=(head+" "+rest.join(" ")).replace(/\s+/g," ");
-    const room=(head.match(/\b(Foyer\s*\+\s*TS|Foyer\s*\+\s*FS|TS|FS|Foyer)\b/)||[])[1]||"";
+    const RR=/\b(Foyer\s*\+\s*TS|Foyer\s*\+\s*FS|TS|FS|Foyer)\b/;const room=(head.match(RR)||all.match(RR)||[])[1]||"";
     const pax=+((all.match(/(\d+)\s*pax/i)||[])[1]||0);
-    let name=head;const cut=[room?head.indexOf(room):-1,head.search(/\d+\s*pax/i)].filter(i=>i>0);if(cut.length)name=head.slice(0,Math.min(...cut));
+    let name=head;const cut=[room?head.search(RR):-1,head.search(/\d+(\s*-\s*\d+)?\s*pax/i),head.search(/\bno\s*casa\b/i),head.search(/\bvoll\b/i)].filter(i=>i>0);if(cut.length)name=head.slice(0,Math.min(...cut));
     name=name.replace(/[\s–-]+$/,"").trim();
     let ein=tm(all,"Einlass"),beg=tm(all,"Beginn"),pau=tm(all,"Pause"),end=tm(all,"Ende");
     if(!ein&&!beg){const r=all.match(/(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})/);if(r){beg=r[1];end=r[2]}}
     const noCasa=/no\s*casa|eigenbewirtung/i.test(all),kc=/künstlercatering/i.test(all),sekt=/sektempfang/i.test(all),noPause=/pause\s*:?\s*keine/i.test(all);
-    const date=`${m[4]}-${m[3].padStart(2,"0")}-${m[2].padStart(2,"0")}`;
+    const date=`${yOf(m[3],m[4])}-${m[3].padStart(2,"0")}-${m[2].padStart(2,"0")}`;
     return {id:date+"_"+name.slice(0,24),date,wd:m[1],name,room,pax,einlass:ein,beginn:beg,pause:noPause?"keine":pau,ende:end,noCasa,kc,sekt}})}
 const ROOMS={TS:"Theatersaal",FS:"Festsaal",Foyer:"Foyer"};
 const roomName=r=>r.replace(/\s+/g,"").split("+").map(x=>ROOMS[x]||x).join(" + ");

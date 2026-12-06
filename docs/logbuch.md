@@ -2,6 +2,9 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 06.12.2026, Nico
+- Monats-PDF-Import repariert: Termine ohne Jahr hinter dem Datum („Sonntag, 06.12.“) werden jetzt erkannt, das Jahr kommt aus der Überschrift („Termine Dezember 2026“). Raum steht auch in der zweiten Zeile, „no CaSa“ und „voll“ fliegen aus dem Namen. Mit der Dezember-PDF getestet, alle 13 Termine da
+
 ## 06.12.2026, Robin
 - Foyer hat jetzt eine eigene Kasse (Menüpunkt „Kasse“) im Stil der Mondo-Kasse mit den Foyer-Preisen, Aperol und Glühwein ganz vorne, Snacks schon drin. Verkäufe zählen direkt in den Kassenbericht unter Abrechnung, mit Rückgeld und Storno. Drucker kommt später
 - Mondo: Reiter „Abrechnung“ mit Kassenbericht, Kassenbestand 1 und 2, gleiche Excel-Vorlage wie im Foyer, dazu Drucken als PDF
