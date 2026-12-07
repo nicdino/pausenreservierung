@@ -56,3 +56,21 @@ Für iPads statt Laptop braucht die Brücke ein Zertifikat (https), das ist ein 
 - Welches Gerät bestellt: Laptop an der Theke oder iPad.
 
 USB- oder Bluetooth-Drucker gehen aus dem Browser nur übers Druckfenster. Dann wäre ein günstiger LAN-Adapter oder ein Netzwerk-Bondrucker die bessere Lösung.
+
+
+## iPad druckt über den Laptop (Druckzentrale, seit 07.12.2026)
+
+Das iPad kann die Druck-Brücke auf dem Laptop nicht direkt erreichen (kein gemeinsames Netz, und Safari blockt von der sicheren Seite aus Verbindungen zu `http`). Darum laufen Bons vom iPad über die Cloud:
+
+- Gerät ohne eigene Druck-Brücke (iPad) legt den Bon in Firestore ab: Dokument `config/pq_<Zeit>_<Zufall>` mit `pq:1`, `k` (theke/kueche), `j` (Bon als JSON), `t`, `from`
+- Gerät mit laufender Druck-Brücke (Laptop, CaSa Hub offen und angemeldet) hört auf `config` mit `pq==1`, übernimmt den Bon per Transaktion (`pq:2`), druckt ihn über die Brücke und löscht das Dokument. Bei Fehler `pq:3` mit `err`
+- Das iPad wartet bis zu 15 Sekunden. Kommt keine Antwort, löscht es den Bon wieder und öffnet das Druckfenster mit Hinweis
+- Bons älter als 60 Sekunden werden nicht mehr gedruckt, sondern gelöscht (kein Nachdrucken alter Bons, wenn der Laptop später startet)
+- Ob ein Gerät eine Druck-Brücke hat, prüft der Hub selbst (kurze Anfrage an die Brücken-Adresse, 30 Sekunden gemerkt). Nichts einzustellen
+
+Damit es klappt:
+- iPad und Laptop brauchen Internet und müssen im CaSa Hub angemeldet sein
+- Auf dem Laptop müssen Druck-Brücke **und** CaSa Hub offen bleiben, Laptop darf nicht in den Standby gehen
+- Laptop-Netz im Mondo: Laptop per USB-C-Adapter im Switch mit fester IP `192.168.0.10` (Maske 255.255.255.0, kein Gateway), Internet für den Laptop zusätzlich über WLAN oder Handy-Hotspot
+- Drucker: Theke `192.168.0.128` (Werkseinstellung, beide Drucker kamen so). Küche: muss noch auf eine eigene Adresse umgestellt werden (geplant `192.168.0.129`)
+- Startdatei `druckbruecke-starten` blieb auf Nicos Laptop stumm, Start klappte per `cmd` im Ordner tools und `node druckbruecke.js`. Ursache noch offen
