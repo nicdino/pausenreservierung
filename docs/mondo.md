@@ -130,6 +130,20 @@ Im Plan sind die geschätzten Tische gestrichelt.
 - Cloud-TSE kostet bei Kassenanbietern etwa 9 bis 20 € im Monat pro Kasse (rund 110 bis 190 € im Jahr), Hardware-Stick einmalig etwa 100 bis 300 €. Eigene TSE-Anbindung im CaSa Hub wäre ein großes Projekt (Server für den Schlüssel, DSFinV-K-Export, Verfahrensdokumentation).
 - Fragen an den Steuerberater: Gilt die Foyer-Sonderregelung auch fürs Mondo? Darf der CaSa Hub als Tischplan und für Bons an Theke und Küche laufen, wenn kassiert wird wie im Foyer (offene Ladenkasse, Kassenbericht)? Muss dann die Bezahlfunktion im Hub aus sein?
 
+## Gespräch mit Kassen-Anbieter (07.12.2026, Robin)
+
+Einschätzung: Unsere Kasse kann die Bedienung, aber für TSE fehlen Server, DSFinV-K-Export, Verfahrensdokumentation, Belege mit Pflichtangaben, Meldung beim Finanzamt, und die Haftung liegt bei uns. Sinnvoll wäre wohl eine Mischung: fertiges System fürs Finanzamt, CaSa Hub für Reservierung, Pause, Packliste und Abrechnung. Wichtig ist dann eine Schnittstelle, damit nichts doppelt getippt wird.
+
+Fragen an den Anbieter:
+- Kosten einmalig und monatlich, Tarif für wenige Veranstaltungen oder pausierbar, TSE im Preis, Laufzeit und Kündigung
+- Alles fürs Finanzamt drin (TSE, DSFinV-K, Belege)? Verfahrensdokumentation fertig dabei? Hilfe bei der Meldung beim Finanzamt? Wer haftet bei Prüfung?
+- Eigene Geräte möglich? Offline-Betrieb (WLAN im Mondo schlecht)? Unsere Epson-Bondrucker, Theke und Küche getrennt? Mondo und Foyer getrennt mit eigenen Preisen? Tischplan und getrenntes Bezahlen? Welche Kartenterminals?
+- Schnittstelle (API) oder Export für unseren Kassenbericht? Artikel und Preise von außen einspielen? Wem gehören die Daten, Export beim Kündigen?
+- Support abends und am Wochenende, Dauer der Einrichtung, Testphase
+- Am wichtigsten: Finanzamt-Fragen und Schnittstelle
+
+Ergebnis vom Gespräch: (noch eintragen)
+
 ## Offen / zu klären
 
 - Druckermodell und Anschluss (LAN oder WLAN, feste IP?). Test mit Robin am Montag, 07.12.2026 im Mondo.
