@@ -77,3 +77,11 @@ Damit es klappt:
 - Laptop-Netz im Mondo: Laptop per USB-C-Adapter im Switch mit fester IP `192.168.0.10` (Maske 255.255.255.0, kein Gateway), Internet für den Laptop zusätzlich über WLAN oder Handy-Hotspot
 - Drucker: Theke `192.168.0.128` (Werkseinstellung, beide Drucker kamen so). Küche: muss noch auf eine eigene Adresse umgestellt werden (geplant `192.168.0.129`)
 - Startdatei `druckbruecke-starten` blieb auf Nicos Laptop stumm, Start klappte per `cmd` im Ordner tools und `node druckbruecke.js`. Ursache noch offen
+
+## Animation auf der Druckzentrale (Auge, seit 07.12.2026)
+
+- In der Seitenleiste gibt es den Knopf **Animation** mit Auge. Er ist nur auf dem Gerät zu sehen, das gerade Druckzentrale ist (Druck-Brücke läuft, angemeldet), der Hub prüft das alle 10 Sekunden
+- Klick aufs Auge: Vollbild, dunkler Bildschirm mit Uhr. Bei jedem Bon, der über diesen Laptop gedruckt wird, kommt eine Animation: Tischnummer groß, Bier wird als Glas eingeschenkt, alles andere ploppt als Symbol auf (Wein, Sekt, Aperol, Softdrinks, Kaffee, Schnaps, Pizza, Pasta usw. je nach Name). Belege zeigen „Bezahlt“ mit Betrag und Münzregen, Testdrucke ein Häkchen
+- Unten zählt der Abend mit (pro Tag, liegt nur auf dem Gerät in `localStorage` unter `casahub_stage_<Datum>`)
+- Kommen viele Bons auf einmal, laufen die Animationen kürzer nacheinander ab
+- Klick irgendwo oder eine Taste beendet die Animation. Solange sie läuft, bleibt der Bildschirm an (Wake Lock)

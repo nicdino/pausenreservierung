@@ -1030,6 +1030,45 @@ button.pos-choice{cursor:pointer}button.pos-choice:hover{border-color:var(--acce
 .pos-evenrow{display:flex;align-items:center;gap:12px;margin-top:6px}.pos-evenrow .ghost{padding:10px 18px;font-size:22px}.pos-evenrow b{font-family:var(--f-ui);font-size:22px}
 .pos-res{display:grid;gap:10px;padding:16px;align-content:start;overflow:auto}
 @media (max-width:899px){.pos-body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.2fr) minmax(0,1fr)}.pos-bill{border-left:0;border-top:2px solid var(--line)}.pos-title b{font-size:26px}.pos-sub button{font-size:16px;padding:12px 6px}}
+
+/* Show-Modus der Druckzentrale (Auge) */
+#stage{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at 50% 40%,#1a2230 0%,#0a0c10 70%);color:#f4f1ea;overflow:hidden;cursor:pointer;font-family:var(--f-ui);user-select:none}
+#stage .sg-top{position:absolute;top:22px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:center;font-weight:700;letter-spacing:.04em;opacity:.75;font-size:18px}
+#stage .sg-live{display:flex;align-items:center;gap:10px}
+#stage .sg-live i{width:11px;height:11px;border-radius:50%;background:#3ddc84;box-shadow:0 0 12px #3ddc84;animation:stPulse 2s infinite}
+#stage .sg-clock{font-size:44px;font-weight:800;opacity:1}
+#stage .sg-idle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:.35;font-size:22px;transition:opacity .6s}
+#stage .sg-idle b{font-size:64px;letter-spacing:.02em}
+#stage.busy .sg-idle{opacity:0}
+#stage .sg-card{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);text-align:center;width:min(1100px,92vw);animation:stIn .6s cubic-bezier(.2,1.4,.4,1) both}
+#stage .sg-card.out{animation:stOut .6s ease-in both}
+#stage .sg-dest{font-size:22px;font-weight:700;letter-spacing:.2em;opacity:.6}
+#stage .sg-title{font-size:clamp(56px,9vw,120px);font-weight:900;line-height:1;margin:6px 0 28px;text-shadow:0 6px 40px rgba(0,0,0,.5)}
+#stage .sg-items{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 40px}
+#stage .sg-item{display:flex;flex-direction:column;align-items:center;gap:8px;animation:stPop .5s cubic-bezier(.2,1.6,.4,1) both}
+#stage .sg-row{display:flex;gap:6px;align-items:flex-end;min-height:110px}
+#stage .sg-emo{font-size:84px;line-height:1;display:inline-block;animation:stPop .5s cubic-bezier(.2,1.6,.4,1) both}
+#stage .sg-q{font-size:40px;font-weight:900}
+#stage .sg-n{font-size:22px;opacity:.85;max-width:260px}
+#stage .sg-glass{position:relative;width:52px;height:96px;border:4px solid rgba(255,255,255,.85);border-top:0;border-radius:4px 4px 12px 12px;overflow:hidden;background:rgba(255,255,255,.06)}
+#stage .sg-beer{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#f9c74f,#e09b1a);animation:stPour 1.4s ease-out forwards}
+#stage .sg-beer::before{content:"";position:absolute;left:-4px;right:-4px;top:-14px;height:16px;background:#fffaf0;border-radius:10px 10px 4px 4px;box-shadow:0 0 0 2px #fff5dc}
+#stage .sg-beer i{position:absolute;bottom:0;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.7);animation:stBub 1.6s linear infinite}
+#stage .sg-more{font-size:30px;font-weight:800;opacity:.8;align-self:center}
+#stage .sg-coin{position:absolute;top:-80px;font-size:54px;animation:stFall linear forwards}
+#stage .sg-tally{position:absolute;left:0;right:0;bottom:26px;display:flex;justify-content:center;flex-wrap:wrap;gap:12px 30px;font-size:30px;font-weight:800}
+#stage .sg-tally span{display:flex;align-items:center;gap:8px;opacity:.85}
+#stage .sg-tally span.bump{animation:stBump .7s ease}
+#stage .sg-hint{position:absolute;bottom:90px;left:0;right:0;text-align:center;font-size:15px;opacity:.3}
+@keyframes stPulse{50%{opacity:.35}}
+@keyframes stIn{from{opacity:0;transform:translate(-50%,-30%) scale(.7)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes stOut{to{opacity:0;transform:translate(-50%,-90%) scale(.9)}}
+@keyframes stPop{0%{opacity:0;transform:scale(0) rotate(-15deg)}70%{transform:scale(1.2) rotate(4deg)}100%{opacity:1;transform:scale(1)}}
+@keyframes stPour{to{height:80%}}
+@keyframes stBub{from{transform:translateY(0);opacity:1}to{transform:translateY(-70px);opacity:0}}
+@keyframes stFall{to{transform:translateY(calc(100vh + 160px)) rotate(540deg)}}
+@keyframes stBump{40%{transform:scale(1.35);color:#f9c74f}}
+@media (prefers-reduced-motion:reduce){#stage *{animation-duration:.01s!important}}
 </style>
 </head>
 <body>
@@ -1086,6 +1125,7 @@ button.pos-choice{cursor:pointer}button.pos-choice:hover{border-color:var(--acce
     <button class="sideact foyeronly" id="pdfbtn2" title="PDF speichern"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">PDF speichern</span></button>
     <button class="sideact themebtn" id="themebtn" aria-label="Hell oder dunkel umschalten"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="currentColor"/></svg><span class="lbl" id="themetxt">Dunkel</span></button>
     <button class="sideact danger foyeronly" id="newevent" title="Neue Veranstaltung"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="lbl">Neue Veranstaltung</span></button>
+    <button class="sideact" id="stagebtn" hidden title="Animation der Druckzentrale starten" aria-label="Animation der Druckzentrale starten"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span class="lbl">Animation</span></button>
     <button class="sideact" id="teambtn" hidden title="Team"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 14.2c2.9.1 5 2.5 5 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lbl">Team</span><span class="badge lbl" id="teamcount" hidden></span></button>
     <button class="sideact" id="loginbtn" hidden title="Konto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l4-4-4-4M14 12H4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl" id="logintxt">Abmelden</span></button>
     <div class="sync"><span class="dot" id="syncdot"></span><span class="lbl" id="synctxt">Lädt…</span></div>
@@ -3396,6 +3436,60 @@ function attachDb(){
     axRerender()},()=>{});
   startPrintHub();
 }
+
+/* ---------- Show-Modus der Druckzentrale ----------
+   Auge in der Seitenleiste, nur sichtbar auf dem Gerät mit laufender Druck-Brücke.
+   Jeder gedruckte Bon wird animiert (Bier wird eingeschenkt, Rest ploppt auf, Belege mit Münzregen).
+   Unten zählt der Abend mit (pro Tag in localStorage casahub_stage_<Datum>). Klick oder Taste beendet. */
+const STG={el:null,q:[],busy:false,lock:null,clock:null,tally:{}};
+const STG_KEY=()=>"casahub_stage_"+new Date().toISOString().slice(0,10);
+try{STG.tally=JSON.parse(localStorage.getItem(STG_KEY())||"{}")||{}}catch(e){STG.tally={}}
+function stEmo(name,kitchen){const n=String(name).toLowerCase();const R=[
+  [/pils|bier|radler|weizen|helles|kölsch|alt\b|export|malz|stout|ipa/,"🍺"],[/sekt|prosecco|crémant|champagner|secco|frizzante/,"🥂"],
+  [/aperol|spritz|hugo|lillet|cocktail|mojito|campari/,"🍹"],[/wein|riesling|rosé|burgunder|merlot|primitivo|chianti|montepulciano|sauvignon|chardonnay|lambrusco|grigio/,"🍷"],
+  [/grappa|sambuca|ouzo|limoncello|jäger|korn|averna|ramazzotti|amaro|schnaps|whisk|rum|gin|vodka|wodka/,"🥃"],
+  [/kaffee|espresso|cappuccino|latte|tee\b|macchiato/,"☕"],[/wasser|cola|fanta|sprite|schorle|saft|limo|tonic|ginger|lemon|fritz|eistee|spezi/,"🥤"],
+  [/pizza/,"🍕"],[/pasta|spaghetti|penne|tagliatelle|lasagne|ravioli|gnocchi|risotto/,"🍝"],[/salat/,"🥗"],[/suppe|potthast|eintopf|gulasch/,"🍲"],
+  [/oliven/,"🫒"],[/brot|bruschetta|focaccia/,"🥖"],[/dessert|tiramisu|eis\b|panna|kuchen|torte/,"🍨"],[/käse|antipasti/,"🧀"],[/fleisch|steak|schnitzel|braten/,"🥩"],[/fisch|lachs/,"🐟"]];
+  for(const [re,e] of R)if(re.test(n))return e;return kitchen?"🍽️":"🥤"}
+/* Bon-Zeilen in etwas Anzeigbares übersetzen */
+function stParse(ops){const t=(ops||[]).map(o=>String(o.s||""));
+  if(/^testdruck$/i.test(t[0]||""))return{type:"test",dest:t[1]||""};
+  const rno=t.find(x=>/^(Rechnung|Bewirtungsbeleg) Nr\./.test(x));
+  if(rno){const tisch=(t.find((x,i)=>i>0&&/^(Tisch|Theke)/i.test(x))||"").split(/\s{2,}/)[0].split(",")[0].trim();const ges=(t.find(x=>/^Gesamt/.test(x))||"").replace(/^Gesamt\s*/,"").trim();return{type:"pay",title:tisch||"Beleg",sum:ges}}
+  const dm=/^\*\*\* (.+) \*\*\*$/.exec(t[0]||"");if(!dm)return null;
+  const dest=dm[1];const kitchen=/küche/i.test(dest);const items=[];
+  (ops||[]).forEach(o=>{const m=o.z==="d"&&/^(\d+)x (.+)$/.exec(String(o.s||""));if(m)items.push({q:+m[1],name:m[2],e:stEmo(m[2],kitchen)})});
+  return{type:"order",dest,title:/^theke$/i.test(t[1]||"")?"Theke":(t[1]||"").replace(/^TISCH/,"Tisch"),items}}
+function stageEvent(ops){const ev=stParse(ops);if(!ev)return;
+  if(ev.type==="order"){ev.items.forEach(it=>{STG.tally[it.e]=(STG.tally[it.e]||0)+it.q});try{localStorage.setItem(STG_KEY(),JSON.stringify(STG.tally))}catch(e){}}
+  if(!STG.el)return;STG.q.push(ev);if(STG.q.length>12)STG.q.shift();stNext()}
+function stTally(bump){const box=STG.el&&STG.el.querySelector(".sg-tally");if(!box)return;
+  box.innerHTML=Object.entries(STG.tally).sort((a,b)=>b[1]-a[1]).map(([e,n])=>`<span data-e="${e}" class="${bump&&bump.includes(e)?"bump":""}">${e} ${n}</span>`).join("")}
+function stGlass(){return `<div class="sg-glass"><div class="sg-beer">${[10,24,36].map((x,i)=>`<i style="left:${x}px;animation-delay:${.6+i*.4}s"></i>`).join("")}</div></div>`}
+async function stNext(){if(STG.busy||!STG.el)return;const ev=STG.q.shift();if(!ev)return;STG.busy=true;STG.el.classList.add("busy");
+  const fast=STG.q.length>2;const stay=fast?2600:(ev.type==="order"?5200:4200);let html="";
+  if(ev.type==="order"){html=`<div class="sg-dest">${esc(ev.dest)}</div><div class="sg-title">${esc(ev.title)}</div><div class="sg-items">`+ev.items.map((it,i)=>{
+      const n=Math.min(it.q,6);const pics=it.e==="🍺"?Array.from({length:n},()=>stGlass()).join(""):Array.from({length:n},(_,j)=>`<span class="sg-emo" style="animation-delay:${.15*i+.12*j}s">${it.e}</span>`).join("");
+      return `<div class="sg-item" style="animation-delay:${.15*i}s"><div class="sg-row">${pics}${it.q>6?`<span class="sg-more">+${it.q-6}</span>`:""}</div><div class="sg-q">${it.q}×</div><div class="sg-n">${esc(it.name)}</div></div>`}).join("")+`</div>`}
+  else if(ev.type==="pay"){html=`<div class="sg-dest">BEZAHLT</div><div class="sg-title">${esc(ev.title)}</div><div class="sg-items"><div class="sg-item"><span class="sg-emo">💶</span><div class="sg-q">${esc(ev.sum)}</div></div></div>`;
+    for(let i=0;i<18;i++){const c=document.createElement("span");c.className="sg-coin";c.textContent=i%3?"🪙":"💶";c.style.left=(Math.random()*96)+"vw";c.style.animationDuration=(2.2+Math.random()*1.8)+"s";c.style.animationDelay=(Math.random()*1.2)+"s";STG.el.appendChild(c);setTimeout(()=>c.remove(),5500)}}
+  else html=`<div class="sg-dest">TESTDRUCK</div><div class="sg-title">${esc(ev.dest)} ✓</div>`;
+  const card=document.createElement("div");card.className="sg-card";card.innerHTML=html;STG.el.appendChild(card);
+  if(ev.type==="order")stTally(ev.items.map(i=>i.e));
+  await waitMs(stay);card.classList.add("out");await waitMs(600);card.remove();
+  STG.busy=false;if(STG.el&&!STG.q.length)STG.el.classList.remove("busy");stNext()}
+async function stageOpen(){if(STG.el)return;const el=document.createElement("div");el.id="stage";el.setAttribute("role","dialog");el.setAttribute("aria-label","Animation der Druckzentrale, zum Beenden klicken");
+  el.innerHTML=`<div class="sg-top"><span class="sg-live"><i></i>Druckzentrale läuft</span><span class="sg-clock"></span></div><div class="sg-idle"><b>CaSa</b><span>Warte auf Bestellungen</span></div><div class="sg-hint">Zum Beenden irgendwo klicken</div><div class="sg-tally"></div>`;
+  document.body.appendChild(el);STG.el=el;STG.q=[];STG.busy=false;stTally();
+  const tick=()=>{const c=el.querySelector(".sg-clock");if(c)c.textContent=new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})};tick();STG.clock=setInterval(tick,10000);
+  el.addEventListener("click",stageClose);document.addEventListener("keydown",stageClose);
+  try{if(navigator.wakeLock){STG.lock=await navigator.wakeLock.request("screen");STG.lock.addEventListener("release",()=>{STG.lock=null})}}catch(e){}
+  try{if(document.documentElement.requestFullscreen&&!document.fullscreenElement)await document.documentElement.requestFullscreen()}catch(e){}}
+function stageClose(){if(!STG.el)return;STG.el.remove();STG.el=null;STG.q=[];STG.busy=false;clearInterval(STG.clock);document.removeEventListener("keydown",stageClose);
+  try{if(STG.lock)STG.lock.release()}catch(e){}STG.lock=null;try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+document.addEventListener("visibilitychange",async()=>{if(STG.el&&document.visibilityState==="visible"&&navigator.wakeLock&&!STG.lock)try{STG.lock=await navigator.wakeLock.request("screen");STG.lock.addEventListener("release",()=>{STG.lock=null})}catch(e){}});
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#stagebtn"))stageOpen()});
 /* ---------- Bereiche: Foyer, Großveranstaltungen, Außerhaus, Mondo ----------
    Daten der neuen Bereiche liegen getrennt vom Foyer: localStorage casahub_areas_v1, online config/areas */
 var AREA="foyer";
@@ -3778,7 +3872,7 @@ async function sendPrinter(k,ops){const c=AX.printers[k];if(!c||c.mode==="dialog
   finally{clearTimeout(tm)}}
 /* Druck über die Druck-Brücke an diesem Gerät, immer nur ein Bon zur Zeit (auch eigene Bons und Bons vom iPad nie gleichzeitig) */
 let BR_LOCK=Promise.resolve();
-function bridgePrint(c,ops,signal){const run=BR_LOCK.then(()=>bridgePrint1(c,ops,signal));BR_LOCK=run.catch(()=>{});return run}
+function bridgePrint(c,ops,signal){const run=BR_LOCK.then(()=>bridgePrint1(c,ops,signal));BR_LOCK=run.catch(()=>{});run.then(()=>{try{stageEvent(ops)}catch(e){}},()=>{});return run}
 async function bridgePrint1(c,ops,signal){const bytes=escpos(ops);let bin="";bytes.forEach(v=>bin+=String.fromCharCode(v));
   const r=await fetch(String(c.bridge||PRN0.theke.bridge).replace(/\/+$/,"")+"/print",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(c.mode==="usb"?{usb:c.usb,data:btoa(bin)}:{ip:c.ip,port:9100,data:btoa(bin)}),signal});
   const j=await r.json().catch(()=>({}));if(!j.ok)throw new Error(j.error||"Druck-Brücke meldet Fehler")}
@@ -3807,7 +3901,7 @@ const PQ={on:false,hub:false,un:null,list:[],seen:new Set(),busy:false,fail:0};
 function startPrintHub(){if(PQ.on||!FB||!FB.fs)return;PQ.on=true;pqPoll();setInterval(pqPoll,10000)}
 function pqListen(){if(PQ.un)return;
   PQ.un=FB.fs.collection("config").where("pq","==",1).onSnapshot(qs=>{qs.docs.forEach(d=>pqAdd(d.ref,d.data()))},()=>{PQ.un=null})}
-async function pqPoll(){BRG.t=0;PQ.hub=await localBridge(AX.printers.theke);
+async function pqPoll(){BRG.t=0;PQ.hub=await localBridge(AX.printers.theke);const sb=$("stagebtn");if(sb)sb.hidden=!PQ.hub;
   if(!PQ.hub){if(PQ.un){PQ.un();PQ.un=null}return}
   pqListen();
   try{const qs=await FB.fs.collection("config").where("pq","==",1).get({source:"server"});qs.docs.forEach(d=>pqAdd(d.ref,d.data()));PQ.fail=0}
