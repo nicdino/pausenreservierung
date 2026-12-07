@@ -5,6 +5,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 ## 07.12.2026, Nico
 - Druckertest im Mondo: Thekendrucker druckt direkt über Druck-Brücke auf Nicos Laptop (Netz nur über Kabel und Switch, Laptop fest auf 192.168.0.10, Drucker 192.168.0.128). Mondo-Laptop ging nicht, kein Admin-Passwort für die feste IP
 - Neu: iPad druckt über den Laptop („Druckzentrale“). Bons vom iPad gehen über die Cloud an den Laptop mit Druck-Brücke, der druckt sie. Details in `docs/bondrucker.md`
+- Animation komplett neu als Show (Wunsch Nico): gezeichnete Gläser einzeln, Bier aus dem Zapfhahn, Wein und Sekt aus der Flasche, Anstoßen ab 2 gleichen Getränken mit „Prost!“, Servierglocke beim Essen, Konfetti bei großen Runden, hochzählender Betrag bei Belegen
 - Animation auf der Druckzentrale: Knopf mit Auge (nur auf dem Laptop mit Druck-Brücke), zeigt jeden Bon als Animation (Bier wird eingeschenkt, Münzregen bei Belegen, Zähler für den Abend). Klick beendet
 - Druckzentrale robuster: nach Test mit zwei iPads gleichzeitig kam nichts mehr an. Jetzt druckt der Laptop alle Bons nacheinander, schaut alle 10 Sekunden selbst nach offenen Bons und verbindet sich neu, falls die Live-Verbindung weg ist
 - Offen: Küchendrucker hat dieselbe IP wie der Thekendrucker (192.168.0.128), muss auf eine eigene Adresse; Internet im Mondo für iPad und Laptop klären (WLAN, Hotspot oder LTE-Router); warum `druckbruecke-starten` auf Nicos Laptop stumm bleibt
