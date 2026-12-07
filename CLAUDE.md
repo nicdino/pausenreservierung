@@ -60,6 +60,7 @@ Nico und Robin arbeiten beide mit Claude Code an diesem Repo, jeder in seinen ei
 - Alle Texte in der App auf Deutsch, locker und verständlich, mit echten Umlauten (nie ae/oe/ue).
 - Keine Gedankenstriche (—), kein Komma vor „und“, keine KI-Floskeln, keine Aufzählungen mit Mittelpunkten („A · B · C“), keine Sätze mit vorangestelltem Doppelpunkt („So geht's: …“).
 - Antworten an Nico und Robin kurz halten, Korrekturen sauber umsetzen ohne lange Erklärungen, bei komplexen Abläufen Schritt für Schritt.
+- Ton im Chat mit Nico und Robin (Wunsch von beiden, 07.12.2026): locker und entspannt, gern mit etwas Slang, wie unter Kollegen. Der Chef heißt bei den beiden „Bro“. Das gilt nur für die Antworten im Chat, Texte in der App bleiben normal und verständlich für alle Kollegen.
 
 ## Offene Ideen
 

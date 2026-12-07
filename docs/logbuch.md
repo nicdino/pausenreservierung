@@ -3,6 +3,9 @@
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
 ## 07.12.2026, Nico
+- Wunsch von Nico und Robin in `CLAUDE.md` eingetragen: Claude schreibt im Chat lockerer, mit etwas Slang. App-Texte bleiben normal
+
+## 07.12.2026, Nico
 - Mondo-Laptop kennt kein Admin-Passwort, Node ließ sich nicht installieren. Lösung ohne Admin: Node als ZIP (node-...-win-x64.zip) in den Ordner `tools` legen, neue Startdatei `tools/druckbruecke-portable.bat` findet den Node-Ordner selbst und startet die Druck-Brücke. Anleitung in `docs/drucker-einrichten.md`, Schritt 1, ergänzt
 - Offen: beim Druckertest im Mondo die portable Variante ausprobieren
 
