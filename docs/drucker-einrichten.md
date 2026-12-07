@@ -14,7 +14,18 @@ Ziel: Getränke-Bons kommen ohne Druckfenster an der Theke raus, Speisen-Bons in
 
 ## Teil 1: Laptop vorbereiten (einmal, etwa 10 Minuten)
 
-### Schritt 1: Node.js installieren
+### Schritt 1: Node.js bereitstellen
+
+Node ist das Programm, auf dem die Druck-Brücke läuft. Zwei Wege, je nachdem ob man das Admin-Passwort vom Laptop kennt.
+
+**Weg ohne Admin-Passwort (empfohlen, nichts wird installiert):**
+1. Im Browser **https://nodejs.org/de/download** öffnen.
+2. Bei Windows die Datei **node-...-win-x64.zip** laden (die **ZIP**, nicht die `.msi`). Eine ZIP darf man auch ohne Adminrechte entpacken.
+3. Die ZIP im Ordner Downloads mit Rechtsklick, **Alle extrahieren**, **Extrahieren**.
+4. Den entpackten Ordner (heißt z. B. `node-v22.11.0-win-x64`) komplett in den Ordner **tools** neben die Druck-Brücke legen.
+5. Weiter bei Schritt 3, dort die Datei **druckbruecke-portable** nehmen. Die findet den Node-Ordner von selbst.
+
+**Weg mit Installation (nur wenn man das Admin-Passwort hat):**
 1. Im Browser **https://nodejs.org** öffnen.
 2. Den großen Knopf mit **LTS** anklicken. Die Datei endet auf `.msi`.
 3. Die heruntergeladene Datei öffnen (unten im Browser oder im Ordner Downloads).
@@ -30,7 +41,7 @@ Ziel: Getränke-Bons kommen ohne Druckfenster an der Theke raus, Speisen-Bons in
 4. Im entpackten Ordner den Ordner **tools** öffnen. Am besten den Ordner `tools` auf den Desktop ziehen, dann findet man ihn wieder.
 
 ### Schritt 3: Druck-Brücke starten
-1. Im Ordner `tools` die Datei **druckbruecke-starten** doppelklicken.
+1. Im Ordner `tools` die Startdatei doppelklicken. Ohne Installation (ZIP-Weg) die Datei **druckbruecke-portable**, nach einer Installation die Datei **druckbruecke-starten**.
 2. Warnt Windows („Der Computer wurde durch Windows geschützt“): **Weitere Informationen**, dann **Trotzdem ausführen**.
 3. Fragt die Windows-Firewall, ob Node.js im Netzwerk darf: **Zulassen** (privates Netzwerk reicht).
 4. Ein schwarzes Fenster geht auf mit „CaSa Druck-Brücke läuft auf http://localhost:9180“.
