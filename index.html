@@ -3776,8 +3776,10 @@ async function sendPrinter(k,ops){const c=AX.printers[k];if(!c||c.mode==="dialog
     if(!(await localBridge(c))&&FB&&FB.fs&&mode==="db"){clearTimeout(tm);await queuePrint(k,ops);return "ok"}
     await bridgePrint(c,ops,ctl.signal);return "ok"}
   finally{clearTimeout(tm)}}
-/* Druck über die Druck-Brücke an diesem Gerät */
-async function bridgePrint(c,ops,signal){const bytes=escpos(ops);let bin="";bytes.forEach(v=>bin+=String.fromCharCode(v));
+/* Druck über die Druck-Brücke an diesem Gerät, immer nur ein Bon zur Zeit (auch eigene Bons und Bons vom iPad nie gleichzeitig) */
+let BR_LOCK=Promise.resolve();
+function bridgePrint(c,ops,signal){const run=BR_LOCK.then(()=>bridgePrint1(c,ops,signal));BR_LOCK=run.catch(()=>{});return run}
+async function bridgePrint1(c,ops,signal){const bytes=escpos(ops);let bin="";bytes.forEach(v=>bin+=String.fromCharCode(v));
   const r=await fetch(String(c.bridge||PRN0.theke.bridge).replace(/\/+$/,"")+"/print",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(c.mode==="usb"?{usb:c.usb,data:btoa(bin)}:{ip:c.ip,port:9100,data:btoa(bin)}),signal});
   const j=await r.json().catch(()=>({}));if(!j.ok)throw new Error(j.error||"Druck-Brücke meldet Fehler")}
 /* Druckzentrale: Geräte ohne eigene Druck-Brücke (z. B. iPad) legen den Bon online ab (config/pq_…),
@@ -3790,23 +3792,39 @@ async function localBridge(c){if(BRG.ok!==null&&Date.now()-BRG.t<30000)return BR
   finally{clearTimeout(tm)}BRG.t=Date.now();return BRG.ok}
 const waitMs=ms=>new Promise(r=>setTimeout(r,ms));
 async function queuePrint(k,ops){const fs=FB.fs;const ref=fs.doc("config/pq_"+Date.now()+"_"+Math.random().toString(36).slice(2,7));
-  const res=new Promise((ok,bad)=>{let un=null,was=false;const end=(f,v)=>{if(un)un();un=()=>{};f(v)};
-    un=ref.onSnapshot(s=>{if(!s.exists){if(was)end(ok);return}was=true;const d=s.data();if(d.pq===3){ref.delete().catch(()=>{});end(bad,new Error(d.err||"Druckzentrale meldet Fehler"))}},e=>end(bad,e));
-    setTimeout(async()=>{const stop=un;un=()=>{};if(stop)stop();try{const s=await ref.get();if(!s.exists)return end(ok);if(s.data().pq===2){await waitMs(10000);const t=await ref.get();if(!t.exists)return end(ok)}await ref.delete()}catch(e){}
-      end(bad,new Error("Druckzentrale antwortet nicht, läuft der Laptop mit der Druck-Brücke?"))},15000)});
+  const res=new Promise((ok,bad)=>{let un=null,was=false,last=0;const end=(f,v)=>{if(un)un();un=()=>{};f(v)};
+    un=ref.onSnapshot(s=>{if(!s.exists){if(was)end(ok);return}was=true;const d=s.data();last=d.pq;if(d.pq===3){ref.delete().catch(()=>{});end(bad,new Error(d.err||"Druckzentrale meldet Fehler"))}},()=>{});
+    const give=async msg=>{const stop=un;un=()=>{};if(stop)stop();try{const s=await ref.get();if(!s.exists)return end(ok);await ref.delete()}catch(e){}end(bad,new Error(msg))};
+    /* 15 Sekunden auf die Druckzentrale warten, hat sie den Bon übernommen, bis zu 60 Sekunden */
+    setTimeout(()=>{if(last!==2)give("Druckzentrale antwortet nicht, läuft der Laptop mit der Druck-Brücke?");
+      else setTimeout(()=>give("Druckzentrale hängt, bitte am Laptop nachsehen"),45000)},15000)});
   await Promise.race([ref.set({pq:1,t:Date.now(),k,j:JSON.stringify(ops),from:(FB.user&&FB.user.email)||""}),waitMs(8000).then(()=>{throw new Error("keine Internetverbindung")})]);
   return res}
-let PQ_UN=null;const PQ_SEEN=new Set();
-function startPrintHub(){if(PQ_UN||!FB||!FB.fs)return;const fs=FB.fs;
-  PQ_UN=fs.collection("config").where("pq","==",1).onSnapshot(qs=>{qs.docs.forEach(d=>{if(!PQ_SEEN.has(d.id))handlePq(d.ref,d.data())})},()=>{PQ_UN=null})}
-async function handlePq(ref,d){const id=ref.id;PQ_SEEN.add(id);
-  try{const c=AX.printers[d.k];if(!c||!(c.mode==="bridge"||c.mode==="usb")||!(await localBridge(c))){PQ_SEEN.delete(id);return}
-    if(Date.now()-(+d.t||0)>60000){await ref.delete();return}
-    const mine=await FB.fs.runTransaction(async tx=>{const s=await tx.get(ref);if(!s.exists||s.data().pq!==1)return false;tx.update(ref,{pq:2});return true});
-    if(!mine)return;
-    try{await bridgePrint(c,JSON.parse(d.j||"[]"));await ref.delete()}
-    catch(e){await ref.update({pq:3,err:"Drucker "+(PNAME[d.k]||"")+" nicht erreicht ("+(e.message||"Fehler")+")"}).catch(()=>{})}}
-  catch(e){PQ_SEEN.delete(id)}}
+/* Druckzentrale (Gerät mit Druck-Brücke): nimmt alle Bons sofort an und druckt sie nacheinander,
+   nie zwei gleichzeitig an einen Drucker. Hört live mit und schaut zusätzlich alle 10 Sekunden nach,
+   damit kein Bon liegen bleibt, falls die Live-Verbindung mal abreißt. Nur ein Gerät mit Druck-Brücke betreiben. */
+const PQ={on:false,hub:false,un:null,list:[],seen:new Set(),busy:false,fail:0};
+function startPrintHub(){if(PQ.on||!FB||!FB.fs)return;PQ.on=true;pqPoll();setInterval(pqPoll,10000)}
+function pqListen(){if(PQ.un)return;
+  PQ.un=FB.fs.collection("config").where("pq","==",1).onSnapshot(qs=>{qs.docs.forEach(d=>pqAdd(d.ref,d.data()))},()=>{PQ.un=null})}
+async function pqPoll(){BRG.t=0;PQ.hub=await localBridge(AX.printers.theke);
+  if(!PQ.hub){if(PQ.un){PQ.un();PQ.un=null}return}
+  pqListen();
+  try{const qs=await FB.fs.collection("config").where("pq","==",1).get({source:"server"});qs.docs.forEach(d=>pqAdd(d.ref,d.data()));PQ.fail=0}
+  catch(e){if(++PQ.fail===3&&navigator.onLine!==false)toast("Druckzentrale hat keine Verbindung zur Cloud. Bitte die Seite neu laden (F5).")}}
+function pqAdd(ref,d){if(!PQ.hub||PQ.seen.has(ref.id))return;PQ.seen.add(ref.id);
+  ref.update({pq:2}).catch(()=>{});PQ.list.push({ref,d});PQ.list.sort((x,y)=>(+x.d.t||0)-(+y.d.t||0));pqRun()}
+async function pqRun(){if(PQ.busy)return;PQ.busy=true;
+  while(PQ.list.length){const {ref,d}=PQ.list.shift();
+    try{if(Date.now()-(+d.t||0)>600000){await ref.delete();continue}
+      const c=AX.printers[d.k];if(!c||!(c.mode==="bridge"||c.mode==="usb"))throw new Error("Drucker "+(PNAME[d.k]||"")+" ist am Laptop nicht eingerichtet");
+      const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),12000);
+      try{await bridgePrint(c,JSON.parse(d.j||"[]"),ctl.signal)}
+      catch(e){throw new Error("Drucker "+(PNAME[d.k]||"")+" nicht erreicht ("+(e.name==="AbortError"?"keine Antwort":e.message||"Fehler")+")")}
+      finally{clearTimeout(tm)}
+      await ref.delete().catch(()=>{})}
+    catch(e){await ref.update({pq:3,err:e.message}).catch(()=>{})}}
+  PQ.busy=false}
 const PNAME={theke:"Theke",kueche:"Küche"};
 async function printJobs(jobs){let dlg="";
   for(const j of jobs){if(j.p==="dialog"||!AX.printers[j.p]){dlg+=j.html;continue}

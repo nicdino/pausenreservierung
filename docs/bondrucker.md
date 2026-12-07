@@ -63,9 +63,12 @@ USB- oder Bluetooth-Drucker gehen aus dem Browser nur übers Druckfenster. Dann 
 Das iPad kann die Druck-Brücke auf dem Laptop nicht direkt erreichen (kein gemeinsames Netz, und Safari blockt von der sicheren Seite aus Verbindungen zu `http`). Darum laufen Bons vom iPad über die Cloud:
 
 - Gerät ohne eigene Druck-Brücke (iPad) legt den Bon in Firestore ab: Dokument `config/pq_<Zeit>_<Zufall>` mit `pq:1`, `k` (theke/kueche), `j` (Bon als JSON), `t`, `from`
-- Gerät mit laufender Druck-Brücke (Laptop, CaSa Hub offen und angemeldet) hört auf `config` mit `pq==1`, übernimmt den Bon per Transaktion (`pq:2`), druckt ihn über die Brücke und löscht das Dokument. Bei Fehler `pq:3` mit `err`
-- Das iPad wartet bis zu 15 Sekunden. Kommt keine Antwort, löscht es den Bon wieder und öffnet das Druckfenster mit Hinweis
-- Bons älter als 60 Sekunden werden nicht mehr gedruckt, sondern gelöscht (kein Nachdrucken alter Bons, wenn der Laptop später startet)
+- Gerät mit laufender Druck-Brücke (Laptop, CaSa Hub offen und angemeldet) hört auf `config` mit `pq==1`, nimmt jeden Bon sofort an (`pq:2`), stellt ihn in eine Warteschlange und druckt die Bons **nacheinander**, nie zwei gleichzeitig (auch die eigenen Bons vom Laptop laufen durch dieselbe Schlange). Danach wird das Dokument gelöscht. Bei Fehler `pq:3` mit `err`
+- Zusätzlich schaut der Laptop alle 10 Sekunden direkt in der Cloud nach offenen Bons und baut die Live-Verbindung neu auf, falls sie abgerissen ist. Klappt das dreimal nicht, kommt der Hinweis „Seite neu laden“
+- Grund (Test 07.12.2026): zwei iPads haben in derselben Sekunde gedruckt, danach kam vom iPad nichts mehr an, nur der Laptop selbst druckte noch. Vorher wurden gleichzeitige Bons parallel an den Drucker geschickt und die Live-Verbindung wurde nach einem Fehler nicht neu gestartet
+- Das iPad wartet bis zu 15 Sekunden, bis der Laptop den Bon angenommen hat, danach bis zu 60 Sekunden aufs Drucken. Kommt keine Antwort, löscht es den Bon wieder und öffnet das Druckfenster mit Hinweis, es geht also nichts still verloren
+- Bons älter als 10 Minuten werden nicht mehr gedruckt, sondern gelöscht (kein Nachdrucken alter Bons, wenn der Laptop später startet)
+- Nur **ein** Gerät mit Druck-Brücke betreiben, sonst können Bons doppelt kommen
 - Ob ein Gerät eine Druck-Brücke hat, prüft der Hub selbst (kurze Anfrage an die Brücken-Adresse, 30 Sekunden gemerkt). Nichts einzustellen
 
 Damit es klappt:
