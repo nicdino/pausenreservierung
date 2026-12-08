@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 08.12.2026, Nico
+- Drucker laufen: Theke `192.168.0.128`, Küche `192.168.0.129`, getrennt drucken klappt. In `docs/bondrucker.md` und `docs/drucker-einrichten.md` eingetragen
+- Offen: dauerhafte WLAN-Lösung im Mondo (beim Test lief es über mobile Daten), kümmern sich Nico und Robin selbst
+
 ## 07.12.2026, Nico
 - Druckertest im Mondo: Thekendrucker druckt direkt über Druck-Brücke auf Nicos Laptop (Netz nur über Kabel und Switch, Laptop fest auf 192.168.0.10, Drucker 192.168.0.128). Mondo-Laptop ging nicht, kein Admin-Passwort für die feste IP
 - Neu: iPad druckt über den Laptop („Druckzentrale“). Bons vom iPad gehen über die Cloud an den Laptop mit Druck-Brücke, der druckt sie. Details in `docs/bondrucker.md`

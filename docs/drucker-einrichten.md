@@ -112,10 +112,10 @@ Weil kein Router da ist, verteilt niemand Adressen. Darum bekommen alle Geräte 
 
 Notlösung: Verbindung auf **Druckfenster (wie bisher)** stellen. Dann geht bei jedem Bon das normale Druckfenster auf und man wählt den Drucker selbst.
 
-## Nach dem Test hier eintragen
+## Ergebnis Test 07.12.2026
 
-- Modell Drucker Theke:
-- Modell Drucker Küche:
-- Anschluss (Netzwerk oder USB):
-- IP-Adressen:
-- Was geklappt hat und was nicht:
+- Laptop: Nicos Laptop per USB-C-Netzwerkadapter am Switch, feste IP `192.168.0.10` (nicht die Adressen aus Weg C oben)
+- Drucker Theke: `192.168.0.128`
+- Drucker Küche: `192.168.0.129`
+- Getrennt drucken Theke und Küche klappt, iPads drucken über die Druckzentrale auf dem Laptop
+- Internet: mobile Daten, dauerhafte WLAN-Lösung noch offen

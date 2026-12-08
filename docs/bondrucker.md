@@ -75,7 +75,8 @@ Damit es klappt:
 - iPad und Laptop brauchen Internet und müssen im CaSa Hub angemeldet sein
 - Auf dem Laptop müssen Druck-Brücke **und** CaSa Hub offen bleiben, Laptop darf nicht in den Standby gehen
 - Laptop-Netz im Mondo: Laptop per USB-C-Adapter im Switch mit fester IP `192.168.0.10` (Maske 255.255.255.0, kein Gateway), Internet für den Laptop zusätzlich über WLAN oder Handy-Hotspot
-- Drucker: Theke `192.168.0.128` (Werkseinstellung, beide Drucker kamen so). Küche: muss noch auf eine eigene Adresse umgestellt werden (geplant `192.168.0.129`)
+- Drucker (Stand 07.12.2026, läuft): Theke `192.168.0.128`, Küche `192.168.0.129`. Getrennter Druck Theke und Küche getestet und klappt
+- Internet im Mondo: beim Test über mobile Daten. Dauerhafte WLAN-Lösung fehlt noch (kümmern sich Nico und Robin selbst)
 - Startdatei `druckbruecke-starten` blieb auf Nicos Laptop stumm, Start klappte per `cmd` im Ordner tools und `node druckbruecke.js`. Ursache noch offen
 
 ## Animation auf der Druckzentrale (Auge, seit 07.12.2026, Show-Version)
