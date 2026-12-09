@@ -100,8 +100,9 @@ Damit es klappt:
 ## Foyer: Bons zur Pausenreservierung (dritter Drucker, seit 09.12.2026)
 
 Ersetzt die Tischkarten zum Ausschneiden. Bei jeder Pausenreservierung, die auf „Fertig“ gesetzt wird, kommen am Foyer-Drucker an der Theke **zwei Bons** raus:
-- **Bon für den Gast**: CaSa Pausenreservierung, Veranstaltung, groß der Platz (z. B. TISCH 8, THEKE LINKS 3), unten oder oben, Name, Bestellung mit Preisen und Summe, kurzer Gruß
-- **Bon für uns**: „*** PAUSE FOYER ***“, groß der Platz und unten/oben, Name, Produkte groß, „Auf den Platz“ mit den Gläsern wie bisher, Hinweis, Summe und Uhrzeit
+- **Bon für den Gast** (zum Mitnehmen): CaSa, Catering Saalbau Witten, „Ihre Pausenreservierung“, Veranstaltung und ungefähre Pausenzeit (wenn aus dem Kalender gestartet), groß der Platz (z. B. TISCH 8) mit „unten im Foyer“ oder „oben auf der Galerie“, Name, Bestellung mit Preisen und Summe, „Schöne Vorstellung!“
+- **Bon für uns** (kommt auf den Tisch, ersetzt die Tischkarte): oben groß RESERVIERT, Platz und Name, damit Gäste sehen, dass der Tisch belegt ist. Darunter fürs Eindecken sortiert wie in der Packliste: KALT HINSTELLEN, WEIN/SEKT EINSCHENKEN, KURZ VOR DER PAUSE, GLÄSER, Hinweis, Summe und Uhrzeit
+- Lange Zeilen brechen an Wortgrenzen um (`wrapOps`), passend zur Schriftgröße. Gilt für alle Bons, auch im Mondo (vorher z. B. „Catering Saalbau W“ / „itten“)
 
 Einstellen: Bereich Foyer, Seitenleiste **Bondrucker**. Gespeichert als Drucker `foyer` in `config/areas` (`printers.foyer`, mit `auto` für „automatisch drucken“). Läuft über dieselbe Druck-Brücke und Druckzentrale wie im Mondo, also klappt es auch von iPads aus, solange der Laptop mit Druck-Brücke und offenem CaSa Hub läuft.
 - Automatisch drucken nur mit Häkchen „Bei Fertig automatisch beide Bons drucken“. Ohne Häkchen ändert sich nichts am bisherigen Ablauf

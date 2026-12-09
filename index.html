@@ -3957,18 +3957,24 @@ function paidView(){const ev=mEv();if(!ev)return evBar();if(AS.firmEdit)return f
    Nur wenn beim Foyer-Drucker „automatisch“ an ist. Nachdrucken geht immer über „Bons drucken“. r.pr = zuletzt gedruckt */
 function fyPlace(k){return placeName(k).toUpperCase()}
 function fyItems(r){return ORDER.filter(x=>r.items&&r.items[x]>0&&P[x]).map(x=>({p:P[x],q:r.items[x]}))}
-function fyOps(k,r,again){const pl=fyPlace(k),big=pl.length<=14?"t":"d",it=fyItems(r),fl=floorOf(k.slice(1))==="oben"?"Oben (Galerie)":"Unten im Foyer";
-  const g=[{a:"c",b:1,z:"d",s:"CaSa"},{a:"c",b:1,s:"Pausenreservierung"}];if(S.event&&S.event.name)g.push({a:"c",s:S.event.name});
-  g.push({line:1},{a:"c",b:1,z:big,s:pl},{a:"c",s:fl});if((r.name||"").trim())g.push({a:"c",b:1,z:"d",s:r.name.trim()});g.push({line:1});
+function fyOps(k,r,again){const pl=fyPlace(k),big=pl.length<=14?"t":"d",it=fyItems(r),up=floorOf(k.slice(1))==="oben";const nm=(r.name||"").trim();
+  const ev=S.event||{};const evn=(ev.name||"").trim();const pause=ev.pause&&ev.pause!=="keine"?ev.pause:"";
+  /* Bon für den Gast zum Mitnehmen: wo sitze ich, was hab ich bestellt */
+  const g=[{a:"c",b:1,z:"d",s:"CaSa"},{a:"c",s:"Catering Saalbau Witten"},{line:1},{a:"c",b:1,s:"Ihre Pausenreservierung"}];
+  if(evn)g.push({a:"c",s:evn});if(pause)g.push({a:"c",s:"Pause ca. "+pause+" Uhr"});
+  g.push({s:""},{a:"c",b:1,z:big,s:pl},{a:"c",z:"h",s:up?"oben auf der Galerie":"unten im Foyer"});if(nm)g.push({s:""},{a:"c",b:1,z:"d",s:nm});g.push({line:1});
   if(it.length){it.forEach(x=>g.push({s:lr(x.q+"x "+nmSz(x.p),eur(x.p.price*x.q))}));g.push({line:1},{b:1,z:"h",s:lr("Gesamt",eur(total(r)))})}
-  else g.push({a:"c",s:"Tisch reserviert"});
-  g.push({s:""},{a:"c",s:"Ihre Getränke stehen in der Pause"},{a:"c",s:"auf Ihrem Platz. Schöne Vorstellung!"});
-  const w=[{a:"c",b:1,s:"*** PAUSE FOYER ***"}];if(again)w.push({a:"c",b:1,z:"h",s:"NOCHMAL GEDRUCKT"});
-  w.push({a:"c",b:1,z:big,s:pl},{a:"c",b:1,z:"h",s:fl});if((r.name||"").trim())w.push({a:"c",z:"h",s:r.name.trim()});w.push({line:1});
-  if(it.length)it.forEach(x=>w.push({b:1,z:"d",s:x.q+"x "+nmSz(x.p)}));else w.push({b:1,z:"h",s:"Nur reserviert, ohne Bestellung"});
-  const gl=glassText(r);if(gl.length){w.push({line:1},{b:1,s:"Auf den Platz:"});gl.forEach(x=>w.push({z:"h",s:"  "+x}))}
+  else g.push({a:"c",s:"Platz für Sie reserviert"});
+  g.push({s:""},{a:"c",s:it.length?"Ihre Getränke stehen in der Pause":"Ihr Platz ist in der Pause"},{a:"c",s:it.length?"an Ihrem Platz bereit.":"für Sie freigehalten."},{s:""},{a:"c",b:1,s:"Schöne Vorstellung!"});
+  /* Bon für uns: kommt auf den Tisch, ersetzt die Tischkarte. Oben groß für die Gäste sichtbar, darunter alles fürs Eindecken */
+  const w=[{a:"c",b:1,z:"d",s:"RESERVIERT"},{a:"c",b:1,z:big,s:pl}];if(nm)w.push({a:"c",b:1,z:"d",s:nm});
+  w.push({a:"c",s:(up?"Oben (Galerie)":"Unten (Foyer)")+(again?", NOCHMAL GEDRUCKT":"")},{line:1});
+  const grp=[["KALT HINSTELLEN",p=>(p.when||"kalt")==="kalt"&&!isWine(p)],["WEIN/SEKT EINSCHENKEN",p=>isWine(p)],["KURZ VOR DER PAUSE",p=>p.when==="heiss"||p.when==="frisch"]];
+  if(it.length)grp.forEach(([t,f])=>{const l=it.filter(x=>f(x.p));if(!l.length)return;w.push({b:1,s:t});l.forEach(x=>w.push({b:1,z:"h",s:x.q+"x "+nmSz(x.p)}));w.push({s:""})});
+  else w.push({b:1,z:"h",s:"Nur reserviert, ohne Bestellung"},{s:""});
+  const gl=glassText(r);if(gl.length)w.push({b:1,s:"GLÄSER"},...gl.map(x=>({z:"h",s:x})),{s:""});
   if((r.note||"").trim())w.push({line:1},{b:1,z:"h",s:"Hinweis: "+r.note.trim()});
-  w.push({line:1},{s:lr("Gesamt "+eur(total(r)),hm(Date.now())+" Uhr")});return [g,w]}
+  w.push({line:1},{s:lr(eur(total(r)),hm(Date.now())+" Uhr")});return [g,w]}
 function fyHtml(ops){return `<div class="bon">${ops.map(o=>o.line?`<hr>`:`<div style="text-align:${o.a==="c"?"center":"left"};font-weight:${o.b?700:400};font-size:${o.z==="t"?"22pt":o.z==="d"?"15pt":o.z==="h"?"12pt":"10.5pt"}">${esc(o.s||"")||"&nbsp;"}</div>`).join("")}</div>`}
 function fyPrint(k,manual){const c=AX.printers.foyer;if(!manual&&!(c&&c.auto))return;const r=S.res[k];if(!r)return;
   const [g,w]=fyOps(k,r,!!r.pr);printJobs([{p:"foyer",ops:g,html:fyHtml(g)},{p:"foyer",ops:w,html:fyHtml(w)}]);
@@ -4083,11 +4089,22 @@ function opsReceipt(rec,kind){const F=AX.firm;const ev=mEv();const d=new Date(re
   if(F.foot)o.push({s:""},{a:"c",s:F.foot});return o}
 const opsTest=k=>[{a:"c",b:1,z:"d",s:"Testdruck"},{a:"c",z:"t",b:1,s:(PNAME[k]||"").toUpperCase()},{a:"c",s:new Date().toLocaleString("de-DE")},{line:1},{s:"Umlaute: ä ö ü Ä Ö Ü ß €"},{s:"Wenn das hier lesbar ist, passt alles."}];
 const CP858={"ä":0x84,"ö":0x94,"ü":0x81,"Ä":0x8E,"Ö":0x99,"Ü":0x9A,"ß":0xE1,"€":0xD5,"é":0x82,"è":0x8A,"à":0x85,"§":0xF5,"°":0xF8,"×":0x78,"–":0x2D,"—":0x2D,"„":0x22,"“":0x22,"”":0x22,"’":0x27,"\u00a0":0x20,"\u202f":0x20};
-function escpos(ops){const b=[0x1B,0x40,0x1B,0x74,19];const SZ={0:0,h:0x01,d:0x11,t:0x22};
+/* Lange Zeilen an Wortgrenzen umbrechen, je nach Schriftgröße (doppelt breit = halbe Zeichen pro Zeile).
+   Folgezeilen von „2x Pils …“ rücken unter den Namen ein. Vorher hat der Drucker mitten im Wort umgebrochen („Witten“ → „W“ / „itten“) */
+const ZW={0:1,h:1,d:2,t:3};
+function wrapOps(ops){const out=[];ops.forEach(op=>{if(op.line||!op.s){out.push(op);return}const w=Math.floor(PW/(ZW[op.z||0]||1));const s=String(op.s);
+  if(s.length<=w){out.push(op);return}
+  const ind=Math.min(8,((/^\s*(\d+x\s)?/.exec(s)||[""])[0]).length);let cur="",first=true;
+  const push=t=>{out.push(Object.assign({},op,{s:(first?"":" ".repeat(ind))+t.replace(/\s+$/,"")}));first=false};
+  s.trim().split(/\s+/).forEach(wd=>{const room=w-(first?0:ind);
+    while(wd.length>room){if(cur){push(cur);cur=""}push(wd.slice(0,w-(first?0:ind)));wd=wd.slice(w-(first?0:ind))}
+    const lim=w-(first?0:ind);if(!cur)cur=(first&&/^\s/.test(s)?s.match(/^\s*/)[0]:"")+wd;else if((cur+" "+wd).length<=lim)cur+=" "+wd;else{push(cur);cur=wd}});
+  if(cur)push(cur)});return out}
+function escpos(ops){ops=wrapOps(ops);const b=[0x1B,0x40,0x1B,0x74,19];const SZ={0:0,h:0x01,d:0x11,t:0x22};
   ops.forEach(op=>{const s=op.line?"-".repeat(PW):String(op.s||"");b.push(0x1B,0x61,op.a==="c"?1:op.a==="r"?2:0,0x1B,0x45,op.b?1:0,0x1D,0x21,SZ[op.z||0]);
     for(const ch of s){const c=ch.charCodeAt(0);b.push(c<128?c:(CP858[ch]!=null?CP858[ch]:0x3F))}b.push(0x0A)});
   b.push(0x1D,0x21,0,0x1B,0x45,0,0x1B,0x61,0,0x1B,0x64,4,0x1D,0x56,66,0);return b}
-function eposXml(ops){const x=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));const SZ={0:[1,1],h:[1,2],d:[2,2],t:[3,3]};
+function eposXml(ops){ops=wrapOps(ops);const x=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));const SZ={0:[1,1],h:[1,2],d:[2,2],t:[3,3]};
   const body=ops.map(op=>{const [w,hh]=SZ[op.z||0];return `<text lang="de" align="${op.a==="c"?"center":op.a==="r"?"right":"left"}" width="${w}" height="${hh}" em="${op.b?"true":"false"}">${x(op.line?"-".repeat(PW):op.s||"")}&#10;</text>`}).join("");
   return `<?xml version="1.0" encoding="utf-8"?><s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><epos-print xmlns="http://www.epson-pos.com/schemas/2011/03/epos-print">${body}<feed line="3"/><cut type="feed"/></epos-print></s:Body></s:Envelope>`}
 async function sendPrinter(k,ops){const c=AX.printers[k];if(!c||c.mode==="dialog")return "dialog";if(c.mode==="usb"?!c.usb:!c.ip)throw new Error(c.mode==="usb"?"kein Druckername":"keine IP");
