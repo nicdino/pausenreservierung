@@ -95,3 +95,29 @@ Damit es klappt:
 - Kommen viele Bons auf einmal, wird alles schneller abgespielt, damit nichts hinterherhängt
 - Klick irgendwo oder eine Taste beendet die Animation. Solange sie läuft, bleibt der Bildschirm an (Wake Lock)
 - Erkennung der Getränke über den Namen in `stKind()`. Neue Produkte mit ungewöhnlichem Namen dort ergänzen
+
+
+## Foyer: Bons zur Pausenreservierung (dritter Drucker, seit 09.12.2026)
+
+Ersetzt die Tischkarten zum Ausschneiden. Bei jeder Pausenreservierung, die auf „Fertig“ gesetzt wird, kommen am Foyer-Drucker an der Theke **zwei Bons** raus:
+- **Bon für den Gast**: CaSa Pausenreservierung, Veranstaltung, groß der Platz (z. B. TISCH 8, THEKE LINKS 3), unten oder oben, Name, Bestellung mit Preisen und Summe, kurzer Gruß
+- **Bon für uns**: „*** PAUSE FOYER ***“, groß der Platz und unten/oben, Name, Produkte groß, „Auf den Platz“ mit den Gläsern wie bisher, Hinweis, Summe und Uhrzeit
+
+Einstellen: Bereich Foyer, Seitenleiste **Bondrucker**. Gespeichert als Drucker `foyer` in `config/areas` (`printers.foyer`, mit `auto` für „automatisch drucken“). Läuft über dieselbe Druck-Brücke und Druckzentrale wie im Mondo, also klappt es auch von iPads aus, solange der Laptop mit Druck-Brücke und offenem CaSa Hub läuft.
+- Automatisch drucken nur mit Häkchen „Bei Fertig automatisch beide Bons drucken“. Ohne Häkchen ändert sich nichts am bisherigen Ablauf
+- Im Bestellfenster einer fertigen Reservierung gibt es **Bons drucken** zum Nachdrucken. Nachgedruckte Bons tragen „NOCHMAL GEDRUCKT“ (`r.pr` merkt sich den letzten Druck)
+- Wird eine Reservierung über „Bearbeiten“ geändert und wieder auf „Fertig“ gesetzt, kommen beide Bons neu, mit „NOCHMAL GEDRUCKT“
+- Tischkarten und PDF bleiben als Notlösung drin
+
+### Einrichten vor der Schicht (10.12.2026, 17:30 bis Einlass 19:00)
+
+1. Laptop per USB-C-Adapter an den Switch, feste IP `192.168.0.10` wie im Mondo. Internet über WLAN oder Handy-Hotspot.
+2. Druck-Brücke starten (Ordner `tools`, `cmd`, `node druckbruecke.js`), Fenster offen lassen.
+3. Drucker per Netzwerkkabel an den Switch und einschalten.
+   - Leihweise der Küchendrucker aus dem Mondo: hat schon `192.168.0.129`.
+   - Neuer dritter Drucker: kommt meist mit `192.168.0.128`. Passt im Foyer, solange der Thekendrucker vom Mondo nicht im selben Netz hängt. Auf Dauer eine eigene Adresse geben (Vorschlag `192.168.0.130`).
+4. CaSa Hub öffnen und anmelden, Bereich **Foyer**, Seitenleiste **Bondrucker**.
+5. Verbindung **Netzwerkdrucker über Druck-Brücke**, IP eintragen (oder „Drucker im Netz suchen“), **Testdruck**.
+6. Häkchen **Bei „Fertig“ automatisch beide Bons drucken**, **Speichern**.
+7. Probe-Reservierung an einem Tisch mit einem Getränk, **Fertig**: zwei Bons müssen kommen. Danach die Probe-Reservierung löschen.
+8. Wenn es hakt: Häkchen raus, dann läuft alles wie bisher mit Tischkarten.

@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 09.12.2026, Nico
+- Foyer-Bons für die Pausenreservierung eingebaut (dritter Drucker an der Foyer-Theke, ersetzt die Tischkarten): bei „Fertig“ ein Bon für den Gast und einer für uns mit Gläsern, „Bons drucken“ zum Nachdrucken. Einstellung im Foyer, Seitenleiste „Bondrucker“, automatisch nur mit Häkchen. Checkliste für morgen in `docs/bondrucker.md`
+- Druckerformular-Knöpfe (Suchen, USB, Testdruck) in `prnClick` zusammengelegt, Mondo und Foyer nutzen dieselben
+- Offen: Einrichten am 10.12. ab 17:30 vor der Schicht (Einlass 19:00), evtl. mit dem Küchendrucker vom Mondo, falls der dritte Drucker noch nicht da ist
+
 ## 08.12.2026, Nico
 - Drucker laufen: Theke `192.168.0.128`, Küche `192.168.0.129`, getrennt drucken klappt. In `docs/bondrucker.md` und `docs/drucker-einrichten.md` eingetragen
 - Offen: dauerhafte WLAN-Lösung im Mondo (beim Test lief es über mobile Daten), kümmern sich Nico und Robin selbst
