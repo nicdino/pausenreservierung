@@ -101,7 +101,7 @@ Damit es klappt:
 
 Ersetzt die Tischkarten zum Ausschneiden. Bei jeder Pausenreservierung, die auf „Fertig“ gesetzt wird, kommen am Foyer-Drucker an der Theke **zwei Bons** raus:
 - **Bon für den Gast** (zum Mitnehmen): CaSa, Catering Saalbau Witten, „Ihre Pausenreservierung“, Veranstaltung und ungefähre Pausenzeit (wenn aus dem Kalender gestartet), groß der Platz (z. B. TISCH 8) mit „unten im Foyer“ oder „oben auf der Galerie“, Name, Bestellung mit Preisen und Summe, „Schöne Vorstellung!“
-- **Bon für uns** (kommt auf den Tisch, ersetzt die Tischkarte): oben groß RESERVIERT, Platz und Name, damit Gäste sehen, dass der Tisch belegt ist. Darunter fürs Eindecken sortiert wie in der Packliste: KALT HINSTELLEN, WEIN/SEKT EINSCHENKEN, KURZ VOR DER PAUSE, GLÄSER, Hinweis, Summe und Uhrzeit
+- **Bon für uns** (kommt auf den Tisch, ersetzt die Tischkarte): oben groß RESERVIERT, Platz und Name, damit Gäste sehen, dass der Tisch belegt ist. Darunter nur die Produkte, sortiert nach den Kategorien der Pausenreservierung (Bier, Wein & Sekt, Snacks usw.), dann GLÄSER, Hinweis, Summe und Uhrzeit. Keine Anweisungen wie „kalt hinstellen“ oder „einschenken“ drauf (Wunsch Nico, 09.12.2026)
 - Lange Zeilen brechen an Wortgrenzen um (`wrapOps`), passend zur Schriftgröße. Gilt für alle Bons, auch im Mondo (vorher z. B. „Catering Saalbau W“ / „itten“)
 
 Einstellen: Bereich Foyer, Seitenleiste **Bondrucker**. Gespeichert als Drucker `foyer` in `config/areas` (`printers.foyer`, mit `auto` für „automatisch drucken“). Läuft über dieselbe Druck-Brücke und Druckzentrale wie im Mondo, also klappt es auch von iPads aus, solange der Laptop mit Druck-Brücke und offenem CaSa Hub läuft.

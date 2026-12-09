@@ -5,7 +5,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 ## 09.12.2026, Nico
 - Foyer-Bons für die Pausenreservierung eingebaut (dritter Drucker an der Foyer-Theke, ersetzt die Tischkarten): bei „Fertig“ ein Bon für den Gast und einer für uns mit Gläsern, „Bons drucken“ zum Nachdrucken. Einstellung im Foyer, Seitenleiste „Bondrucker“, automatisch nur mit Häkchen. Checkliste für morgen in `docs/bondrucker.md`
 - Druckerformular-Knöpfe (Suchen, USB, Testdruck) in `prnClick` zusammengelegt, Mondo und Foyer nutzen dieselben
-- Foyer-Bons neu gestaltet: Gast-Bon zum Mitnehmen (Platz groß, Veranstaltung, Pause, Bestellung, Summe), Tisch-Bon mit RESERVIERT und Name groß, Eindecken sortiert nach kalt, Wein/Sekt einschenken, kurz vor der Pause, Gläser
+- Foyer-Bons neu gestaltet: Gast-Bon zum Mitnehmen (Platz groß, Veranstaltung, Pause, Bestellung, Summe), Tisch-Bon mit RESERVIERT und Name groß, darunter nur die Produkte nach Kategorie (Bier, Wein & Sekt, Snacks usw.) und Gläser, ohne Anweisungen wie „kalt hinstellen“
 - Umbrüche auf allen Bons repariert (auch Mondo): lange Zeilen brechen jetzt an Wortgrenzen um statt mitten im Wort
 - Offen: Einrichten am 10.12. ab 17:30 vor der Schicht (Einlass 19:00), evtl. mit dem Küchendrucker vom Mondo, falls der dritte Drucker noch nicht da ist
 

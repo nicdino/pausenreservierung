@@ -3966,11 +3966,10 @@ function fyOps(k,r,again){const pl=fyPlace(k),big=pl.length<=14?"t":"d",it=fyIte
   if(it.length){it.forEach(x=>g.push({s:lr(x.q+"x "+nmSz(x.p),eur(x.p.price*x.q))}));g.push({line:1},{b:1,z:"h",s:lr("Gesamt",eur(total(r)))})}
   else g.push({a:"c",s:"Platz für Sie reserviert"});
   g.push({s:""},{a:"c",s:it.length?"Ihre Getränke stehen in der Pause":"Ihr Platz ist in der Pause"},{a:"c",s:it.length?"an Ihrem Platz bereit.":"für Sie freigehalten."},{s:""},{a:"c",b:1,s:"Schöne Vorstellung!"});
-  /* Bon für uns: kommt auf den Tisch, ersetzt die Tischkarte. Oben groß für die Gäste sichtbar, darunter alles fürs Eindecken */
+  /* Bon für uns: kommt auf den Tisch, ersetzt die Tischkarte. Oben groß für die Gäste sichtbar, darunter die Produkte nach Kategorie */
   const w=[{a:"c",b:1,z:"d",s:"RESERVIERT"},{a:"c",b:1,z:big,s:pl}];if(nm)w.push({a:"c",b:1,z:"d",s:nm});
   w.push({a:"c",s:(up?"Oben (Galerie)":"Unten (Foyer)")+(again?", NOCHMAL GEDRUCKT":"")},{line:1});
-  const grp=[["KALT HINSTELLEN",p=>(p.when||"kalt")==="kalt"&&!isWine(p)],["WEIN/SEKT EINSCHENKEN",p=>isWine(p)],["KURZ VOR DER PAUSE",p=>p.when==="heiss"||p.when==="frisch"]];
-  if(it.length)grp.forEach(([t,f])=>{const l=it.filter(x=>f(x.p));if(!l.length)return;w.push({b:1,s:t});l.forEach(x=>w.push({b:1,z:"h",s:x.q+"x "+nmSz(x.p)}));w.push({s:""})});
+  if(it.length)CATS.forEach(c=>{const l=it.filter(x=>x.p.cat===c.id);if(!l.length)return;w.push({b:1,s:c.name.toUpperCase()});l.forEach(x=>w.push({b:1,z:"h",s:x.q+"x "+nmSz(x.p)}));w.push({s:""})});
   else w.push({b:1,z:"h",s:"Nur reserviert, ohne Bestellung"},{s:""});
   const gl=glassText(r);if(gl.length)w.push({b:1,s:"GLÄSER"},...gl.map(x=>({z:"h",s:x})),{s:""});
   if((r.note||"").trim())w.push({line:1},{b:1,z:"h",s:"Hinweis: "+r.note.trim()});
