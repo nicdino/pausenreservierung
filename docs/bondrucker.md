@@ -100,8 +100,8 @@ Damit es klappt:
 ## Foyer: Bons zur Pausenreservierung (dritter Drucker, seit 09.12.2026)
 
 Ersetzt die Tischkarten zum Ausschneiden. Bei jeder Pausenreservierung, die auf „Fertig“ gesetzt wird, kommen am Foyer-Drucker an der Theke **zwei Bons** raus:
-- **Bon für den Gast** (zum Mitnehmen): nur ein kurzer Infozettel, kein Beleg. „CaSa Pausenreservierung“, Platz groß, Name, unten/oben und „kein Kassenbeleg“. Keine Preise und keine Bestellung, sonst bräuchte es Steuernummer usw. (Wunsch Nico, 09.12.2026)
-- **Bon für den Tisch** (ersetzt die Tischkarte): Platz groß, Name und unten/oben, darunter die Produkte ohne Kategorien, Gläser in einer Zeile, Hinweis. Keine Summe, keine Uhrzeit. Beide Bons so kurz wie möglich, weil bei 40 Reservierungen sonst eine ganze Rolle draufgeht
+- **Bon für den Gast** (zum Mitnehmen): nur ein kurzer Infozettel, kein Beleg. „CaSa Pausenreservierung“, Platz groß, Name und unten/oben. Keine Preise und keine Bestellung, sonst bräuchte es Steuernummer usw. (Wunsch Nico, 09.12.2026)
+- **Bon für den Tisch** (ersetzt die Tischkarte): Platz groß, Name und unten/oben, darunter die Produkte ohne Kategorien, Gläser in einer Zeile, Hinweis. Keine Summe, keine Uhrzeit. Beide Bons so kurz wie möglich, weil bei 40 Reservierungen sonst eine ganze Rolle draufgeht. Kein Schnitt am Ende, die Bons werden abgerissen: Op `{tear:1}` sorgt in `escpos`/`eposXml` für nur 3 Zeilen Vorschub (damit die letzte Zeile über die Abreißkante kommt) und keinen Schnittbefehl. Gilt nur für die Foyer-Bons, Mondo schneidet weiter
 - Lange Zeilen brechen an Wortgrenzen um (`wrapOps`), passend zur Schriftgröße. Gilt für alle Bons, auch im Mondo (vorher z. B. „Catering Saalbau W“ / „itten“)
 
 Einstellen: Bereich Foyer, Seitenleiste **Bondrucker**. Gespeichert als Drucker `foyer` in `config/areas` (`printers.foyer`, mit `auto` für „automatisch drucken“). Läuft über dieselbe Druck-Brücke und Druckzentrale wie im Mondo, also klappt es auch von iPads aus, solange der Laptop mit Druck-Brücke und offenem CaSa Hub läuft.

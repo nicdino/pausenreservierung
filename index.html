@@ -3960,13 +3960,13 @@ function fyItems(r){return ORDER.filter(x=>r.items&&r.items[x]>0&&P[x]).map(x=>(
 function fyOps(k,r,again){const pl=fyPlace(k),it=fyItems(r),up=floorOf(k.slice(1))==="oben";const nm=(r.name||"").trim();const big=pl.length<=10?"d":"h";
   /* Gast-Bon: kurzer Infozettel, kein Beleg, darum ohne Preise und ohne Bestellung */
   const g=[{a:"c",s:"CaSa Pausenreservierung"},{a:"c",b:1,z:big,s:pl}];if(nm)g.push({a:"c",b:1,s:nm});
-  g.push({a:"c",s:(up?"oben auf der Galerie":"unten im Foyer")+", kein Kassenbeleg"});
+  g.push({a:"c",s:up?"oben auf der Galerie":"unten im Foyer"},{tear:1});
   /* Tisch-Bon: kommt auf den Tisch, ersetzt die Tischkarte. Platz, Name, Bestellung, Gläser, Hinweis. So kurz wie möglich, Bonrollen sind teuer */
   const w=[{a:"c",b:1,z:big,s:pl},{a:"c",b:1,s:(nm?nm+", ":"")+(up?"oben":"unten")+(again?" (Nachdruck)":"")},{line:1}];
   if(it.length)it.forEach(x=>w.push({b:1,s:x.q+"x "+nmSz(x.p)}));else w.push({b:1,s:"Nur reserviert, ohne Bestellung"});
   const gl=glassText(r);if(gl.length)w.push({s:"Gläser: "+gl.join(", ")});
-  if((r.note||"").trim())w.push({b:1,s:"Hinweis: "+r.note.trim()});return [g,w]}
-function fyHtml(ops){return `<div class="bon">${ops.map(o=>o.line?`<hr>`:`<div style="text-align:${o.a==="c"?"center":"left"};font-weight:${o.b?700:400};font-size:${o.z==="t"?"22pt":o.z==="d"?"15pt":o.z==="h"?"12pt":"10.5pt"}">${esc(o.s||"")||"&nbsp;"}</div>`).join("")}</div>`}
+  if((r.note||"").trim())w.push({b:1,s:"Hinweis: "+r.note.trim()});w.push({tear:1});return [g,w]}
+function fyHtml(ops){return `<div class="bon">${ops.filter(o=>!o.tear).map(o=>o.line?`<hr>`:`<div style="text-align:${o.a==="c"?"center":"left"};font-weight:${o.b?700:400};font-size:${o.z==="t"?"22pt":o.z==="d"?"15pt":o.z==="h"?"12pt":"10.5pt"}">${esc(o.s||"")||"&nbsp;"}</div>`).join("")}</div>`}
 function fyPrint(k,manual){const c=AX.printers.foyer;if(!manual&&!(c&&c.auto))return;const r=S.res[k];if(!r)return;
   const [g,w]=fyOps(k,r,!!r.pr);printJobs([{p:"foyer",ops:g,html:fyHtml(g)},{p:"foyer",ops:w,html:fyHtml(w)}]);
   r.pr=Date.now();saveRes(k)}
@@ -4091,13 +4091,13 @@ function wrapOps(ops){const out=[];ops.forEach(op=>{if(op.line||!op.s){out.push(
     while(wd.length>room){if(cur){push(cur);cur=""}push(wd.slice(0,w-(first?0:ind)));wd=wd.slice(w-(first?0:ind))}
     const lim=w-(first?0:ind);if(!cur)cur=(first&&/^\s/.test(s)?s.match(/^\s*/)[0]:"")+wd;else if((cur+" "+wd).length<=lim)cur+=" "+wd;else{push(cur);cur=wd}});
   if(cur)push(cur)});return out}
-function escpos(ops){ops=wrapOps(ops);const b=[0x1B,0x40,0x1B,0x74,19];const SZ={0:0,h:0x01,d:0x11,t:0x22};
+function escpos(ops){const tear=ops.some(o=>o.tear);ops=wrapOps(ops.filter(o=>!o.tear));const b=[0x1B,0x40,0x1B,0x74,19];const SZ={0:0,h:0x01,d:0x11,t:0x22};
   ops.forEach(op=>{const s=op.line?"-".repeat(PW):String(op.s||"");b.push(0x1B,0x61,op.a==="c"?1:op.a==="r"?2:0,0x1B,0x45,op.b?1:0,0x1D,0x21,SZ[op.z||0]);
     for(const ch of s){const c=ch.charCodeAt(0);b.push(c<128?c:(CP858[ch]!=null?CP858[ch]:0x3F))}b.push(0x0A)});
-  b.push(0x1D,0x21,0,0x1B,0x45,0,0x1B,0x61,0,0x1B,0x64,4,0x1D,0x56,66,0);return b}
-function eposXml(ops){ops=wrapOps(ops);const x=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));const SZ={0:[1,1],h:[1,2],d:[2,2],t:[3,3]};
+  b.push(0x1D,0x21,0,0x1B,0x45,0,0x1B,0x61,0,...(tear?[0x1B,0x64,3]:[0x1B,0x64,4,0x1D,0x56,66,0]));return b}
+function eposXml(ops){const tear=ops.some(o=>o.tear);ops=wrapOps(ops.filter(o=>!o.tear));const x=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));const SZ={0:[1,1],h:[1,2],d:[2,2],t:[3,3]};
   const body=ops.map(op=>{const [w,hh]=SZ[op.z||0];return `<text lang="de" align="${op.a==="c"?"center":op.a==="r"?"right":"left"}" width="${w}" height="${hh}" em="${op.b?"true":"false"}">${x(op.line?"-".repeat(PW):op.s||"")}&#10;</text>`}).join("");
-  return `<?xml version="1.0" encoding="utf-8"?><s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><epos-print xmlns="http://www.epson-pos.com/schemas/2011/03/epos-print">${body}<feed line="3"/><cut type="feed"/></epos-print></s:Body></s:Envelope>`}
+  return `<?xml version="1.0" encoding="utf-8"?><s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><epos-print xmlns="http://www.epson-pos.com/schemas/2011/03/epos-print">${body}${tear?`<feed line="3"/>`:`<feed line="3"/><cut type="feed"/>`}</epos-print></s:Body></s:Envelope>`}
 async function sendPrinter(k,ops){const c=AX.printers[k];if(!c||c.mode==="dialog")return "dialog";if(c.mode==="usb"?!c.usb:!c.ip)throw new Error(c.mode==="usb"?"kein Druckername":"keine IP");
   const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),9000);
   try{if(c.mode==="epos"){const r=await fetch(`${location.protocol==="http:"?"http":"https"}://${c.ip}/cgi-bin/epos/service.cgi?devid=local_printer&timeout=8000`,{method:"POST",headers:{"Content-Type":"text/xml; charset=utf-8","If-Modified-Since":"Thu, 01 Jan 1970 00:00:00 GMT","SOAPAction":'""'},body:eposXml(ops),signal:ctl.signal});
