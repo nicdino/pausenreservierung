@@ -3953,27 +3953,19 @@ function paidView(){const ev=mEv();if(!ev)return evBar();if(AS.firmEdit)return f
       <span class="m-evbtns"><button class="ghost" data-mreprint="${esc(b.id)}">Beleg</button><button class="ghost" data-mreprint="${esc(b.id)}" data-bew="1">Bewirtungsbeleg</button><button class="ghost" data-mundo="${esc(b.id)}">${AS.delq===b.id?"Sicher?":"Zurückholen"}</button></span></div>`).join(""):`<div class="m-empty">Noch nichts bezahlt.</div>`)}
 
 /* ---------- Foyer: Bons zur Pausenreservierung (Drucker „foyer“) ----------
-   Bei „Fertig“ zwei Bons: einer für den Gast (Name, Platz, Bestellung, Summe), einer für uns (groß der Platz, Gläser, Hinweis).
+   Bei „Fertig“ zwei kurze Bons: einer für den Gast (nur Platz und Name, kein Beleg), einer für den Tisch (Platz, Name, Bestellung, Gläser, Hinweis).
    Nur wenn beim Foyer-Drucker „automatisch“ an ist. Nachdrucken geht immer über „Bons drucken“. r.pr = zuletzt gedruckt */
 function fyPlace(k){return placeName(k).toUpperCase()}
 function fyItems(r){return ORDER.filter(x=>r.items&&r.items[x]>0&&P[x]).map(x=>({p:P[x],q:r.items[x]}))}
-function fyOps(k,r,again){const pl=fyPlace(k),big=pl.length<=14?"t":"d",it=fyItems(r),up=floorOf(k.slice(1))==="oben";const nm=(r.name||"").trim();
-  const ev=S.event||{};const evn=(ev.name||"").trim();const pause=ev.pause&&ev.pause!=="keine"?ev.pause:"";
-  /* Bon für den Gast zum Mitnehmen: wo sitze ich, was hab ich bestellt */
-  const g=[{a:"c",b:1,z:"d",s:"CaSa"},{a:"c",s:"Catering Saalbau Witten"},{line:1},{a:"c",b:1,s:"Ihre Pausenreservierung"}];
-  if(evn)g.push({a:"c",s:evn});if(pause)g.push({a:"c",s:"Pause ca. "+pause+" Uhr"});
-  g.push({s:""},{a:"c",b:1,z:big,s:pl},{a:"c",z:"h",s:up?"oben auf der Galerie":"unten im Foyer"});if(nm)g.push({s:""},{a:"c",b:1,z:"d",s:nm});g.push({line:1});
-  if(it.length){it.forEach(x=>g.push({s:lr(x.q+"x "+nmSz(x.p),eur(x.p.price*x.q))}));g.push({line:1},{b:1,z:"h",s:lr("Gesamt",eur(total(r)))})}
-  else g.push({a:"c",s:"Platz für Sie reserviert"});
-  g.push({s:""},{a:"c",s:it.length?"Ihre Getränke stehen in der Pause":"Ihr Platz ist in der Pause"},{a:"c",s:it.length?"an Ihrem Platz bereit.":"für Sie freigehalten."},{s:""},{a:"c",b:1,s:"Schöne Vorstellung!"});
-  /* Bon für uns: kommt auf den Tisch, ersetzt die Tischkarte. Oben groß für die Gäste sichtbar, darunter die Produkte nach Kategorie */
-  const w=[{a:"c",b:1,z:"d",s:"RESERVIERT"},{a:"c",b:1,z:big,s:pl}];if(nm)w.push({a:"c",b:1,z:"d",s:nm});
-  w.push({a:"c",s:(up?"Oben (Galerie)":"Unten (Foyer)")+(again?", NOCHMAL GEDRUCKT":"")},{line:1});
-  if(it.length)CATS.forEach(c=>{const l=it.filter(x=>x.p.cat===c.id);if(!l.length)return;w.push({b:1,s:c.name.toUpperCase()});l.forEach(x=>w.push({b:1,z:"h",s:x.q+"x "+nmSz(x.p)}));w.push({s:""})});
-  else w.push({b:1,z:"h",s:"Nur reserviert, ohne Bestellung"},{s:""});
-  const gl=glassText(r);if(gl.length)w.push({b:1,s:"GLÄSER"},...gl.map(x=>({z:"h",s:x})),{s:""});
-  if((r.note||"").trim())w.push({line:1},{b:1,z:"h",s:"Hinweis: "+r.note.trim()});
-  w.push({line:1},{s:lr(eur(total(r)),hm(Date.now())+" Uhr")});return [g,w]}
+function fyOps(k,r,again){const pl=fyPlace(k),it=fyItems(r),up=floorOf(k.slice(1))==="oben";const nm=(r.name||"").trim();const big=pl.length<=10?"d":"h";
+  /* Gast-Bon: kurzer Infozettel, kein Beleg, darum ohne Preise und ohne Bestellung */
+  const g=[{a:"c",s:"CaSa Pausenreservierung"},{a:"c",b:1,z:big,s:pl}];if(nm)g.push({a:"c",b:1,s:nm});
+  g.push({a:"c",s:(up?"oben auf der Galerie":"unten im Foyer")+", kein Kassenbeleg"});
+  /* Tisch-Bon: kommt auf den Tisch, ersetzt die Tischkarte. Platz, Name, Bestellung, Gläser, Hinweis. So kurz wie möglich, Bonrollen sind teuer */
+  const w=[{a:"c",b:1,z:big,s:pl},{a:"c",b:1,s:(nm?nm+", ":"")+(up?"oben":"unten")+(again?" (Nachdruck)":"")},{line:1}];
+  if(it.length)it.forEach(x=>w.push({b:1,s:x.q+"x "+nmSz(x.p)}));else w.push({b:1,s:"Nur reserviert, ohne Bestellung"});
+  const gl=glassText(r);if(gl.length)w.push({s:"Gläser: "+gl.join(", ")});
+  if((r.note||"").trim())w.push({b:1,s:"Hinweis: "+r.note.trim()});return [g,w]}
 function fyHtml(ops){return `<div class="bon">${ops.map(o=>o.line?`<hr>`:`<div style="text-align:${o.a==="c"?"center":"left"};font-weight:${o.b?700:400};font-size:${o.z==="t"?"22pt":o.z==="d"?"15pt":o.z==="h"?"12pt":"10.5pt"}">${esc(o.s||"")||"&nbsp;"}</div>`).join("")}</div>`}
 function fyPrint(k,manual){const c=AX.printers.foyer;if(!manual&&!(c&&c.auto))return;const r=S.res[k];if(!r)return;
   const [g,w]=fyOps(k,r,!!r.pr);printJobs([{p:"foyer",ops:g,html:fyHtml(g)},{p:"foyer",ops:w,html:fyHtml(w)}]);
