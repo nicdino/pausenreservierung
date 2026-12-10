@@ -994,7 +994,7 @@ body.f-pos .toast{z-index:60}
 .bar-mode small{display:block;font-size:16px;font-weight:400;color:var(--muted);margin-top:4px}
 .bar-st{max-width:760px;width:100%;margin:0 auto;display:grid;gap:12px}
 .bar-card{background:var(--surface);color:var(--ink);border-radius:20px;padding:22px;width:min(680px,100%);display:grid;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.4);border:4px solid var(--accent)}
-.bar-card .t{font-size:18px;color:var(--muted)}.bar-card ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.bar-card li{font-size:38px;font-weight:800;line-height:1.15}
+.bar-card .t{font-size:18px;color:var(--muted)}.bar-card .bar-pos{font-size:44px;font-weight:900;color:var(--accent);line-height:1}.bar-card ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.bar-card li{font-size:38px;font-weight:800;line-height:1.15}
 .bar-card button{font-size:28px;font-weight:800;padding:20px;border-radius:16px}
 .bar-list{display:grid;gap:14px;max-height:100%;overflow:auto;width:min(680px,100%)}
 .m-firmgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.m-firmgrid input{width:100%}
@@ -4003,25 +4003,29 @@ $("fprnbtn").onclick=()=>{fyPrnOpen();sideOpen(false)};
    Die Bestellung geht über die Cloud (config/bq_…) an den Laptop, der auf diesem Gerät als Cocktailstation eingestellt ist (localStorage casahub_bar = "station").
    Nur dort springt das Fenster auf. bq: 1 = neu, 2 = am Laptop angekommen. Fertig löscht die Bestellung. Zählt nicht in die Abrechnung */
 const BAR_IDS=["aperol","lillet","gluehwein","gluehapfel0","ginto","havana"];
-const BAR={mode:null,cart:{},un:null,open:new Map(),beep:null};
-try{BAR.mode=localStorage.getItem("casahub_bar")||null}catch(e){}
+const BAR={mode:null,pos:null,cart:{},un:null,open:new Map(),beep:null};
+const BAR_POS={vorne:"Vorne",rechts:"Rechts",links:"Links"};
+try{BAR.mode=localStorage.getItem("casahub_bar")||null;BAR.pos=localStorage.getItem("casahub_bar_pos")||null}catch(e){}
+function barSetPos(p){BAR.pos=p;try{p?localStorage.setItem("casahub_bar_pos",p):localStorage.removeItem("casahub_bar_pos")}catch(e){}}
 function barSetMode(m){BAR.mode=m;try{m?localStorage.setItem("casahub_bar",m):localStorage.removeItem("casahub_bar")}catch(e){}barListen()}
 function barName(id){const p=P[id];return p?p.name:id}
 function barRender(){const o=$("barov");if(o.hidden)return;const fb=typeof FB!=="undefined"&&FB&&FB.fs&&FB.user;
   const top=t=>`<div class="bar-top"><h2>${t}</h2>${BAR.mode?`<button class="ghost" data-barmode="">Gerät umstellen</button>`:""}<button class="ghost" data-barx>Schließen</button></div>`;
   if(!fb){o.innerHTML=top("Cocktailstation")+`<p class="sub">Die Cocktailstation geht nur mit Team-Login, weil iPad und Laptop sich über die Cloud verbinden. Bitte erst anmelden.</p>`;return}
   if(!BAR.mode){o.innerHTML=top("Cocktailstation")+`<div class="bar-mode"><p class="sub">Was ist dieses Gerät? Das wird nur auf diesem Gerät gespeichert.</p>
-    <button class="btn-solid" data-barmode="order">Hier wird bestellt<small style="color:inherit">iPad vorne an der Theke</small></button>
+    <button class="btn-solid" data-barmode="order">Hier wird bestellt<small style="color:inherit">iPad an einer Verkaufsstation (vorne, rechts oder links)</small></button>
     <button class="ghost" data-barmode="station">Das ist die Cocktailstation<small>Laptop hinten, hier gehen die Bestellungen auf</small></button></div>`;return}
+  if(BAR.mode==="order"&&!BAR_POS[BAR.pos]){o.innerHTML=top("Wo stehst du?")+`<div class="bar-mode"><p class="sub">An welcher Verkaufsstation liegt dieses Gerät? Dann weiß die Cocktailstation, wohin die Getränke gebracht werden.</p>
+    ${Object.entries(BAR_POS).map(([k,v])=>`<button class="btn-solid" data-barpos="${k}">${v}</button>`).join("")}</div>`;return}
   if(BAR.mode==="station"){const l=[...BAR.open.values()];o.innerHTML=top("Cocktailstation")+`<div class="bar-st"><p class="sub">Dieser Laptop ist die Cocktailstation. Neue Bestellungen springen hier automatisch auf, auch wenn dieses Fenster zu ist. Den Tab einfach offen lassen.</p>
     <button class="ghost" data-bartest>Ton testen</button>${l.length?`<p class="sub">${l.length} offen</p>`:`<p class="sub">Gerade nichts offen.</p>`}</div>`;return}
   const n=Object.values(BAR.cart).reduce((a,b)=>a+b,0);
-  o.innerHTML=top("Cocktailstation")+`<div class="bar-grid">${BAR_IDS.filter(id=>P[id]).map(id=>{const q=BAR.cart[id]||0;return `<button class="bar-tile${q?" on":""}" data-barp="${id}">${esc(barName(id))}${q?`<span class="q">${q}</span>`:""}</button>`}).join("")}</div>
+  o.innerHTML=top("Bestellen für "+BAR_POS[BAR.pos])+`<div class="bar-grid">${BAR_IDS.filter(id=>P[id]).map(id=>{const q=BAR.cart[id]||0;return `<button class="bar-tile${q?" on":""}" data-barp="${id}">${esc(barName(id))}${q?`<span class="q">${q}</span>`:""}</button>`}).join("")}</div>
     <div class="bar-send"><button class="ghost" data-barclr${n?"":" disabled"}>Löschen</button><button class="btn-solid" data-barsend${n?"":" disabled"}>${n?`Nach hinten schicken (${n})`:"Getränke antippen"}</button></div>`}
 function barOpen(){$("barov").hidden=false;barRender()}
 async function barSend(){const items={...BAR.cart};if(!Object.keys(items).length)return;BAR.cart={};barRender();
   const ref=FB.fs.doc("config/bq_"+Date.now()+"_"+Math.random().toString(36).slice(2,7));
-  try{await Promise.race([ref.set({bq:1,t:Date.now(),j:JSON.stringify(items),from:(FB.user&&FB.user.email)||""}),waitMs(8000).then(()=>{throw 0})])}
+  try{await Promise.race([ref.set({bq:1,t:Date.now(),j:JSON.stringify(items),pos:BAR.pos||"",from:(FB.user&&FB.user.email)||""}),waitMs(8000).then(()=>{throw 0})])}
   catch(e){BAR.cart=items;barRender();toast("Nicht geschickt, keine Verbindung. Bitte nochmal tippen oder hinten Bescheid sagen.");return}
   toast("Geschickt");let un=null;const tm=setTimeout(()=>{if(un)un();toast("Die Cocktailstation hat noch nicht reagiert. Läuft der Laptop hinten? Sonst kurz Bescheid sagen.")},12000);
   un=ref.onSnapshot(s=>{if(!s.exists||s.data().bq===2){clearTimeout(tm);un();toast("Ist hinten angekommen")}},()=>{})}
@@ -4029,7 +4033,7 @@ function barBeep(){try{const A=BAR.beep||(BAR.beep=new (window.AudioContext||win
   [0,.25,.5].forEach(d=>{const o=A.createOscillator(),g=A.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,A.currentTime+d);g.gain.exponentialRampToValueAtTime(.4,A.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+d+.2);o.connect(g);g.connect(A.destination);o.start(A.currentTime+d);o.stop(A.currentTime+d+.22)})}catch(e){}}
 function barPop(){const p=$("barpop");const l=[...BAR.open.entries()].sort((a,b)=>a[1].t-b[1].t);if(!l.length){p.hidden=true;document.title=document.title.replace(/^\(\d+\) /,"");return}
   p.innerHTML=`<div class="bar-list">${l.map(([id,d])=>{let it={};try{it=JSON.parse(d.j||"{}")}catch(e){}
-    return `<div class="bar-card"><span class="t">Bestellung von vorne, ${hm(d.t)} Uhr</span><ul>${Object.entries(it).map(([k,q])=>`<li>${q}x ${esc(barName(k))}</li>`).join("")}</ul><button class="btn-solid" data-bardone="${esc(id)}">Fertig, bring ich nach vorne</button></div>`}).join("")}</div>`;
+    return `<div class="bar-card"><span class="bar-pos">${esc((BAR_POS[d.pos]||"Theke").toUpperCase())}</span><span class="t">${hm(d.t)} Uhr</span><ul>${Object.entries(it).map(([k,q])=>`<li>${q}x ${esc(barName(k))}</li>`).join("")}</ul><button class="btn-solid" data-bardone="${esc(id)}">Fertig, bring ich ${d.pos==="rechts"?"nach rechts":d.pos==="links"?"nach links":"nach vorne"}</button></div>`}).join("")}</div>`;
   p.hidden=false;document.title="("+l.length+") "+document.title.replace(/^\(\d+\) /,"")}
 function barListen(){const on=BAR.mode==="station"&&typeof FB!=="undefined"&&FB&&FB.fs&&FB.user;
   if(!on){if(BAR.un){BAR.un();BAR.un=null}BAR.open.clear();barPop();return}if(BAR.un)return;
@@ -4041,7 +4045,8 @@ setInterval(barListen,15000);
 $("barbtn").onclick=()=>{barOpen();sideOpen(false)};
 $("barov").addEventListener("click",e=>{const T=e.target;let b;
   if(T.closest("[data-barx]")){$("barov").hidden=true;return}
-  if(b=T.closest("[data-barmode]")){barSetMode(b.dataset.barmode||null);if(BAR.mode==="station")barBeep();barRender();return}
+  if(b=T.closest("[data-barpos]")){barSetPos(b.dataset.barpos);barRender();return}
+  if(b=T.closest("[data-barmode]")){barSetMode(b.dataset.barmode||null);if(!BAR.mode)barSetPos(null);if(BAR.mode==="station")barBeep();barRender();return}
   if(b=T.closest("[data-barp]")){const id=b.dataset.barp;BAR.cart[id]=(BAR.cart[id]||0)+1;barRender();return}
   if(T.closest("[data-barclr]")){BAR.cart={};barRender();return}
   if(T.closest("[data-barsend]")){barSend();return}

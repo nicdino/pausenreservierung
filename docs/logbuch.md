@@ -7,6 +7,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - Cocktailstation im Foyer: iPad vorne tippt Aperol, Lillet, Glühwein, Glühapfel, Gin Tonic, Havana Cola an, beim Laptop hinten (als Cocktailstation eingestellt) springt ein Fenster mit Ton auf. Nur mit Team-Login, Einstellung pro Gerät. Beschrieben in `CLAUDE.md`
 - Foyer-Drucker eingerichtet: Thekendrucker aus dem Mondo (`192.168.0.128`) per Kabel direkt am Laptop, Laptop-Kabeladapter fest auf `192.168.0.10` gestellt (hatte vorher 169.254…). Testdruck klappt. Bons kamen ohne Schnitt als ein Streifen, jetzt wieder Teilschnitt zwischen den Bons, aber ohne Extra-Vorschub
 - Veranstaltung nachträglich zuordnen: beim Auswählen einer Veranstaltung mit schon vorhandenen Reservierungen gibt es jetzt „Behalten und zuordnen“, dann bleiben Reservierungen und Abrechnung drin
+- Cocktailstation: Bestell-Gerät wählt seine Verkaufsstation (vorne, rechts, links), die steht groß im Pop-up an der Cocktailstation
 - Offen: heute vor Ort testen (beide Geräte eingeloggt, Laptop hinten einmal „Das ist die Cocktailstation“ wählen und Ton testen)
 
 ## 09.12.2026, Nico
