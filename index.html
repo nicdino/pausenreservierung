@@ -2899,7 +2899,7 @@ function renderEvents(){const box=$("evlist");const L=S.events||[];const t=isoTo
     return `<div class="ev-row${past?" past":""}${cur?" cur":""}${e.noCasa?" nocasa":""}"><div class="ev-d"><b>${e.date.slice(8,10)}.${e.date.slice(5,7)}.</b><span>${esc(e.wd)}</span></div>
       <div class="ev-m"><b>${esc(e.name)}</b><span>${esc(m.where)}</span><span>${esc(m.times||"Zeiten noch offen")}</span>
       <span class="ev-tags">${e.noCasa?'<i class="t-no">ohne CaSa</i>':""}${e.kc?'<i>Künstlercatering</i>':""}${e.sekt?'<i>Sektempfang</i>':""}${cur?'<i class="t-cur">läuft gerade</i>':""}</span></div>
-      ${past&&!cur?(()=>{const hi=histIdxFor(e);return hi>=0?`<button class="ghost" data-evview="${hi}">Ansehen</button>`:`<span class="ev-nodata">Keine Daten</span>`})():`<button class="${cur?"ghost":"btn-solid"}" data-evstart="${esc(e.id)}"${cur||e.noCasa?" disabled":""}>${cur?"Aktiv":"Starten"}</button>`}</div>`}).join("")}
+      ${(past||histIdxFor(e)>=0)&&!cur?(()=>{const hi=histIdxFor(e);return hi>=0?`<button class="ghost" data-evview="${hi}">Ansehen</button>`:`<span class="ev-nodata">Keine Daten</span>`})():`<button class="${cur?"ghost":"btn-solid"}" data-evstart="${esc(e.id)}"${cur||e.noCasa?" disabled":""}>${cur?"Aktiv":"Starten"}</button>`}</div>`}).join("")}
 $("evlist").addEventListener("click",e=>{const b=e.target.closest("[data-evview]");if(b)enterArchive(+b.dataset.evview,"plan")});
 $("archback").onclick=exitArchive;$("archedit").onclick=()=>{const i=S.viewHist;exitArchive();openPast(i)};
 $("evfile").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
@@ -2917,7 +2917,7 @@ function renderEvPick(){const b=$("evpick");if(!b)return;const name=(S.event&&S.
   $("evbox").hidden=info&&!name;b.classList.toggle("on",!!name);b.classList.toggle("none",!name);b.classList.toggle("static",info);b.disabled=info;
   $("evk").textContent=ARCH()?"Archiv":name?"Läuft gerade":"Veranstaltung";$("evpick").classList.toggle("arch",ARCH());$("evv").textContent=name||"Veranstaltung auswählen";if(info)closeEvMenu()}
 function openEvMenu(){const ups=upcoming().filter(e=>!e.noCasa);const cur=S.event&&S.event.evId;
-  let h=ups.length?ups.map(e=>{const m=evMeta(e);return `<button role="option" data-evp="${esc(e.id)}" aria-selected="${e.id===cur}"><span class="d">${esc(evDe(e))}</span><span><b>${esc(e.name)}</b><small>${esc([m.where,e.pause&&e.pause!=="keine"?"Pause "+e.pause:""].filter(Boolean).join(", "))}</small></span></button>`}).join("")
+  let h=ups.length?ups.map(e=>{const m=evMeta(e);const done=e.id!==cur&&histIdxFor(e)>=0;return `<button role="option" data-evp="${esc(e.id)}" aria-selected="${e.id===cur}"><span class="d">${esc(evDe(e))}</span><span><b>${esc(e.name)}</b><small>${done?"Abgeschlossen, zum Ansehen und Bearbeiten":esc([m.where,e.pause&&e.pause!=="keine"?"Pause "+e.pause:""].filter(Boolean).join(", "))}</small></span></button>`}).join("")
     :`<div class="mt">Noch keine kommenden Termine. Lade unter „Kalender“ die Monats-PDF hoch.</div>`;
   if(ARCH()){const L=S.live&&S.live.event&&S.live.event.name;h=`<button data-evp="__live" class="evclose"><span class="d">↩</span><span><b>Zurück zur aktuellen${L?": „"+esc(S.live.event.name)+"“":""}</b><small>Archiv verlassen</small></span></button><div class="sep"></div>`+h}
   else if(S.event&&S.event.name)h=`<button data-evp="__close" class="evclose"><span class="d">✓</span><span><b>„${esc(S.event.name)}“ abschließen</b><small>Speichert alles im Verlauf, danach läuft keine Veranstaltung mehr</small></span></button><div class="sep"></div>`+h;
@@ -2935,6 +2935,7 @@ $("evmenu").addEventListener("click",e=>{const hb=e.target.closest("[data-hist]"
   if(id==="__own"){$("evpick").hidden=true;const i=$("evname");i.hidden=false;i.focus();i.select();return}
   if(S.event&&S.event.evId===id)return;
   const ev=(S.events||[]).find(x=>x.id===id);if(!ev)return;
+  {const hi=histIdxFor(ev);if(hi>=0&&!Object.keys(S.res).some(k=>!isEmpty(S.res[k]))){enterArchive(hi);toast("Schon abgeschlossen, hier ist alles von „"+S.history[hi].name+"“");return}}
   if(Object.keys(S.res).some(k=>!isEmpty(S.res[k]))){openReset(id);return}
   applyEvent(ev);renderAll();toast("Läuft gerade: "+S.event.name)});
 $("evname").addEventListener("blur",()=>{$("evname").hidden=true;$("evpick").hidden=false;renderEvPick()});
@@ -3058,7 +3059,9 @@ function compareHtml(L){const n=L.length;const cols=`style="--n:${n}"`;
 function saveHistory(){const s=statSnapshot();if(!s.keys.length&&!abrSnap())return;const e=S.event||{};
   const ev=(S.events||[]).find(x=>x.id===e.evId)||{};const keep={};s.keys.forEach(k=>keep[k]=clone(S.res[k]));
   const h={name:e.name||"Ohne Namen",date:e.date||isoToday(),saved:Date.now(),rev:Math.round(s.rev*100)/100,items:s.items,res:s.keys.length,pax:e.pax||0,room:ev.room||e.room||"",wd:ev.wd||"",cats:s.cats,prod:s.prod,top:Object.entries(s.prod).sort((a,b)=>b[1]-a[1]).slice(0,3),data:keep,abr:abrSnap(),abrRaw:clone(S.abr),layout:clone(S.layout),evId:(S.event&&S.event.evId)||""};
-  S.history=(S.history||[]).filter(x=>!(x.name===h.name&&x.date===h.date)).concat(h).sort((a,b)=>a.date<b.date?-1:1).slice(-200);saveDoc("config/history",{items:S.history})}
+  /* nie einen schon abgeschlossenen Eintrag überschreiben, sonst gehen Daten verloren. Gleicher Name am selben Tag bekommt (2), (3) … */
+  {const H=S.history||[];let n=1;const base=h.name;while(H.some(x=>x.name===h.name&&x.date===h.date))h.name=base+" ("+(++n)+")"}
+  S.history=(S.history||[]).concat(h).sort((a,b)=>a.date<b.date?-1:1).slice(-200);saveDoc("config/history",{items:S.history})}
 function svgDonut(data,size=190,inner=.62){const tot=data.reduce((a,d)=>a+d.v,0)||1;let a0=-Math.PI/2;const R=size/2,r=R*inner,c=R;
   const arcs=data.filter(d=>d.v>0).map(d=>{const a1=a0+d.v/tot*Math.PI*2;const big=a1-a0>Math.PI?1:0;const p=(a,rr)=>[c+rr*Math.cos(a),c+rr*Math.sin(a)];
     const [x0,y0]=p(a0,R),[x1,y1]=p(a1,R),[x2,y2]=p(a1,r),[x3,y3]=p(a0,r);const full=d.v/tot>.9999;

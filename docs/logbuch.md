@@ -11,6 +11,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - Neuer Menüpunkt „Kühlhaus“ im Foyer: Liste, was aus dem Kühlhaus geholt werden muss, Kisten zu 24 (Bier, Wasser, Softdrinks), „Geholt“ auch zwischendurch. Offen: Kistengrößen von Nico bestätigen lassen
 - Frühere Veranstaltungen (oben „Frühere Veranstaltungen anzeigen“) zeigen Reservierungen und komplette Abrechnung und sind jetzt bearbeitbar, Änderungen gehen direkt in den Verlauf (`archSave`). Excel-Download dort auch möglich
 - Cocktailstation lauter (Rückmeldung vom 10.12., Ton im Saal kaum hörbar): schärferer Doppelton über Kompressor, wiederholt sich alle 6 Sekunden, solange etwas offen ist, Hintergrund blinkt rot
+- Fehler gefunden: eine heute schon abgeschlossene Veranstaltung stand oben weiter bei den kommenden, ein Klick hat sie leer neu gestartet (Daten lagen weiter im Verlauf). Jetzt öffnet der Klick das Archiv. Außerdem überschreibt „Abschließen“ nie mehr einen Eintrag im Verlauf mit gleichem Namen und Datum, der neue bekommt „(2)“
 - Offen: heute vor Ort testen (beide Geräte eingeloggt, Laptop hinten einmal „Das ist die Cocktailstation“ wählen und Ton testen)
 
 ## 09.12.2026, Nico
