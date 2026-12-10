@@ -4166,10 +4166,10 @@ function wrapOps(ops){const out=[];ops.forEach(op=>{if(op.line||!op.s){out.push(
 function escpos(ops){const tear=ops.some(o=>o.tear);ops=wrapOps(ops.filter(o=>!o.tear));const b=[0x1B,0x40,0x1B,0x74,19];const SZ={0:0,h:0x01,d:0x11,t:0x22};
   ops.forEach(op=>{const s=op.line?"-".repeat(PW):String(op.s||"");b.push(0x1B,0x61,op.a==="c"?1:op.a==="r"?2:0,0x1B,0x45,op.b?1:0,0x1D,0x21,SZ[op.z||0]);
     for(const ch of s){const c=ch.charCodeAt(0);b.push(c<128?c:(CP858[ch]!=null?CP858[ch]:0x3F))}b.push(0x0A)});
-  b.push(0x1D,0x21,0,0x1B,0x45,0,0x1B,0x61,0,...(tear?[0x1B,0x64,3]:[0x1B,0x64,4,0x1D,0x56,66,0]));return b}
+  b.push(0x1D,0x21,0,0x1B,0x45,0,0x1B,0x61,0,...(tear?[0x1D,0x56,66,0]:[0x1B,0x64,4,0x1D,0x56,66,0]));return b}
 function eposXml(ops){const tear=ops.some(o=>o.tear);ops=wrapOps(ops.filter(o=>!o.tear));const x=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));const SZ={0:[1,1],h:[1,2],d:[2,2],t:[3,3]};
   const body=ops.map(op=>{const [w,hh]=SZ[op.z||0];return `<text lang="de" align="${op.a==="c"?"center":op.a==="r"?"right":"left"}" width="${w}" height="${hh}" em="${op.b?"true":"false"}">${x(op.line?"-".repeat(PW):op.s||"")}&#10;</text>`}).join("");
-  return `<?xml version="1.0" encoding="utf-8"?><s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><epos-print xmlns="http://www.epson-pos.com/schemas/2011/03/epos-print">${body}${tear?`<feed line="3"/>`:`<feed line="3"/><cut type="feed"/>`}</epos-print></s:Body></s:Envelope>`}
+  return `<?xml version="1.0" encoding="utf-8"?><s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><epos-print xmlns="http://www.epson-pos.com/schemas/2011/03/epos-print">${body}${tear?`<cut type="feed"/>`:`<feed line="3"/><cut type="feed"/>`}</epos-print></s:Body></s:Envelope>`}
 async function sendPrinter(k,ops){const c=AX.printers[k];if(!c||c.mode==="dialog")return "dialog";if(c.mode==="usb"?!c.usb:!c.ip)throw new Error(c.mode==="usb"?"kein Druckername":"keine IP");
   const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),9000);
   try{if(c.mode==="epos"){const r=await fetch(`${location.protocol==="http:"?"http":"https"}://${c.ip}/cgi-bin/epos/service.cgi?devid=local_printer&timeout=8000`,{method:"POST",headers:{"Content-Type":"text/xml; charset=utf-8","If-Modified-Since":"Thu, 01 Jan 1970 00:00:00 GMT","SOAPAction":'""'},body:eposXml(ops),signal:ctl.signal});
