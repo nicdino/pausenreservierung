@@ -17,7 +17,7 @@ Schreibweise immer und überall **CaSa** (z. B. „CaSa Hub“), nie „Casa“ 
 - **Summe**: Umsatz der Pausenreservierung.
 - **Abrechnung**: Kassenbericht (Anzahl pro Produkt, Karte Gerät 1/2, Rechnung, Bar), Kassenbestand 1 (Kasse zählen) und Kassenbestand 2 (was für die nächste Veranstaltung drin bleibt, eigenes Datum und eigene Veranstaltung). Download als Excel auf Basis der eingebetteten Vorlage (`KB_MAP` / `KB_TPL`). Normalerweise sind zu Beginn 500 € in der Kasse.
 - **Veranstaltungen und Kalender**: Monats-PDF mit allen Terminen hochladen, Veranstaltungen werden automatisch eingetragen.
-- **Statistiken**: frühere Veranstaltungen ansehen, bearbeiten, löschen.
+- **Statistiken**: frühere Veranstaltungen ansehen, bearbeiten, löschen. Oben im Veranstaltungsmenü „Frühere Veranstaltungen anzeigen“ öffnet eine abgeschlossene Veranstaltung komplett (Reservierungen, Abrechnung, Kasse, Kühlhaus). Dort lässt sich alles bearbeiten, Änderungen landen direkt im Eintrag im Verlauf (`archSave`, `config/history`), die laufende Veranstaltung bleibt unberührt.
 - **Team-Login** über Firebase mit Rollen Developer, Admin, Team, Demo. Details in `docs/firebase-team-sync.md`.
 
 ## Technik

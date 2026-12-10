@@ -1472,10 +1472,15 @@ function stdLayout(){const d=S.std;return normLayout(clone(d&&Array.isArray(d.ta
 let LSK="pausenres_v2",LSD="pausenres_draft",DEMO=false;
 /* Archivansicht: frühere Veranstaltung genau so zeigen, wie sie war. Live-Daten liegen solange in S.live */
 const ARCH=()=>S.viewHist!=null;const LV=()=>ARCH()?S.live:S;
+/* Archiv bearbeiten: Änderungen an einer früheren Veranstaltung landen direkt in ihrem Eintrag im Verlauf (config/history), nicht in der laufenden */
+let archT=null;function archSave(){clearTimeout(archT);archT=setTimeout(()=>{archT=null;if(!ARCH())return;const H=S.history||[];let i=H.findIndex(h=>h.saved===S.viewSaved);if(i<0)i=S.viewHist;const h=H[i];if(!h)return;
+  const s=statSnapshot();const keep={};s.keys.forEach(k=>keep[k]=clone(S.res[k]));
+  Object.assign(h,{rev:Math.round(s.rev*100)/100,items:s.items,res:s.keys.length,cats:s.cats,prod:s.prod,top:Object.entries(s.prod).sort((a,b)=>b[1]-a[1]).slice(0,3),data:keep,abr:abrSnap(),abrRaw:clone(S.abr),edited:Date.now()});
+  saveDoc("config/history",{items:S.history})},600)}
 let archToastT=0;function archBlock(){if(Date.now()-archToastT>4000){archToastT=Date.now();toast("Archiv: Änderungen werden hier nicht gespeichert.")}}
 function lsSave(){const L=LV();try{localStorage.setItem(LSK,JSON.stringify({res:L.res,layout:L.layout,event:L.event,custom:S.custom,abr:L.abr,events:S.events,evMonth:S.evMonth,history:S.history,std:S.std||null}))}catch(e){}}
 function lsLoad(){try{const d=JSON.parse(localStorage.getItem(LSK)||(DEMO?null:localStorage.getItem("pausenres_v1"))||"null");if(d){S.res=d.res||{};if(d.layout&&d.layout.tables&&d.layout.v===DEFAULT_LAYOUT.v)S.layout=normLayout(d.layout);if(d.event)S.event=d.event;if(Array.isArray(d.events)){S.events=d.events;S.evMonth=d.evMonth||""}if(Array.isArray(d.history))S.history=d.history;if(d.std&&d.std.tables)S.std=d.std;if(Array.isArray(d.custom))S.custom=d.custom;if(d.abr)S.abrLoaded=d.abr}}catch(e){}buildProducts(S.custom)}
-function saveRes(id){if(ARCH()){archBlock();return}
+function saveRes(id){if(ARCH()){archSave();return}
   {const r=S.res[id];if(r&&!isEmpty(r)&&!r.ts)r.ts=Date.now()}
   if(mode!=="db"){lsSave();return}
   dirty.add(id);clearTimeout(timers[id]);
@@ -2390,7 +2395,7 @@ function kb2Counts(a){return kb2Proposal(a).keep}
 function kb2Total(){if(!(kbSum(S.abr.kb1.n)>0))return null;const t=kbSum(kb2Counts());return t>0?Math.round(t*100)/100:null}
 
 let abrT=null;
-function saveAbr(){if(ARCH()){archBlock();return}if(mode!=="db"){lsSave();return}clearTimeout(abrT);abrT=setTimeout(async()=>{await saveDoc("config/abr",S.abr);abrT=null},500)}
+function saveAbr(){if(ARCH()){archSave();return}if(mode!=="db"){lsSave();return}clearTimeout(abrT);abrT=setTimeout(async()=>{await saveDoc("config/abr",S.abr);abrT=null},500)}
 function ensureDate(){if(!S.abr.date){S.abr.date=isoToday()}}
 
 /* --- Darstellung --- */
@@ -3128,9 +3133,9 @@ function histIdxFor(e){const H=S.history||[];let i=-1;H.forEach((h,j)=>{if(h.dat
   if(i<0){const same=H.map((h,j)=>[h,j]).filter(([h])=>h.date===e.date);if(same.length===1)i=same[0][1]}return i}
 function enterArchive(i,tab){const h=(S.history||[])[i];if(!h)return;
   if(!ARCH()){S.live={res:S.res,abr:S.abr,event:S.event,layout:S.layout};S.liveDraft=S.draft}
-  S.viewHist=i;S.res=clone(h.data||{});S.abr=Object.assign(newAbr(),clone(h.abrRaw||{}));S.event={name:h.name,date:h.date,room:h.room,pax:h.pax,evId:h.evId||""};
+  S.viewHist=i;S.viewSaved=h.saved;S.res=clone(h.data||{});S.abr=Object.assign(newAbr(),clone(h.abrRaw||{}));S.event={name:h.name,date:h.date,room:h.room,pax:h.pax,evId:h.evId||""};
   S.layout=h.layout&&h.layout.tables?normLayout(clone(h.layout)):S.live.layout;S.draft=null;S.sel=null;S.editing=false;S.statView="cur";renderStats.sig=null;
-  $("archtxt").textContent=`Archiv: „${h.name}“ vom ${deDate(h.date)}, so wie es abgeschlossen wurde. Änderungen werden hier nicht gespeichert.`;$("archbar").hidden=false;
+  $("archtxt").textContent=`Archiv: „${h.name}“ vom ${deDate(h.date)}, mit Reservierungen und Abrechnung. Änderungen werden direkt in dieser Veranstaltung gespeichert.`;$("archbar").hidden=false;
   if(tab)S.tab=tab;$("evname").value=h.name;renderAll();sideOpen(false);window.scrollTo({top:0})}
 function exitArchive(){if(!ARCH())return;const L=S.live;S.viewHist=null;S.res=L.res;S.abr=L.abr;S.event=L.event;S.layout=L.layout;S.draft=S.liveDraft||null;S.live=null;S.sel=null;S.statView="cur";renderStats.sig=null;
   $("archbar").hidden=true;$("evname").value=(S.event&&S.event.name)||"";renderAll()}
@@ -4413,7 +4418,7 @@ function fposView(){const g=FG.find(x=>x.id===FP.grp)||FG[0];const lines=FP.line
   const done=sales.reduce((a,x)=>a+x.sum,0);const onBon=id=>(lines.find(l=>l.id===id)||{}).q||0;
   const tiles=g.ids().filter(id=>P[id]).map(id=>{const p=P[id];const q=onBon(id);return `<button class="pos-p${q?" on":""}" data-fpadd="${esc(id)}"><span class="pn">${esc(p.name)}</span><span class="pp">${p.size?esc(p.size)+", ":""}${eur(p.price)}</span>${q?`<span class="q">${q}</span>`:""}</button>`}).join("");
   const top=`<div class="pos-top"><button class="ghost pos-back" data-fpx>← Zurück</button>
-    <div class="pos-title"><b>Kasse Foyer</b><small>${esc(S.event.name||"Noch keine Veranstaltung eingetragen")}${ARCH()?", Archiv, hier wird nichts gespeichert":""}${Object.keys(S.res||{}).some(k=>!isEmpty(S.res[k]))?`<em class="fp-warn">Mit Pausenreservierung: alles aus der Pause zählt automatisch, auch Wein und Sekt. Heute keine Gläser zählen.</em>`:""}</small></div>
+    <div class="pos-title"><b>Kasse Foyer</b><small>${esc(S.event.name||"Noch keine Veranstaltung eingetragen")}${ARCH()?", Archiv, wird in dieser Veranstaltung gespeichert":""}${Object.keys(S.res||{}).some(k=>!isEmpty(S.res[k]))?`<em class="fp-warn">Mit Pausenreservierung: alles aus der Pause zählt automatisch, auch Wein und Sekt. Heute keine Gläser zählen.</em>`:""}</small></div>
     <div class="pos-ago"><small>Bisher kassiert</small><b>${eur(done)}, ${sales.length} ${sales.length===1?"Verkauf":"Verkäufe"}</b></div>
     <button class="ghost" data-fplist>${FP.view==="list"?"Zur Kasse":"Letzte Verkäufe"}</button></div>`;
   const left=`<div class="pos-main fp-main"><div class="pos-sub fp-grps" role="group" aria-label="Kategorie">${FG.map(x=>`<button data-fpgrp="${x.id}" aria-pressed="${x.id===g.id}">${esc(x.name)}</button>`).join("")}</div>
@@ -4437,14 +4442,14 @@ function fposRender(){const box=$("view-fpos");const keep=[...box.querySelectorA
   box.innerHTML=fposView();keep.forEach(([k,v])=>{const el=box.querySelector(`[data-keepscroll="${k}"]`);if(el)el.scrollTop=v})}
 function fposOpen(){if(AREA!=="foyer")return;FP.open=true;FP.view="sell";document.body.classList.add("f-pos");$("view-fpos").hidden=false;sideOpen(false);fposRender()}
 function fposClose(){FP.open=false;FP.delq=null;document.body.classList.remove("f-pos");$("view-fpos").hidden=true;renderAll()}
-function fposPay(pay){const lines=FP.lines.filter(l=>P[l.id]&&l.q>0);if(!lines.length)return;if(ARCH()){archBlock();return}
+function fposPay(pay){const lines=FP.lines.filter(l=>P[l.id]&&l.q>0);if(!lines.length)return;
   ensureDate();const a=S.abr;const sum=fpSum();
   lines.forEach(l=>{const k=kbKey(l.id);if(!k)return;a.cnt[k]=(a.cnt[k]||0)+l.q;if(!a.cnt[k])delete a.cnt[k]});
   if(pay==="k1")a.card1=fIn(pnum(a.card1)+sum);if(pay==="k2")a.card2=fIn(pnum(a.card2)+sum);
   (a.sales=a.sales||[]).push({id:uid("v"),ts:Date.now(),l:lines.map(l=>[l.id,l.q,P[l.id].price]),sum,pay});
   FP.last={sum,pay,chg:pay==="bar"&&FP.given?FP.given-sum:0};FP.lines=[];FP.given=0;saveAbr();
   toast(`${eur(sum)} ${pay==="bar"?"bar":"mit Karte"} kassiert${FP.last.chg>0?", Rückgeld "+eur(FP.last.chg):""}`);fposRender()}
-function fposStorno(id){if(ARCH()){archBlock();return}const a=S.abr;const L=a.sales||[];const i=L.findIndex(x=>x.id===id);if(i<0)return;const x=L.splice(i,1)[0];
+function fposStorno(id){const a=S.abr;const L=a.sales||[];const i=L.findIndex(x=>x.id===id);if(i<0)return;const x=L.splice(i,1)[0];
   x.l.forEach(([pid,q])=>{const k=kbKey(pid);if(!k)return;a.cnt[k]=(a.cnt[k]||0)-q;if(!a.cnt[k])delete a.cnt[k]});
   if(x.pay==="k1")a.card1=fIn(Math.max(0,pnum(a.card1)-x.sum));if(x.pay==="k2")a.card2=fIn(Math.max(0,pnum(a.card2)-x.sum));
   saveAbr();toast(`Storniert: ${eur(x.sum)}`)}

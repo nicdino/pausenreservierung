@@ -9,6 +9,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - Veranstaltung nachträglich zuordnen: beim Auswählen einer Veranstaltung mit schon vorhandenen Reservierungen gibt es jetzt „Behalten und zuordnen“, dann bleiben Reservierungen und Abrechnung drin
 - Cocktailstation: Bestell-Gerät wählt seine Verkaufsstation (vorne, rechts, links), die steht groß im Pop-up an der Cocktailstation
 - Neuer Menüpunkt „Kühlhaus“ im Foyer: Liste, was aus dem Kühlhaus geholt werden muss, Kisten zu 24 (Bier, Wasser, Softdrinks), „Geholt“ auch zwischendurch. Offen: Kistengrößen von Nico bestätigen lassen
+- Frühere Veranstaltungen (oben „Frühere Veranstaltungen anzeigen“) zeigen Reservierungen und komplette Abrechnung und sind jetzt bearbeitbar, Änderungen gehen direkt in den Verlauf (`archSave`). Excel-Download dort auch möglich
 - Offen: heute vor Ort testen (beide Geräte eingeloggt, Laptop hinten einmal „Das ist die Cocktailstation“ wählen und Ton testen)
 
 ## 09.12.2026, Nico
