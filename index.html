@@ -985,7 +985,8 @@ body.f-pos .toast{z-index:60}
 .m-chk{display:flex;gap:10px;align-items:center;font-size:17px;font-weight:600;cursor:pointer}.m-chk input{width:24px;height:24px;flex:none}
 #fprnbox .m-firm{border:0;padding:0;max-width:none}#fprnbox .m-prn input:not([type=checkbox]),#fprnbox .m-prn select{width:100%}
 #barov,#barpop{position:fixed;inset:0;z-index:900;background:var(--bg);color:var(--ink);overflow:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
-#barpop{z-index:950;background:rgba(0,0,0,.55);align-items:center;justify-content:center}
+#barpop{z-index:950;background:rgba(0,0,0,.55);align-items:center;justify-content:center;animation:barflash 1.2s ease-in-out infinite}
+@keyframes barflash{0%,100%{background:rgba(0,0,0,.55)}50%{background:rgba(192,32,45,.75)}}
 #barov[hidden],#barpop[hidden]{display:none}
 .bar-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar-top h2{margin:0;font-size:26px;flex:1}
 .bar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;flex:1}
@@ -4066,8 +4067,13 @@ async function barSend(){const items={...BAR.cart};if(!Object.keys(items).length
   catch(e){BAR.cart=items;barRender();toast("Nicht geschickt, keine Verbindung. Bitte nochmal tippen oder hinten Bescheid sagen.");return}
   toast("Geschickt");let un=null;const tm=setTimeout(()=>{if(un)un();toast("Die Cocktailstation hat noch nicht reagiert. Läuft der Laptop hinten? Sonst kurz Bescheid sagen.")},12000);
   un=ref.onSnapshot(s=>{if(!s.exists||s.data().bq===2){clearTimeout(tm);un();toast("Ist hinten angekommen")}},()=>{})}
+/* Lauter Alarm: Rechteckwelle (klingt schärfer und kommt im lauten Saal besser durch), zwei Töne im Wechsel, über einen Kompressor voll ausgesteuert.
+   Solange Bestellungen offen sind, kommt der Alarm alle 6 Sekunden wieder, bis jemand auf „Fertig“ tippt */
 function barBeep(){try{const A=BAR.beep||(BAR.beep=new (window.AudioContext||window.webkitAudioContext)());if(A.state==="suspended")A.resume();
-  [0,.25,.5].forEach(d=>{const o=A.createOscillator(),g=A.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,A.currentTime+d);g.gain.exponentialRampToValueAtTime(.4,A.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+d+.2);o.connect(g);g.connect(A.destination);o.start(A.currentTime+d);o.stop(A.currentTime+d+.22)})}catch(e){}}
+  const comp=A.createDynamicsCompressor();comp.threshold.value=-30;comp.ratio.value=12;const out=A.createGain();out.gain.value=3;comp.connect(out);out.connect(A.destination);
+  for(let i=0;i<6;i++){const d=i*.18,o=A.createOscillator(),g=A.createGain();o.type="square";o.frequency.value=i%2?2200:1600;const t=A.currentTime+d;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(1,t+.01);g.gain.setValueAtTime(1,t+.13);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g);g.connect(comp);o.start(t);o.stop(t+.17)}}catch(e){}}
+setInterval(()=>{if(BAR.mode==="station"&&BAR.open.size)barBeep()},6000);
 function barPop(){const p=$("barpop");const l=[...BAR.open.entries()].sort((a,b)=>a[1].t-b[1].t);if(!l.length){p.hidden=true;document.title=document.title.replace(/^\(\d+\) /,"");return}
   p.innerHTML=`<div class="bar-list">${l.map(([id,d])=>{let it={};try{it=JSON.parse(d.j||"{}")}catch(e){}
     return `<div class="bar-card"><span class="bar-pos">${esc((BAR_POS[d.pos]||"Theke").toUpperCase())}</span><span class="t">${hm(d.t)} Uhr</span><ul>${Object.entries(it).map(([k,q])=>`<li>${q}x ${esc(barName(k))}</li>`).join("")}</ul><button class="btn-solid" data-bardone="${esc(id)}">Fertig, bring ich ${d.pos==="rechts"?"nach rechts":d.pos==="links"?"nach links":"nach vorne"}</button></div>`}).join("")}</div>`;

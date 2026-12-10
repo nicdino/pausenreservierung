@@ -10,6 +10,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - Cocktailstation: Bestell-Gerät wählt seine Verkaufsstation (vorne, rechts, links), die steht groß im Pop-up an der Cocktailstation
 - Neuer Menüpunkt „Kühlhaus“ im Foyer: Liste, was aus dem Kühlhaus geholt werden muss, Kisten zu 24 (Bier, Wasser, Softdrinks), „Geholt“ auch zwischendurch. Offen: Kistengrößen von Nico bestätigen lassen
 - Frühere Veranstaltungen (oben „Frühere Veranstaltungen anzeigen“) zeigen Reservierungen und komplette Abrechnung und sind jetzt bearbeitbar, Änderungen gehen direkt in den Verlauf (`archSave`). Excel-Download dort auch möglich
+- Cocktailstation lauter (Rückmeldung vom 10.12., Ton im Saal kaum hörbar): schärferer Doppelton über Kompressor, wiederholt sich alle 6 Sekunden, solange etwas offen ist, Hintergrund blinkt rot
 - Offen: heute vor Ort testen (beide Geräte eingeloggt, Laptop hinten einmal „Das ist die Cocktailstation“ wählen und Ton testen)
 
 ## 09.12.2026, Nico
