@@ -1361,7 +1361,7 @@ const CATS=[
   ["weiss01","Weißwein Chardonnay 0,1 l","",3.5,{glass:"wein"}],["rot01","Rotwein Merlot 0,1 l","",3.5,{glass:"wein"}]]},
  {id:"aper",name:"Aperitifs",items:[
   ["aperol","Aperol Spritz","0,2 l",8.5,{when:"frisch"}],["lillet","Lillet Wildberry","0,2 l",8.5,{when:"frisch"}],["wildberry0","Wildberry Spritz alkoholfrei","0,2 l",7.5,{when:"frisch"}],
-  ["ginto","Gin Tonic","0,2 l",6,{when:"frisch"}],["bacardi","Bacardi Sprite","0,2 l",6,{when:"frisch"}]]},
+  ["ginto","Gin Tonic","0,2 l",6,{when:"frisch"}],["havana","Havana Cola","0,2 l",6,{when:"frisch"}]]},
  {id:"durst",name:"Durstlöscher & Capri",items:[
   ["d_mango","Durstlöscher Eistee Mango","",2.5,{}],["d_pfirsich","Durstlöscher Eistee Pfirsich","",2.5,{}],
   ["d_orange","Durstlöscher Orange","",2.5,{}],["d_banane_kirsch","Durstlöscher Banane-Sauerkirsch","",2.5,{}],
@@ -1922,7 +1922,7 @@ function init3D(){if(S3||S3===false)return;if(!window.THREE){S3=false;return}
   try{S3=Saal3D($("plan3d"),{table:(id,at)=>{if(S.editing){S.editSel=id;renderPlan();return}holoAt(at);tapTable(id)},zone:(z,at)=>{if(S.editing)return;holoAt(at);openZone(z)},
     moved:(id,p)=>{const t=tblById(id);if(!t)return;t.p3=[Math.round(p[0]),Math.round(p[1])];S.editSel=id;renderPlan()},empty:()=>{if(S.editSel!=null){S.editSel=null;renderPlan()}}})}catch(e){console.error(e);S3=false}}
 function holoAt(at){const m=$("ordmodal");if(at){m.style.setProperty("--ox",at.x+"px");m.style.setProperty("--oy",at.y+"px")}}
-const DRK={bier:"bier",rot:"rot",rot01:"rot",weiss:"weiss",weiss01:"weiss",weinschorle:"weiss",sekt:"sekt",sekt0:"sekt",aperol:"aperol",lillet:"aperol",wildberry0:"aperol",ginto:"soft",bacardi:"soft",
+const DRK={bier:"bier",rot:"rot",rot01:"rot",weiss:"weiss",weiss01:"weiss",weinschorle:"weiss",sekt:"sekt",sekt0:"sekt",aperol:"aperol",lillet:"aperol",wildberry0:"aperol",ginto:"soft",havana:"soft",
   cola:"soft",colazero:"soft",fanta:"orange",orange:"orange",schorle:"orange",apfel:"orange",gluehwein:"gluehwein",gluehapfel0:"gluehwein",hotaperol:"gluehwein",brezel:"brezel"};
 function drinksOf(r){const out=[];let pp=0;if(!r||!r.items)return {d:out,pp};
   for(const k in r.items){const p=P[k];if(!p)continue;const q=r.items[k];
@@ -3997,10 +3997,10 @@ $("fprnmodal").addEventListener("submit",e=>{e.preventDefault();savePrn(e.target
 $("fprnbtn").onclick=()=>{fyPrnOpen();sideOpen(false)};
 
 /* ---------- Cocktailstation (Foyer) ----------
-   Vorne an der Theke tippt man auf dem iPad an, was hinten gemacht werden muss (Aperol, Lillet, Glühwein, Glühapfel, Gin Tonic, Bacardi Sprite).
+   Vorne an der Theke tippt man auf dem iPad an, was hinten gemacht werden muss (Aperol, Lillet, Glühwein, Glühapfel, Gin Tonic, Havana Cola).
    Die Bestellung geht über die Cloud (config/bq_…) an den Laptop, der auf diesem Gerät als Cocktailstation eingestellt ist (localStorage casahub_bar = "station").
    Nur dort springt das Fenster auf. bq: 1 = neu, 2 = am Laptop angekommen. Fertig löscht die Bestellung. Zählt nicht in die Abrechnung */
-const BAR_IDS=["aperol","lillet","gluehwein","gluehapfel0","ginto","bacardi"];
+const BAR_IDS=["aperol","lillet","gluehwein","gluehapfel0","ginto","havana"];
 const BAR={mode:null,cart:{},un:null,open:new Map(),beep:null};
 try{BAR.mode=localStorage.getItem("casahub_bar")||null}catch(e){}
 function barSetMode(m){BAR.mode=m;try{m?localStorage.setItem("casahub_bar",m):localStorage.removeItem("casahub_bar")}catch(e){}barListen()}
