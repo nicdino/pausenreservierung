@@ -3302,7 +3302,7 @@ function openReset(pre,closeOnly){if(ARCH()){toast("Du bist gerade im Archiv. Er
     $("resetmodal").hidden=false;setTimeout(()=>$("rm-cancel").focus(),30);return}
   $("rmbox").innerHTML=`<h2 id="rm-title">Neue Veranstaltung starten?</h2>
     <p>${keys.length?`Willst du wirklich alle <b>${keys.length} Reservierung${keys.length===1?"":"en"}</b> (${eur(sum)}) entfernen?`:"Es sind gerade keine Reservierungen drin."} Die Abrechnung wird dabei auch geleert und der Tischplan springt auf den Standardplan zurück. Die Reservierungen landen in den Statistiken.</p>${keys.length?`<label class="rm-test"><input type="checkbox" id="rm-test"> Waren nur Testdaten, nicht in den Statistiken speichern</label>`:""}${pick}
-    <div class="rm-btns"><span class="spacer"></span><button class="ghost" id="rm-cancel">Abbrechen</button><button class="btn-solid" id="rm-go">Ja, alles entfernen</button></div>`;
+    <div class="rm-btns"><span class="spacer"></span><button class="ghost" id="rm-cancel">Abbrechen</button>${keys.length&&evs.length?`<button class="btn-solid" id="rm-keep">Behalten und zuordnen</button>`:""}<button class="${keys.length&&evs.length?"ghost":"btn-solid"}" id="rm-go">Ja, alles entfernen</button></div>${keys.length&&evs.length?`<p class="rm-hint">„Behalten und zuordnen“ lässt alle Reservierungen und die Abrechnung drin und hängt sie nur an die ausgewählte Veranstaltung, falls du vergessen hast, sie vorher auszuwählen.</p>`:""}`;
   $("resetmodal").hidden=false;setTimeout(()=>$("rm-cancel").focus(),30);
 }
 function closeReset(){$("resetmodal").hidden=true}
@@ -3334,6 +3334,8 @@ $("newevent").onclick=()=>openReset();
 if(STD_EDITOR){document.body.classList.add("stdedit");S.tab="plan";S.editing=true;S.sel=null;renderAll();$("pagetitle").textContent="Standardplan festlegen"}
 $("resetmodal").addEventListener("click",e=>{const t=e.target;if(t===$("resetmodal")||t.closest("#rm-cancel")){closeReset();return}
   const pb=t.closest("[data-pick]");if(pb){S.pickEv=pb.dataset.pick;document.querySelectorAll("#rmbox [data-pick]").forEach(b=>b.setAttribute("aria-pressed",b===pb));return}
+  if(t.closest("#rm-keep")){const ev=(S.events||[]).find(x=>x.id===S.pickEv);if(!ev){toast("Erst oben eine Veranstaltung auswählen.");return}
+    applyEvent(ev);closeReset();renderAll();if(S.tab==="cal")renderCal();if(S.tab==="ev")renderEvents();toast("Zugeordnet: "+S.event.name);return}
   if(t.closest("#rm-go"))doReset()});
 
 /* ---------- Suche ---------- */
