@@ -999,7 +999,12 @@ body.f-pos .toast{z-index:60}
 .bar-tile .q{position:absolute;top:10px;right:12px;min-width:46px;height:46px;border-radius:23px;background:var(--accent);color:var(--on-accent);font-size:26px;display:flex;align-items:center;justify-content:center;padding:0 8px}
 .bar-send{display:flex;gap:12px}.bar-send button{flex:1;font-size:26px;font-weight:800;padding:22px;border-radius:16px}
 .bar-send .btn-solid{flex:3}
-.bar-posgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bar-posgrid button{text-align:center;padding:26px 10px}
+.bar-choice{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0;max-height:460px;width:100%;max-width:760px;margin:auto}
+.bar-cb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);padding:16px;cursor:pointer}
+.bar-cb svg{width:76px;height:76px;color:var(--accent)}.bar-cb b{font-size:28px}.bar-cb small{font-size:15px;color:var(--muted);text-align:center}
+.bar-cb:active{transform:scale(.97)}
+@media (max-width:520px){.bar-choice{grid-template-columns:1fr}}
+.bar-posgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bar-posgrid button{text-align:center!important;display:flex;align-items:center;justify-content:center;min-height:130px;font-size:24px!important;padding:16px 10px!important}
 /* Kein Doppeltipp-Zoom beim schnellen Antippen (Handy) */
 #barov,#barpop,#barov *,#barpop *{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #barov{height:100dvh;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
@@ -4073,11 +4078,11 @@ function barSetMode(m){BAR.mode=m;try{m?localStorage.setItem("casahub_bar",m):lo
 function barName(id){const p=P[id];return p?p.name:id}
 function barRender(){const o=$("barov");if(o.hidden)return;const fb=typeof FB!=="undefined"&&FB&&FB.fs&&FB.user;
   const top=t=>`<div class="bar-top"><h2>${t}</h2>${BAR.mode?`<button class="ghost bar-ic" data-barmode="" title="Umstellen" aria-label="Gerät umstellen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="8" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>`:""}<button class="ghost bar-ic" data-barfs title="Vollbild" aria-label="Vollbild an oder aus">${barIsFs()?`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`:`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`}</button><button class="ghost bar-ic" data-barx title="Schließen" aria-label="Schließen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>`;
-  if(!fb){o.innerHTML=top("Cocktailstation")+`<p class="sub">Die Cocktailstation geht nur mit Team-Login, weil iPad und Laptop sich über die Cloud verbinden. Bitte erst anmelden.</p>`;return}
-  if(!BAR.mode){o.innerHTML=top("Cocktailstation")+`<div class="bar-mode"><p class="sub">Was ist dieses Gerät? Das wird nur auf diesem Gerät gespeichert.</p>
-    <button class="btn-solid" data-barmode="order">Hier wird bestellt<small style="color:inherit">iPad an einer Verkaufsstation (vorne, rechts oder links)</small></button>
-    <button class="ghost" data-barmode="station">Das ist die Cocktailstation<small>Laptop hinten, hier gehen die Bestellungen auf</small></button></div>`;return}
-  if(BAR.mode==="order"&&!BAR_POS[BAR.pos]){o.innerHTML=top("Wo stehst du?")+`<div class="bar-mode"><p class="sub">An welcher Verkaufsstation stehst du? Dann weiß die Cocktailstation, wohin die Getränke gebracht werden.</p>
+  if(!fb){o.innerHTML=top("Cocktailstation")+`<p class="sub">Die Cocktailstation geht nur mit Team-Login, weil Handys und Laptop sich über die Cloud verbinden. Bitte erst anmelden.</p>`;return}
+  if(!BAR.mode){o.innerHTML=top("Was machst du?")+`<div class="bar-choice">
+    <button class="bar-cb" data-barmode="order"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 18.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9 9.5l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Bestellen</b><small>an der Theke</small></button>
+    <button class="bar-cb" data-barmode="station"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l-8 9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 13v7M8 20.5h8M15.5 4l2.5-2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17.5" cy="6.5" r="1.4" fill="currentColor"/></svg><b>Mixen</b><small>hier kommen die Bestellungen an</small></button></div>`;return}
+  if(BAR.mode==="order"&&!BAR_POS[BAR.pos]){o.innerHTML=top("Wo stehst du?")+`<div class="bar-mode">
     <div class="bar-posgrid">${Object.entries(BAR_POS).map(([k,v])=>`<button class="btn-solid" data-barpos="${k}">${v}</button>`).join("")}</div></div>`;return}
   if(BAR.mode==="station"){const l=[...BAR.open.values()];o.innerHTML=top("Cocktailstation")+`<div class="bar-st"><p class="sub">Dieser Laptop ist die Cocktailstation. Neue Bestellungen springen hier automatisch auf, auch wenn dieses Fenster zu ist. Den Tab einfach offen lassen.</p>
     <button class="ghost" data-bartest>Ton testen</button>${l.length?`<p class="sub">${l.length} offen</p>`:`<p class="sub">Gerade nichts offen.</p>`}</div>`;return}
