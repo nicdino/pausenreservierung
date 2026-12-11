@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 11.12.2026, Nico
+- Cocktailstation: vier Verkaufsstationen (vorne links, vorne rechts, links, rechts), Bestellansicht fürs Handy optimiert (alles auf einen Bildschirm, kein Zoom beim schnellen Doppeltippen). Bestellt wird jetzt mit den Handys der Mitarbeiter, jeder loggt sich ein
+- Offen: am nächsten Abend auf den Handys testen
+
 ## 10.12.2026, Nico
 - Neue Produkte Gin Tonic und Havana Cola (je 0,2 l, 6 €) bei den Aperitifs, damit auch in der Foyer-Kasse und der Pausenreservierung
 - Cocktailstation im Foyer: iPad vorne tippt Aperol, Lillet, Glühwein, Glühapfel, Gin Tonic, Havana Cola an, beim Laptop hinten (als Cocktailstation eingestellt) springt ein Fenster mit Ton auf. Nur mit Team-Login, Einstellung pro Gerät. Beschrieben in `CLAUDE.md`
