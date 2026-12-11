@@ -8,6 +8,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - Cocktailstation: Auswahl beim ersten Öffnen jetzt „Was machst du?“ mit zwei großen Feldern „Bestellen“ (Handy-Symbol) und „Mixen“ (Cocktailglas), ohne iPad-Text. Stationswahl ohne Erklärtext, große zentrierte Knöpfe
 - Cocktailstation: jedes Getränk hat jetzt ein Bild (Glas mit Getränk) und eine eigene Farbe (Aperol orange, Lillet pink, Glühwein dunkelrot, Glühapfel gold, Gin Tonic blau, Havana Cola braun), damit man vorne nicht lesen muss. Die Bilder stehen auch im Fenster an der Cocktailstation
 - Cocktailstation: Bestellung wird mit Enter erledigt (immer die älteste zuerst), Fertig-Knopf ist jetzt ein kleiner Haken oben neben der Station, dadurch mehr Platz
+- Cocktailstation als Show-Anzeige: dunkler Bildschirm mit bewegtem Farbverlauf, Uhr und Anzahl offen. Neue Bestellungen fliegen mit Glanz und Leuchten rein, abgehakte bekommen einen grünen Haken mit Konfetti und kurzem Klang. Zeigt, wie lange eine Bestellung wartet (ab 5 Min orange, ab 10 Min rot)
 - Offen: am nächsten Abend auf den Handys testen
 
 ## 10.12.2026, Nico
