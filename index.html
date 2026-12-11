@@ -1036,6 +1036,33 @@ body.f-pos .toast{z-index:60}
   .bar-send{gap:10px}.bar-send button{font-size:19px;padding:14px 8px}
   .bar-mode{margin:0}.bar-mode button{padding:18px;font-size:19px}
   .bar-card li{font-size:28px}.bar-card .bar-pos{font-size:34px}}
+#barov.bar-idle{background:#0b0a12;color:#fff;padding:0;overflow:hidden}
+.bar-idle .bar-top{position:absolute;top:14px;right:14px;z-index:5;opacity:.3;transition:opacity .3s}.bar-idle .bar-top:hover{opacity:1}.bar-idle .bar-top h2{display:none}
+.bar-idle .bar-ic,.bar-idle .bar-corner.br{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+.bar-corner{position:absolute;z-index:5;opacity:.3;transition:opacity .3s}.bar-corner:hover{opacity:1}
+.bar-corner.br{right:14px;bottom:14px}.bar-corner.bl{left:18px;bottom:20px;font-size:14px;max-width:340px;line-height:1.35}
+.bar-ss{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden}
+.ss-bokeh i{position:absolute;bottom:-60px;border-radius:50%;filter:blur(6px);opacity:0;animation:ssUp linear infinite}
+@keyframes ssUp{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.45}85%{opacity:.25}100%{transform:translateY(-115vh) scale(1.2);opacity:0}}
+.ss-rays{position:absolute;left:50%;top:44%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.045) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 45%);mask:radial-gradient(circle,#000 0,transparent 45%);animation:ssRot 90s linear infinite}
+@keyframes ssRot{to{transform:rotate(360deg)}}
+.ss-logo{position:relative;width:min(34vh,300px);aspect-ratio:1;animation:ssFloat 7s ease-in-out infinite}
+.ss-logo svg{position:relative;z-index:1;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 30px rgba(232,68,58,.55)) drop-shadow(0 18px 30px rgba(0,0,0,.5));animation:ssGlow 4s ease-in-out infinite}
+@keyframes ssFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-16px) rotate(1.5deg)}}
+@keyframes ssGlow{50%{filter:drop-shadow(0 0 60px rgba(232,68,58,.85)) drop-shadow(0 18px 30px rgba(0,0,0,.5))}}
+.ss-house{fill:url(#ssg);stroke:#fff;stroke-width:1.5;stroke-linejoin:round;stroke-dasharray:340;stroke-dashoffset:340;fill-opacity:0;animation:ssDraw 1.4s ease-out forwards,ssFill .6s 1.1s ease-out forwards}
+@keyframes ssDraw{to{stroke-dashoffset:0}}@keyframes ssFill{to{fill-opacity:1;stroke-opacity:0}}
+.ss-txt text{fill:#fff;font:500 30px/1 Barlow,Arial,sans-serif;text-anchor:middle;opacity:0;transform-box:fill-box;transform-origin:center;animation:ssLetter .6s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes ssLetter{from{opacity:0;transform:scale(0) translateY(10px)}to{opacity:1;transform:none}}
+.ss-shine{fill:rgba(255,255,255,.28);transform:skewX(-20deg);animation:ssShine 6s 2.5s ease-in-out infinite}
+@keyframes ssShine{0%{transform:skewX(-20deg) translateX(0)}25%,100%{transform:skewX(-20deg) translateX(200px)}}
+.ss-rings i{position:absolute;inset:8%;border-radius:50%;border:2px solid rgba(255,255,255,.35);opacity:0;animation:ssRing 6s ease-out infinite}
+.ss-rings i:nth-child(2){animation-delay:2s}.ss-rings i:nth-child(3){animation-delay:4s}
+@keyframes ssRing{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.4);opacity:0}}
+.ss-clock{position:relative;font-size:min(12vh,110px);font-weight:200;letter-spacing:4px;font-variant-numeric:tabular-nums;margin-top:3vh;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+.ss-sub{position:relative;font-size:20px;letter-spacing:6px;text-transform:uppercase;opacity:.6;animation:ssBreath 3s ease-in-out infinite}
+@keyframes ssBreath{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.bar-ss *,.bar-bg{animation-duration:.01s!important;animation-iteration-count:1!important}}
 .bar-mode{display:grid;gap:14px;max-width:640px;width:100%;margin:auto}.bar-mode button{font-size:22px;font-weight:700;padding:24px;border-radius:16px;text-align:left}
 .bar-mode small{display:block;font-size:16px;font-weight:400;color:var(--muted);margin-top:4px}
 .bar-st{max-width:760px;width:100%;margin:0 auto;display:grid;gap:12px}
@@ -4144,7 +4171,15 @@ function barIcon(id){const u="bi"+id,L=(a,b,c)=>`<linearGradient id="${u}${a}" x
     ginto:()=>tall(["#eefbfd","#bfe8ef"],`${wheel(68,18,11,"#4c9a2a","#b6e05a",10)}<path d="M55 6L47 70" stroke="#e8f6f8" stroke-width="3" opacity=".8"/>`,1),
     havana:()=>tall(["#6b3416","#1c0a04"],`<path d="M58 8l18 6-6 14z" fill="#3f8f22"/><path d="M60 10l13 5-4 10z" fill="#b6e05a"/><path d="M55 4L47 70" stroke="#e33" stroke-width="3"/>`)};
   return `<svg class="bar-ill" viewBox="0 0 100 120" aria-hidden="true">${(d[id]||d.aperol)()}</svg>`}
-function barRender(){const o=$("barov");if(o.hidden)return;const fb=typeof FB!=="undefined"&&FB&&FB.fs&&FB.user;
+function barSaver(){let b="";for(let n=0;n<22;n++){const z=8+Math.random()*46,c=["#ff8a2a","#ef5a8c","#4cc3d6","#ffd34d","#ffffff","#c0202d"][n%6];
+    b+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${z.toFixed(0)}px;height:${z.toFixed(0)}px;background:${c};animation-duration:${(14+Math.random()*16).toFixed(1)}s;animation-delay:-${(Math.random()*30).toFixed(1)}s"></i>`}
+  const L=(ch,x,y,d)=>`<text x="${x}" y="${y}" style="animation-delay:${d}s">${ch}</text>`;
+  return `<div class="bar-ss"><div class="ss-bokeh">${b}</div><div class="ss-rays"></div><div class="ss-logo"><div class="ss-rings"><i></i><i></i><i></i></div>
+    <svg viewBox="0 0 100 100" aria-label="CaSa"><defs><clipPath id="ssclip"><path d="M50 3L97 37V97H3V37Z"/></clipPath><linearGradient id="ssg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8443a"/><stop offset="1" stop-color="#b81f22"/></linearGradient></defs>
+    <path class="ss-house" d="M50 3L97 37V97H3V37Z"/><g class="ss-txt">${L("C",34,62,1.5)}${L("A",66,62,1.65)}${L("S",34,89,1.8)}${L("A",66,89,1.95)}</g>
+    <g clip-path="url(#ssclip)"><rect class="ss-shine" x="-60" y="-10" width="40" height="130"/></g></svg></div>
+    <div class="ss-clock bar-clock"></div><div class="ss-sub">Bereit für Bestellungen</div></div>`}
+function barRender(){const o=$("barov");if(o.hidden)return;if(BAR.mode!=="station"){o.classList.remove("bar-idle");delete o.dataset.k}const fb=typeof FB!=="undefined"&&FB&&FB.fs&&FB.user;
   const top=t=>`<div class="bar-top"><h2>${t}</h2>${BAR.mode?`<button class="ghost bar-ic" data-barmode="" title="Umstellen" aria-label="Gerät umstellen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="8" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>`:""}<button class="ghost bar-ic" data-barfs title="Vollbild" aria-label="Vollbild an oder aus">${barIsFs()?`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`:`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`}</button><button class="ghost bar-ic" data-barx title="Schließen" aria-label="Schließen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>`;
   if(!fb){o.innerHTML=top("Cocktailstation")+`<p class="sub">Die Cocktailstation geht nur mit Team-Login, weil Handys und Laptop sich über die Cloud verbinden. Bitte erst anmelden.</p>`;return}
   if(!BAR.mode){o.innerHTML=top("Was machst du?")+`<div class="bar-choice">
@@ -4152,8 +4187,8 @@ function barRender(){const o=$("barov");if(o.hidden)return;const fb=typeof FB!==
     <button class="bar-cb" data-barmode="station"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l-8 9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 13v7M8 20.5h8M15.5 4l2.5-2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17.5" cy="6.5" r="1.4" fill="currentColor"/></svg><b>Mixen</b><small>hier kommen die Bestellungen an</small></button></div>`;return}
   if(BAR.mode==="order"&&!BAR_POS[BAR.pos]){o.innerHTML=top("Wo stehst du?")+`<div class="bar-mode">
     <div class="bar-posgrid">${Object.entries(BAR_POS).map(([k,v])=>`<button class="btn-solid" data-barpos="${k}">${v}</button>`).join("")}</div></div>`;return}
-  if(BAR.mode==="station"){const l=[...BAR.open.values()];o.innerHTML=top("Cocktailstation")+`<div class="bar-st"><p class="sub">Dieser Laptop ist die Cocktailstation. Neue Bestellungen springen hier automatisch auf, auch wenn dieses Fenster zu ist. Den Tab einfach offen lassen.</p>
-    <button class="ghost" data-bartest>Ton testen</button>${l.length?`<p class="sub">${l.length} offen</p>`:`<p class="sub">Gerade nichts offen.</p>`}</div>`;return}
+  if(BAR.mode==="station"){const k="st"+barIsFs();if(o.dataset.k===k&&o.querySelector(".bar-ss"))return;o.dataset.k=k;o.classList.add("bar-idle");
+    o.innerHTML=`<div class="bar-bg"></div>${barSaver()}`+top("")+`<button class="bar-corner br ghost bar-ic" data-bartest title="Ton testen" aria-label="Ton testen"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="bar-corner bl">Neue Bestellungen springen hier automatisch auf. Tab einfach offen lassen.</div>`;barTick();return}
   const n=Object.values(BAR.cart).reduce((a,b)=>a+b,0);
   o.innerHTML=top(BAR_POS[BAR.pos])+`<div class="bar-grid">${BAR_IDS.filter(id=>P[id]).map(id=>{const q=BAR.cart[id]||0;const lk=BAR_LOOK[id]||["#888","#444"];return `<button class="bar-tile${q?" on":""}" data-barp="${id}" style="--c1:${lk[0]};--c2:${lk[1]}">${barIcon(id)}<span class="bar-nm">${esc(barName(id))}</span>${q?`<span class="q">${q}</span>`:""}</button>`}).join("")}</div>
     <div class="bar-send"><button class="ghost" data-barclr${n?"":" disabled"} title="Löschen" aria-label="Alles löschen"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn-solid" data-barsend${n?"":" disabled"} title="Nach hinten schicken" aria-label="Nach hinten schicken"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M3 11.5 21 3l-8.5 18-2.2-7.3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10.3 13.7 21 3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>${n?`<span class="bar-n">${n}</span>`:""}</button></div>`}
@@ -4204,7 +4239,7 @@ function barMove(k){const cs=barCards();if(!cs.length)return;let i=Math.max(0,cs
   const l=$("barpop").querySelector(".bar-list"),cols=l?Math.max(1,getComputedStyle(l).gridTemplateColumns.split(" ").filter(Boolean).length):1;
   i+=k==="ArrowRight"?1:k==="ArrowLeft"?-1:k==="ArrowDown"?cols:-cols;i=Math.min(cs.length-1,Math.max(0,i));BAR.sel=cs[i].dataset.bid;barMarkFirst();
   cs[i].scrollIntoView({block:"nearest",behavior:"smooth"})}
-function barTick(){const p=$("barpop");if(p.hidden)return;const ck=p.querySelector(".bar-clock");if(ck)ck.textContent=hm(Date.now());
+function barTick(){const ic=$("barov").querySelector(".ss-clock");if(ic)ic.textContent=hm(Date.now());const p=$("barpop");if(p.hidden)return;const ck=p.querySelector(".bar-clock");if(ck)ck.textContent=hm(Date.now());
   p.querySelectorAll("[data-bt]").forEach(e=>{const t=+e.dataset.bt,m=Math.max(0,Math.floor((Date.now()-t)/60000));e.innerHTML=`${hm(t)} Uhr<span class="bar-wait ${m>=10?"w2":m>=5?"w1":""}">${m<1?"gerade eben":m+" Min"}</span>`})}
 setInterval(barTick,10000);
 function barPop(){const p=$("barpop");const l=[...BAR.open.entries()].sort((a,b)=>a[1].t-b[1].t);
