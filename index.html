@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CaSa Hub">
 
 <title>CaSa Hub</title>
 <link rel="icon" id="favi">
@@ -998,13 +1002,17 @@ body.f-pos .toast{z-index:60}
 .bar-posgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bar-posgrid button{text-align:center;padding:26px 10px}
 /* Kein Doppeltipp-Zoom beim schnellen Antippen (Handy) */
 #barov,#barpop,#barov *,#barpop *{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-#barov{height:100dvh}
+#barov{height:100dvh;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.bar-ic{display:inline-flex;align-items:center;justify-content:center;padding:8px 10px}
+.bar-send button{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.bar-n{font-size:26px;font-weight:900;line-height:1}
 @media (max-width:700px){#barov{padding:10px;gap:10px;overflow:hidden}
   .bar-top{flex-wrap:nowrap}.bar-top h2{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar-top button{padding:8px 10px;font-size:14px}
   .bar-grid{grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px;min-height:0}
   .bar-tile{min-height:0;font-size:21px;padding:8px;border-radius:14px}
   .bar-tile .q{top:6px;right:6px;min-width:34px;height:34px;font-size:20px}
-  .bar-send{gap:8px}.bar-send button{font-size:19px;padding:16px 8px}
+  #barov{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+  .bar-send{gap:10px}.bar-send button{font-size:19px;padding:14px 8px}
   .bar-mode{margin:0}.bar-mode button{padding:18px;font-size:19px}
   .bar-card li{font-size:28px}.bar-card .bar-pos{font-size:34px}}
 .bar-mode{display:grid;gap:14px;max-width:640px;width:100%;margin:auto}.bar-mode button{font-size:22px;font-weight:700;padding:24px;border-radius:16px;text-align:left}
@@ -4064,7 +4072,7 @@ function barSetPos(p){BAR.pos=p;try{p?localStorage.setItem("casahub_bar_pos",p):
 function barSetMode(m){BAR.mode=m;try{m?localStorage.setItem("casahub_bar",m):localStorage.removeItem("casahub_bar")}catch(e){}barListen()}
 function barName(id){const p=P[id];return p?p.name:id}
 function barRender(){const o=$("barov");if(o.hidden)return;const fb=typeof FB!=="undefined"&&FB&&FB.fs&&FB.user;
-  const top=t=>`<div class="bar-top"><h2>${t}</h2>${BAR.mode?`<button class="ghost" data-barmode="">Umstellen</button>`:""}<button class="ghost" data-barx>Schließen</button></div>`;
+  const top=t=>`<div class="bar-top"><h2>${t}</h2>${BAR.mode?`<button class="ghost bar-ic" data-barmode="" title="Umstellen" aria-label="Gerät umstellen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="8" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>`:""}<button class="ghost bar-ic" data-barfs title="Vollbild" aria-label="Vollbild an oder aus">${barIsFs()?`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`:`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`}</button><button class="ghost bar-ic" data-barx title="Schließen" aria-label="Schließen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>`;
   if(!fb){o.innerHTML=top("Cocktailstation")+`<p class="sub">Die Cocktailstation geht nur mit Team-Login, weil iPad und Laptop sich über die Cloud verbinden. Bitte erst anmelden.</p>`;return}
   if(!BAR.mode){o.innerHTML=top("Cocktailstation")+`<div class="bar-mode"><p class="sub">Was ist dieses Gerät? Das wird nur auf diesem Gerät gespeichert.</p>
     <button class="btn-solid" data-barmode="order">Hier wird bestellt<small style="color:inherit">iPad an einer Verkaufsstation (vorne, rechts oder links)</small></button>
@@ -4074,8 +4082,15 @@ function barRender(){const o=$("barov");if(o.hidden)return;const fb=typeof FB!==
   if(BAR.mode==="station"){const l=[...BAR.open.values()];o.innerHTML=top("Cocktailstation")+`<div class="bar-st"><p class="sub">Dieser Laptop ist die Cocktailstation. Neue Bestellungen springen hier automatisch auf, auch wenn dieses Fenster zu ist. Den Tab einfach offen lassen.</p>
     <button class="ghost" data-bartest>Ton testen</button>${l.length?`<p class="sub">${l.length} offen</p>`:`<p class="sub">Gerade nichts offen.</p>`}</div>`;return}
   const n=Object.values(BAR.cart).reduce((a,b)=>a+b,0);
-  o.innerHTML=top("Bestellen für "+BAR_POS[BAR.pos])+`<div class="bar-grid">${BAR_IDS.filter(id=>P[id]).map(id=>{const q=BAR.cart[id]||0;return `<button class="bar-tile${q?" on":""}" data-barp="${id}">${esc(barName(id))}${q?`<span class="q">${q}</span>`:""}</button>`}).join("")}</div>
-    <div class="bar-send"><button class="ghost" data-barclr${n?"":" disabled"}>Löschen</button><button class="btn-solid" data-barsend${n?"":" disabled"}>${n?`Nach hinten schicken (${n})`:"Getränke antippen"}</button></div>`}
+  o.innerHTML=top(BAR_POS[BAR.pos])+`<div class="bar-grid">${BAR_IDS.filter(id=>P[id]).map(id=>{const q=BAR.cart[id]||0;return `<button class="bar-tile${q?" on":""}" data-barp="${id}">${esc(barName(id))}${q?`<span class="q">${q}</span>`:""}</button>`}).join("")}</div>
+    <div class="bar-send"><button class="ghost" data-barclr${n?"":" disabled"} title="Löschen" aria-label="Alles löschen"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn-solid" data-barsend${n?"":" disabled"} title="Nach hinten schicken" aria-label="Nach hinten schicken"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M3 11.5 21 3l-8.5 18-2.2-7.3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10.3 13.7 21 3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>${n?`<span class="bar-n">${n}</span>`:""}</button></div>`}
+function barIsFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+function barFs(){const d=document,el=d.documentElement;
+  if(barIsFs()){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}
+  const go=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(go)Promise.resolve(go.call(el)).catch(()=>toast("Vollbild geht hier nicht. Tipp: Seite über „Zum Startbildschirm“ als App ablegen."));
+  else toast("Auf dem iPhone geht Vollbild nur als App: unten auf Teilen, dann „Zum Home-Bildschirm“ und den CaSa Hub von dort öffnen.")}
+["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev,()=>{if(!$("barov").hidden)barRender()}));
 function barOpen(){$("barov").hidden=false;barRender()}
 async function barSend(){const items={...BAR.cart};if(!Object.keys(items).length)return;BAR.cart={};barRender();
   const ref=FB.fs.doc("config/bq_"+Date.now()+"_"+Math.random().toString(36).slice(2,7));
@@ -4103,7 +4118,8 @@ function barListen(){const on=BAR.mode==="station"&&typeof FB!=="undefined"&&FB&
 setInterval(barListen,15000);
 $("barbtn").onclick=()=>{barOpen();sideOpen(false)};
 $("barov").addEventListener("click",e=>{const T=e.target;let b;
-  if(T.closest("[data-barx]")){$("barov").hidden=true;return}
+  if(T.closest("[data-barfs]")){barFs();return}
+  if(T.closest("[data-barx]")){$("barov").hidden=true;if(barIsFs())barFs();return}
   if(b=T.closest("[data-barpos]")){barSetPos(b.dataset.barpos);barRender();return}
   if(b=T.closest("[data-barmode]")){barSetMode(b.dataset.barmode||null);if(!BAR.mode)barSetPos(null);if(BAR.mode==="station")barBeep();barRender();return}
   if(b=T.closest("[data-barp]")){const id=b.dataset.barp;BAR.cart[id]=(BAR.cart[id]||0)+1;barRender();return}
