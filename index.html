@@ -1032,7 +1032,7 @@ body.f-pos .toast{z-index:60}
 .bar-st{max-width:760px;width:100%;margin:0 auto;display:grid;gap:12px}
 .bar-card{background:var(--surface);color:var(--ink);border-radius:20px;padding:22px;width:min(680px,100%);display:grid;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.4);border:4px solid var(--accent)}
 .bar-card .t{font-size:18px;color:var(--muted)}.bar-card .bar-pos{font-size:44px;font-weight:900;color:var(--accent);line-height:1}.bar-card ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.bar-card li{font-size:38px;font-weight:800;line-height:1.15}
-.bar-card button{font-size:28px;font-weight:800;padding:20px;border-radius:16px}
+.bar-hd{display:flex;align-items:center;gap:14px}.bar-hd .t{flex:1}.bar-card .bar-ok{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;flex:none}.bar-ok kbd{font:700 15px/1 inherit;background:rgba(255,255,255,.22);border-radius:6px;padding:5px 7px}
 .bar-list{display:grid;gap:14px;max-height:100%;overflow:auto;width:min(680px,100%)}
 .m-firmgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.m-firmgrid input{width:100%}
 .pos-chk{display:flex;align-items:center;gap:8px;font-size:15px}.pos-form b{font-family:var(--f-ui);font-size:18px}
@@ -4146,7 +4146,7 @@ function barBeep(){try{const A=BAR.beep||(BAR.beep=new (window.AudioContext||win
 setInterval(()=>{if(BAR.mode==="station"&&BAR.open.size)barBeep()},6000);
 function barPop(){const p=$("barpop");const l=[...BAR.open.entries()].sort((a,b)=>a[1].t-b[1].t);if(!l.length){p.hidden=true;document.title=document.title.replace(/^\(\d+\) /,"");return}
   p.innerHTML=`<div class="bar-list">${l.map(([id,d])=>{let it={};try{it=JSON.parse(d.j||"{}")}catch(e){}
-    return `<div class="bar-card"><span class="bar-pos">${esc((BAR_POS[d.pos]||(d.pos==="vorne"?"Vorne":"Theke")).toUpperCase())}</span><span class="t">${hm(d.t)} Uhr</span><ul>${Object.entries(it).map(([k,q])=>`<li><span class="bar-mini" style="--c1:${(BAR_LOOK[k]||["#888"])[0]};--c2:${(BAR_LOOK[k]||["#888","#444"])[1]}">${barIcon(k)}</span>${q}x ${esc(barName(k))}</li>`).join("")}</ul><button class="btn-solid" data-bardone="${esc(id)}">Fertig, bring ich ${BAR_TO[d.pos]||"nach vorne"}</button></div>`}).join("")}</div>`;
+    const first=!l.length||id===l[0][0];return `<div class="bar-card"><div class="bar-hd"><span class="bar-pos">${esc((BAR_POS[d.pos]||(d.pos==="vorne"?"Vorne":"Theke")).toUpperCase())}</span><span class="t">${hm(d.t)} Uhr</span><button class="btn-solid bar-ok" data-bardone="${esc(id)}" title="Fertig${BAR_TO[d.pos]?", bring ich "+BAR_TO[d.pos]:""}" aria-label="Fertig"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>${first?'<kbd>Enter</kbd>':""}</button></div><ul>${Object.entries(it).map(([k,q])=>`<li><span class="bar-mini" style="--c1:${(BAR_LOOK[k]||["#888"])[0]};--c2:${(BAR_LOOK[k]||["#888","#444"])[1]}">${barIcon(k)}</span>${q}x ${esc(barName(k))}</li>`).join("")}</ul></div>`}).join("")}</div>`;
   p.hidden=false;document.title="("+l.length+") "+document.title.replace(/^\(\d+\) /,"")}
 function barListen(){const on=BAR.mode==="station"&&typeof FB!=="undefined"&&FB&&FB.fs&&FB.user;
   if(!on){if(BAR.un){BAR.un();BAR.un=null}BAR.open.clear();barPop();return}if(BAR.un)return;
@@ -4165,8 +4165,11 @@ $("barov").addEventListener("click",e=>{const T=e.target;let b;
   if(T.closest("[data-barclr]")){BAR.cart={};barRender();return}
   if(T.closest("[data-barsend]")){barSend();return}
   if(T.closest("[data-bartest]"))barBeep()});
-$("barpop").addEventListener("click",e=>{const b=e.target.closest("[data-bardone]");if(!b)return;const id=b.dataset.bardone;BAR.open.delete(id);barPop();
-  FB.fs.doc("config/"+id).delete().catch(()=>{})});
+function barDone(id){if(!id)return;BAR.open.delete(id);barPop();FB.fs.doc("config/"+id).delete().catch(()=>{})}
+$("barpop").addEventListener("click",e=>{const b=e.target.closest("[data-bardone]");if(b)barDone(b.dataset.bardone)});
+/* Cocktailstation: Enter erledigt die älteste offene Bestellung */
+document.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.repeat||$("barpop").hidden)return;e.preventDefault();e.stopPropagation();
+  const b=$("barpop").querySelector("[data-bardone]");if(b)barDone(b.dataset.bardone)},true);
 /* Kasse im Vollbild für einen Tisch */
 function lineHtml(l,mode){const p=Math.max(0,l.q-(l.s||0));
   const info=`<span>${esc(l.name)}${p&&mode==="normal"?` <i class="m-new">${p===l.q?"neu":p+" neu"}</i>`:""}${l.note?`<em class="pos-note">${l.ub?"Umbuchung: ":""}${esc(l.note)}</em>`:""}<small>${eur(l.price)}</small></span>`;

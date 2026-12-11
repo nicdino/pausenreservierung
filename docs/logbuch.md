@@ -7,6 +7,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - Cocktailstation: Vollbild-Knopf oben (Android/Chrome direkt, iPhone nur als App über „Zum Home-Bildschirm“, dafür Web-App-Metas gesetzt). Löschen und Schicken nur noch als Symbole und mit mehr Abstand zum unteren Rand, oben nur noch Symbole
 - Cocktailstation: Auswahl beim ersten Öffnen jetzt „Was machst du?“ mit zwei großen Feldern „Bestellen“ (Handy-Symbol) und „Mixen“ (Cocktailglas), ohne iPad-Text. Stationswahl ohne Erklärtext, große zentrierte Knöpfe
 - Cocktailstation: jedes Getränk hat jetzt ein Bild (Glas mit Getränk) und eine eigene Farbe (Aperol orange, Lillet pink, Glühwein dunkelrot, Glühapfel gold, Gin Tonic blau, Havana Cola braun), damit man vorne nicht lesen muss. Die Bilder stehen auch im Fenster an der Cocktailstation
+- Cocktailstation: Bestellung wird mit Enter erledigt (immer die älteste zuerst), Fertig-Knopf ist jetzt ein kleiner Haken oben neben der Station, dadurch mehr Platz
 - Offen: am nächsten Abend auf den Handys testen
 
 ## 10.12.2026, Nico
