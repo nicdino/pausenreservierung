@@ -10,6 +10,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - Cocktailstation: Bestellung wird mit Enter erledigt (immer die älteste zuerst), Fertig-Knopf ist jetzt ein kleiner Haken oben neben der Station, dadurch mehr Platz
 - Cocktailstation als Show-Anzeige: dunkler Bildschirm mit bewegtem Farbverlauf, Uhr und Anzahl offen. Neue Bestellungen fliegen mit Glanz und Leuchten rein, abgehakte bekommen einen grünen Haken mit Konfetti und kurzem Klang. Zeigt, wie lange eine Bestellung wartet (ab 5 Min orange, ab 10 Min rot)
 - Cocktailstation Ton: statt schrillem Piepen alle 6 Sekunden jetzt ein angenehmer, lauter Glockenklang (vier Töne aufwärts), einmal pro neuer Bestellung. Nur eine Erinnerung, wenn eine Bestellung 4 Minuten wartet
+- Cocktailstation: mit den Pfeiltasten eine Bestellung auswählen (weißer Rahmen), Enter hakt die gewählte ab, die anderen bleiben. Anklicken einer Bestellung wählt sie auch aus
 - Offen: am nächsten Abend auf den Handys testen
 
 ## 10.12.2026, Nico
