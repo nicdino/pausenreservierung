@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 11.12.2026, Robin
+- Robins MacBook als Drucker-Laptop fürs Foyer eingerichtet: Node installiert, Druck-Brücke läuft (Start übers Terminal), feste IP `192.168.0.10` am Netzwerkadapter. Mac-Anleitung in `docs/drucker-einrichten.md`
+- Offen: vor der Schicht Drucker anschließen, Testdruck, Probe-Reservierung. Druck-Brücke nur auf einem Laptop laufen lassen
+
 ## 11.12.2026, Nico
 - Cocktailstation: vier Verkaufsstationen (vorne links, vorne rechts, links, rechts), Bestellansicht fürs Handy optimiert (alles auf einen Bildschirm, kein Zoom beim schnellen Doppeltippen). Bestellt wird jetzt mit den Handys der Mitarbeiter, jeder loggt sich ein
 - Cocktailstation: Vollbild-Knopf oben (Android/Chrome direkt, iPhone nur als App über „Zum Home-Bildschirm“, dafür Web-App-Metas gesetzt). Löschen und Schicken nur noch als Symbole und mit mehr Abstand zum unteren Rand, oben nur noch Symbole
