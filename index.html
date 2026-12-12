@@ -1373,6 +1373,7 @@ button.pos-choice{cursor:pointer}button.pos-choice:hover{border-color:var(--acce
           <button id="pk-auff" data-pfloor="auff" aria-pressed="false">Auffüllen</button>
         </div>
         <span class="spacer"></span>
+        <button class="btn-solid" id="packbonbtn">Packliste als Bons</button>
         <button class="ghost" id="cardsbtn">Tischkarten drucken</button>
         <button class="ghost" id="pdfbtn">Als PDF speichern</button>
       </div>
@@ -2318,6 +2319,28 @@ function renderPack(){
     ${later?`<div class="block hot"><h3>Heißgetränke &amp; Aperitifs</h3><div class="callout">Erst kurz vor der Pause zubereiten und hinstellen</div>${later}</div>`:""}`;
 }
 
+/* Packliste als Bons am Foyer-Drucker, jeder Teil ein eigenes Stück mit Schnitt dazwischen:
+   Kühlhaus-Kiste (unten und oben zusammen), Gläser, Teller und Snacks je unten und oben, Wein und Sekt mit Brezeln, Brezeln einzeln */
+function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u.tot[k]||0)+(o.tot[k]||0);
+  const sp=k=>{const a=u.tot[k]||0,b=o.tot[k]||0;return a&&b?` (unten ${a}, oben ${b})`:b?" (oben)":" (unten)"};
+  const head=t=>[{a:"c",b:1,z:"d",s:"PACKLISTE"},{a:"c",b:1,s:t},...(S.event&&S.event.name?[{a:"c",s:S.event.name}]:[]),{line:1}];
+  const bons=[];const ids=ORDER.filter(k=>T(k)>0);
+  const crate=ids.filter(k=>P[k].crate);
+  if(crate.length){const b=head("Kühlhaus-Kiste");crate.forEach(k=>b.push({b:1,s:T(k)+"x "+nmSz(P[k])+sp(k)}));b.push({s:"Summe "+crate.reduce((a,k)=>a+T(k),0)+" Flaschen"},{tear:1});bons.push(b)}
+  [["unten",u],["oben",o]].forEach(([f,d])=>{if(!d.keys.length)return;const gl=GLASS_ORDER.filter(t=>d.glass[t]);if(!gl.length&&!d.deck.length)return;
+    const b=head("Gläser, Teller und Snacks "+f);gl.forEach(t=>b.push({b:1,s:d.glass[t]+"x "+GLASS[t][d.glass[t]===1?0:1]}));
+    if(d.deck.length){b.push({s:"Snacks:"});d.deck.forEach(k=>b.push({b:1,s:d.tot[k]+"x "+nmSz(P[k])}))}
+    b.push({s:d.keys.length+(d.keys.length===1?" Tisch ":" Tische ")+f},{tear:1});bons.push(b)});
+  const wine=ids.filter(k=>isWine(P[k]));const br=T("brezel");
+  if(wine.length||br){const b=head(wine.length?"Wein und Sekt":"Brezeln");const ws={};wine.forEach(k=>{ws[k]=T(k);b.push({b:1,s:T(k)+"x "+nmSz(P[k])+sp(k)})});
+    const pt=pourText(ws);if(pt.length){b.push({s:"Mitnehmen:"});pt.forEach(x=>b.push({s:x}))}
+    if(br&&wine.length)b.push({line:1},{b:1,s:br+"x Brezel"+sp("brezel")});b.push({tear:1});bons.push(b)}
+  if(br&&wine.length){const b=head("Brezeln");b.push({b:1,z:"h",s:br+"x Brezel"},{s:"unten "+(u.tot.brezel||0)+", oben "+(o.tot.brezel||0)},{tear:1});bons.push(b)}
+  return bons}
+function packBonPrint(){const bons=packBonOps();if(!bons.length){toast("Noch keine Pausenreservierungen.");return}
+  const c=AX.printers&&AX.printers.foyer;if(!c||c.mode==="dialog")toast("Foyer-Drucker ist nicht eingerichtet, darum geht das Druckfenster auf.");
+  printJobs(bons.map(ops=>({p:"foyer",ops,html:fyHtml(ops)})));toast(bons.length+" Bons Packliste gehen an den Drucker")}
+$("packbonbtn").onclick=packBonPrint;
 /* Auffüllliste nach der Veranstaltung: was aus der Theke weg ist, kommt wieder rein, damit genauso viel drin ist wie vorher.
    = Kassenbericht minus Flaschen aus dem Kühlhaus der Pause. Ob gezählt oder über die Kasse, ist egal. */
 function refillData(){const t=abrTotals();const cr=pauseCrate();

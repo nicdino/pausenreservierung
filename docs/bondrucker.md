@@ -110,6 +110,9 @@ Einstellen: Bereich Foyer, Seitenleiste **Bondrucker**. Gespeichert als Drucker 
 - Wird eine Reservierung über „Bearbeiten“ geändert und wieder auf „Fertig“ gesetzt, kommen beide Bons neu, mit „NOCHMAL GEDRUCKT“
 - Tischkarten und PDF bleiben als Notlösung drin
 
+### Packliste als Bons (12.12.2026)
+In der Packliste druckt **Packliste als Bons** alles am Foyer-Drucker, damit man keinen A4-Drucker anschließen muss. Jeder Teil ist ein eigenes Stück mit Teilschnitt: Kühlhaus-Kiste (unten und oben zusammen, mit Aufteilung), Gläser, Teller und Snacks unten, dasselbe oben, Wein und Sekt mit Brezeln und Flaschen zum Mitnehmen, Brezeln einzeln. Ist kein Foyer-Drucker eingerichtet, geht das Druckfenster auf.
+
 ### Einrichten vor der Schicht (10.12.2026, 17:30 bis Einlass 19:00)
 
 1. Laptop per USB-C-Adapter an den Switch, feste IP `192.168.0.10` wie im Mondo. Internet über WLAN oder Handy-Hotspot.
