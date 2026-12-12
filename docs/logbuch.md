@@ -7,6 +7,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - Pausenreservierung: oben in der Produktauswahl eine Schnellauswahl mit den 8 meistbestellten Produkten der letzten Veranstaltung (bei wenig Daten die letzten 3 zusammen, `quickIds()`)
 - Packliste als Bons am Foyer-Drucker (Knopf „Packliste als Bons“ in der Packliste, `packBonOps()`): je ein Stück mit Schnitt für Kühlhaus-Kiste (unten und oben zusammen), Gläser, Teller und Snacks unten, dasselbe oben, Wein und Sekt mit Brezeln und Brezeln einzeln
 - Zu jeder Flasche Sekt kommt automatisch ein Sektkühler mit auf den Tisch (Packliste, Tisch-Bon, Packliste als Bons)
+- Abrechnung: unter Kassenbestand 1 steht jetzt direkt, was raus muss, damit genau das Soll (500 €) drin bleibt: nur Scheine raus, zu viele Münzen extra in die Schublade fürs nächste Mal (`takeOut()`). Kassenbestand 2 trennt Scheine und Münzen genauso
 
 ## 11.12.2026, Robin
 - Robins MacBook als Drucker-Laptop fürs Foyer eingerichtet: Node installiert, Druck-Brücke läuft (Start übers Terminal), feste IP `192.168.0.10` am Netzwerkadapter. Mac-Anleitung in `docs/drucker-einrichten.md`

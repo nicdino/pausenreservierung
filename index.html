@@ -428,6 +428,7 @@ body.modal-open{overflow:hidden}
 .cats button[aria-pressed="true"] .c{background:var(--on-accent);color:var(--accent)}
 .cats button .c{display:inline-block;margin-left:6px;min-width:20px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-size:12px;line-height:18px;padding:0 5px;text-align:center}
 .prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.kbtake{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--accent);display:grid;gap:6px}.kbtake .kbt-row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:1.1em}.kbtake .kbt-row b{font-size:1.3em}
 .quick{display:grid;gap:8px;padding:10px;border-radius:14px;background:color-mix(in srgb,var(--accent,#c8102e) 7%,transparent);border:1px solid color-mix(in srgb,var(--accent,#c8102e) 25%,transparent)}.quick .qh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.quick .qh small{opacity:.7}
 .prod.hasic{flex-direction:row;align-items:center;gap:10px;padding:10px 10px 10px 6px}
 .prod .pic{flex:none;width:34px;height:46px;display:grid;place-items:center;background:#fff;border-radius:8px}
@@ -2518,6 +2519,12 @@ function kb2Proposal(a){a=a||S.abr;
   return {keep,reached:best/10,exact:best===T};
 }
 function kb2Counts(a){return kb2Proposal(a).keep}
+/* Was raus muss, damit genau das Soll (meist 500 €) drin bleibt: nur Scheine raus, Münzen, die zu viel sind, extra in die Schublade fürs nächste Mal */
+function takeOut(a){a=a||S.abr;const have=a.kb1.n;if(!(kbSum(have)>0))return null;const p=kb2Proposal(a);let bills=0,coins=0;
+  DENOMS.forEach(d=>{const k=dkey(d.v);const o=Math.max(0,(+have[k]||0)-(+p.keep[k]||0));if(o){if(d.k==="n")bills+=o*Math.round(d.v*100);else coins+=o*Math.round(d.v*100)}});
+  return {bills:bills/100,coins:coins/100,keep:kbSum(p.keep),exact:p.exact,target:pnum(a.target)}}
+function takeHtml(a){const o=takeOut(a);if(!o)return "";
+  return `<div class="kbtake"><b>Damit ${eur(o.keep)} drin bleiben</b><div class="kbt-row"><span>Scheine rausnehmen</span><b class="num">${eur(o.bills)}</b></div>${o.coins?`<div class="kbt-row"><span>Münzen extra raus, in die Schublade fürs nächste Mal</span><b class="num">${eur(o.coins)}</b></div>`:""}${!o.exact&&o.keep<o.target?`<small class="sub">Genau ${eur(o.target)} geht mit diesem Geld nicht.</small>`:""}<small class="sub">Welche Scheine genau, steht unter „Kassenbestand 2“.</small></div>`}
 /* Was nach Kassenbestand 2 wirklich in der Kasse bleibt, ist der Anfangsbestand der nächsten Veranstaltung */
 function kb2Total(){if(!(kbSum(S.abr.kb1.n)>0))return null;const t=kbSum(kb2Counts());return t>0?Math.round(t*100)/100:null}
 
@@ -2571,7 +2578,7 @@ function renderAbr(){
       ${cashGrid("kb1",a.kb1.n,true)}
       <div class="kpis abr-kpis"><div class="kpi"><span>Gezählt</span><b class="num" id="kb1-sum">${eur(total)}</b></div>
       <div class="kpi"><span>Soll (Anfang + Bar)</span><b class="num" id="kb1-soll">${eur(soll)}</b></div>
-      <div class="kpi ${total?(diff>-0.005?"ok":"bad"):""}" id="kb1-dk"><span>Differenz</span><b class="num" id="kb1-diff">${total?(diff>0?"+":"")+eur(diff):"–"}</b></div></div>`;
+      <div class="kpi ${total?(diff>-0.005?"ok":"bad"):""}" id="kb1-dk"><span>Differenz</span><b class="num" id="kb1-diff">${total?(diff>0?"+":"")+eur(diff):"–"}</b></div></div><div id="kb1-take">${takeHtml(a)}</div>`;
   }else{
     const have=a.kb1.n;const tot1=kbSum(have);const prop=kb2Proposal();const keep=prop.keep;const lock=a.kb2.lock||{};const out={};let outSum=0;
     DENOMS.forEach(d=>{const k=dkey(d.v);const o=Math.max(0,(+have[k]||0)-(+keep[k]||0));if(o){out[k]=o;outSum+=o*d.v}});
@@ -2581,10 +2588,11 @@ function renderAbr(){
     if(tot1&&!a.kb2.time){a.kb2.time=roundHalf();saveAbr();h=h.replace('id="kb2-time" value=""','id="kb2-time" value="'+a.kb2.time+'"')}
     if(!tot1)h+=`<div class="empty">Zähl zuerst die Kasse unter „Kassenbestand 1“. Dann steht hier, was raus muss.</div>`;
     else{
-      h+=`<div class="block take"><h3>1. Aus der Kasse nehmen</h3>
-        ${outSum?`<div class="tlist">${DENOMS.filter(d=>out[dkey(d.v)]).map(d=>{const o=out[dkey(d.v)];return `<div class="trow2"><div class="cimg ${d.k==="c"?"coin":""}">${denomSvg(d)}</div><span class="tn">${d.k==="n"?`${d.v}-€-Schein`:d.v>=1?`${d.v}-€-Münze`:`${Math.round(d.v*100)}-Cent-Münze`}</span><b class="tc num">${o} Stück</b><span class="ts num">${eur(o*d.v)}</span></div>`}).join("")}
-          <div class="ttot"><span>Zusammen raus</span><b class="num">${eur(outSum)}</b></div></div>`
-        :`<p class="sub">Nichts rausnehmen.</p>`}
+      const outRow=d=>{const o=out[dkey(d.v)];return `<div class="trow2"><div class="cimg ${d.k==="c"?"coin":""}">${denomSvg(d)}</div><span class="tn">${d.k==="n"?`${d.v}-€-Schein`:d.v>=1?`${d.v}-€-Münze`:`${Math.round(d.v*100)}-Cent-Münze`}</span><b class="tc num">${o} Stück</b><span class="ts num">${eur(o*d.v)}</span></div>`};
+      const oN=DENOMS.filter(d=>d.k==="n"&&out[dkey(d.v)]),oC=DENOMS.filter(d=>d.k!=="n"&&out[dkey(d.v)]);const sN=oN.reduce((x,d)=>x+out[dkey(d.v)]*d.v,0),sC=oC.reduce((x,d)=>x+out[dkey(d.v)]*d.v,0);
+      h+=`<div class="block take"><h3>1. Scheine aus der Kasse nehmen</h3>
+        ${oN.length?`<div class="tlist">${oN.map(outRow).join("")}<div class="ttot"><span>Scheine raus</span><b class="num">${eur(sN)}</b></div></div>`:`<p class="sub">Keine Scheine rausnehmen.</p>`}
+        ${oC.length?`<h3 style="margin-top:14px">Münzen extra raus</h3><p class="sub">Die sind zu viel. In die Schublade, die beim nächsten Mal wieder reinkommt.</p><div class="tlist">${oC.map(outRow).join("")}<div class="ttot"><span>Münzen in die Schublade</span><b class="num">${eur(sC)}</b></div></div>`:""}
         ${prop.over?`<p class="warn">Mit deinen Festlegungen sind schon mehr als ${eur(pnum(a.target))} drin. Nimm eine Festlegung zurück oder setz das Soll hoch.</p>`:!prop.exact?(tot1<pnum(a.target)?`<p class="warn">Es sind nur ${eur(tot1)} in der Kasse, also weniger als ${eur(pnum(a.target))}. Alles bleibt drin.</p>`:`<p class="warn">Genau ${eur(pnum(a.target))} geht mit diesem Geld nicht. So bleiben ${eur(prop.reached)} drin.</p>`):""}</div>
       <div class="block"><h3>2. Das bleibt drin (${eur(keepSum)})</h3><p class="sub">Münzen bleiben drin, dann 5er und 10er, der Rest mit möglichst kleinen Scheinen. Du kannst jede Anzahl ändern, dann rechnet sich oben alles neu.${nl?` <button class="linkbtn" id="kb2-reset">Alle Änderungen zurücksetzen</button>`:""}</p>
         ${cashGrid("kb2",keep,true,{have,lock})}</div>`;
@@ -2661,7 +2669,7 @@ function setCash(which,dv,v){
   updKb1();if($("kb1-time")&&!$("kb1-time").value)$("kb1-time").value=S.abr.kb1.time
 }
 function updKb1(){if(!$("kb1-sum"))return;const t=abrTotals();const total=kbSum(S.abr.kb1.n);const soll=pnum(S.abr.start)+t.bar;const diff=Math.round((total-soll)*100)/100;
-  $("kb1-sum").textContent=eur(total);$("kb1-soll").textContent=eur(soll);$("kb1-diff").textContent=total?(diff>0?"+":"")+eur(diff):"–";$("kb1-dk").className="kpi "+(total?(diff>-0.005?"ok":"bad"):"")}
+  $("kb1-sum").textContent=eur(total);$("kb1-soll").textContent=eur(soll);$("kb1-diff").textContent=total?(diff>0?"+":"")+eur(diff):"–";$("kb1-dk").className="kpi "+(total?(diff>-0.005?"ok":"bad"):"");if($("kb1-take"))$("kb1-take").innerHTML=takeHtml()}
 $("abr").addEventListener("input",e=>{const t=e.target;
   if(t.id==="abr-q"){S.abrQ=t.value;abrFilter();return}
   if(t.id==="abr-only"){S.abrOnly=t.checked;abrFilter();return}
