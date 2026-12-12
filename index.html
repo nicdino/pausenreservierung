@@ -428,6 +428,7 @@ body.modal-open{overflow:hidden}
 .cats button[aria-pressed="true"] .c{background:var(--on-accent);color:var(--accent)}
 .cats button .c{display:inline-block;margin-left:6px;min-width:20px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-size:12px;line-height:18px;padding:0 5px;text-align:center}
 .prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.quick{display:grid;gap:8px;padding:10px;border-radius:14px;background:color-mix(in srgb,var(--accent,#c8102e) 7%,transparent);border:1px solid color-mix(in srgb,var(--accent,#c8102e) 25%,transparent)}.quick .qh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.quick .qh small{opacity:.7}
 .prod.hasic{flex-direction:row;align-items:center;gap:10px;padding:10px 10px 10px 6px}
 .prod .pic{flex:none;width:34px;height:46px;display:grid;place-items:center;background:#fff;border-radius:8px}
 .prod .pic svg{width:30px;height:40px}
@@ -2184,11 +2185,18 @@ function renderPicker(){
       :`<div class="picknote">Nichts gefunden für „${esc(S.q.trim())}“. Unten kannst du es als eigenes Produkt anlegen.</div>`;
     renderAddToggle();return;
   }
-  box.innerHTML=`
+  const qk=quickIds();
+  box.innerHTML=(qk.ids.length?`<div class="quick"><div class="qh"><b>Schnellauswahl</b><small>meistbestellt bei ${esc(qk.from)}</small></div><div class="prods">${qk.ids.map(tile).join("")}</div></div>`:"")+`
     <div class="cats" role="group" aria-label="Kategorie">${CATS.map(c=>{const n=catCount(c);return `<button data-cat="${c.id}" aria-pressed="${c.id===S.cat}">${esc(c.name)}${n?`<span class="c">${n}</span>`:""}</button>`}).join("")}</div>
     <div class="prods">${IDS[cat.id].map(tile).join("")}</div>`;
   renderAddToggle();
 }
+/* Schnellauswahl: die meistbestellten Produkte der letzten Veranstaltung mit Pausenreservierungen (bei wenig Daten die letzten 3 zusammen) */
+function quickIds(){const H=(S.history||[]).filter(h=>h&&h.prod&&Object.keys(h.prod).length).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.saved||0)-(b.saved||0));
+  if(!H.length)return {ids:[],from:""};let use=H.slice(-1);if(Object.keys(use[0].prod).length<6)use=H.slice(-3);
+  const m={};use.forEach(h=>{for(const k in h.prod){if(P[k]&&!P[k].hidden)m[k]=(m[k]||0)+(+h.prod[k]||0)}});
+  const ids=Object.keys(m).filter(k=>m[k]>0).sort((a,b)=>m[b]-m[a]).slice(0,8);
+  return {ids,from:use.length===1?use[0].name:"den letzten Veranstaltungen"}}
 /* ---------- Eigene Produkte ---------- */
 function renderAddToggle(){
   const box=$("addbox");
