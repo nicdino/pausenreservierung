@@ -2,6 +2,9 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 12.12.2026, Robin
+- Reservierungen der Rock-Sympho-Show (11.12.) hingen an „Weihnachtskonzert Lyra“ (12.12.). „Neue Veranstaltung“ zeigt jetzt auch Veranstaltungen der letzten 3 Tage, damit man mit „Behalten und zuordnen“ nachträglich die richtige wählen kann
+
 ## 11.12.2026, Robin
 - Robins MacBook als Drucker-Laptop fürs Foyer eingerichtet: Node installiert, Druck-Brücke läuft (Start übers Terminal), feste IP `192.168.0.10` am Netzwerkadapter. Mac-Anleitung in `docs/drucker-einrichten.md`
 - Offen: vor der Schicht Drucker anschließen, Testdruck, Probe-Reservierung. Druck-Brücke nur auf einem Laptop laufen lassen

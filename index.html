@@ -3422,7 +3422,9 @@ $("evlist").addEventListener("click",e=>{const b=e.target.closest("[data-evstart
 /* ---------- Neue Veranstaltung ---------- */
 function openReset(pre,closeOnly){if(ARCH()){toast("Du bist gerade im Archiv. Erst zurück zur aktuellen Veranstaltung.");return}if(typeof pre!=="string")pre="";S.closeOnly=!!closeOnly;
   const ups=upcoming().filter(e=>!e.noCasa);S.pickEv=closeOnly?"":(pre||(ups[0]&&ups[0].id)||"");
-  const evs=(S.events||[]).filter(e=>!e.noCasa&&(e.date>=isoToday()||e.id===pre));
+  /* auch die letzten 3 Tage zeigen, damit man Reservierungen nachträglich der Veranstaltung von gestern zuordnen kann */
+  const past=(()=>{const d=new Date();d.setDate(d.getDate()-3);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})();
+  const evs=(S.events||[]).filter(e=>!e.noCasa&&(e.date>=past||e.id===pre));
   const pick=evs.length?`<div class="rm-ev"><b>Welche Veranstaltung kommt?</b><div class="rm-evlist">${evs.map(e=>{const m=evMeta(e);return `<button class="rm-evb" data-pick="${esc(e.id)}" aria-pressed="${e.id===S.pickEv}"><span class="d">${esc(evDe(e))}</span><span><b>${esc(e.name)}</b><small>${esc([m.where,e.pause&&e.pause!=="keine"?"Pause "+e.pause:""].filter(Boolean).join(", "))}</small></span></button>`}).join("")}
      <button class="rm-evb" data-pick="" aria-pressed="${!S.pickEv}"><span class="d">–</span><span><b>Ohne Termin aus der Liste</b><small>Namen dann oben selbst eintragen</small></span></button></div></div>`
     :`<p class="rm-hint">Tipp: Unter „Veranstaltungen“ kannst du die Monats-PDF hochladen. Dann wählst du hier direkt die nächste Veranstaltung aus.</p>`;
