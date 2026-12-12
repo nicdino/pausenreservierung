@@ -6,6 +6,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - Reservierungen der Rock-Sympho-Show (11.12.) hingen an „Weihnachtskonzert Lyra“ (12.12.). „Neue Veranstaltung“ zeigt jetzt auch Veranstaltungen der letzten 3 Tage, damit man mit „Behalten und zuordnen“ nachträglich die richtige wählen kann
 - Pausenreservierung: oben in der Produktauswahl eine Schnellauswahl mit den 8 meistbestellten Produkten der letzten Veranstaltung (bei wenig Daten die letzten 3 zusammen, `quickIds()`)
 - Packliste als Bons am Foyer-Drucker (Knopf „Packliste als Bons“ in der Packliste, `packBonOps()`): je ein Stück mit Schnitt für Kühlhaus-Kiste (unten und oben zusammen), Gläser, Teller und Snacks unten, dasselbe oben, Wein und Sekt mit Brezeln und Brezeln einzeln
+- Zu jeder Flasche Sekt kommt automatisch ein Sektkühler mit auf den Tisch (Packliste, Tisch-Bon, Packliste als Bons)
 
 ## 11.12.2026, Robin
 - Robins MacBook als Drucker-Laptop fürs Foyer eingerichtet: Node installiert, Druck-Brücke läuft (Start übers Terminal), feste IP `192.168.0.10` am Netzwerkadapter. Mac-Anleitung in `docs/drucker-einrichten.md`
