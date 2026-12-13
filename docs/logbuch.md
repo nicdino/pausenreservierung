@@ -5,6 +5,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 ## 13.12.2026 (abends), Robin
 - Menü im Foyer aufgeräumt: oben nur noch Verbrauch (früher Abrechnung), Pausenreservierung, Kassenfunktion und Kalender. Statistiken und Packliste stehen unten bei Tischkarten, Cocktailstation usw. Kühlhaus ist aus dem Menü raus. Kalender zeigt die Veranstaltungen als Liste, Knopf „Monatsansicht“ wechselt zum Monat (Umbau per kleinem Skript am Ende von `index.html`, Knöpfe behalten ihre IDs)
 - Tischnummern im 3D-Plan größer (leichter anzutippen), Bestellfenster der Pausenreservierung größer: Produktkacheln, Name, bestellte Artikel, Plus/Minus und Summe. Version „V 14.12. K“
+- Neuer Bildschirm „Veranstaltung wählen“: beim Öffnen vom Foyer wählt man immer zuerst die Veranstaltung (läuft gerade mit „Weitermachen“ und „Abschließen“, kommende mit „Starten“, eigener Name, abgeschlossene zum Ansehen, `openEvStart`). Oben steht fest eine Leiste mit der laufenden Veranstaltung, Knöpfe „Wechseln“ und „Abschließen“. Das alte Aufklappmenü oben ist ausgeblendet. Abschließen-Fenster zeigt Kasse und Reservierungen und hat „Excel vorher herunterladen“, danach geht direkt die Auswahl auf. Sidebar-Knopf heißt „Veranstaltung wählen“. Version „V 14.12. L“
 
 ## 14.12.2026, Robin
 - Bons kamen doppelt raus. Ursache: zwei Druckzentralen gleichzeitig (zweiter Tab oder zweites Gerät mit Druck-Brücke) haben denselben Bon geholt. Jetzt holt sich jede Druckzentrale den Bon per Transaktion, nur eine druckt (`pqAdd`)
