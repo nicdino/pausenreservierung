@@ -11,6 +11,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - Teller mit Serviette stehen wieder zusätzlich auf dem Bon „Gläser, Teller und Snacks“ (unten/oben), weil Gläser und Geschirr zusammen auf einen Wagen kommen
 - Neu: `tools/Druckbruecke starten.command`, Doppelklick startet die Druck-Brücke auf dem Mac. Auf Robins MacBook als „Druckbrücke starten“ auf dem Schreibtisch
 - Robin bekam weiter die alten Bons (Browser hatte alte Version). Knopf „Packliste als Bons“ zeigt jetzt die Version (`APP_STAND`, „V 14.12. B“), damit man das sofort sieht. Bei Änderungen hochzählen
+- Packlisten-Bons: Gläser-Bon heißt jetzt „Gläser und Teller“, ohne Snacks, Teller mit Hinweis „für Brezeln und Brötchen“. Brezel-Bon heißt „Brezeln, Brötchen und Snacks“: Brezeln und Brötchen, darunter „Insgesamt X Teller mit Serviette“, dann Snacks ohne Teller. Version „V 14.12. C“
 
 ## 13.12.2026, Robin
 - Cocktailstation hat jetzt zwei Karten, oben beim Bestellen umschaltbar, gilt für alle Geräte (`config/barmenu`): „Cocktails“ wie bisher oder „Aperol, Lillet und Brötchen“ (Aperol Spritz, Lillet Wildberry, Schinken-, Käse-, Salami- und Lachsbrötchen mit eigenen Bildern)

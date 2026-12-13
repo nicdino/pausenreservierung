@@ -1375,7 +1375,7 @@ button.pos-choice{cursor:pointer}button.pos-choice:hover{border-color:var(--acce
           <button id="pk-auff" data-pfloor="auff" aria-pressed="false">Auffüllen</button>
         </div>
         <span class="spacer"></span>
-        <button class="btn-solid" id="packbonbtn">Packliste als Bons <small style="opacity:.6;font-weight:400">V 14.12. B</small></button>
+        <button class="btn-solid" id="packbonbtn">Packliste als Bons <small style="opacity:.6;font-weight:400">V 14.12. C</small></button>
         <button class="ghost" id="cardsbtn">Tischkarten drucken</button>
         <button class="ghost" id="pdfbtn">Als PDF speichern</button>
       </div>
@@ -2334,24 +2334,26 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
   [["unten",u],["oben",o]].forEach(([f,d])=>{const cr=crate.filter(k=>d.tot[k]>0);if(!cr.length)return;
     const b=head("Kühlhaus-Kiste "+f);cr.forEach(k=>b.push({b:1,s:d.tot[k]+"x "+nmSz(P[k])}));b.push({s:"Summe "+cr.reduce((a,k)=>a+d.tot[k],0)+" Flaschen "+f},{tear:1});bons.push(b)});
   [["unten",u],["oben",o]].forEach(([f,d])=>{if(!d.keys.length)return;/* Teller auch hier, weil Gläser und Geschirr zusammen auf einen Wagen kommen (Wunsch Robin 14.12.2026) */
-    const gl=GLASS_ORDER.filter(t=>d.glass[t]);if(!gl.length&&!d.deck.length)return;
-    const b=head("Gläser, Teller und Snacks "+f);gl.forEach(t=>b.push({b:1,s:d.glass[t]+"x "+GLASS[t][d.glass[t]===1?0:1]}));
-    if(d.deck.length){b.push({s:"Snacks:"});d.deck.forEach(k=>b.push({b:1,s:d.tot[k]+"x "+nmSz(P[k])}))}
+    const gl=GLASS_ORDER.filter(t=>d.glass[t]);
+    if(!gl.length)return;const b=head("Gläser und Teller "+f);gl.forEach(t=>b.push({b:1,s:d.glass[t]+"x "+GLASS[t][d.glass[t]===1?0:1]+(t==="teller"?" (für Brezeln und Brötchen)":"")}));
+    /* Snacks stehen nur noch auf dem Bon „Brezeln, Brötchen und Snacks“ (Wunsch Robin 14.12.2026) */
     b.push({s:d.keys.length+(d.keys.length===1?" Tisch ":" Tische ")+f},{tear:1});bons.push(b)});
   /* Essen auf Teller (Brezeln, Brötchen) mit Tellern samt Serviette auf einem eigenen Stück (Wunsch Robin 14.12.2026) */
   const wine=ids.filter(k=>isWine(P[k]));const food=ids.filter(k=>P[k].glass==="teller");
   if(wine.length){const b=head("Wein und Sekt");const ws={};wine.forEach(k=>{ws[k]=T(k);b.push({b:1,s:T(k)+"x "+nmSz(P[k])+sp(k)})});
     const pt=pourText(ws);if(pt.length){b.push({s:"Mitnehmen:"});pt.forEach(x=>b.push({s:x}))}
     if(food.length){b.push({line:1});food.forEach(k=>b.push({b:1,s:T(k)+"x "+nmSz(P[k])+sp(k)}))}b.push({tear:1});bons.push(b)}
-  if(food.length){const b=head("Brezeln, Brötchen und Teller");food.forEach(k=>b.push({b:1,z:"h",s:T(k)+"x "+nmSz(P[k])},{s:"   unten "+(u.tot[k]||0)+", oben "+(o.tot[k]||0)}));
-    const tu=u.glass.teller||0,to=o.glass.teller||0;if(tu+to)b.push({line:1},{b:1,s:(tu+to)+"x Teller mit Serviette"},{s:"   unten "+tu+", oben "+to});b.push({tear:1});bons.push(b)}
+  const deckAll=ids.filter(isDeckSnack);
+  if(food.length||deckAll.length){const b=head("Brezeln, Brötchen und Snacks");const row=k=>b.push({b:1,z:"h",s:T(k)+"x "+nmSz(P[k])},{s:"   unten "+(u.tot[k]||0)+", oben "+(o.tot[k]||0)});
+    food.forEach(row);const tu=u.glass.teller||0,to=o.glass.teller||0;if(tu+to)b.push({line:1},{b:1,z:"h",s:"Insgesamt "+(tu+to)+" Teller mit Serviette"},{s:"   unten "+tu+", oben "+to});
+    if(deckAll.length){b.push({line:1},{s:"Snacks ohne Teller:"});deckAll.forEach(row)}b.push({tear:1});bons.push(b)}
   /* Heißgetränke und Aperitifs werden erst kurz vor der Pause gemacht, darum eigenes Stück mit Tischen */
   const late=ids.filter(k=>P[k].when!=="kalt");
   if(late.length){const b=head("Kurz vor der Pause");late.forEach(k=>b.push({b:1,s:T(k)+"x "+nmSz(P[k])+sp(k)}));b.push({line:1});
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="14.12. B";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="14.12. C";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 function packBonPrint(){const bons=packBonOps();if(!bons.length){toast("Noch keine Pausenreservierungen.");return}
   const c=AX.printers&&AX.printers.foyer;if(!c||c.mode==="dialog")toast("Foyer-Drucker ist nicht eingerichtet, darum geht das Druckfenster auf.");
   printJobs(bons.map(ops=>({p:"foyer",ops,html:fyHtml(ops)})));toast(bons.length+" Bons Packliste gehen an den Drucker (Version "+APP_STAND+")")}
