@@ -1005,6 +1005,7 @@ body.f-pos .toast{z-index:60}
 #barov[hidden],#barpop[hidden]{display:none}
 .bar-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar-top h2{margin:0;font-size:26px;flex:1}
 .bar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;flex:1}
+.bar-menu{display:flex;gap:6px;margin:0 0 10px;flex:0 0 auto}.bar-menu button{flex:1;min-height:40px;padding:6px 10px;border-radius:999px;border:2px solid var(--line,#ccc);background:transparent;color:inherit;font:inherit;font-weight:700;font-size:15px;line-height:1.15}.bar-menu button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent,#fff)}
 .bar-tile{position:relative;border:2px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);font-size:30px;font-weight:800;min-height:150px;padding:14px;cursor:pointer;line-height:1.15}
 .bar-tile:active{transform:scale(.97)}.bar-tile.on{border-color:var(--accent);background:var(--accent-soft)}
 .bar-tile .q{position:absolute;top:10px;right:12px;min-width:46px;height:46px;border-radius:23px;background:var(--accent);color:var(--on-accent);font-size:26px;display:flex;align-items:center;justify-content:center;padding:0 8px}
@@ -4186,8 +4187,16 @@ const BAR_TO={vl:"nach vorne links",vr:"nach vorne rechts",links:"nach links",re
 try{BAR.mode=localStorage.getItem("casahub_bar")||null;BAR.pos=localStorage.getItem("casahub_bar_pos")||null}catch(e){}
 function barSetPos(p){BAR.pos=p;try{p?localStorage.setItem("casahub_bar_pos",p):localStorage.removeItem("casahub_bar_pos")}catch(e){}}
 function barSetMode(m){BAR.mode=m;try{m?localStorage.setItem("casahub_bar",m):localStorage.removeItem("casahub_bar")}catch(e){}barListen()}
-function barName(id){const p=P[id];return p?p.name:id}
-const BAR_LOOK={aperol:["#ff8a2a","#d9440a"],lillet:["#ef5a8c","#9c1450"],gluehwein:["#a3233a","#4a0912"],gluehapfel0:["#f0b43c","#a8620f"],ginto:["#4cc3d6","#17657f"],havana:["#7a4a2c","#24120a"]};
+/* Karte der Cocktailstation, gilt für alle Geräte (Cloud config/barmenu). std = Cocktails, broet = nur Aperol und Lillet, dazu Brötchen (Wunsch Robin 13.12.2026) */
+const BAR_EXTRA={b_schinken:"Schinkenbrötchen",b_kaese:"Käsebrötchen",b_salami:"Salamibrötchen",b_lachs:"Lachsbrötchen"};
+const BAR_MENUS={std:{n:"Cocktails",ids:BAR_IDS},broet:{n:"Aperol, Lillet und Brötchen",ids:["aperol","lillet","b_schinken","b_kaese","b_salami","b_lachs"]}};
+BAR.menu="std";BAR.mun=null;
+function barMenuListen(){if(BAR.mun||typeof FB==="undefined"||!FB||!FB.fs||!FB.user)return;
+  BAR.mun=FB.fs.doc("config/barmenu").onSnapshot(d=>{const m=d.exists&&d.data().m;const nm=BAR_MENUS[m]?m:"std";if(nm!==BAR.menu){BAR.menu=nm;barRender()}},()=>{BAR.mun=null})}
+function barSetMenu(m){if(!BAR_MENUS[m])return;BAR.menu=m;const ok=BAR_MENUS[m].ids;for(const k in BAR.cart)if(!ok.includes(k))delete BAR.cart[k];barRender();
+  if(typeof FB!=="undefined"&&FB&&FB.fs)FB.fs.doc("config/barmenu").set({m,t:Date.now()}).then(()=>toast("Karte für alle umgestellt: "+BAR_MENUS[m].n),()=>toast("Umstellen hat nicht geklappt, keine Verbindung."))}
+function barName(id){const p=P[id];return p?p.name:(BAR_EXTRA[id]||id)}
+const BAR_LOOK={aperol:["#ff8a2a","#d9440a"],lillet:["#ef5a8c","#9c1450"],gluehwein:["#a3233a","#4a0912"],gluehapfel0:["#f0b43c","#a8620f"],ginto:["#4cc3d6","#17657f"],havana:["#7a4a2c","#24120a"],b_schinken:["#f28aa0","#b33a57"],b_kaese:["#ffd34d","#c98a00"],b_salami:["#e0453a","#7a1410"],b_lachs:["#ff9a6b","#d0532a"]};
 function barIcon(id){const u="bi"+id,L=(a,b,c)=>`<linearGradient id="${u}${a}" x1="0" y1="0" x2="${c||0}" y2="1"><stop offset="0" stop-color="${b[0]}"/><stop offset="1" stop-color="${b[1]}"/></linearGradient>`;
   const ice=(x,y,r)=>`<g transform="rotate(${r} ${x} ${y})"><rect x="${x-7}" y="${y-7}" width="14" height="14" rx="3" fill="#fff" fill-opacity=".35" stroke="#fff" stroke-opacity=".75" stroke-width="1"/><path d="M${x-4} ${y-4}h5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/></g>`;
   const bub=(n,x0,x1,y0,y1)=>{let s="",k=7;for(let i=0;i<n;i++){k=(k*37+11)%101;const x=x0+(k%100)/100*(x1-x0);k=(k*53+29)%101;const y=y0+(k%100)/100*(y1-y0);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.8+(k%3)*0.45).toFixed(2)}" fill="#fff" opacity=".75"/>`}return s};
@@ -4206,7 +4215,18 @@ function barIcon(id){const u="bi"+id,L=(a,b,c)=>`<linearGradient id="${u}${a}" x
   const tall=(liq,extra,b)=>{const body="M30 16Q27 40 33 60Q37 72 35 100Q35 108 42 108H58Q65 108 65 100Q63 72 67 60Q73 40 70 16Z";return `${shadow}<defs>${L("l",liq)}<clipPath id="${u}c"><path d="${body}"/></clipPath></defs>
     <g clip-path="url(#${u}c)"><rect x="0" y="28" width="100" height="90" fill="url(#${u}l)"/><ellipse cx="50" cy="28" rx="22" ry="2.6" fill="#fff" opacity="${b?".55":".3"}"/>${ice(42,40,15)}${ice(58,48,-12)}${ice(46,62,25)}${bub(24,36,64,34,104)}</g>
     ${glassFx(body)}<path d="M34 22Q32 42 37 58" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>${extra}`};
+  const bun=(fill,top)=>`${shadow}<defs>${L("b",["#f3c27a","#c98436"])}</defs>
+    <path d="M16 84Q16 98 50 98Q84 98 84 84Z" fill="url(#${u}b)" stroke="#8a5420" stroke-width="1.2"/>
+    <path d="M14 78Q22 72 30 78T46 78T62 78T78 78T88 78L86 84H14Z" fill="#6cbf3c"/>
+    ${fill}
+    <path d="M14 62Q14 30 50 30Q86 30 86 62Z" fill="url(#${u}b)" stroke="#8a5420" stroke-width="1.2"/>
+    <path d="M24 50Q28 38 44 35" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+    ${top||'<g fill="#fff6dc"><ellipse cx="40" cy="42" rx="2.2" ry="1.2" transform="rotate(-20 40 42)"/><ellipse cx="52" cy="38" rx="2.2" ry="1.2" transform="rotate(15 52 38)"/><ellipse cx="62" cy="45" rx="2.2" ry="1.2" transform="rotate(-10 62 45)"/><ellipse cx="47" cy="49" rx="2.2" ry="1.2" transform="rotate(25 47 49)"/></g>'}`;
   const d={
+    b_schinken:()=>bun(`<path d="M12 64Q30 58 50 66T88 64L86 78Q66 72 50 78T14 78Z" fill="#f28aa0" stroke="#c4566f" stroke-width="1"/><path d="M20 70Q40 66 60 72" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" fill="none"/>`),
+    b_kaese:()=>bun(`<path d="M10 62H90L84 80L76 70L66 82L56 70L44 80L34 70L22 82L16 70Z" fill="#ffd34d" stroke="#d49a00" stroke-width="1"/><circle cx="30" cy="66" r="2.4" fill="#e8b400"/><circle cx="60" cy="65" r="2" fill="#e8b400"/>`),
+    b_salami:()=>bun(`<ellipse cx="30" cy="70" rx="17" ry="7" fill="#c8322b" stroke="#7a1410"/><ellipse cx="68" cy="70" rx="17" ry="7" fill="#c8322b" stroke="#7a1410"/><g fill="#f6d3c8"><circle cx="24" cy="69" r="1.6"/><circle cx="34" cy="72" r="1.3"/><circle cx="64" cy="68" r="1.5"/><circle cx="74" cy="71" r="1.3"/><circle cx="30" cy="67" r="1"/><circle cx="70" cy="73" r="1"/></g>`),
+    b_lachs:()=>bun(`<path d="M12 66Q30 58 50 66T88 66L86 78Q66 70 50 78T14 78Z" fill="#ff9a6b" stroke="#d0532a"/><g stroke="#fff" stroke-opacity=".7" stroke-width="1.4" fill="none"><path d="M24 64l4 10M38 64l4 10M54 66l4 10M70 64l4 10"/></g><path d="M60 60q4-6 10-4" stroke="#3c8a3c" stroke-width="2" fill="none" stroke-linecap="round"/>`),
     aperol:()=>wine(["#ffa040","#e8480c"],wheel(73,20,12,"#f07a10","#ffb347",-15)),
     lillet:()=>wine(["#ff8fb3","#c2185b"],`<circle cx="70" cy="18" r="6" fill="#b0124a"/><circle cx="68" cy="16" r="1.6" fill="#fff" opacity=".6"/><circle cx="62" cy="22" r="4.2" fill="#3a2a7a"/><circle cx="61" cy="21" r="1.1" fill="#fff" opacity=".6"/><path d="M70 12c3-5 8-6 11-4" stroke="#3c8a3c" stroke-width="2.4" fill="none" stroke-linecap="round"/>`),
     gluehwein:()=>mug(["#b3203a","#4d0510"],`<rect x="58" y="16" width="6" height="38" rx="3" transform="rotate(18 61 35)" fill="#8a4b22"/><rect x="59.2" y="16" width="1.6" height="38" transform="rotate(18 61 35)" fill="#c27a3e"/>${wheel(30,38,10,"#f07a10","#ffb347",20)}`),
@@ -4233,7 +4253,7 @@ function barRender(){const o=$("barov");if(o.hidden)return;if(BAR.mode!=="statio
   if(BAR.mode==="station"){const k="st"+barIsFs();if(o.dataset.k===k&&o.querySelector(".bar-ss"))return;o.dataset.k=k;o.classList.add("bar-idle");
     o.innerHTML=`<div class="bar-bg"></div>${barSaver()}`+top("")+`<button class="bar-corner br ghost bar-ic" data-bartest title="Ton testen" aria-label="Ton testen"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="bar-corner bl">Neue Bestellungen springen hier automatisch auf. Tab einfach offen lassen.</div>`;barTick();return}
   const n=Object.values(BAR.cart).reduce((a,b)=>a+b,0);
-  o.innerHTML=top(BAR_POS[BAR.pos])+`<div class="bar-grid">${BAR_IDS.filter(id=>P[id]).map(id=>{const q=BAR.cart[id]||0;const lk=BAR_LOOK[id]||["#888","#444"];return `<button class="bar-tile${q?" on":""}" data-barp="${id}" style="--c1:${lk[0]};--c2:${lk[1]}">${barIcon(id)}<span class="bar-nm">${esc(barName(id))}</span>${q?`<span class="q">${q}</span>`:""}</button>`}).join("")}</div>
+  o.innerHTML=top(BAR_POS[BAR.pos])+`<div class="bar-menu" role="group" aria-label="Karte">${Object.entries(BAR_MENUS).map(([k,v])=>`<button data-barmenu="${k}" aria-pressed="${BAR.menu===k}">${esc(v.n)}</button>`).join("")}</div><div class="bar-grid">${(BAR_MENUS[BAR.menu]||BAR_MENUS.std).ids.filter(id=>P[id]||BAR_EXTRA[id]).map(id=>{const q=BAR.cart[id]||0;const lk=BAR_LOOK[id]||["#888","#444"];return `<button class="bar-tile${q?" on":""}" data-barp="${id}" style="--c1:${lk[0]};--c2:${lk[1]}">${barIcon(id)}<span class="bar-nm">${esc(barName(id))}</span>${q?`<span class="q">${q}</span>`:""}</button>`}).join("")}</div>
     <div class="bar-send"><button class="ghost" data-barclr${n?"":" disabled"} title="Löschen" aria-label="Alles löschen"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn-solid" data-barsend${n?"":" disabled"} title="Nach hinten schicken" aria-label="Nach hinten schicken"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M3 11.5 21 3l-8.5 18-2.2-7.3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10.3 13.7 21 3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>${n?`<span class="bar-n">${n}</span>`:""}</button></div>`}
 function barIsFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
 function barFs(){const d=document,el=d.documentElement;
@@ -4242,7 +4262,7 @@ function barFs(){const d=document,el=d.documentElement;
   if(go)Promise.resolve(go.call(el)).catch(()=>toast("Vollbild geht hier nicht. Tipp: Seite über „Zum Startbildschirm“ als App ablegen."));
   else toast("Auf dem iPhone geht Vollbild nur als App: unten auf Teilen, dann „Zum Home-Bildschirm“ und den CaSa Hub von dort öffnen.")}
 ["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev,()=>{if(!$("barov").hidden)barRender()}));
-function barOpen(){$("barov").hidden=false;barRender()}
+function barOpen(){$("barov").hidden=false;barMenuListen();barRender()}
 async function barSend(){const items={...BAR.cart};if(!Object.keys(items).length)return;BAR.cart={};barRender();
   const ref=FB.fs.doc("config/bq_"+Date.now()+"_"+Math.random().toString(36).slice(2,7));
   try{await Promise.race([ref.set({bq:1,t:Date.now(),j:JSON.stringify(items),pos:BAR.pos||"",from:(FB.user&&FB.user.email)||""}),waitMs(8000).then(()=>{throw 0})])}
@@ -4308,6 +4328,7 @@ $("barov").addEventListener("click",e=>{const T=e.target;let b;
   if(T.closest("[data-barfs]")){barFs();return}
   if(T.closest("[data-barx]")){$("barov").hidden=true;if(barIsFs())barFs();return}
   if(b=T.closest("[data-barpos]")){barSetPos(b.dataset.barpos);barRender();return}
+  if(b=T.closest("[data-barmenu]")){barSetMenu(b.dataset.barmenu);return}
   if(b=T.closest("[data-barmode]")){barSetMode(b.dataset.barmode||null);if(!BAR.mode)barSetPos(null);if(BAR.mode==="station")barBeep();barRender();return}
   if(b=T.closest("[data-barp]")){const id=b.dataset.barp;BAR.cart[id]=(BAR.cart[id]||0)+1;barRender();return}
   if(T.closest("[data-barclr]")){BAR.cart={};barRender();return}

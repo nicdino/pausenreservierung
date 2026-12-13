@@ -2,6 +2,9 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 13.12.2026, Robin
+- Cocktailstation hat jetzt zwei Karten, oben beim Bestellen umschaltbar, gilt für alle Geräte (`config/barmenu`): „Cocktails“ wie bisher oder „Aperol, Lillet und Brötchen“ (Aperol Spritz, Lillet Wildberry, Schinken-, Käse-, Salami- und Lachsbrötchen mit eigenen Bildern)
+
 ## 12.12.2026, Robin
 - Reservierungen der Rock-Sympho-Show (11.12.) hingen an „Weihnachtskonzert Lyra“ (12.12.). „Neue Veranstaltung“ zeigt jetzt auch Veranstaltungen der letzten 3 Tage, damit man mit „Behalten und zuordnen“ nachträglich die richtige wählen kann
 - Pausenreservierung: oben in der Produktauswahl eine Schnellauswahl mit den 8 meistbestellten Produkten der letzten Veranstaltung (bei wenig Daten die letzten 3 zusammen, `quickIds()`)
