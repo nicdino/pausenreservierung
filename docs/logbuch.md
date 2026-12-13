@@ -4,7 +4,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
 ## 14.12.2026, Robin
 - Bons kamen doppelt raus. Ursache: zwei Druckzentralen gleichzeitig (zweiter Tab oder zweites Gerät mit Druck-Brücke) haben denselben Bon geholt. Jetzt holt sich jede Druckzentrale den Bon per Transaktion, nur eine druckt (`pqAdd`)
-- Cocktailstation, Karte „Aperol, Lillet und Brötchen“: Filterkaffee dazu
+- Cocktailstation, Karte „Aperol, Lillet und Brötchen“: Filterkaffee, Glühwein und Glühwein alkoholfrei dazu
 
 ## 13.12.2026, Robin
 - Cocktailstation hat jetzt zwei Karten, oben beim Bestellen umschaltbar, gilt für alle Geräte (`config/barmenu`): „Cocktails“ wie bisher oder „Aperol, Lillet und Brötchen“ (Aperol Spritz, Lillet Wildberry, Schinken-, Käse-, Salami- und Lachsbrötchen mit eigenen Bildern)
