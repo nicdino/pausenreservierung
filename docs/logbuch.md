@@ -18,6 +18,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - Bestand, Eingabe: mehr Flaschen als in eine Kiste passen werden beim Verlassen des Felds automatisch zu Kisten (25 Wasser = 1 Kiste + 1 Flasche), daneben steht die Summe als Kisten plus Flaschen
 - Bestand-Reiter ist jetzt immer aktuell und direkt änderbar: Kisten und Flaschen pro Produkt, Änderung wird sofort als „Bestand geändert“ gespeichert (`invSetStock`, Eintrag inv mit note Korrektur, mehrere Änderungen innerhalb 15 Minuten landen in einem Eintrag)
 - Bestand: Lieferschein einlesen (PDF oder Foto) füllt „Bestellung eintragen“ automatisch, nicht erkannte Zeilen einmal zuordnen, wird gemerkt. Neu „Gemischt geliefert/gezählt“: z. B. 10 Kisten Softdrinks werden nach Verbrauch auf die Sorten verteilt. Offen: Foto-Erkennung an einem echten Lieferschein testen (konnte hier nur PDF testen)
+- Kurze Produktnamen für Auswahl, Kasse, Bons und Packliste (Weißwein, Weinschorle, Radler, Cola, Wasser Sprudel …), Kassenbericht und Excel bleiben mit vollen Namen (`SHORT`). Version „V 14.12. H“
 
 ## 13.12.2026, Robin
 - Cocktailstation hat jetzt zwei Karten, oben beim Bestellen umschaltbar, gilt für alle Geräte (`config/barmenu`): „Cocktails“ wie bisher oder „Aperol, Lillet und Brötchen“ (Aperol Spritz, Lillet Wildberry, Schinken-, Käse-, Salami- und Lachsbrötchen mit eigenen Bildern)
