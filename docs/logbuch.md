@@ -20,6 +20,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - Bestand: Lieferschein einlesen (PDF oder Foto) füllt „Bestellung eintragen“ automatisch, nicht erkannte Zeilen einmal zuordnen, wird gemerkt. Neu „Gemischt geliefert/gezählt“: z. B. 10 Kisten Softdrinks werden nach Verbrauch auf die Sorten verteilt. Offen: Foto-Erkennung an einem echten Lieferschein testen (konnte hier nur PDF testen)
 - Kurze Produktnamen für Auswahl, Kasse, Bons und Packliste (Weißwein, Weinschorle, Radler, Cola, Wasser Sprudel …), Kassenbericht und Excel bleiben mit vollen Namen (`SHORT`). Version „V 14.12. H“
 - Solidarfonds (2020 € bar) war nicht weg, das Archiv zeigte nur die Pausenreservierung mit 0 €. Jetzt: grüner Balken „Läuft gerade“ oben im Foyer, Veranstaltungsmenü mit Abschnitten (läuft gerade, kommende, abgeschlossen mit Kassenumsatz), abgeschlossene ohne Pause öffnen direkt in der Abrechnung. Version „V 14.12. I“
+- Neu im Archiv-Balken: „Wieder aktiv machen“, holt eine versehentlich abgeschlossene Veranstaltung zurück als laufende (für Solidarfonds). Version „V 14.12. J“
 
 ## 13.12.2026, Robin
 - Cocktailstation hat jetzt zwei Karten, oben beim Bestellen umschaltbar, gilt für alle Geräte (`config/barmenu`): „Cocktails“ wie bisher oder „Aperol, Lillet und Brötchen“ (Aperol Spritz, Lillet Wildberry, Schinken-, Käse-, Salami- und Lachsbrötchen mit eigenen Bildern)
