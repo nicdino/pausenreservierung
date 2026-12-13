@@ -1475,7 +1475,7 @@ const CATS=[
   ["d_multi","Durstlöscher Multivitamin","",2.5,{}],
   ["capri","Capri-Sonne","",1.5,{}]]},
  {id:"snack",name:"Snacks",items:[
-  ["brezel","Brezel","",3,{glass:"teller"}],["haribo","Haribo","",2.5,{}],["twix","Twix","",1.5,{}],["ballisto","Ballisto","",1.5,{}],["mars","Mars","",1.5,{}],["snickers","Snickers","",1.5,{}],["mms","M&Ms","",1.5,{}],["tictac","Tic Tac","",2.5,{}],
+  ["brezel","Brezel","",3,{glass:"teller"}],["b_schinken","Schinkenbrötchen","",3.5,{glass:"teller"}],["b_kaese","Käsebrötchen","",3.5,{glass:"teller"}],["b_salami","Salamibrötchen","",3.5,{glass:"teller"}],["b_lachs","Lachsbrötchen","",4.5,{glass:"teller"}],["haribo","Haribo","",2.5,{}],["twix","Twix","",1.5,{}],["ballisto","Ballisto","",1.5,{}],["mars","Mars","",1.5,{}],["snickers","Snickers","",1.5,{}],["mms","M&Ms","",1.5,{}],["tictac","Tic Tac","",2.5,{}],
   ["p_original","Pringles Original","",2.5,{}],["p_paprika","Pringles Paprika","",2.5,{}],["p_hot","Pringles Hot & Spicy","",2.5,{}],
   ["p_bbq","Pringles Barbecue","",2.5,{}],["p_sco","Pringles Sour Cream & Onion","",2.5,{}]]},
  {id:"schnaps",name:"Schnaps",items:[
@@ -2254,7 +2254,7 @@ function mutate(fn){
 /* ---------- Packliste ---------- */
 function floorKeys(f){return Object.keys(S.res).filter(k=>!isEmpty(S.res[k])&&floorOf(k.slice(1))===f).sort(byNum)}
 /* Snacks außer Brezeln kommen direkt mit den Gläsern auf den Tisch */
-const isDeckSnack=k=>!!P[k]&&P[k].cat==="snack"&&k!=="brezel";
+const isDeckSnack=k=>!!P[k]&&P[k].cat==="snack"&&P[k].glass!=="teller";
 function packData(f){
   const keys=floorKeys(f);const tot={};const glass={};let bottleNotes=[];
   keys.forEach(k=>{const r=S.res[k];const it=r.items||{};for(const p in it)tot[p]=(tot[p]||0)+it[p];
@@ -2333,15 +2333,22 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
   /* Kühlhaus-Kiste getrennt für unten und oben, je ein eigenes Stück (Wunsch Robin 14.12.2026) */
   [["unten",u],["oben",o]].forEach(([f,d])=>{const cr=crate.filter(k=>d.tot[k]>0);if(!cr.length)return;
     const b=head("Kühlhaus-Kiste "+f);cr.forEach(k=>b.push({b:1,s:d.tot[k]+"x "+nmSz(P[k])}));b.push({s:"Summe "+cr.reduce((a,k)=>a+d.tot[k],0)+" Flaschen "+f},{tear:1});bons.push(b)});
-  [["unten",u],["oben",o]].forEach(([f,d])=>{if(!d.keys.length)return;const gl=GLASS_ORDER.filter(t=>d.glass[t]);if(!gl.length&&!d.deck.length)return;
-    const b=head("Gläser, Teller und Snacks "+f);gl.forEach(t=>b.push({b:1,s:d.glass[t]+"x "+GLASS[t][d.glass[t]===1?0:1]}));
+  [["unten",u],["oben",o]].forEach(([f,d])=>{if(!d.keys.length)return;const gl=GLASS_ORDER.filter(t=>d.glass[t]&&t!=="teller");if(!gl.length&&!d.deck.length)return;
+    const b=head("Gläser und Snacks "+f);gl.forEach(t=>b.push({b:1,s:d.glass[t]+"x "+GLASS[t][d.glass[t]===1?0:1]}));
     if(d.deck.length){b.push({s:"Snacks:"});d.deck.forEach(k=>b.push({b:1,s:d.tot[k]+"x "+nmSz(P[k])}))}
     b.push({s:d.keys.length+(d.keys.length===1?" Tisch ":" Tische ")+f},{tear:1});bons.push(b)});
-  const wine=ids.filter(k=>isWine(P[k]));const br=T("brezel");
-  if(wine.length||br){const b=head(wine.length?"Wein und Sekt":"Brezeln");const ws={};wine.forEach(k=>{ws[k]=T(k);b.push({b:1,s:T(k)+"x "+nmSz(P[k])+sp(k)})});
+  /* Essen auf Teller (Brezeln, Brötchen) mit Tellern samt Serviette auf einem eigenen Stück (Wunsch Robin 14.12.2026) */
+  const wine=ids.filter(k=>isWine(P[k]));const food=ids.filter(k=>P[k].glass==="teller");
+  if(wine.length){const b=head("Wein und Sekt");const ws={};wine.forEach(k=>{ws[k]=T(k);b.push({b:1,s:T(k)+"x "+nmSz(P[k])+sp(k)})});
     const pt=pourText(ws);if(pt.length){b.push({s:"Mitnehmen:"});pt.forEach(x=>b.push({s:x}))}
-    if(br&&wine.length)b.push({line:1},{b:1,s:br+"x Brezel"+sp("brezel")});b.push({tear:1});bons.push(b)}
-  if(br&&wine.length){const b=head("Brezeln");b.push({b:1,z:"h",s:br+"x Brezel"},{s:"unten "+(u.tot.brezel||0)+", oben "+(o.tot.brezel||0)},{tear:1});bons.push(b)}
+    if(food.length){b.push({line:1});food.forEach(k=>b.push({b:1,s:T(k)+"x "+nmSz(P[k])+sp(k)}))}b.push({tear:1});bons.push(b)}
+  if(food.length){const b=head("Brezeln, Brötchen und Teller");food.forEach(k=>b.push({b:1,z:"h",s:T(k)+"x "+nmSz(P[k])},{s:"   unten "+(u.tot[k]||0)+", oben "+(o.tot[k]||0)}));
+    const tu=u.glass.teller||0,to=o.glass.teller||0;if(tu+to)b.push({line:1},{b:1,s:(tu+to)+"x Teller mit Serviette"},{s:"   unten "+tu+", oben "+to});b.push({tear:1});bons.push(b)}
+  /* Heißgetränke und Aperitifs werden erst kurz vor der Pause gemacht, darum eigenes Stück mit Tischen */
+  const late=ids.filter(k=>P[k].when!=="kalt");
+  if(late.length){const b=head("Kurz vor der Pause");late.forEach(k=>b.push({b:1,s:T(k)+"x "+nmSz(P[k])+sp(k)}));b.push({line:1});
+    Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
+    b.push({tear:1});bons.push(b)}
   return bons}
 function packBonPrint(){const bons=packBonOps();if(!bons.length){toast("Noch keine Pausenreservierungen.");return}
   const c=AX.printers&&AX.printers.foyer;if(!c||c.mode==="dialog")toast("Foyer-Drucker ist nicht eingerichtet, darum geht das Druckfenster auf.");

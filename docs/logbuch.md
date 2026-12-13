@@ -6,6 +6,8 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - Bons kamen doppelt raus. Ursache: zwei Druckzentralen gleichzeitig (zweiter Tab oder zweites Gerät mit Druck-Brücke) haben denselben Bon geholt. Jetzt holt sich jede Druckzentrale den Bon per Transaktion, nur eine druckt (`pqAdd`)
 - Cocktailstation, Karte „Aperol, Lillet und Brötchen“: Filterkaffee, Glühwein und Glühwein alkoholfrei dazu
 - Packliste als Bons: Kühlhaus-Kiste jetzt getrennt als eigenes Stück für unten und für oben
+- Neue Produkte bei Snacks: Schinken-, Käse- und Salamibrötchen (3,50 €), Lachsbrötchen (4,50 €), mit Teller. Damit auch in Pausenreservierung und Foyer-Kasse
+- Packliste als Bons: neues Stück „Brezeln, Brötchen und Teller“ (alles mit Teller, inkl. Teller mit Serviette, unten/oben), Teller nicht mehr beim Gläser-Bon. Neues Stück „Kurz vor der Pause“ für Heißgetränke und Aperitifs (Aperol, Latte Macchiato usw.) mit Tischen, die fehlten vorher ganz
 
 ## 13.12.2026, Robin
 - Cocktailstation hat jetzt zwei Karten, oben beim Bestellen umschaltbar, gilt für alle Geräte (`config/barmenu`): „Cocktails“ wie bisher oder „Aperol, Lillet und Brötchen“ (Aperol Spritz, Lillet Wildberry, Schinken-, Käse-, Salami- und Lachsbrötchen mit eigenen Bildern)
