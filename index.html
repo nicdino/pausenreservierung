@@ -2333,8 +2333,9 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
   /* Kühlhaus-Kiste getrennt für unten und oben, je ein eigenes Stück (Wunsch Robin 14.12.2026) */
   [["unten",u],["oben",o]].forEach(([f,d])=>{const cr=crate.filter(k=>d.tot[k]>0);if(!cr.length)return;
     const b=head("Kühlhaus-Kiste "+f);cr.forEach(k=>b.push({b:1,s:d.tot[k]+"x "+nmSz(P[k])}));b.push({s:"Summe "+cr.reduce((a,k)=>a+d.tot[k],0)+" Flaschen "+f},{tear:1});bons.push(b)});
-  [["unten",u],["oben",o]].forEach(([f,d])=>{if(!d.keys.length)return;const gl=GLASS_ORDER.filter(t=>d.glass[t]&&t!=="teller");if(!gl.length&&!d.deck.length)return;
-    const b=head("Gläser und Snacks "+f);gl.forEach(t=>b.push({b:1,s:d.glass[t]+"x "+GLASS[t][d.glass[t]===1?0:1]}));
+  [["unten",u],["oben",o]].forEach(([f,d])=>{if(!d.keys.length)return;/* Teller auch hier, weil Gläser und Geschirr zusammen auf einen Wagen kommen (Wunsch Robin 14.12.2026) */
+    const gl=GLASS_ORDER.filter(t=>d.glass[t]);if(!gl.length&&!d.deck.length)return;
+    const b=head("Gläser, Teller und Snacks "+f);gl.forEach(t=>b.push({b:1,s:d.glass[t]+"x "+GLASS[t][d.glass[t]===1?0:1]}));
     if(d.deck.length){b.push({s:"Snacks:"});d.deck.forEach(k=>b.push({b:1,s:d.tot[k]+"x "+nmSz(P[k])}))}
     b.push({s:d.keys.length+(d.keys.length===1?" Tisch ":" Tische ")+f},{tear:1});bons.push(b)});
   /* Essen auf Teller (Brezeln, Brötchen) mit Tellern samt Serviette auf einem eigenen Stück (Wunsch Robin 14.12.2026) */
