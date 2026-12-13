@@ -13,6 +13,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - Robin bekam weiter die alten Bons (Browser hatte alte Version). Knopf „Packliste als Bons“ zeigt jetzt die Version (`APP_STAND`, „V 14.12. B“), damit man das sofort sieht. Bei Änderungen hochzählen
 - Packlisten-Bons: Gläser-Bon heißt jetzt „Gläser und Teller“, ohne Snacks, Teller mit Hinweis „für Brezeln und Brötchen“. Brezel-Bon heißt „Brezeln, Brötchen und Snacks“: Brezeln und Brötchen, darunter „Insgesamt X Teller mit Serviette“, dann Snacks ohne Teller. Version „V 14.12. C“
 - Brötchen Schinken, Käse, Salami jetzt 3 € (Lachs bleibt 4,50 €). Robins spontan angelegte eigene Brötchen (Lachs, Käse) werden automatisch durch die festen ersetzt, auch in den Reservierungen von heute (`brotMigrate`). Brezeln und Brötchen nicht mehr auf dem Wein-und-Sekt-Bon. Version „V 14.12. D“
+- Neuer Bereich „Bestand“ (fünfte Kachel auf der Startseite): Produktliste mit Kistengrößen, Inventur, Bestellungen eintragen (kistenweise), Verlauf, Zählliste zum Ausdrucken. Daten in `config/inv`. Offen: Robin prüft Produkte und Kistengrößen (Snacks stehen noch auf 1 Stück, Spirituosen sind geraten), Verkäufe aus Kasse und Pause ziehen noch nichts ab
 
 ## 13.12.2026, Robin
 - Cocktailstation hat jetzt zwei Karten, oben beim Bestellen umschaltbar, gilt für alle Geräte (`config/barmenu`): „Cocktails“ wie bisher oder „Aperol, Lillet und Brötchen“ (Aperol Spritz, Lillet Wildberry, Schinken-, Käse-, Salami- und Lachsbrötchen mit eigenen Bildern)

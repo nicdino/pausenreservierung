@@ -838,6 +838,24 @@ body.area-foyer .offarea,body.area-foyer #view-area,body:not(.area-foyer) .foyer
 .m-evrow .t b{font-size:18px}.m-evrow .t small{display:block;color:var(--muted)}
 .m-evrow input{width:100%}
 @media (max-width:640px){.m-evrow{grid-template-columns:minmax(0,1fr)}.m-evbtns{justify-content:flex-start}}
+.inv-top{display:flex;gap:12px;align-items:center;margin-bottom:10px}.inv-top small{display:block;color:var(--muted)}
+.inv-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}.inv-actions .btn-solid,.inv-actions .ghost{padding:14px 18px;font-size:17px}
+.inv-h{margin:18px 0 8px;font-size:18px}
+.inv-tbl{width:100%;border-collapse:collapse;font-size:16px}.inv-tbl th,.inv-tbl td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.inv-tbl th{font-size:13px;color:var(--muted);font-weight:600}.inv-tbl .n{text-align:right;font-variant-numeric:tabular-nums}.inv-tbl small{display:block;color:var(--muted);font-size:13px}.inv-tbl .muted{color:var(--muted)}
+.inv-form-top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:12px}.inv-form-top .m-grow{flex:1;min-width:220px}
+.m-empty.inv-hint{text-align:left;font-size:15px;padding:14px 16px}
+.inv-rows{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.inv-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.inv-n{flex:1;min-width:180px;font-size:17px}.inv-n small{display:block;color:var(--muted);font-size:13px}
+.inv-in{display:flex;gap:10px;align-items:center}.inv-in label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+.inv-in input{width:78px;padding:12px 8px;font:inherit;font-size:19px;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.inv-sum{min-width:54px;text-align:right;font-variant-numeric:tabular-nums}
+.inv-bar{position:sticky;bottom:0;display:flex;gap:10px;justify-content:flex-end;padding:12px 0;margin-top:14px;background:var(--bg);border-top:1px solid var(--line)}.inv-bar .big{padding:16px 22px;font-size:18px}
+.inv-ev{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px;background:var(--surface)}.inv-ev summary{display:flex;gap:14px;cursor:pointer;list-style:none;align-items:baseline}.inv-ev summary .d{font-weight:700;min-width:96px}.inv-ev summary small{display:block;color:var(--muted)}.inv-ev .inv-tbl{margin:10px 0}
+.inv-prod .inv-ph,.inv-pr{display:grid;grid-template-columns:minmax(140px,2.2fr) minmax(60px,.8fr) 72px minmax(80px,.9fr) minmax(110px,1.2fr) auto;gap:6px;align-items:center}
+.inv-ph{font-size:12px;color:var(--muted);font-weight:600;padding:0 0 4px}.inv-pr{padding:5px 0;border-bottom:1px solid var(--line)}
+.inv-pr input,.inv-pr select{min-width:0;width:100%;padding:9px 8px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+@media (max-width:700px){.inv-ph{display:none}.inv-pr{grid-template-columns:1fr 1fr}.inv-pr input:first-child{grid-column:1/-1}}
 .m-empty{padding:28px;border:2px dashed var(--line);border-radius:var(--r);color:var(--muted);text-align:center;font-size:17px;margin-bottom:14px}
 .m-month{margin:18px 0 8px;font-family:var(--f-ui);font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 #hubstart{position:fixed;inset:0;z-index:150;background:var(--bg);overflow:auto;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
@@ -1287,7 +1305,7 @@ button.pos-choice{cursor:pointer}button.pos-choice:hover{border-color:var(--acce
   <div id="tmbody"></div>
   <div class="rm-btns"><button class="btn-solid" id="tmclose">Schließen</button></div>
 </div></div>
-<div id="hubstart" hidden><div class="hs-box"><div class="hs-head"><img id="hslogo" alt="CaSa"><div><h2>CaSa Hub</h2><small>Wo arbeitest du heute?</small></div></div><div class="hs-tiles"><button class="hs-tile" data-area="foyer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4Z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg><b>Foyer-Veranstaltungen</b><span>Pausenreservierung, Packliste, Abrechnung und alles wie bisher.</span><em id="hs-n-foyer"></em></button><button class="hs-tile" data-area="gross"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg><b>Großveranstaltungen</b><span>Abibälle, Tagungen, Festivals und Versammlungen.</span><em id="hs-n-gross"></em></button><button class="hs-tile" data-area="aussen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="13" height="10" rx="1.5"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6.5" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><b>Außerhaus</b><span>Catering außer Haus, zum Beispiel Schmaus &amp; Braus.</span><em id="hs-n-aussen"></em></button><button class="hs-tile" data-area="mondo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a3 3 0 0 0 6 0V3M10 3v18"/><path d="M17 3c-2 2-2 7 0 9v9"/></svg><b>Mondo</b><span>Tischplan, Reservierungen und Kasse fürs Restaurant.</span><em id="hs-n-mondo"></em></button></div></div></div>
+<div id="hubstart" hidden><div class="hs-box"><div class="hs-head"><img id="hslogo" alt="CaSa"><div><h2>CaSa Hub</h2><small>Wo arbeitest du heute?</small></div></div><div class="hs-tiles"><button class="hs-tile" data-area="foyer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4Z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg><b>Foyer-Veranstaltungen</b><span>Pausenreservierung, Packliste, Abrechnung und alles wie bisher.</span><em id="hs-n-foyer"></em></button><button class="hs-tile" data-area="gross"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg><b>Großveranstaltungen</b><span>Abibälle, Tagungen, Festivals und Versammlungen.</span><em id="hs-n-gross"></em></button><button class="hs-tile" data-area="aussen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="13" height="10" rx="1.5"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6.5" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><b>Außerhaus</b><span>Catering außer Haus, zum Beispiel Schmaus &amp; Braus.</span><em id="hs-n-aussen"></em></button><button class="hs-tile" data-area="mondo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a3 3 0 0 0 6 0V3M10 3v18"/><path d="M17 3c-2 2-2 7 0 9v9"/></svg><b>Mondo</b><span>Tischplan, Reservierungen und Kasse fürs Restaurant.</span><em id="hs-n-mondo"></em></button><button class="hs-tile" data-area="inv"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5Z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><b>Bestand</b><span>Inventur, Bestellungen eintragen und sehen, was noch da ist.</span><em id="hs-n-inv"></em></button></div></div></div>
 <div class="hub" id="hub">
 <aside class="side" id="side" aria-label="Menü">
   <div class="side-head">
@@ -1375,7 +1393,7 @@ button.pos-choice{cursor:pointer}button.pos-choice:hover{border-color:var(--acce
           <button id="pk-auff" data-pfloor="auff" aria-pressed="false">Auffüllen</button>
         </div>
         <span class="spacer"></span>
-        <button class="btn-solid" id="packbonbtn">Packliste als Bons <small style="opacity:.6;font-weight:400">V 14.12. D</small></button>
+        <button class="btn-solid" id="packbonbtn">Packliste als Bons <small style="opacity:.6;font-weight:400">V 14.12. E</small></button>
         <button class="ghost" id="cardsbtn">Tischkarten drucken</button>
         <button class="ghost" id="pdfbtn">Als PDF speichern</button>
       </div>
@@ -2367,7 +2385,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="14.12. D";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="14.12. E";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 function packBonPrint(){const bons=packBonOps();if(!bons.length){toast("Noch keine Pausenreservierungen.");return}
   const c=AX.printers&&AX.printers.foyer;if(!c||c.mode==="dialog")toast("Foyer-Drucker ist nicht eingerichtet, darum geht das Druckfenster auf.");
   printJobs(bons.map(ops=>({p:"foyer",ops,html:fyHtml(ops)})));toast(bons.length+" Bons Packliste gehen an den Drucker (Version "+APP_STAND+")")}
@@ -3725,6 +3743,7 @@ function attachDb(){
     renderAll();
   },()=>{});
   db.doc("config/stdlayout").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.tables))S.std=clone(d)}},()=>{});
+  db.doc("config/inv").onSnapshot(snap=>{if(snap.exists&&!invT)invRemote(snap.data())},()=>{});
   db.doc("config/products").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.custom=clone(d.items);buildProducts(S.custom);brotMigrate();renderAll();if(S.addOpen)renderAddForm()}}},()=>{});
   db.doc("config/abr").onSnapshot(snap=>{if(snap.exists&&!abrT){const d=snap.data();if(d&&typeof d==="object"){const sub=LV().abr.sub;LV().abr=Object.assign(newAbr(),clone(d));LV().abr.sub=sub;if(typeof FP!=="undefined"&&FP.open&&!ARCH())fposRender();if(S.tab==="abr"&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#abr")))renderAbr();if(S.tab==="kh")renderKh()}}},()=>{});
   db.doc("config/history").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.history=clone(d.items);if(S.tab==="stat")renderStats()}}},()=>{});
@@ -3922,9 +3941,9 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#st
 /* ---------- Bereiche: Foyer, Großveranstaltungen, Außerhaus, Mondo ----------
    Daten der neuen Bereiche liegen getrennt vom Foyer: localStorage casahub_areas_v1, online config/areas */
 var AREA="foyer";
-const AREAS={foyer:"Foyer",gross:"Großveranstaltungen",aussen:"Außerhaus",mondo:"Mondo"};
-const AREA_TABS={mondo:[["plan","Tischplan"],["res","Gästeliste"],["open","Offene Rechnungen"],["paid","Bezahlte Rechnungen"],["abr","Abrechnung"],["ev","Veranstaltungen"]],gross:[["ev","Veranstaltungen"]],aussen:[["ev","Veranstaltungen"]]};
-const AREA_IC={abr:'<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M9 9v11M15 9v11" stroke="currentColor" stroke-width="2"/>',res:'<path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.5" fill="currentColor"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/><circle cx="4" cy="18" r="1.5" fill="currentColor"/>',open:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',paid:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',plan:'<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="8" width="4" height="3" fill="currentColor"/><rect x="13" y="8" width="4" height="3" fill="currentColor"/><rect x="7" y="14" width="4" height="3" fill="currentColor"/><rect x="13" y="14" width="4" height="3" fill="currentColor"/>',
+const AREAS={foyer:"Foyer",gross:"Großveranstaltungen",aussen:"Außerhaus",mondo:"Mondo",inv:"Bestand"};
+const AREA_TABS={mondo:[["plan","Tischplan"],["res","Gästeliste"],["open","Offene Rechnungen"],["paid","Bezahlte Rechnungen"],["abr","Abrechnung"],["ev","Veranstaltungen"]],gross:[["ev","Veranstaltungen"]],aussen:[["ev","Veranstaltungen"]],inv:[["bestand","Bestand"],["inventur","Inventur"],["lief","Bestellung eintragen"],["verlauf","Verlauf"],["prod","Produkte"]]};
+const AREA_IC={bestand:'<path d="M3 8l9-5 9 5v8l-9 5-9-5Z M3 8l9 5 9-5M12 13v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',inventur:'<rect x="5" y="4" width="14" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 4V2h6v2M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',lief:'<rect x="2" y="7" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 10h4l3 3v4h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/>',verlauf:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',prod:'<path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.5" fill="currentColor"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/><circle cx="4" cy="18" r="1.5" fill="currentColor"/>',abr:'<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M9 9v11M15 9v11" stroke="currentColor" stroke-width="2"/>',res:'<path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.5" fill="currentColor"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/><circle cx="4" cy="18" r="1.5" fill="currentColor"/>',open:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',paid:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',plan:'<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="8" width="4" height="3" fill="currentColor"/><rect x="13" y="8" width="4" height="3" fill="currentColor"/><rect x="7" y="14" width="4" height="3" fill="currentColor"/><rect x="13" y="14" width="4" height="3" fill="currentColor"/>',
   kasse:'<rect x="3" y="10" width="18" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10V5h10v5M7 15h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   ev:'<rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
 /* Termine 2027 aus der Jahresübersicht (rot = Mondo, grün = Außerhaus, grau und hellblau = Großveranstaltungen). q = in der Liste mit ??? markiert */
@@ -3982,7 +4001,7 @@ function normAX(d){d=obj(d);const ev=obj(d.events);
     mres:obj(d.mres),mord:obj(d.mord),mpaid:obj(d.mpaid),mbons:obj(d.mbons),mlay:obj(d.mlay),mprod:obj(d.mprod),mabr:obj(d.mabr),dishes,firm:Object.assign({},FIRM0,obj(d.firm)),printers:{theke:Object.assign({},PRN0.theke,obj(obj(d.printers).theke)),kueche:Object.assign({},PRN0.kueche,obj(obj(d.printers).kueche)),foyer:Object.assign({},PRN0.foyer,obj(obj(d.printers).foyer)),beleg:obj(d.printers).beleg||PRN0.beleg},rno:+d.rno||0}}
 let AX=normAX(null);
 try{AX=normAX(JSON.parse(localStorage.getItem(AX_LS())||"null"))}catch(e){}
-const AS={tab:{mondo:"plan",gross:"ev",aussen:"ev"},ev:null,pos:null,grp:"afg",split:null,resEdit:false,menuEdit:false,dedit:null,ub:null,reg:"in",medit:false,esel:null,edit:null,delq:null};
+const AS={tab:{mondo:"plan",gross:"ev",aussen:"ev",inv:"bestand"},ev:null,pos:null,grp:"afg",split:null,resEdit:false,menuEdit:false,dedit:null,ub:null,reg:"in",medit:false,esel:null,edit:null,delq:null};
 let axT=null,AXB=null;
 /* Mehrere Geräte gleichzeitig: nie das ganze Dokument blind überschreiben, sondern die eigenen Änderungen
    mit dem Stand vom Server zusammenführen (AXB = letzter bekannter Serverstand). Bei echtem Konflikt am selben Feld gewinnt das eigene Gerät. */
@@ -4043,11 +4062,11 @@ function setArea(a){if(!AREAS[a])a="foyer";if(typeof FP!=="undefined"&&FP.open){
   renderArea();window.scrollTo(0,0)}
 function showStart(){const last=AREA;
   Object.keys(AREAS).forEach(k=>{const b=document.querySelector(`.hs-tile[data-area="${k}"]`);if(b)b.classList.toggle("last",k===last);const n=$("hs-n-"+k);if(!n)return;
-    if(k==="foyer"){n.textContent="";return}const t=isoD();const l=evSort(AX.events[k]);const nx=l.find(x=>(x.e||x.d)>=t);
+    if(k==="foyer"){n.textContent="";return}if(k==="inv"){const li=invLastInv();n.textContent=li?"Letzte Inventur am "+fdS(li.d):"Noch keine Inventur";return}const t=isoD();const l=evSort(AX.events[k]);const nx=l.find(x=>(x.e||x.d)>=t);
     n.textContent=l.length?(l.length===1?"1 Termin":l.length+" Termine")+(nx?", nächster am "+fdS(nx.d):""):"Noch nichts drin"});
   $("hubstart").hidden=false;sideOpen(false);const b=document.querySelector(".hs-tile.last")||document.querySelector(".hs-tile");if(b)b.focus()}
 function posMode(on){document.body.classList.toggle("m-pos",!!on)}
-function areaTitle(){return AREA==="mondo"?({plan:"Mondo Tischplan",res:"Gästeliste",abr:"Mondo Abrechnung",open:"Offene Rechnungen",paid:"Bezahlte Rechnungen",ev:"Mondo Veranstaltungen"}[AS.tab.mondo]||"Mondo"):AREAS[AREA]}
+function areaTitle(){if(AREA==="inv")return ({bestand:"Bestand",inventur:"Inventur",lief:"Bestellung eintragen",verlauf:"Verlauf Bestand",prod:"Produkte im Bestand"})[AS.tab.inv]||"Bestand";return AREA==="mondo"?({plan:"Mondo Tischplan",res:"Gästeliste",abr:"Mondo Abrechnung",open:"Offene Rechnungen",paid:"Bezahlte Rechnungen",ev:"Mondo Veranstaltungen"}[AS.tab.mondo]||"Mondo"):AREAS[AREA]}
 function renderArea(){if(AREA==="foyer")return;
   const tabs=AREA_TABS[AREA];let tab=AS.tab[AREA];if(!tabs.some(t=>t[0]===tab))tab=AS.tab[AREA]=tabs[0][0];
   const ev=AREA==="mondo"?mEv():null;
@@ -4056,7 +4075,7 @@ function renderArea(){if(AREA==="foyer")return;
   const box=$("view-area");box.hidden=false;
   const keep=[...box.querySelectorAll("[data-keepscroll]")].map(el=>[el.dataset.keepscroll,el.scrollTop]);
   const pos=AREA==="mondo"&&AS.pos!=null&&ev;posMode(pos);
-  box.innerHTML=pos?posView():AREA!=="mondo"||tab==="ev"?evView(AREA):tab==="plan"?mPlanView():tab==="res"?resView():tab==="abr"?mAbrView():tab==="open"?openView():paidView();
+  box.innerHTML=AREA==="inv"?invView(tab):pos?posView():AREA!=="mondo"||tab==="ev"?evView(AREA):tab==="plan"?mPlanView():tab==="res"?resView():tab==="abr"?mAbrView():tab==="open"?openView():paidView();
   keep.forEach(([k,v])=>{const el=box.querySelector(`[data-keepscroll="${k}"]`);if(el)el.scrollTop=v})}
 
 function evBar(){const cur=mEv();const l=evSort(AX.events.mondo);if(!l.length)return `<div class="m-empty">Noch keine Mondo-Veranstaltung. Unter „Veranstaltungen“ eintragen.</div>`;
@@ -4752,12 +4771,112 @@ $("view-fpos").addEventListener("click",e=>{const T=e.target;const g=s=>T.closes
 /* Bedienung */
 document.querySelector(".hs-tiles").addEventListener("click",e=>{const b=e.target.closest("[data-area]");if(b)setArea(b.dataset.area)});
 $("areabtn").addEventListener("click",showStart);
+/* ---------- Bestand und Inventur (Wunsch Robin 14.12.2026) ----------
+   Eigene Produktliste in Einkaufseinheiten (Flaschen, Stück) mit Kistengröße. Bestand = letzte Inventur je Produkt plus Lieferungen danach.
+   Daten: localStorage casahub_inv_v1, online config/inv {items, it, log:[{id,t,k:"inv"|"lief",d,q:{id:Stück},note}], del}. */
+const INV_CATS=[["wasser","Wasser"],["soft","Softdrinks"],["bier","Bier"],["wein","Wein & Sekt"],["spir","Spirituosen & Aperitif"],["durst","Durstlöscher & Capri"],["snack","Snacks"],["heiss","Kaffee & Heißgetränke"],["sonst","Sonstiges"]];
+const INV_DEF=[
+ ["sprudel","Gerolsteiner Sprudel","0,25 l","wasser",24,"Kiste"],["naturell","Gerolsteiner Still","0,25 l","wasser",24,"Kiste"],
+ ["cola","Coca-Cola","0,2 l","soft",24,"Kiste"],["colazero","Coca-Cola Zero","0,2 l","soft",24,"Kiste"],["fanta","Fanta","0,2 l","soft",24,"Kiste"],["sprite","Sprite","0,2 l","soft",24,"Kiste"],
+ ["bitter","Bitter Lemon","0,2 l","soft",24,"Kiste"],["schorle","Apfelschorle","0,25 l","soft",24,"Kiste"],["apfel","Apfelsaft","0,2 l","soft",24,"Kiste"],["orange","Orangensaft","0,2 l","soft",24,"Kiste"],
+ ["pils","Bitburger Pils","0,33 l","bier",24,"Kiste"],["pils0","Bitburger Pils alkoholfrei","0,33 l","bier",24,"Kiste"],["radler","Bitburger Radler","0,33 l","bier",24,"Kiste"],["radler0","Bitburger Radler alkoholfrei","0,33 l","bier",24,"Kiste"],
+ ["weizen","Benediktiner Weißbier","0,33 l","bier",24,"Kiste"],["weizen0","Benediktiner Weißbier alkoholfrei","0,33 l","bier",24,"Kiste"],["hell0","Benediktiner Hell alkoholfrei","0,33 l","bier",24,"Kiste"],
+ ["weissfl","Weißwein Chardonnay","0,75 l","wein",6,"Karton"],["rotfl","Rotwein Merlot","0,75 l","wein",6,"Karton"],["sektfl","Sekt Selection No.1","0,75 l","wein",6,"Karton"],["sekt0fl","Sekt alkoholfrei","0,75 l","wein",6,"Karton"],
+ ["i_aperol","Aperol","0,7 l","spir",6,"Karton"],["i_lillet","Lillet Blanc","0,75 l","spir",6,"Karton"],["i_gin","Gin","0,7 l","spir",6,"Karton"],["i_havana","Havana Club","0,7 l","spir",6,"Karton"],
+ ["i_tonic","Tonic Water","0,2 l","spir",24,"Kiste"],["i_wildberry","Schweppes Wild Berry","0,2 l","spir",24,"Kiste"],["pott2","Pottbrenner Mini","2 cl","spir",1,"Karton"],["pott05","Pottbrenner","0,5 l","spir",6,"Karton"],
+ ["d_mango","Durstlöscher Eistee Mango","0,5 l","durst",12,"Karton"],["d_pfirsich","Durstlöscher Eistee Pfirsich","0,5 l","durst",12,"Karton"],["d_orange","Durstlöscher Orange","0,5 l","durst",12,"Karton"],
+ ["d_banane_kirsch","Durstlöscher Banane-Sauerkirsch","0,5 l","durst",12,"Karton"],["d_multi","Durstlöscher Multivitamin","0,5 l","durst",12,"Karton"],["capri","Capri-Sonne","0,2 l","durst",10,"Karton"],
+ ["haribo","Haribo","","snack",1,"Karton"],["twix","Twix","","snack",1,"Karton"],["ballisto","Ballisto","","snack",1,"Karton"],["mars","Mars","","snack",1,"Karton"],["snickers","Snickers","","snack",1,"Karton"],
+ ["mms","M&Ms","","snack",1,"Karton"],["tictac","Tic Tac","","snack",1,"Karton"],["p_original","Pringles Original","","snack",1,"Karton"],["p_paprika","Pringles Paprika","","snack",1,"Karton"],
+ ["p_hot","Pringles Hot & Spicy","","snack",1,"Karton"],["p_bbq","Pringles Barbecue","","snack",1,"Karton"],["p_sco","Pringles Sour Cream & Onion","","snack",1,"Karton"],
+ ["i_kaffee","Kaffeebohnen","1 kg","heiss",1,"Karton"],["i_milch","Milch","1 l","heiss",12,"Karton"],["i_kakao","Kakaopulver","","heiss",1,"Karton"],["i_tee","Tee","","heiss",1,"Karton"],
+ ["i_gluehwein","Glühwein","1 l","heiss",6,"Karton"],["i_gluehapfel","Glühapfel alkoholfrei","1 l","heiss",6,"Karton"]];
+const INV_KN={Kiste:"Kisten",Karton:"Kartons",Packung:"Packungen",Palette:"Paletten"};
+let INV={items:null,it:0,log:[],del:[]},invT=null;
+const INV_LS=()=>DEMO?"casahub_inv_demo":"casahub_inv_v1";
+function invNorm(d){d=obj(d);return{items:Array.isArray(d.items)&&d.items.length?d.items.filter(x=>x&&x.id):null,it:+d.it||0,log:Array.isArray(d.log)?d.log.filter(x=>x&&x.id):[],del:Array.isArray(d.del)?d.del:[]}}
+function invMerge(a,b){const del=[...new Set([...(a.del||[]),...(b.del||[])])];const m={};[...(b.log||[]),...(a.log||[])].forEach(x=>{m[x.id]=x});
+  const src=(a.it||0)>=(b.it||0)?a:b;return{items:src.items,it:src.it||0,log:Object.values(m).filter(x=>!del.includes(x.id)),del}}
+function invLoad(){try{INV=invNorm(JSON.parse(localStorage.getItem(INV_LS())||"null"))}catch(e){}
+  try{const d=JSON.parse(localStorage.getItem("casahub_inv_draft")||"null");if(d&&typeof d==="object")AS.invDraft=d}catch(e){}}
+function invSave(){try{localStorage.setItem(INV_LS(),JSON.stringify(INV))}catch(e){}
+  if(mode==="db"&&db&&!DEMO){clearTimeout(invT);invT=setTimeout(async()=>{const ref=db.doc("config/inv");
+    try{const s=await ref.get();if(s.exists)INV=invMerge(INV,invNorm(s.data()))}catch(e){}
+    try{await ref.set(clone(INV))}catch(e){toast("Speichern hat nicht geklappt.")}
+    invT=null;try{localStorage.setItem(INV_LS(),JSON.stringify(INV))}catch(e){}invRerender()},300)}}
+function invRemote(d){INV=invMerge(INV,invNorm(d));try{localStorage.setItem(INV_LS(),JSON.stringify(INV))}catch(e){}invRerender()}
+function invRerender(){if(AREA!=="inv")return;const a=document.activeElement;if(a&&a.closest&&a.closest("#view-area")&&a.matches("input,select,textarea"))return;renderArea()}
+function invItems(){return INV.items||INV_DEF.map(([id,n,s,c,per,kn])=>({id,n,s,c,per,kn}))}
+function invLogSorted(){return INV.log.slice().sort((a,b)=>(a.d||"").localeCompare(b.d||"")||a.t-b.t)}
+function invStock(){const st={};invLogSorted().forEach(e=>{const q=obj(e.q);Object.keys(q).forEach(id=>{const v=+q[id]||0;st[id]=e.k==="inv"?v:(st[id]||0)+v})});return st}
+function invLastInv(){const l=invLogSorted().filter(e=>e.k==="inv");return l[l.length-1]||null}
+function invKn(it,n){const k=it.kn||"Kiste";return n===1?k:(INV_KN[k]||k)}
+function invQty(n,it){n=Math.round(+n||0);const per=+it.per||1;if(per<=1)return n+" Stück";const k=Math.floor(n/per),r=n-k*per;
+  return (k?k+" "+invKn(it,k):"")+(k&&r?" + ":"")+(r||!k?r+" Stück":"")}
+function invName(it){return esc(it.n)+(it.s?` <span class="sz">${esc(it.s)}</span>`:"")}
+function invGroups(){const L=invItems();return INV_CATS.map(([c,cn])=>[cn,L.filter(x=>(INV_CATS.some(y=>y[0]===x.c)?x.c:"sonst")===c)]).filter(g=>g[1].length)}
+function invDraft(k){AS.invDraft=obj(AS.invDraft);const d=AS.invDraft[k]=obj(AS.invDraft[k]);d.q=obj(d.q);if(!d.d)d.d=isoD();return d}
+function invDraftSave(){try{localStorage.setItem("casahub_inv_draft",JSON.stringify(AS.invDraft||{}))}catch(e){}}
+function invUnits(it,v){v=obj(v);const per=+it.per||1;const k=parseInt(v.k,10),s=parseInt(v.s,10);if(isNaN(k)&&isNaN(s))return null;return (isNaN(k)?0:k)*(per>1?per:0)+(isNaN(s)?0:s)}
+function invBtns(){return `<div class="inv-actions"><button class="btn-solid" data-invgo="inventur">Inventur machen</button><button class="btn-solid" data-invgo="lief">Bestellung eintragen</button><button class="ghost" data-invprint="blank">Zählliste drucken</button><button class="ghost" data-invprint="stock">Bestand drucken</button></div>`}
+function invStockView(){const st=invStock();const li=invLastInv();
+  const head=`<div class="inv-top"><div><b>${li?"Letzte Inventur am "+fdS(li.d):"Noch keine Inventur"}</b><small>${li?"Bestand ist die letzte Inventur plus alle Bestellungen danach.":"Fang mit einer Inventur an, dann rechnet der CaSa Hub jede Bestellung dazu."}</small></div></div>`;
+  return head+invBtns()+invGroups().map(([cn,l])=>`<h3 class="inv-h">${esc(cn)}</h3><table class="inv-tbl"><thead><tr><th>Produkt</th><th>Bestand</th><th class="n">Stück</th></tr></thead><tbody>${l.map(it=>{const v=st[it.id];
+    return `<tr><td>${invName(it)}${+it.per>1?`<small>${esc(it.kn||"Kiste")} = ${+it.per} Stück</small>`:""}</td><td>${v==null?`<span class="muted">nicht gezählt</span>`:`<b>${invQty(v,it)}</b>`}</td><td class="n">${v==null?"":Math.round(v)}</td></tr>`}).join("")}</tbody></table>`).join("")}
+function invFormView(k){const d=invDraft(k);const inv=k==="inventur";const st=invStock();
+  const top=`<div class="inv-form-top"><div class="field"><label for="inv-d">Datum</label><input type="date" id="inv-d" data-invdate="${k}" value="${esc(d.d)}"></div>${inv?"":`<div class="field m-grow"><label for="inv-note">Lieferant oder Notiz</label><input id="inv-note" data-invnote="${k}" value="${esc(d.note||"")}" autocomplete="off" placeholder="z. B. Getränke Brinkhoff"></div>`}</div>
+    <div class="m-empty inv-hint">${inv?"Trag ein, was gerade da ist. Ganze Kisten links, einzelne Flaschen rechts. Leer lassen heißt nicht gezählt, dann bleibt der alte Wert.":"Trag ein, was geliefert wurde. Ganze Kisten links, einzelne Stück rechts. Das wird zum Bestand dazugerechnet."}</div>${inv?`<div class="inv-actions"><button class="ghost" data-invprint="blank">Zählliste drucken</button></div>`:""}`;
+  const rows=invGroups().map(([cn,l])=>`<h3 class="inv-h">${esc(cn)}</h3><div class="inv-rows">${l.map(it=>{const v=obj(d.q[it.id]);const per=+it.per||1;const u=invUnits(it,v);
+    return `<div class="inv-row"><div class="inv-n">${invName(it)}<small>${per>1?esc(it.kn||"Kiste")+" = "+per+" Stück":"nur Stück"}${inv&&st[it.id]!=null?", bisher "+invQty(st[it.id],it):""}</small></div>
+      <div class="inv-in">${per>1?`<label><input type="number" min="0" inputmode="numeric" data-invq="${k}|${esc(it.id)}|k" value="${esc(v.k==null?"":v.k)}" placeholder="0"><span>${esc(INV_KN[it.kn||"Kiste"]||it.kn||"Kisten")}</span></label>`:""}<label><input type="number" min="0" inputmode="numeric" data-invq="${k}|${esc(it.id)}|s" value="${esc(v.s==null?"":v.s)}" placeholder="0"><span>Stück</span></label><b class="inv-sum" data-invsum="${esc(it.id)}">${u==null?"":"= "+u}</b></div></div>`}).join("")}</div>`).join("");
+  const n=Object.keys(d.q).filter(id=>{const it=invItems().find(x=>x.id===id);return it&&invUnits(it,d.q[id])!=null}).length;
+  return top+rows+`<div class="inv-bar"><button class="ghost" data-invclear="${k}">Alles leeren</button><button class="btn-solid big" data-invsave="${k}">${inv?"Inventur speichern":"Lieferung buchen"} <small data-invcount>(${n} Produkte)</small></button></div>`}
+function invHistView(){const L=invLogSorted().reverse();if(!L.length)return `<div class="m-empty">Noch nichts gespeichert. Hier stehen später alle Inventuren und Bestellungen.</div>`;
+  const items=invItems();
+  return L.map(e=>{const q=obj(e.q);const ids=Object.keys(q);const its=ids.map(id=>[items.find(x=>x.id===id)||{id,n:id,per:1},q[id]]);
+    const kist=its.reduce((a,[it,v])=>a+(+it.per>1?Math.floor((+v||0)/+it.per):0),0);
+    return `<details class="inv-ev"><summary><span class="d">${fdS(e.d)}</span><span class="t"><b>${e.k==="inv"?"Inventur":"Bestellung"}</b>${e.note?` <small>${esc(e.note)}</small>`:""}<small>${ids.length} Produkte${kist?", "+kist+" volle Kisten und Kartons":""}</small></span></summary>
+      <table class="inv-tbl"><tbody>${its.map(([it,v])=>`<tr><td>${invName(it)}</td><td>${invQty(v,it)}</td></tr>`).join("")}</tbody></table>
+      <button class="ghost danger" data-invdel="${esc(e.id)}">${AS.invDel===e.id?"Wirklich löschen?":"Löschen"}</button></details>`}).join("")}
+function invProdView(){const L=invItems();const cs=c=>INV_CATS.map(([k,n])=>`<option value="${k}"${k===c?" selected":""}>${esc(n)}</option>`).join("");const ks=k=>Object.keys(INV_KN).map(x=>`<option${x===(k||"Kiste")?" selected":""}>${x}</option>`).join("");
+  return `<div class="m-empty inv-hint">Hier stehen alle Produkte für den Bestand. Ändern geht direkt in der Zeile, wird sofort gespeichert. „Stück pro Kiste“ auf 1 heißt, es wird nur in Stück gezählt.</div>
+   <div class="inv-prod"><div class="inv-ph"><span>Name</span><span>Größe</span><span>Stück pro</span><span>Gebinde</span><span>Bereich</span><span></span></div>${L.map(it=>`<div class="inv-pr" data-invp="${esc(it.id)}"><input data-invpf="n" value="${esc(it.n)}" aria-label="Name"><input data-invpf="s" value="${esc(it.s||"")}" aria-label="Größe"><input type="number" min="1" data-invpf="per" value="${+it.per||1}" aria-label="Stück pro Kiste"><select data-invpf="kn" aria-label="Gebinde">${ks(it.kn)}</select><select data-invpf="c" aria-label="Bereich">${cs(it.c)}</select><button class="ghost danger" data-invpdel="${esc(it.id)}">${AS.invPDel===it.id?"Sicher?":"Entfernen"}</button></div>`).join("")}</div>
+   <div class="inv-add"><h3 class="inv-h">Neues Produkt</h3><div class="inv-pr"><input id="invn-n" placeholder="Name, z. B. Sprite Zero" autocomplete="off"><input id="invn-s" placeholder="0,33 l" autocomplete="off"><input id="invn-per" type="number" min="1" value="24"><select id="invn-kn">${ks("Kiste")}</select><select id="invn-c">${cs("soft")}</select><button class="btn-solid" data-invpadd>Hinzufügen</button></div></div>`}
+function invView(tab){return tab==="inventur"||tab==="lief"?invFormView(tab):tab==="verlauf"?invHistView():tab==="prod"?invProdView():invStockView()}
+function invPrint(kind){const st=invStock();const blank=kind==="blank";const now=new Date();
+  const body=invGroups().map(([cn,l])=>`<h3 class="gl-h">${esc(cn)}</h3><table class="gl"><thead><tr><th>Produkt</th><th>Gebinde</th>${blank?"<th>Volle Kisten</th><th>Einzeln</th>":"<th>Bestand</th><th>Stück</th>"}</tr></thead><tbody>${l.map(it=>`<tr><td>${esc(it.n)}${it.s?" "+esc(it.s):""}</td><td>${+it.per>1?esc(it.kn||"Kiste")+" "+(+it.per):"Stück"}</td>${blank?`<td style="width:24mm"></td><td style="width:24mm"></td>`:`<td>${st[it.id]==null?"":invQty(st[it.id],it)}</td><td class="c">${st[it.id]==null?"":Math.round(st[it.id])}</td>`}</tr>`).join("")}</tbody></table>`).join("");
+  $("printout").innerHTML=`<div class="glp"><h2>${blank?"Inventur Zählliste":"Bestand"}</h2><p>${blank?"Datum: ______________ &nbsp; Gezählt von: ______________________":"Stand "+now.toLocaleDateString("de-DE")+", "+hm(Date.now())+" Uhr"}</p>${body}</div>`;
+  document.body.classList.add("print-list");setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove("print-list"),500)},50)}
+function invEditItems(fn){const L=clone(invItems());fn(L);INV.items=L;INV.it=Date.now();invSave()}
+function invClick(T,g){let b;
+  if(b=g("data-invgo")){goTab(b.dataset.invgo);return true}
+  if(b=g("data-invprint")){invPrint(b.dataset.invprint);return true}
+  if(b=g("data-invclear")){const k=b.dataset.invclear;AS.invDraft=obj(AS.invDraft);delete AS.invDraft[k];invDraftSave();renderArea();return true}
+  if(b=g("data-invsave")){const k=b.dataset.invsave;const d=invDraft(k);const q={};invItems().forEach(it=>{const u=invUnits(it,d.q[it.id]);if(u!=null)q[it.id]=u});
+    if(!Object.keys(q).length){toast("Noch nichts eingetragen.");return true}
+    INV.log=INV.log.concat([{id:"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:Date.now(),k:k==="inventur"?"inv":"lief",d:d.d||isoD(),q,note:(d.note||"").trim()}]);
+    delete AS.invDraft[k];invDraftSave();invSave();toast(k==="inventur"?"Inventur gespeichert":"Lieferung gebucht");goTab("bestand");return true}
+  if(b=g("data-invdel")){const id=b.dataset.invdel;if(AS.invDel!==id){AS.invDel=id;renderArea();const el=document.querySelector(`[data-invdel="${id}"]`);if(el)el.closest("details").open=true;return true}
+    AS.invDel=null;INV.log=INV.log.filter(x=>x.id!==id);INV.del=INV.del.concat([id]);invSave();renderArea();toast("Gelöscht");return true}
+  if(b=g("data-invpdel")){const id=b.dataset.invpdel;if(AS.invPDel!==id){AS.invPDel=id;renderArea();return true}AS.invPDel=null;invEditItems(L=>{const i=L.findIndex(x=>x.id===id);if(i>=0)L.splice(i,1)});renderArea();return true}
+  if(g("data-invpadd")){const n=$("invn-n").value.trim();if(!n){toast("Bitte einen Namen eingeben.");return true}
+    invEditItems(L=>L.push({id:"ip"+Date.now().toString(36),n,s:$("invn-s").value.trim(),per:Math.max(1,parseInt($("invn-per").value,10)||1),kn:$("invn-kn").value,c:$("invn-c").value}));renderArea();toast(n+" hinzugefügt");return true}
+  return false}
+function invInput(T){if(T.dataset.invq){const [k,id,f]=T.dataset.invq.split("|");const d=invDraft(k);const v=d.q[id]=obj(d.q[id]);v[f]=T.value;if(v.k===""&&v.s==="")delete d.q[id];invDraftSave();
+    const it=invItems().find(x=>x.id===id);const s=document.querySelector(`[data-invsum="${id}"]`);if(it&&s){const u=invUnits(it,d.q[id]);s.textContent=u==null?"":"= "+u}
+    const c=document.querySelector("[data-invcount]");if(c)c.textContent="("+Object.keys(d.q).filter(x=>{const i=invItems().find(y=>y.id===x);return i&&invUnits(i,d.q[x])!=null}).length+" Produkte)";return}
+  if(T.dataset.invdate){invDraft(T.dataset.invdate).d=T.value;invDraftSave();return}
+  if(T.dataset.invnote){invDraft(T.dataset.invnote).note=T.value;invDraftSave();return}}
+function invChange(T){const f=T.dataset.invpf;if(!f)return;const row=T.closest("[data-invp]");if(!row)return;const id=row.dataset.invp;
+  invEditItems(L=>{const it=L.find(x=>x.id===id);if(!it)return;it[f]=f==="per"?Math.max(1,parseInt(T.value,10)||1):T.value})}
 function goTab(t){AS.tab[AREA]=t;AS.pos=null;AS.edit=null;AS.delq=null;AS.medit=false;renderArea();sideOpen(false);window.scrollTo(0,0)}
 $("atabs").addEventListener("click",e=>{const b=e.target.closest("[data-atab]");if(b)goTab(b.dataset.atab)});
 function openPos(n){AS.payAsk=null;AS.pos=n;AS.split=null;AS.resEdit=false;AS.menuEdit=false;AS.dedit=null;AS.ub=null;AS.delq=null;renderArea()}
 function setLay(n,patch){const base=MT0.find(t=>t.n===n);if(!base)return;AX.mlay[n]=Object.assign({},obj(AX.mlay[n]),patch);axSave()}
 let dragSkipAt=0;
-$("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closest("["+s+"]");let b;const ev=mEv();
+$("view-area").addEventListener("input",e=>{if(AREA==="inv")invInput(e.target)});
+$("view-area").addEventListener("change",e=>{if(AREA==="inv")invChange(e.target)});
+$("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closest("["+s+"]");let b;if(AREA==="inv"){invClick(T,g);return}const ev=mEv();
   if(b=g("data-mev")){AS.ev=b.dataset.mev;AS.pos=null;AS.delq=null;renderArea();return}
   if(AREA==="mondo"&&AS.tab.mondo==="abr"&&AS.pos==null&&mAbrClick(T,g))return;
   if(b=g("data-atab2")){goTab(b.dataset.atab2);return}
@@ -4882,7 +5001,7 @@ $("hslogo").src=CASA_LOGO;
 function setSync(on,txt){$("syncdot").classList.toggle("on",on);$("synctxt").textContent=txt}
 lsLoad();if(S.abrLoaded){S.abr=Object.assign(newAbr(),S.abrLoaded);delete S.abrLoaded}loadDraft();brotMigrate();setSync(false,"Gespeichert auf diesem Gerät");
 {let a="foyer";try{a=localStorage.getItem("casahub_area")||"foyer"}catch(e){}if(!AREAS[a])a="foyer";AREA=a;Object.keys(AREAS).forEach(k=>document.body.classList.toggle("area-"+k,k===a));$("areaname").textContent=AREAS[a];}
-renderAll();if(AREA!=="foyer")renderArea();if(!STD_EDITOR)showStart();
+invLoad();renderAll();if(AREA!=="foyer")renderArea();if(!STD_EDITOR)showStart();
 (async()=>{
   try{
     if(!window.claude||!window.claude.use){if(!STD_EDITOR)fbStart();return}
