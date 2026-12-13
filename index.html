@@ -4509,8 +4509,10 @@ async function pqPoll(){BRG.t=0;PQ.hub=await localBridge(AX.printers.theke);cons
   pqListen();
   try{const qs=await FB.fs.collection("config").where("pq","==",1).get({source:"server"});qs.docs.forEach(d=>pqAdd(d.ref,d.data()));PQ.fail=0}
   catch(e){if(++PQ.fail===3&&navigator.onLine!==false)toast("Druckzentrale hat keine Verbindung zur Cloud. Bitte die Seite neu laden (F5).")}}
+/* Bon erst „abholen“ (pq 1 → 2 in einer Transaktion). Laufen zwei Druckzentralen (zweiter Tab, zweiter Laptop), druckt nur die, die ihn zuerst geholt hat. Sonst kam jeder Bon doppelt */
 function pqAdd(ref,d){if(!PQ.hub||PQ.seen.has(ref.id))return;PQ.seen.add(ref.id);
-  ref.update({pq:2}).catch(()=>{});PQ.list.push({ref,d});PQ.list.sort((x,y)=>(+x.d.t||0)-(+y.d.t||0));pqRun()}
+  FB.fs.runTransaction(async tx=>{const s=await tx.get(ref);if(!s.exists||s.data().pq!==1)return false;tx.update(ref,{pq:2});return true})
+    .then(ok=>{if(!ok)return;PQ.list.push({ref,d});PQ.list.sort((x,y)=>(+x.d.t||0)-(+y.d.t||0));pqRun()},()=>{})}
 async function pqRun(){if(PQ.busy)return;PQ.busy=true;
   while(PQ.list.length){const {ref,d}=PQ.list.shift();
     try{if(Date.now()-(+d.t||0)>600000){await ref.delete();continue}
