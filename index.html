@@ -4838,10 +4838,20 @@ function invDraft(k){AS.invDraft=obj(AS.invDraft);const d=AS.invDraft[k]=obj(AS.
 function invDraftSave(){try{localStorage.setItem("casahub_inv_draft",JSON.stringify(AS.invDraft||{}))}catch(e){}}
 function invUnits(it,v){v=obj(v);const per=+it.per||1;const k=parseInt(v.k,10),s=parseInt(v.s,10);if(isNaN(k)&&isNaN(s))return null;return (isNaN(k)?0:k)*per+(isNaN(s)?0:s)}
 function invBtns(){return `<div class="inv-actions"><button class="btn-solid" data-invgo="inventur">Inventur machen</button><button class="btn-solid" data-invgo="lief">Bestellung eintragen</button><button class="ghost" data-invprint="blank">Zählliste drucken</button><button class="ghost" data-invprint="stock">Bestand drucken</button></div>`}
+/* Bestand ist immer aktuell und direkt änderbar (Wunsch Robin 14.12.2026). Eine Änderung wird als Korrektur gespeichert (Eintrag inv mit nur diesem Produkt) */
 function invStockView(){const st=invStock();const li=invLastInv();
-  const head=`<div class="inv-top"><div><b>${li?(li.note==="Start bei 0"?"Start bei 0 am "+fdS(li.d):"Letzte Inventur am "+fdS(li.d)):"Noch keine Inventur"}</b><small>Bestellungen kommen dazu, alles aus dem Kassenbericht wird abgezogen, auch von der laufenden Veranstaltung. Cocktails, Heißgetränke und Brezeln ziehen nichts ab.</small></div></div>`;
-  return head+invBtns()+invGroups().map(([cn,l])=>`<h3 class="inv-h">${esc(cn)}</h3><table class="inv-tbl"><thead><tr><th>Produkt</th><th>Bestand</th><th class="n">Stück</th></tr></thead><tbody>${l.map(it=>{const v=st[it.id];
-    return `<tr><td>${invName(it)}${+it.per>1?`<small>${esc(it.kn||"Kiste")} = ${+it.per} ${INV_DRINK.includes(it.c)?"Flaschen":"Stück"}</small>`:""}</td><td>${v==null?`<span class="muted">nicht gezählt</span>`:`<b${v<-.5?' class="inv-neg"':""}>${invQty(v,it)}</b>`}</td><td class="n">${v==null?"":Math.round(v)}</td></tr>`}).join("")}</tbody></table>`).join("")}
+  const head=`<div class="inv-top"><div><b>Aktueller Bestand</b><small>Bestellungen kommen dazu, alles aus dem Kassenbericht wird abgezogen, auch von der laufenden Veranstaltung. Stimmt was nicht, einfach die Zahl hier ändern, das wird sofort gespeichert.</small></div></div>`;
+  return head+invBtns()+invGroups().map(([cn,l])=>`<h3 class="inv-h">${esc(cn)}</h3><div class="inv-rows">${l.map(it=>{const v=Math.round(st[it.id]||0);const per=+it.per||1;const dr=INV_DRINK.includes(it.c);const kist=per>1||dr;
+    const kk=v>0&&per>1?Math.floor(v/per):0,ss=v-kk*per;
+    return `<div class="inv-row"><div class="inv-n">${invName(it)}<small>${per>1?esc(it.kn||"Kiste")+" = "+per+(dr?" Flaschen":" Stück"):"nur Stück"}</small></div>
+      <div class="inv-in">${kist?`<label><input type="number" min="0" inputmode="numeric" data-invst="${esc(it.id)}|k" value="${kk}"><span>${esc(INV_KN[it.kn||"Kiste"]||it.kn||"Kisten")}</span></label>`:""}<label><input type="number" inputmode="numeric" data-invst="${esc(it.id)}|s" value="${ss}"${v<0?' class="inv-neg"':""}><span>${dr?"Flaschen":"Stück"}</span></label><b class="inv-sum${v<0?" inv-neg":""}" data-invstsum="${esc(it.id)}">${v<0?invQty(v,it):"= "+v}</b></div></div>`}).join("")}</div>`).join("")}
+function invSetStock(id,units){const st=invStock();const cur=Math.round(st[id]||0);if(units===cur)return;const u=invUse();const ek=invEvk();
+  const last=INV.log.length?invLogSorted()[INV.log.length-1]:null;
+  if(last&&last.k==="inv"&&last.note==="Korrektur"&&last.evk===ek&&Date.now()-last.t<15*60000){
+    /* direkt nacheinander geändert: in dieselbe Korrektur schreiben */
+    const e=INV.log.find(x=>x.id===last.id);e.q=Object.assign({},e.q,{[id]:units});e.base=Object.assign({},e.base,{[id]:u[id]||0})}
+  else INV.log=INV.log.concat([{id:"i"+Date.now().toString(36)+"k",t:Date.now(),k:"inv",d:isoD(),q:{[id]:units},note:"Korrektur",base:{[id]:u[id]||0},evk:ek}]);
+  invSave()}
 function invFormView(k){const d=invDraft(k);const inv=k==="inventur";const st=invStock();
   const top=`<div class="inv-form-top"><div class="field"><label for="inv-d">Datum</label><input type="date" id="inv-d" data-invdate="${k}" value="${esc(d.d)}"></div>${inv?"":`<div class="field m-grow"><label for="inv-note">Lieferant oder Notiz</label><input id="inv-note" data-invnote="${k}" value="${esc(d.note||"")}" autocomplete="off" placeholder="z. B. Getränke Brinkhoff"></div>`}</div>
     <div class="m-empty inv-hint">${inv?"Trag ein, was gerade da ist. Ganze Kisten links, einzelne Flaschen rechts. Leer lassen heißt nicht gezählt, dann bleibt der alte Wert.":"Trag ein, was geliefert wurde. Ganze Kisten links, einzelne Stück rechts. Das wird zum Bestand dazugerechnet."}</div>${inv?`<div class="inv-actions"><button class="ghost" data-invprint="blank">Zählliste drucken</button></div>`:""}`;
@@ -4854,7 +4864,7 @@ function invHistView(){const L=invLogSorted().reverse();if(!L.length)return `<di
   const items=invItems();
   return L.map(e=>{const q=obj(e.q);const ids=Object.keys(q);const its=ids.map(id=>[items.find(x=>x.id===id)||{id,n:id,per:1},q[id]]);
     const kist=its.reduce((a,[it,v])=>a+(+it.per>1?Math.floor((+v||0)/+it.per):0),0);
-    return `<details class="inv-ev"><summary><span class="d">${fdS(e.d)}</span><span class="t"><b>${e.k==="inv"?(e.note==="Start bei 0"?"Start bei 0":"Inventur"):e.k==="verb"?"Verbrauch laut Kassenbericht":"Bestellung"}</b>${e.note&&e.note!=="Start bei 0"?` <small>${esc(e.note)}</small>`:""}<small>${ids.length} Produkte${kist?", "+kist+" volle Kisten und Kartons":""}</small></span></summary>
+    return `<details class="inv-ev"><summary><span class="d">${fdS(e.d)}</span><span class="t"><b>${e.k==="inv"?(e.note==="Start bei 0"?"Start bei 0":e.note==="Korrektur"?"Bestand geändert":"Inventur"):e.k==="verb"?"Verbrauch laut Kassenbericht":"Bestellung"}</b>${e.note&&e.note!=="Start bei 0"&&e.note!=="Korrektur"?` <small>${esc(e.note)}</small>`:""}<small>${ids.length} Produkte${kist?", "+kist+" volle Kisten und Kartons":""}</small></span></summary>
       <table class="inv-tbl"><tbody>${its.map(([it,v])=>`<tr><td>${invName(it)}</td><td>${invQty(v,it)}</td></tr>`).join("")}</tbody></table>
       <button class="ghost danger" data-invdel="${esc(e.id)}">${AS.invDel===e.id?"Wirklich löschen?":"Löschen"}</button></details>`}).join("")}
 function invProdView(){const L=invItems();const cs=c=>INV_CATS.map(([k,n])=>`<option value="${k}"${k===c?" selected":""}>${esc(n)}</option>`).join("");const ks=k=>Object.keys(INV_KN).map(x=>`<option${x===(k||"Kiste")?" selected":""}>${x}</option>`).join("");
@@ -4886,7 +4896,12 @@ function invInput(T){if(T.dataset.invq){const [k,id,f]=T.dataset.invq.split("|")
     const c=document.querySelector("[data-invcount]");if(c)c.textContent="("+Object.keys(d.q).filter(x=>{const i=invItems().find(y=>y.id===x);return i&&invUnits(i,d.q[x])!=null}).length+" Produkte)";return}
   if(T.dataset.invdate){invDraft(T.dataset.invdate).d=T.value;invDraftSave();return}
   if(T.dataset.invnote){invDraft(T.dataset.invnote).note=T.value;invDraftSave();return}}
-function invChange(T){if(T.dataset.invq){const [k,id,f]=T.dataset.invq.split("|");const it=invItems().find(x=>x.id===id);const per=it?+it.per||1:1;if(f!=="s"||per<=1)return;
+function invChange(T){if(T.dataset.invst){const [id]=T.dataset.invst.split("|");const it=invItems().find(x=>x.id===id);if(!it)return;const row=T.closest(".inv-row");
+    const ki=row.querySelector(`[data-invst="${id}|k"]`),si=row.querySelector(`[data-invst="${id}|s"]`);const per=+it.per||1;
+    let k=ki?parseInt(ki.value,10)||0:0,n=parseInt(si.value,10)||0;let units=k*per+n;if(units>0&&per>1){k=Math.floor(units/per);n=units-k*per}else if(units<=0){k=0;n=units}
+    if(ki)ki.value=k;si.value=n;const sm=row.querySelector("[data-invstsum]");if(sm){sm.textContent=units<0?invQty(units,it):"= "+units;sm.classList.toggle("inv-neg",units<0)}
+    invSetStock(id,units);toast(it.n+": "+invQty(units,it)+" gespeichert");return}
+  if(T.dataset.invq){const [k,id,f]=T.dataset.invq.split("|");const it=invItems().find(x=>x.id===id);const per=it?+it.per||1:1;if(f!=="s"||per<=1)return;
     const v=obj(invDraft(k).q[id]);const n=parseInt(v.s,10);if(isNaN(n)||n<per)return;const kk=(parseInt(v.k,10)||0)+Math.floor(n/per);v.k=String(kk);v.s=String(n%per);invDraftSave();
     const row=T.closest(".inv-row");const ki=row&&row.querySelector(`[data-invq="${k}|${id}|k"]`);if(ki)ki.value=v.k;T.value=v.s;return}
   const f=T.dataset.invpf;if(!f)return;const row=T.closest("[data-invp]");if(!row)return;const id=row.dataset.invp;
