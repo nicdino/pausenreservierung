@@ -768,6 +768,8 @@ table.list td .sz{color:var(--muted)}
 .ctbl .num{text-align:right;white-space:nowrap}.ctbl .sub2{color:var(--muted)}
 @media (max-width:620px){.gb{grid-template-columns:minmax(0,1fr)}}
 /* Verlauf bearbeiten */
+.demobar.livebar{border:1px solid #2f8a4f;background:color-mix(in srgb,#2f8a4f 10%,var(--surface))}.demobar.livebar .demo-tag{background:#2f8a4f;color:#fff}.demobar.livebar.none{border-style:dashed;border-color:var(--line);background:var(--surface)}.demobar.livebar.none .demo-tag{background:var(--muted)}
+.evmenu .mh{padding:10px 10px 4px;font-family:var(--f-ui);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .demobar.archbar{border-color:#3f7f93;background:color-mix(in srgb,#3f7f93 12%,var(--surface))}.demobar.archbar .demo-tag{background:#3f7f93;color:#fff}
 #evpick.arch #evk{color:#3f7f93}#evpick.arch #evk::before{background:#3f7f93}
 .hed-dl{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-weight:600}
@@ -1346,6 +1348,7 @@ button.pos-choice{cursor:pointer}button.pos-choice:hover{border-color:var(--acce
 <div class="scrim" id="scrim" hidden></div>
 <div class="wrap">
   <div class="demobar archbar" id="archbar" hidden role="status"><span class="demo-tag">Archiv</span><span class="dtxt" id="archtxt"></span><button type="button" id="archedit">Bearbeiten</button><button type="button" id="archback" class="btn-solid">Zurück zur aktuellen</button></div>
+  <div class="demobar livebar foyeronly" id="livebar" hidden role="status"><span class="demo-tag" id="lbtag">Läuft gerade</span><span class="dtxt" id="lbtxt"></span><button type="button" id="lbmenu">Veranstaltungen</button><button type="button" id="lbclose" class="btn-solid">Abschließen</button></div>
   <div class="demobar" id="demobar" hidden role="status"><span class="demo-tag">Demo</span><span class="dtxt">Hier kannst du alles ausprobieren. Nichts davon landet in der echten Datenbank oder Abrechnung.</span><button type="button" id="demoreset">Beispieldaten neu laden</button></div>
   <header class="top">
     <button class="menubtn" id="menubtn" aria-label="Menü öffnen" aria-controls="side" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
@@ -1398,7 +1401,7 @@ button.pos-choice{cursor:pointer}button.pos-choice:hover{border-color:var(--acce
           <button id="pk-auff" data-pfloor="auff" aria-pressed="false">Auffüllen</button>
         </div>
         <span class="spacer"></span>
-        <button class="btn-solid" id="packbonbtn">Packliste als Bons <small style="opacity:.6;font-weight:400">V 14.12. H</small></button>
+        <button class="btn-solid" id="packbonbtn">Packliste als Bons <small style="opacity:.6;font-weight:400">V 14.12. I</small></button>
         <button class="ghost" id="cardsbtn">Tischkarten drucken</button>
         <button class="ghost" id="pdfbtn">Als PDF speichern</button>
       </div>
@@ -2397,7 +2400,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="14.12. H";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="14.12. I";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 function packBonPrint(){const bons=packBonOps();if(!bons.length){toast("Noch keine Pausenreservierungen.");return}
   const c=AX.printers&&AX.printers.foyer;if(!c||c.mode==="dialog")toast("Foyer-Drucker ist nicht eingerichtet, darum geht das Druckfenster auf.");
   printJobs(bons.map(ops=>({p:"foyer",ops,html:fyHtml(ops)})));toast(bons.length+" Bons Packliste gehen an den Drucker (Version "+APP_STAND+")")}
@@ -3105,20 +3108,28 @@ $("evfile").addEventListener("change",async e=>{const f=e.target.files&&e.target
     $("evstatus").textContent=`${L.length} Termine eingelesen.`}
   catch(err){console.error(err);$("evstatus").textContent="Die PDF ließ sich nicht lesen. Ohne Internet klappt das Einlesen nicht."}});
 /* ---------- Auswahl der laufenden Veranstaltung oben ---------- */
-function renderEvPick(){const b=$("evpick");if(!b)return;const name=(S.event&&S.event.name)||"";const info=S.tab==="cal"||S.tab==="ev";
+/* Immer sichtbar, ob gerade eine Veranstaltung läuft (Wunsch Robin 14.12.2026) */
+function renderLiveBar(){const lb=$("livebar");if(!lb)return;if(ARCH()){lb.hidden=true;return}lb.hidden=false;const e=S.event||{};const on=!!e.name;lb.classList.toggle("none",!on);
+  $("lbtag").textContent=on?"Läuft gerade":"Keine Veranstaltung";let sum=0;try{sum=abrTotals().sum}catch(x){}
+  $("lbtxt").textContent=on?`„${e.name}“${e.date?" vom "+deDate(e.date):""}${sum>0?", bisher "+eur(sum):""}`:"Gerade läuft keine Veranstaltung. Starte eine oder schau dir eine frühere an.";
+  $("lbmenu").textContent=on?"Andere Veranstaltung":"Veranstaltung starten oder ansehen";$("lbclose").hidden=!on}
+function renderEvPick(){renderLiveBar();const b=$("evpick");if(!b)return;const name=(S.event&&S.event.name)||"";const info=S.tab==="cal"||S.tab==="ev";
   $("evbox").hidden=info&&!name;b.classList.toggle("on",!!name);b.classList.toggle("none",!name);b.classList.toggle("static",info);b.disabled=info;
   $("evk").textContent=ARCH()?"Archiv":name?"Läuft gerade":"Veranstaltung";$("evpick").classList.toggle("arch",ARCH());$("evv").textContent=name||"Veranstaltung auswählen";if(info)closeEvMenu()}
 function openEvMenu(){const ups=upcoming().filter(e=>!e.noCasa);const cur=S.event&&S.event.evId;
-  let h=ups.length?ups.map(e=>{const m=evMeta(e);const done=e.id!==cur&&histIdxFor(e)>=0;return `<button role="option" data-evp="${esc(e.id)}" aria-selected="${e.id===cur}"><span class="d">${esc(evDe(e))}</span><span><b>${esc(e.name)}</b><small>${done?"Abgeschlossen, zum Ansehen und Bearbeiten":esc([m.where,e.pause&&e.pause!=="keine"?"Pause "+e.pause:""].filter(Boolean).join(", "))}</small></span></button>`}).join("")
-    :`<div class="mt">Noch keine kommenden Termine. Lade unter „Kalender“ die Monats-PDF hoch.</div>`;
+  let h=`<div class="mh">Kommende Veranstaltungen, zum Starten</div>`+(ups.length?ups.map(e=>{const m=evMeta(e);const done=e.id!==cur&&histIdxFor(e)>=0;return `<button role="option" data-evp="${esc(e.id)}" aria-selected="${e.id===cur}"><span class="d">${esc(evDe(e))}</span><span><b>${esc(e.name)}</b><small>${done?"Abgeschlossen, zum Ansehen und Bearbeiten":esc([m.where,e.pause&&e.pause!=="keine"?"Pause "+e.pause:""].filter(Boolean).join(", "))}</small></span></button>`}).join("")
+    :`<div class="mt">Noch keine kommenden Termine. Lade unter „Kalender“ die Monats-PDF hoch.</div>`);
   if(ARCH()){const L=S.live&&S.live.event&&S.live.event.name;h=`<button data-evp="__live" class="evclose"><span class="d">↩</span><span><b>Zurück zur aktuellen${L?": „"+esc(S.live.event.name)+"“":""}</b><small>Archiv verlassen</small></span></button><div class="sep"></div>`+h}
-  else if(S.event&&S.event.name)h=`<button data-evp="__close" class="evclose"><span class="d">✓</span><span><b>„${esc(S.event.name)}“ abschließen</b><small>Speichert alles im Verlauf, danach läuft keine Veranstaltung mehr</small></span></button><div class="sep"></div>`+h;
+  else if(S.event&&S.event.name)h=`<div class="mh">Läuft gerade: ${esc(S.event.name)}</div><button data-evp="__close" class="evclose"><span class="d">✓</span><span><b>„${esc(S.event.name)}“ abschließen</b><small>Speichert alles im Verlauf, danach läuft keine Veranstaltung mehr</small></span></button><div class="sep"></div>`+h;
   h+=`<div class="sep"></div><button data-evp="__own"><span class="d">✎</span><span><b>Eigenen Namen eingeben</b><small>für Veranstaltungen, die nicht in der Liste stehen</small></span></button>`;
   const H=S.history||[];
-  if(H.length){h+=`<button data-evp="__past" aria-expanded="${!!S.evPast}"><span class="d">${S.evPast?"▴":"▾"}</span><span><b>${S.evPast?"Frühere Veranstaltungen ausblenden":"Frühere Veranstaltungen anzeigen"}</b><small>${H.length} im Verlauf, zum Ansehen und Bearbeiten</small></span></button>`;
-    if(S.evPast)h+=H.map((x,i)=>[x,i]).reverse().slice(0,40).map(([x,i])=>`<button class="past" data-hist="${i}"><span class="d">${esc(deDate(x.date).slice(0,6))}</span><span><b>${esc(x.name)}</b><small>${x.res||0} Reservierung${x.res===1?"":"en"}, ${eur(x.rev||0)}</small></span></button>`).join("")}
+  if(H.length){const n=S.evPast?200:12;h+=`<div class="sep"></div><div class="mh">Abgeschlossen, zum Ansehen und Bearbeiten</div>`;
+    h+=H.map((x,i)=>[x,i]).reverse().slice(0,n).map(([x,i])=>{const ks=x.abr&&x.abr.sum;return `<button class="past" data-hist="${i}"><span class="d">${esc(deDate(x.date).slice(0,6))}</span><span><b>${esc(x.name)}</b><small>${ks?"Kasse "+eur(ks)+(x.abr.bar?", davon bar "+eur(x.abr.bar):""):"Kassenbericht leer"}${x.res?", "+x.res+" Reservierung"+(x.res===1?"":"en")+" "+eur(x.rev||0):""}</small></span></button>`}).join("");
+    if(H.length>12)h+=`<button data-evp="__past" aria-expanded="${!!S.evPast}"><span class="d">${S.evPast?"▴":"▾"}</span><span><b>${S.evPast?"Weniger anzeigen":"Alle "+H.length+" anzeigen"}</b></span></button>`}
   $("evmenu").innerHTML=h;$("evmenu").hidden=false;$("evpick").setAttribute("aria-expanded","true");const f=$("evmenu").querySelector('[aria-selected="true"]')||$("evmenu").querySelector("button");if(f)f.focus()}
 function closeEvMenu(){$("evmenu").hidden=true;$("evpick").setAttribute("aria-expanded","false")}
+$("lbmenu").onclick=e=>{e.stopPropagation();window.scrollTo(0,0);S.evPast=false;openEvMenu()};
+$("lbclose").onclick=()=>openReset("",true);
 $("evpick").onclick=e=>{e.stopPropagation();if($("evmenu").hidden)openEvMenu();else closeEvMenu()};
 $("evmenu").addEventListener("click",e=>{const hb=e.target.closest("[data-hist]");if(hb){closeEvMenu();enterArchive(+hb.dataset.hist);return}
   if(e.target.closest("[data-evp=\"__live\"]")){closeEvMenu();exitArchive();return}
@@ -3329,10 +3340,12 @@ function renderStats(){const sig=JSON.stringify([S.statSel,S.statMode,S.statView
 function histIdxFor(e){const H=S.history||[];let i=-1;H.forEach((h,j)=>{if(h.date===e.date&&(h.name===e.name||h.name===evLabel(e)))i=j});
   if(i<0){const same=H.map((h,j)=>[h,j]).filter(([h])=>h.date===e.date);if(same.length===1)i=same[0][1]}return i}
 function enterArchive(i,tab){const h=(S.history||[])[i];if(!h)return;
+  /* Ohne Pausenreservierung direkt die Abrechnung zeigen, sonst sieht es nach 0 € aus (Wunsch Robin 14.12.2026) */
+  if(!tab&&!Object.keys(h.data||{}).length&&h.abr&&h.abr.sum>0)tab="abr";
   if(!ARCH()){S.live={res:S.res,abr:S.abr,event:S.event,layout:S.layout};S.liveDraft=S.draft}
   S.viewHist=i;S.viewSaved=h.saved;S.res=clone(h.data||{});S.abr=Object.assign(newAbr(),clone(h.abrRaw||{}));S.event={name:h.name,date:h.date,room:h.room,pax:h.pax,evId:h.evId||""};
   S.layout=h.layout&&h.layout.tables?normLayout(clone(h.layout)):S.live.layout;S.draft=null;S.sel=null;S.editing=false;S.statView="cur";renderStats.sig=null;
-  $("archtxt").textContent=`Archiv: „${h.name}“ vom ${deDate(h.date)}, mit Reservierungen und Abrechnung. Änderungen werden direkt in dieser Veranstaltung gespeichert.`;$("archbar").hidden=false;
+  $("archtxt").textContent=`Abgeschlossen: „${h.name}“ vom ${deDate(h.date)}${h.abr&&h.abr.sum?", Kasse "+eur(h.abr.sum)+(h.abr.bar?", davon bar "+eur(h.abr.bar):""):""}. Du kannst alles ansehen und ändern, das wird direkt hier gespeichert.`;$("archbar").hidden=false;
   if(tab)S.tab=tab;$("evname").value=h.name;renderAll();sideOpen(false);window.scrollTo({top:0})}
 function exitArchive(){if(!ARCH())return;const L=S.live;S.viewHist=null;S.res=L.res;S.abr=L.abr;S.event=L.event;S.layout=L.layout;S.draft=S.liveDraft||null;S.live=null;S.sel=null;S.statView="cur";renderStats.sig=null;
   $("archbar").hidden=true;$("evname").value=(S.event&&S.event.name)||"";renderAll()}
