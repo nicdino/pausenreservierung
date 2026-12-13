@@ -52,6 +52,7 @@ Node ist das Programm, auf dem die Druck-Brücke läuft. Zwei Wege, je nachdem o
 1. Node von **nodejs.org** als `.pkg` (LTS) installieren, Mac-Passwort eingeben.
 2. Ordner `tools` aus der ZIP auf den Schreibtisch legen (wie Schritt 2).
 3. Starten: **cmd + Leertaste**, `Terminal`, Enter. `node ` tippen (mit Leerzeichen), die Datei `druckbruecke.js` ins Fenster ziehen, Enter. Es kommt „CaSa Druck-Brücke läuft“. Fenster offen lassen. Fragt der Mac nach Zugriff aufs lokale Netzwerk: **Erlauben**.
+   Einfacher (seit 14.12.2026): Doppelklick auf **„Druckbrücke starten“** auf dem Schreibtisch (`tools/Druckbruecke starten.command`). Angelegt mit einem einzigen Terminal-Befehl, der die Datei direkt auf dem Schreibtisch erzeugt, damit der Mac sie nicht als Download blockiert.
 4. Feste Adresse: Systemeinstellungen, Netzwerk, USB-LAN-Adapter, Details, TCP/IP, IPv4 **Manuell**, `192.168.0.10`, Maske `255.255.255.0`, Router leer.
 5. CaSa Hub in **Chrome** öffnen, nicht in Safari (Safari blockt gern die Verbindung zu `http://localhost`).
 

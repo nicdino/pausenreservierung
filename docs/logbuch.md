@@ -9,6 +9,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - Neue Produkte bei Snacks: Schinken-, Käse- und Salamibrötchen (3,50 €), Lachsbrötchen (4,50 €), mit Teller. Damit auch in Pausenreservierung und Foyer-Kasse
 - Packliste als Bons: neues Stück „Brezeln, Brötchen und Teller“ (alles mit Teller, inkl. Teller mit Serviette, unten/oben), Teller nicht mehr beim Gläser-Bon. Neues Stück „Kurz vor der Pause“ für Heißgetränke und Aperitifs (Aperol, Latte Macchiato usw.) mit Tischen, die fehlten vorher ganz
 - Teller mit Serviette stehen wieder zusätzlich auf dem Bon „Gläser, Teller und Snacks“ (unten/oben), weil Gläser und Geschirr zusammen auf einen Wagen kommen
+- Neu: `tools/Druckbruecke starten.command`, Doppelklick startet die Druck-Brücke auf dem Mac. Auf Robins MacBook als „Druckbrücke starten“ auf dem Schreibtisch
 
 ## 13.12.2026, Robin
 - Cocktailstation hat jetzt zwei Karten, oben beim Bestellen umschaltbar, gilt für alle Geräte (`config/barmenu`): „Cocktails“ wie bisher oder „Aperol, Lillet und Brötchen“ (Aperol Spritz, Lillet Wildberry, Schinken-, Käse-, Salami- und Lachsbrötchen mit eigenen Bildern)
