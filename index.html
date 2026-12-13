@@ -4188,15 +4188,15 @@ try{BAR.mode=localStorage.getItem("casahub_bar")||null;BAR.pos=localStorage.getI
 function barSetPos(p){BAR.pos=p;try{p?localStorage.setItem("casahub_bar_pos",p):localStorage.removeItem("casahub_bar_pos")}catch(e){}}
 function barSetMode(m){BAR.mode=m;try{m?localStorage.setItem("casahub_bar",m):localStorage.removeItem("casahub_bar")}catch(e){}barListen()}
 /* Karte der Cocktailstation, gilt für alle Geräte (Cloud config/barmenu). std = Cocktails, broet = nur Aperol und Lillet, dazu Brötchen (Wunsch Robin 13.12.2026) */
-const BAR_EXTRA={b_schinken:"Schinkenbrötchen",b_kaese:"Käsebrötchen",b_salami:"Salamibrötchen",b_lachs:"Lachsbrötchen"};
-const BAR_MENUS={std:{n:"Cocktails",ids:BAR_IDS},broet:{n:"Aperol, Lillet und Brötchen",ids:["aperol","lillet","b_schinken","b_kaese","b_salami","b_lachs"]}};
+const BAR_EXTRA={b_schinken:"Schinkenbrötchen",b_kaese:"Käsebrötchen",b_salami:"Salamibrötchen",b_lachs:"Lachsbrötchen",b_kaffee:"Filterkaffee"};
+const BAR_MENUS={std:{n:"Cocktails",ids:BAR_IDS},broet:{n:"Aperol, Lillet und Brötchen",ids:["aperol","lillet","b_kaffee","b_schinken","b_kaese","b_salami","b_lachs"]}};
 BAR.menu="std";BAR.mun=null;
 function barMenuListen(){if(BAR.mun||typeof FB==="undefined"||!FB||!FB.fs||!FB.user)return;
   BAR.mun=FB.fs.doc("config/barmenu").onSnapshot(d=>{const m=d.exists&&d.data().m;const nm=BAR_MENUS[m]?m:"std";if(nm!==BAR.menu){BAR.menu=nm;barRender()}},()=>{BAR.mun=null})}
 function barSetMenu(m){if(!BAR_MENUS[m])return;BAR.menu=m;const ok=BAR_MENUS[m].ids;for(const k in BAR.cart)if(!ok.includes(k))delete BAR.cart[k];barRender();
   if(typeof FB!=="undefined"&&FB&&FB.fs)FB.fs.doc("config/barmenu").set({m,t:Date.now()}).then(()=>toast("Karte für alle umgestellt: "+BAR_MENUS[m].n),()=>toast("Umstellen hat nicht geklappt, keine Verbindung."))}
 function barName(id){const p=P[id];return p?p.name:(BAR_EXTRA[id]||id)}
-const BAR_LOOK={aperol:["#ff8a2a","#d9440a"],lillet:["#ef5a8c","#9c1450"],gluehwein:["#a3233a","#4a0912"],gluehapfel0:["#f0b43c","#a8620f"],ginto:["#4cc3d6","#17657f"],havana:["#7a4a2c","#24120a"],b_schinken:["#f28aa0","#b33a57"],b_kaese:["#ffd34d","#c98a00"],b_salami:["#e0453a","#7a1410"],b_lachs:["#ff9a6b","#d0532a"]};
+const BAR_LOOK={aperol:["#ff8a2a","#d9440a"],lillet:["#ef5a8c","#9c1450"],gluehwein:["#a3233a","#4a0912"],gluehapfel0:["#f0b43c","#a8620f"],ginto:["#4cc3d6","#17657f"],havana:["#7a4a2c","#24120a"],b_schinken:["#f28aa0","#b33a57"],b_kaese:["#ffd34d","#c98a00"],b_salami:["#e0453a","#7a1410"],b_lachs:["#ff9a6b","#d0532a"],b_kaffee:["#8a5a3a","#2e1a0e"]};
 function barIcon(id){const u="bi"+id,L=(a,b,c)=>`<linearGradient id="${u}${a}" x1="0" y1="0" x2="${c||0}" y2="1"><stop offset="0" stop-color="${b[0]}"/><stop offset="1" stop-color="${b[1]}"/></linearGradient>`;
   const ice=(x,y,r)=>`<g transform="rotate(${r} ${x} ${y})"><rect x="${x-7}" y="${y-7}" width="14" height="14" rx="3" fill="#fff" fill-opacity=".35" stroke="#fff" stroke-opacity=".75" stroke-width="1"/><path d="M${x-4} ${y-4}h5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/></g>`;
   const bub=(n,x0,x1,y0,y1)=>{let s="",k=7;for(let i=0;i<n;i++){k=(k*37+11)%101;const x=x0+(k%100)/100*(x1-x0);k=(k*53+29)%101;const y=y0+(k%100)/100*(y1-y0);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.8+(k%3)*0.45).toFixed(2)}" fill="#fff" opacity=".75"/>`}return s};
@@ -4223,6 +4223,7 @@ function barIcon(id){const u="bi"+id,L=(a,b,c)=>`<linearGradient id="${u}${a}" x
     <path d="M24 50Q28 38 44 35" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>
     ${top||'<g fill="#fff6dc"><ellipse cx="40" cy="42" rx="2.2" ry="1.2" transform="rotate(-20 40 42)"/><ellipse cx="52" cy="38" rx="2.2" ry="1.2" transform="rotate(15 52 38)"/><ellipse cx="62" cy="45" rx="2.2" ry="1.2" transform="rotate(-10 62 45)"/><ellipse cx="47" cy="49" rx="2.2" ry="1.2" transform="rotate(25 47 49)"/></g>'}`;
   const d={
+    b_kaffee:()=>mug(["#6b3e1e","#22110a"],`<ellipse cx="50" cy="44" rx="22" ry="2.6" fill="#c89a6a" opacity=".7"/>`),
     b_schinken:()=>bun(`<path d="M12 64Q30 58 50 66T88 64L86 78Q66 72 50 78T14 78Z" fill="#f28aa0" stroke="#c4566f" stroke-width="1"/><path d="M20 70Q40 66 60 72" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" fill="none"/>`),
     b_kaese:()=>bun(`<path d="M10 62H90L84 80L76 70L66 82L56 70L44 80L34 70L22 82L16 70Z" fill="#ffd34d" stroke="#d49a00" stroke-width="1"/><circle cx="30" cy="66" r="2.4" fill="#e8b400"/><circle cx="60" cy="65" r="2" fill="#e8b400"/>`),
     b_salami:()=>bun(`<ellipse cx="30" cy="70" rx="17" ry="7" fill="#c8322b" stroke="#7a1410"/><ellipse cx="68" cy="70" rx="17" ry="7" fill="#c8322b" stroke="#7a1410"/><g fill="#f6d3c8"><circle cx="24" cy="69" r="1.6"/><circle cx="34" cy="72" r="1.3"/><circle cx="64" cy="68" r="1.5"/><circle cx="74" cy="71" r="1.3"/><circle cx="30" cy="67" r="1"/><circle cx="70" cy="73" r="1"/></g>`),
