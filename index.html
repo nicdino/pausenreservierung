@@ -320,6 +320,9 @@ body.stdedit .plan3 .ed-foot [data-ea="done"]::after{content:" & speichern"}
 #livebar .dtxt small{font-weight:500;color:var(--muted);font-size:14px}
 #livebar button{min-height:44px;padding:8px 14px;font-size:16px}
 @media (max-width:560px){#livebar .dtxt b{font-size:19px}#livebar button{flex:1}}
+.m-ev.m-evtest{border-style:dashed;border-color:var(--hot)}.m-ev.m-evtest b{color:var(--hot)}
+.m-ev.m-evtest[aria-pressed="true"]{background:var(--hot);border-color:var(--hot);border-style:solid}.m-ev.m-evtest[aria-pressed="true"] b{color:#fff}
+.m-testbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:-4px 0 12px;padding:10px 14px;border-radius:12px;background:var(--hot-soft);color:var(--hot);font-size:15px}
 /* Statistiken */
 .st-title h3{font-family:var(--f-ui);font-size:24px;margin:0}.st-title .sub{margin:2px 0 14px;color:var(--muted)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
@@ -2463,7 +2466,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="14.12. L";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="14.12. M";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 function packBonPrint(){const bons=packBonOps();if(!bons.length){toast("Noch keine Pausenreservierungen.");return}
   const c=AX.printers&&AX.printers.foyer;if(!c||c.mode==="dialog")toast("Foyer-Drucker ist nicht eingerichtet, darum geht das Druckfenster auf.");
   printJobs(bons.map(ops=>({p:"foyer",ops,html:fyHtml(ops)})));toast(bons.length+" Bons Packliste gehen an den Drucker (Version "+APP_STAND+")")}
@@ -3898,6 +3901,7 @@ function attachDb(){
   db.doc("config/event").onSnapshot(snap=>{if(snap.exists){LV().event=clone(snap.data());renderSummary()}},()=>{});
   db.doc("config/areas").onSnapshot(snap=>{if(!snap.exists)return;const d=snap.data();if(!d||!d.events)return;
     AX=normAX(AXB||axT?merge3(AXB||{},AX,clone(d)):clone(d));AXB=clone(d);try{localStorage.setItem(AX_LS(),JSON.stringify(AX))}catch(e){}
+    if(!DEMO&&!AX.fx.mordClr1){AX.mord={};AX.fx=Object.assign({},AX.fx,{mordClr1:Date.now()});axSave()}
     axRerender()},()=>{});
   startPrintHub();barListen();
 }
@@ -4145,7 +4149,7 @@ function normAX(d){d=obj(d);const ev=obj(d.events);
   let dishes=Array.isArray(d.dishes)?d.dishes:clone(DISH0);
   Object.keys(obj(d.menu)).forEach(e=>(d.menu[e]||[]).forEach(x=>{if(x&&!dishes.some(y=>y.id===x.id))dishes.push({id:x.id,name:x.name,price:+x.price||0,ev:e})}));
   return {v:3,events:{mondo:Array.isArray(ev.mondo)?ev.mondo:clone(AREA_EV0.mondo),gross:Array.isArray(ev.gross)?ev.gross:clone(AREA_EV0.gross),aussen:Array.isArray(ev.aussen)?ev.aussen:clone(AREA_EV0.aussen)},
-    mres:obj(d.mres),mord:obj(d.mord),mpaid:obj(d.mpaid),mbons:obj(d.mbons),mlay:obj(d.mlay),mprod:obj(d.mprod),mabr:obj(d.mabr),dishes,firm:Object.assign({},FIRM0,obj(d.firm)),printers:{theke:Object.assign({},PRN0.theke,obj(obj(d.printers).theke)),kueche:Object.assign({},PRN0.kueche,obj(obj(d.printers).kueche)),foyer:Object.assign({},PRN0.foyer,obj(obj(d.printers).foyer)),beleg:obj(d.printers).beleg||PRN0.beleg},rno:+d.rno||0}}
+    mres:obj(d.mres),mord:obj(d.mord),mpaid:obj(d.mpaid),mbons:obj(d.mbons),mlay:obj(d.mlay),mprod:obj(d.mprod),mabr:obj(d.mabr),dishes,firm:Object.assign({},FIRM0,obj(d.firm)),printers:{theke:Object.assign({},PRN0.theke,obj(obj(d.printers).theke)),kueche:Object.assign({},PRN0.kueche,obj(obj(d.printers).kueche)),foyer:Object.assign({},PRN0.foyer,obj(obj(d.printers).foyer)),beleg:obj(d.printers).beleg||PRN0.beleg},rno:+d.rno||0,fx:obj(d.fx)}}
 let AX=normAX(null);
 try{AX=normAX(JSON.parse(localStorage.getItem(AX_LS())||"null"))}catch(e){}
 const AS={tab:{mondo:"plan",gross:"ev",aussen:"ev",inv:"bestand"},ev:null,pos:null,grp:"afg",split:null,resEdit:false,menuEdit:false,dedit:null,ub:null,reg:"in",medit:false,esel:null,edit:null,delq:null};
@@ -4176,7 +4180,9 @@ const hm=ts=>{const d=new Date(ts);return String(d.getHours()).padStart(2,"0")+"
 const mins=ts=>ts?Math.max(0,Math.floor((Date.now()-ts)/60000)):null;
 const agoTxt=ts=>{const m=mins(ts);return m==null?"":m<1?"gerade eben":m<60?`vor ${m} Min.`:`vor ${Math.floor(m/60)} Std. ${m%60} Min.`};
 const evSort=l=>l.slice().sort((a,b)=>(a.d||"").localeCompare(b.d||""));
-function mEv(){const l=evSort(AX.events.mondo);if(!l.length)return null;let e=l.find(x=>x.id===AS.ev);if(!e){const t=isoD();e=l.find(x=>(x.e||x.d)>=t)||l[l.length-1];AS.ev=e.id}return e}
+/* Test-Veranstaltung im Mondo (Wunsch Robin 13.12.2026): steht immer ganz vorne, zum Ausprobieren, lässt sich leeren */
+const M_TEST={id:"__test",d:isoD(),t:"Test",test:true};
+function mEv(){if(AS.ev==="__test")return M_TEST;const l=evSort(AX.events.mondo);if(!l.length)return null;let e=l.find(x=>x.id===AS.ev);if(!e){const t=isoD();e=l.find(x=>(x.e||x.d)>=t)||l[l.length-1];AS.ev=e.id}return e}
 const mRes=id=>obj(AX.mres[id]);
 const tLabel=n=>n==="T"?"Theke":"Tisch "+n;
 const cents=v=>Math.round(v*100);
@@ -4226,8 +4232,12 @@ function renderArea(){if(AREA==="foyer")return;
   box.innerHTML=AREA==="inv"?invView(tab):pos?posView():AREA!=="mondo"||tab==="ev"?evView(AREA):tab==="plan"?mPlanView():tab==="res"?resView():tab==="abr"?mAbrView():tab==="open"?openView():paidView();
   keep.forEach(([k,v])=>{const el=box.querySelector(`[data-keepscroll="${k}"]`);if(el)el.scrollTop=v})}
 
-function evBar(){const cur=mEv();const l=evSort(AX.events.mondo);if(!l.length)return `<div class="m-empty">Noch keine Mondo-Veranstaltung. Unter „Veranstaltungen“ eintragen.</div>`;
-  return `<div class="m-evbar" role="group" aria-label="Veranstaltung wählen">${l.map(e=>{const nr=Object.keys(mRes(e.id)).length;return `<button class="m-ev" data-mev="${esc(e.id)}" aria-pressed="${e.id===cur.id}"><b>${esc(e.t)}</b><small>${fdS(e.d)}${nr?`, ${nr} reserviert`:""}</small></button>`}).join("")}</div>`}
+function evBar(){const cur=mEv()||M_TEST;const l=evSort(AX.events.mondo);
+  const tn=Object.keys(mRes("__test")).length+Object.keys(obj(AX.mord.__test)).length;
+  const tb=`<button class="m-ev m-evtest" data-mev="__test" aria-pressed="${cur.id==="__test"}"><b>Test</b><small>zum Ausprobieren</small></button>`;
+  const clr=cur.id==="__test"?`<div class="m-testbar"><span><b>Testmodus.</b> Hier kannst du alles ausprobieren.${tn?"":" Gerade ist nichts drin."}</span>${tn?`<button class="ghost danger" data-mtestclr type="button">${AS.delq==="__testclr"?"Sicher? Nochmal tippen":"Test leeren"}</button>`:""}</div>`:"";
+  if(!l.length)return `<div class="m-evbar" role="group" aria-label="Veranstaltung wählen">${tb}</div>${clr}<div class="m-empty">Noch keine Mondo-Veranstaltung. Unter „Veranstaltungen“ eintragen.</div>`;
+  return `<div class="m-evbar" role="group" aria-label="Veranstaltung wählen">${tb}${l.map(e=>{const nr=Object.keys(mRes(e.id)).length;return `<button class="m-ev" data-mev="${esc(e.id)}" aria-pressed="${e.id===cur.id}"><b>${esc(e.t)}</b><small>${fdS(e.d)}${nr?`, ${nr} reserviert`:""}</small></button>`}).join("")}</div>${clr}`}
 
 /* Tischplan, gedreht wie Nicos Skizze (links Theke, rechts Glasfront). Bildschirm X = 2330 − y, Y = x − 370 */
 function chairsOf(t){if(t.r!=="in")return "";const lx=t.w>=t.h;const nA=Math.ceil(t.pl/2),nB=t.pl-nA;
@@ -5120,6 +5130,8 @@ $("view-area").addEventListener("input",e=>{if(AREA==="inv")invInput(e.target)})
 $("view-area").addEventListener("change",e=>{if(AREA==="inv")invChange(e.target)});
 $("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closest("["+s+"]");let b;if(AREA==="inv"){invClick(T,g);return}const ev=mEv();
   if(b=g("data-mev")){AS.ev=b.dataset.mev;AS.pos=null;AS.delq=null;renderArea();return}
+  if(b=g("data-mtestclr")){if(AS.delq!=="__testclr"){AS.delq="__testclr";renderArea();return}AS.delq=null;AS.pos=null;
+    ["mres","mord","mpaid","mbons","mabr"].forEach(k=>{if(AX[k])delete AX[k].__test});axSave();toast("Test geleert");renderArea();return}
   if(AREA==="mondo"&&AS.tab.mondo==="abr"&&AS.pos==null&&mAbrClick(T,g))return;
   if(b=g("data-atab2")){goTab(b.dataset.atab2);return}
   if(b=g("data-mreg")){AS.reg=b.dataset.mreg;AS.esel=null;renderArea();return}

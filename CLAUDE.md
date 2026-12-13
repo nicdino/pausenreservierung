@@ -24,6 +24,7 @@ Schreibweise immer und überall **CaSa** (z. B. „CaSa Hub“), nie „Casa“ 
 - **Veranstaltung wählen** (seit 13.12.2026, Wunsch Robin): Wer das Foyer öffnet, wählt immer zuerst die Veranstaltung auf einem eigenen Bildschirm (`openEvStart`, `renderEvStart`): läuft gerade (Weitermachen, Abschließen), kommende (Starten), eigener Name, abgeschlossene (Ansehen). Oben steht immer fest, welche Veranstaltung läuft (`#livebar`, Knöpfe Wechseln und Abschließen). Nach dem Abschließen geht die Auswahl direkt wieder auf.
 - **Veranstaltungen und Kalender**: Monats-PDF mit allen Terminen hochladen, Veranstaltungen werden automatisch eingetragen.
 - **Statistiken**: frühere Veranstaltungen ansehen, bearbeiten, löschen. Oben im Veranstaltungsmenü „Frühere Veranstaltungen anzeigen“ öffnet eine abgeschlossene Veranstaltung komplett (Reservierungen, Abrechnung, Kasse, Kühlhaus). Dort lässt sich alles bearbeiten, Änderungen landen direkt im Eintrag im Verlauf (`archSave`, `config/history`), die laufende Veranstaltung bleibt unberührt.
+- **Mondo Test** (seit 13.12.2026, Wunsch Robin): erste Veranstaltung in der Mondo-Leiste ist immer „Test“ zum Ausprobieren (`M_TEST`, id `__test`, steht nicht in `AX.events.mondo`), „Test leeren“ löscht `mres`/`mord`/`mpaid`/`mbons`/`mabr` von `__test`. `AX.fx` hält Merker für einmalige Aufräumaktionen.
 - **Team-Login** über Firebase mit Rollen Developer, Admin, Team, Demo. Details in `docs/firebase-team-sync.md`.
 
 ## Technik
