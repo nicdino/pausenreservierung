@@ -2,6 +2,10 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 13.12.2026 (abends), Robin
+- Menü im Foyer aufgeräumt: oben nur noch Verbrauch (früher Abrechnung), Pausenreservierung, Kassenfunktion und Kalender. Statistiken und Packliste stehen unten bei Tischkarten, Cocktailstation usw. Kühlhaus ist aus dem Menü raus. Kalender zeigt die Veranstaltungen als Liste, Knopf „Monatsansicht“ wechselt zum Monat (Umbau per kleinem Skript am Ende von `index.html`, Knöpfe behalten ihre IDs)
+- Tischnummern im 3D-Plan größer (leichter anzutippen), Bestellfenster der Pausenreservierung größer: Produktkacheln, Name, bestellte Artikel, Plus/Minus und Summe. Version „V 14.12. K“
+
 ## 14.12.2026, Robin
 - Bons kamen doppelt raus. Ursache: zwei Druckzentralen gleichzeitig (zweiter Tab oder zweites Gerät mit Druck-Brücke) haben denselben Bon geholt. Jetzt holt sich jede Druckzentrale den Bon per Transaktion, nur eine druckt (`pqAdd`)
 - Cocktailstation, Karte „Aperol, Lillet und Brötchen“: Filterkaffee, Glühwein und Glühwein alkoholfrei dazu
