@@ -849,7 +849,7 @@ body.area-foyer .offarea,body.area-foyer #view-area,body:not(.area-foyer) .foyer
 .inv-n{flex:1;min-width:180px;font-size:17px}.inv-n small{display:block;color:var(--muted);font-size:13px}
 .inv-in{display:flex;gap:10px;align-items:center}.inv-in label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
 .inv-in input{width:78px;padding:12px 8px;font:inherit;font-size:19px;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-.inv-neg{color:var(--accent)}.inv-sum{min-width:54px;text-align:right;font-variant-numeric:tabular-nums}
+.inv-neg{color:var(--accent)}.inv-sum{min-width:130px;text-align:right;font-variant-numeric:tabular-nums}
 .inv-bar{position:sticky;bottom:0;display:flex;gap:10px;justify-content:flex-end;padding:12px 0;margin-top:14px;background:var(--bg);border-top:1px solid var(--line)}.inv-bar .big{padding:16px 22px;font-size:18px}
 .inv-ev{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px;background:var(--surface)}.inv-ev summary{display:flex;gap:14px;cursor:pointer;list-style:none;align-items:baseline}.inv-ev summary .d{font-weight:700;min-width:96px}.inv-ev summary small{display:block;color:var(--muted)}.inv-ev .inv-tbl{margin:10px 0}
 .inv-prod .inv-ph,.inv-pr{display:grid;grid-template-columns:minmax(140px,2.2fr) minmax(60px,.8fr) 72px minmax(80px,.9fr) minmax(110px,1.2fr) auto;gap:6px;align-items:center}
@@ -4847,7 +4847,7 @@ function invFormView(k){const d=invDraft(k);const inv=k==="inventur";const st=in
     <div class="m-empty inv-hint">${inv?"Trag ein, was gerade da ist. Ganze Kisten links, einzelne Flaschen rechts. Leer lassen heißt nicht gezählt, dann bleibt der alte Wert.":"Trag ein, was geliefert wurde. Ganze Kisten links, einzelne Stück rechts. Das wird zum Bestand dazugerechnet."}</div>${inv?`<div class="inv-actions"><button class="ghost" data-invprint="blank">Zählliste drucken</button></div>`:""}`;
   const rows=invGroups().map(([cn,l])=>`<h3 class="inv-h">${esc(cn)}</h3><div class="inv-rows">${l.map(it=>{const v=obj(d.q[it.id]);const per=+it.per||1;const u=invUnits(it,v);const dr=INV_DRINK.includes(it.c);
     return `<div class="inv-row"><div class="inv-n">${invName(it)}<small>${per>1?esc(it.kn||"Kiste")+" = "+per+(dr?" Flaschen":" Stück"):"nur Stück"}${inv&&st[it.id]!=null?", bisher "+invQty(st[it.id],it):""}</small></div>
-      <div class="inv-in">${per>1||dr?`<label><input type="number" min="0" inputmode="numeric" data-invq="${k}|${esc(it.id)}|k" value="${esc(v.k==null?"":v.k)}" placeholder="0"><span>${esc(INV_KN[it.kn||"Kiste"]||it.kn||"Kisten")}</span></label>`:""}<label><input type="number" min="0" inputmode="numeric" data-invq="${k}|${esc(it.id)}|s" value="${esc(v.s==null?"":v.s)}" placeholder="0"><span>${dr?"Flaschen":"Stück"}</span></label><b class="inv-sum" data-invsum="${esc(it.id)}">${u==null?"":"= "+u}</b></div></div>`}).join("")}</div>`).join("");
+      <div class="inv-in">${per>1||dr?`<label><input type="number" min="0" inputmode="numeric" data-invq="${k}|${esc(it.id)}|k" value="${esc(v.k==null?"":v.k)}" placeholder="0"><span>${esc(INV_KN[it.kn||"Kiste"]||it.kn||"Kisten")}</span></label>`:""}<label><input type="number" min="0" inputmode="numeric" data-invq="${k}|${esc(it.id)}|s" value="${esc(v.s==null?"":v.s)}" placeholder="0"><span>${dr?"Flaschen":"Stück"}</span></label><b class="inv-sum" data-invsum="${esc(it.id)}">${u==null?"":"= "+invQty(u,it)}</b></div></div>`}).join("")}</div>`).join("");
   const n=Object.keys(d.q).filter(id=>{const it=invItems().find(x=>x.id===id);return it&&invUnits(it,d.q[id])!=null}).length;
   return top+rows+`<div class="inv-bar"><button class="ghost" data-invclear="${k}">Alles leeren</button><button class="btn-solid big" data-invsave="${k}">${inv?"Inventur speichern":"Lieferung buchen"} <small data-invcount>(${n} Produkte)</small></button></div>`}
 function invHistView(){const L=invLogSorted().reverse();if(!L.length)return `<div class="m-empty">Noch nichts gespeichert. Hier stehen später alle Inventuren und Bestellungen.</div>`;
@@ -4882,11 +4882,14 @@ function invClick(T,g){let b;
     invEditItems(L=>L.push({id:"ip"+Date.now().toString(36),n,s:$("invn-s").value.trim(),per:Math.max(1,parseInt($("invn-per").value,10)||1),kn:$("invn-kn").value,c:$("invn-c").value}));renderArea();toast(n+" hinzugefügt");return true}
   return false}
 function invInput(T){if(T.dataset.invq){const [k,id,f]=T.dataset.invq.split("|");const d=invDraft(k);const v=d.q[id]=obj(d.q[id]);v[f]=T.value;if(v.k===""&&v.s==="")delete d.q[id];invDraftSave();
-    const it=invItems().find(x=>x.id===id);const s=document.querySelector(`[data-invsum="${id}"]`);if(it&&s){const u=invUnits(it,d.q[id]);s.textContent=u==null?"":"= "+u}
+    const it=invItems().find(x=>x.id===id);const s=document.querySelector(`[data-invsum="${id}"]`);if(it&&s){const u=invUnits(it,d.q[id]);s.textContent=u==null?"":"= "+invQty(u,it)}
     const c=document.querySelector("[data-invcount]");if(c)c.textContent="("+Object.keys(d.q).filter(x=>{const i=invItems().find(y=>y.id===x);return i&&invUnits(i,d.q[x])!=null}).length+" Produkte)";return}
   if(T.dataset.invdate){invDraft(T.dataset.invdate).d=T.value;invDraftSave();return}
   if(T.dataset.invnote){invDraft(T.dataset.invnote).note=T.value;invDraftSave();return}}
-function invChange(T){const f=T.dataset.invpf;if(!f)return;const row=T.closest("[data-invp]");if(!row)return;const id=row.dataset.invp;
+function invChange(T){if(T.dataset.invq){const [k,id,f]=T.dataset.invq.split("|");const it=invItems().find(x=>x.id===id);const per=it?+it.per||1:1;if(f!=="s"||per<=1)return;
+    const v=obj(invDraft(k).q[id]);const n=parseInt(v.s,10);if(isNaN(n)||n<per)return;const kk=(parseInt(v.k,10)||0)+Math.floor(n/per);v.k=String(kk);v.s=String(n%per);invDraftSave();
+    const row=T.closest(".inv-row");const ki=row&&row.querySelector(`[data-invq="${k}|${id}|k"]`);if(ki)ki.value=v.k;T.value=v.s;return}
+  const f=T.dataset.invpf;if(!f)return;const row=T.closest("[data-invp]");if(!row)return;const id=row.dataset.invp;
   invEditItems(L=>{const it=L.find(x=>x.id===id);if(!it)return;it[f]=f==="per"?Math.max(1,parseInt(T.value,10)||1):T.value})}
 function goTab(t){AS.tab[AREA]=t;AS.pos=null;AS.edit=null;AS.delq=null;AS.medit=false;renderArea();sideOpen(false);window.scrollTo(0,0)}
 $("atabs").addEventListener("click",e=>{const b=e.target.closest("[data-atab]");if(b)goTab(b.dataset.atab)});
