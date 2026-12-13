@@ -2330,7 +2330,9 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
   const head=t=>[{a:"c",b:1,z:"d",s:"PACKLISTE"},{a:"c",b:1,s:t},...(S.event&&S.event.name?[{a:"c",s:S.event.name}]:[]),{line:1}];
   const bons=[];const ids=ORDER.filter(k=>T(k)>0);
   const crate=ids.filter(k=>P[k].crate);
-  if(crate.length){const b=head("Kühlhaus-Kiste");crate.forEach(k=>b.push({b:1,s:T(k)+"x "+nmSz(P[k])+sp(k)}));b.push({s:"Summe "+crate.reduce((a,k)=>a+T(k),0)+" Flaschen"},{tear:1});bons.push(b)}
+  /* Kühlhaus-Kiste getrennt für unten und oben, je ein eigenes Stück (Wunsch Robin 14.12.2026) */
+  [["unten",u],["oben",o]].forEach(([f,d])=>{const cr=crate.filter(k=>d.tot[k]>0);if(!cr.length)return;
+    const b=head("Kühlhaus-Kiste "+f);cr.forEach(k=>b.push({b:1,s:d.tot[k]+"x "+nmSz(P[k])}));b.push({s:"Summe "+cr.reduce((a,k)=>a+d.tot[k],0)+" Flaschen "+f},{tear:1});bons.push(b)});
   [["unten",u],["oben",o]].forEach(([f,d])=>{if(!d.keys.length)return;const gl=GLASS_ORDER.filter(t=>d.glass[t]);if(!gl.length&&!d.deck.length)return;
     const b=head("Gläser, Teller und Snacks "+f);gl.forEach(t=>b.push({b:1,s:d.glass[t]+"x "+GLASS[t][d.glass[t]===1?0:1]}));
     if(d.deck.length){b.push({s:"Snacks:"});d.deck.forEach(k=>b.push({b:1,s:d.tot[k]+"x "+nmSz(P[k])}))}

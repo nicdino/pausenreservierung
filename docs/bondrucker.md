@@ -114,7 +114,7 @@ Einstellen: Bereich Foyer, Seitenleiste **Bondrucker**. Gespeichert als Drucker 
 Kam vor, wenn zwei Druckzentralen liefen (CaSa Hub zweimal offen auf dem Laptop mit Druck-Brücke, oder zwei Geräte mit Druck-Brücke). Seitdem holt sich jede Druckzentrale den Bon in einer Firestore-Transaktion (`pq` 1 → 2), nur die erste druckt. Trotzdem am besten nur einen Tab mit dem CaSa Hub auf dem Drucker-Laptop offen lassen.
 
 ### Packliste als Bons (12.12.2026)
-In der Packliste druckt **Packliste als Bons** alles am Foyer-Drucker, damit man keinen A4-Drucker anschließen muss. Jeder Teil ist ein eigenes Stück mit Teilschnitt: Kühlhaus-Kiste (unten und oben zusammen, mit Aufteilung), Gläser, Teller und Snacks unten, dasselbe oben, Wein und Sekt mit Brezeln und Flaschen zum Mitnehmen, Brezeln einzeln. Ist kein Foyer-Drucker eingerichtet, geht das Druckfenster auf.
+In der Packliste druckt **Packliste als Bons** alles am Foyer-Drucker, damit man keinen A4-Drucker anschließen muss. Jeder Teil ist ein eigenes Stück mit Teilschnitt: Kühlhaus-Kiste unten und Kühlhaus-Kiste oben (je ein Stück, seit 14.12.2026), Gläser, Teller und Snacks unten, dasselbe oben, Wein und Sekt mit Brezeln und Flaschen zum Mitnehmen, Brezeln einzeln. Ist kein Foyer-Drucker eingerichtet, geht das Druckfenster auf.
 
 ### Einrichten vor der Schicht (10.12.2026, 17:30 bis Einlass 19:00)
 
