@@ -590,6 +590,8 @@ table.list td .sz{color:var(--muted)}
 .modal-box h2{margin:0;font-family:var(--f-ui);font-size:24px}
 .modal-box p{margin:0;line-height:1.45}
 .rm-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#updbar{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:10050;display:flex;gap:14px;align-items:center;padding:10px 12px 10px 18px;border-radius:14px;background:#2e9e5b;color:#fff;font-size:17px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#updbar button{min-height:48px;padding:8px 18px;border:0;border-radius:10px;background:#fff;color:#1f7a44;font:inherit;font-weight:800;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:15px;z-index:50;max-width:calc(100% - 32px)}
 #printout{display:none}
 @media (prefers-reduced-motion:no-preference){.tbl{transition:background .15s,border-color .15s}}
@@ -2478,7 +2480,20 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="14.12. P";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="14.12. Q";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+/* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
+   Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
+(function(){if(!/^https?:$/.test(location.protocol)||(window.claude&&window.claude.use))return;
+  const url=location.origin+location.pathname;let last=Date.now(),neu=null,busyT=null;
+  ["pointerdown","keydown","input"].forEach(ev=>addEventListener(ev,()=>{last=Date.now()},true));
+  const busy=()=>{const a=document.activeElement;return (a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||Date.now()-last<60000};
+  const go=()=>{try{sessionStorage.setItem("casahub_upd",neu||"")}catch(e){}location.reload()};
+  const banner=()=>{let b=document.getElementById("updbar");if(!b){b=document.createElement("div");b.id="updbar";b.innerHTML=`<span>Neue Version ist da.</span><button type="button">Jetzt aktualisieren</button>`;b.querySelector("button").onclick=go;document.body.appendChild(b)}};
+  const tryGo=()=>{if(!neu)return;if(!busy()){go();return}banner();clearTimeout(busyT);busyT=setTimeout(tryGo,15000)};
+  async function check(){if(neu){tryGo();return}try{const r=await fetch(url,{cache:"reload"});if(!r.ok)return;const t=await r.text();const m=t.match(/const APP_STAND="([^"]+)"/);
+    if(m&&m[1]!==APP_STAND){neu=m[1];tryGo()}}catch(e){}}
+  setInterval(check,120000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});setTimeout(check,20000);
+  try{const u=sessionStorage.getItem("casahub_upd");if(u!==null){sessionStorage.removeItem("casahub_upd");setTimeout(()=>{if(typeof toast==="function")toast("Neue Version geladen ("+APP_STAND+")")},1500)}}catch(e){}})();
 function packBonPrint(){const bons=packBonOps();if(!bons.length){toast("Noch keine Pausenreservierungen.");return}
   const c=AX.printers&&AX.printers.foyer;if(!c||c.mode==="dialog")toast("Foyer-Drucker ist nicht eingerichtet, darum geht das Druckfenster auf.");
   printJobs(bons.map(ops=>({p:"foyer",ops,html:fyHtml(ops)})));toast(bons.length+" Bons Packliste gehen an den Drucker (Version "+APP_STAND+")")}
