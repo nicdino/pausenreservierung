@@ -27,6 +27,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - Kurze Produktnamen für Auswahl, Kasse, Bons und Packliste (Weißwein, Weinschorle, Radler, Cola, Wasser Sprudel …), Kassenbericht und Excel bleiben mit vollen Namen (`SHORT`). Version „V 14.12. H“
 - Solidarfonds (2020 € bar) war nicht weg, das Archiv zeigte nur die Pausenreservierung mit 0 €. Jetzt: grüner Balken „Läuft gerade“ oben im Foyer, Veranstaltungsmenü mit Abschnitten (läuft gerade, kommende, abgeschlossen mit Kassenumsatz), abgeschlossene ohne Pause öffnen direkt in der Abrechnung. Version „V 14.12. I“
 - Neu im Archiv-Balken: „Wieder aktiv machen“, holt eine versehentlich abgeschlossene Veranstaltung zurück als laufende (für Solidarfonds). Version „V 14.12. J“
+- Abgeschlossene Veranstaltungen zeigen dahinter, was noch fehlt (Kassenbericht fehlt, Kasse nicht gezählt, zu viel oder zu wenig in der Kasse) oder grün „Alles stimmt“. Korrekturen im Kassenbericht einer abgeschlossenen Veranstaltung werden automatisch im Bestand nachgebucht (Verlauf: „Korrektur Kassenbericht“). Version „V 14.12. N“
 
 ## 13.12.2026, Robin
 - Cocktailstation hat jetzt zwei Karten, oben beim Bestellen umschaltbar, gilt für alle Geräte (`config/barmenu`): „Cocktails“ wie bisher oder „Aperol, Lillet und Brötchen“ (Aperol Spritz, Lillet Wildberry, Schinken-, Käse-, Salami- und Lachsbrötchen mit eigenen Bildern)

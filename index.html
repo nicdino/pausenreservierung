@@ -310,6 +310,11 @@ body.stdedit .plan3 .ed-foot [data-ea="done"]::after{content:" & speichern"}
 .es-row button{min-height:50px;padding:10px 20px;font-size:18px}
 .es-row.next{border-color:var(--accent)}
 .es-row.past .d,.es-row.past .t{opacity:.75}
+.es-row.past{grid-template-columns:86px minmax(0,1fr) auto auto}
+.htodo{display:inline-block;padding:8px 12px;border-radius:10px;font-size:15px;font-weight:700;line-height:1.25;max-width:260px}
+.htodo.ok{background:color-mix(in srgb,#2e9e5b 16%,transparent);color:#2e9e5b}.htodo.bad{background:color-mix(in srgb,#d9822b 18%,transparent);color:#c0661a}
+.evmenu .htodo{margin-left:auto;font-size:13px;padding:6px 10px;flex:0 0 auto;max-width:200px}
+@media (max-width:560px){.es-row.past{grid-template-columns:62px minmax(0,1fr)}.es-row.past .htodo{grid-column:1/-1;max-width:none}}
 .es-own{display:flex;gap:8px;flex-wrap:wrap}.es-own input{flex:1 1 220px;min-width:0;padding:14px;font:inherit;font-size:18px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
 .es-own button{min-height:52px;padding:10px 20px;font-size:18px}
 @media (max-width:560px){.es-head{flex-wrap:wrap}.es-head .ghost{margin-left:0;width:100%}.es-row{grid-template-columns:62px minmax(0,1fr)}.es-row button{grid-column:1/-1}.es-cur b{font-size:26px}.es-head h2{font-size:24px}}
@@ -1689,7 +1694,7 @@ const ARCH=()=>S.viewHist!=null;const LV=()=>ARCH()?S.live:S;
 let archT=null;function archSave(){clearTimeout(archT);archT=setTimeout(()=>{archT=null;if(!ARCH())return;const H=S.history||[];let i=H.findIndex(h=>h.saved===S.viewSaved);if(i<0)i=S.viewHist;const h=H[i];if(!h)return;
   const s=statSnapshot();const keep={};s.keys.forEach(k=>keep[k]=clone(S.res[k]));
   Object.assign(h,{rev:Math.round(s.rev*100)/100,items:s.items,res:s.keys.length,cats:s.cats,prod:s.prod,top:Object.entries(s.prod).sort((a,b)=>b[1]-a[1]).slice(0,3),data:keep,abr:abrSnap(),abrRaw:clone(S.abr),edited:Date.now()});
-  saveDoc("config/history",{items:S.history})},600)}
+  saveDoc("config/history",{items:S.history});if(typeof invArchFix==="function")invArchFix(h.name)},600)}
 let archToastT=0;function archBlock(){if(Date.now()-archToastT>4000){archToastT=Date.now();toast("Archiv: Änderungen werden hier nicht gespeichert.")}}
 function lsSave(){const L=LV();try{localStorage.setItem(LSK,JSON.stringify({res:L.res,layout:L.layout,event:L.event,custom:S.custom,abr:L.abr,events:S.events,evMonth:S.evMonth,history:S.history,std:S.std||null}))}catch(e){}}
 function lsLoad(){try{const d=JSON.parse(localStorage.getItem(LSK)||(DEMO?null:localStorage.getItem("pausenres_v1"))||"null");if(d){S.res=d.res||{};if(d.layout&&d.layout.tables&&d.layout.v===DEFAULT_LAYOUT.v)S.layout=normLayout(d.layout);if(d.event)S.event=d.event;if(Array.isArray(d.events)){S.events=d.events;S.evMonth=d.evMonth||""}if(Array.isArray(d.history))S.history=d.history;if(d.std&&d.std.tables)S.std=d.std;if(Array.isArray(d.custom))S.custom=d.custom;if(d.abr)S.abrLoaded=d.abr}}catch(e){}buildProducts(S.custom)}
@@ -2466,7 +2471,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="14.12. M";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="14.12. N";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 function packBonPrint(){const bons=packBonOps();if(!bons.length){toast("Noch keine Pausenreservierungen.");return}
   const c=AX.printers&&AX.printers.foyer;if(!c||c.mode==="dialog")toast("Foyer-Drucker ist nicht eingerichtet, darum geht das Druckfenster auf.");
   printJobs(bons.map(ops=>({p:"foyer",ops,html:fyHtml(ops)})));toast(bons.length+" Bons Packliste gehen an den Drucker (Version "+APP_STAND+")")}
@@ -3195,6 +3200,14 @@ function renderLiveBar(){const lb=$("livebar");if(!lb)return;if(ARCH()){lb.hidde
 function renderEvPick(){renderLiveBar();const b=$("evpick");if(!b)return;const name=(S.event&&S.event.name)||"";const info=S.tab==="cal"||S.tab==="ev";
   $("evbox").hidden=info&&!name;b.classList.toggle("on",!!name);b.classList.toggle("none",!name);b.classList.toggle("static",info);b.disabled=info;
   $("evk").textContent=ARCH()?"Archiv":name?"Läuft gerade":"Veranstaltung";$("evpick").classList.toggle("arch",ARCH());$("evv").textContent=name||"Veranstaltung auswählen";if(info)closeEvMenu()}
+/* Was bei einer abgeschlossenen Veranstaltung noch fehlt (Wunsch Robin 14.12.2026) */
+function histTodo(x){const a=obj(x.abrRaw),s=x.abr||{};if(!(s.sum>0))return {c:"bad",t:"Kassenbericht fehlt"};
+  const tot=kbSum(obj(a.kb1&&a.kb1.n));if(!(tot>0))return {c:"bad",t:"Kasse noch nicht gezählt"};
+  const d=Math.round((tot-(pnum(a.start==null?500:a.start)+(+s.bar||0)))*100)/100;
+  if(d>=0.01)return {c:"bad",t:eur(d)+" zu viel in der Kasse, Kassenbericht korrigieren"};
+  if(d<=-0.01)return {c:"bad",t:eur(-d)+" fehlen in der Kasse, Kassenbericht prüfen"};
+  return {c:"ok",t:"Alles stimmt"}}
+function histTodoHtml(x){const o=histTodo(x);return `<span class="htodo ${o.c}">${o.c==="ok"?"✓ ":"! "}${esc(o.t)}</span>`}
 function openEvMenu(){const ups=upcoming().filter(e=>!e.noCasa);const cur=S.event&&S.event.evId;
   let h=`<div class="mh">Kommende Veranstaltungen, zum Starten</div>`+(ups.length?ups.map(e=>{const m=evMeta(e);const done=e.id!==cur&&histIdxFor(e)>=0;return `<button role="option" data-evp="${esc(e.id)}" aria-selected="${e.id===cur}"><span class="d">${esc(evDe(e))}</span><span><b>${esc(e.name)}</b><small>${done?"Abgeschlossen, zum Ansehen und Bearbeiten":esc([m.where,e.pause&&e.pause!=="keine"?"Pause "+e.pause:""].filter(Boolean).join(", "))}</small></span></button>`}).join("")
     :`<div class="mt">Noch keine kommenden Termine. Lade unter „Kalender“ die Monats-PDF hoch.</div>`);
@@ -3203,7 +3216,7 @@ function openEvMenu(){const ups=upcoming().filter(e=>!e.noCasa);const cur=S.even
   h+=`<div class="sep"></div><button data-evp="__own"><span class="d">✎</span><span><b>Eigenen Namen eingeben</b><small>für Veranstaltungen, die nicht in der Liste stehen</small></span></button>`;
   const H=S.history||[];
   if(H.length){const n=S.evPast?200:12;h+=`<div class="sep"></div><div class="mh">Abgeschlossen, zum Ansehen und Bearbeiten</div>`;
-    h+=H.map((x,i)=>[x,i]).reverse().slice(0,n).map(([x,i])=>{const ks=x.abr&&x.abr.sum;return `<button class="past" data-hist="${i}"><span class="d">${esc(deDate(x.date).slice(0,6))}</span><span><b>${esc(x.name)}</b><small>${ks?"Kasse "+eur(ks)+(x.abr.bar?", davon bar "+eur(x.abr.bar):""):"Kassenbericht leer"}${x.res?", "+x.res+" Reservierung"+(x.res===1?"":"en")+" "+eur(x.rev||0):""}</small></span></button>`}).join("");
+    h+=H.map((x,i)=>[x,i]).reverse().slice(0,n).map(([x,i])=>{const ks=x.abr&&x.abr.sum;return `<button class="past" data-hist="${i}"><span class="d">${esc(deDate(x.date).slice(0,6))}</span><span><b>${esc(x.name)}</b><small>${ks?"Kasse "+eur(ks)+(x.abr.bar?", davon bar "+eur(x.abr.bar):""):"Kassenbericht leer"}${x.res?", "+x.res+" Reservierung"+(x.res===1?"":"en")+" "+eur(x.rev||0):""}</small></span>${histTodoHtml(x)}</button>`}).join("");
     if(H.length>12)h+=`<button data-evp="__past" aria-expanded="${!!S.evPast}"><span class="d">${S.evPast?"▴":"▾"}</span><span><b>${S.evPast?"Weniger anzeigen":"Alle "+H.length+" anzeigen"}</b></span></button>`}
   $("evmenu").innerHTML=h;$("evmenu").hidden=false;$("evpick").setAttribute("aria-expanded","true");const f=$("evmenu").querySelector('[aria-selected="true"]')||$("evmenu").querySelector("button");if(f)f.focus()}
 function closeEvMenu(){$("evmenu").hidden=true;$("evpick").setAttribute("aria-expanded","false")}
@@ -3246,7 +3259,7 @@ function renderEvStart(){const e=S.event||{};const on=!!e.name;let sum=0;try{sum
   h+=`<p class="es-h">Nicht in der Liste?</p><div class="es-own"><input id="es-name" placeholder="Name der Veranstaltung" autocomplete="off" aria-label="Name der Veranstaltung"><button class="ghost" data-es="own" type="button">Mit diesem Namen starten</button></div>`;
   const H=S.history||[];
   if(H.length){h+=`<p class="es-h">Abgeschlossen, zum Ansehen und Bearbeiten</p><div class="es-list">${H.map((x,i)=>[x,i]).reverse().slice(0,8).map(([x,i])=>{const ks=x.abr&&x.abr.sum;
-      return `<div class="es-row past">${dBox(x.date)}<span class="t"><b>${esc(x.name)}</b><small>${ks?"Kasse "+eur(ks):"Kassenbericht leer"}${x.res?", "+x.res+" Reservierung"+(x.res===1?"":"en"):""}</small></span><button class="ghost" data-es-hist="${i}" type="button">Ansehen</button></div>`}).join("")}</div>`;
+      return `<div class="es-row past">${dBox(x.date)}<span class="t"><b>${esc(x.name)}</b><small>${ks?"Kasse "+eur(ks):"Kassenbericht leer"}${x.res?", "+x.res+" Reservierung"+(x.res===1?"":"en"):""}</small></span>${histTodoHtml(x)}<button class="ghost" data-es-hist="${i}" type="button">Ansehen</button></div>`}).join("")}</div>`;
     if(H.length>8)h+=`<p class="rm-hint">Ältere findest du unter „Statistiken“.</p>`}
   $("esbox").innerHTML=h}
 $("evstart").addEventListener("click",e=>{const t=e.target;
@@ -4953,7 +4966,7 @@ const INV_USE=(()=>{const m={};["sprudel","naturell","schorle","cola","colazero"
   Object.assign(m,{d_mango:[["d_alle",1]],p_original:[["p_alle",1]],twix:[["riegel",1]],weiss:[["weissfl",.2/.75]],rot:[["rotfl",.2/.75]],weinschorle:[["weissfl",.1/.75]],sekt:[["sektfl",.1/.75]],sekt0:[["sekt0fl",.1/.75]],
     "x:weiss01":[["weissfl",.1/.75]],"x:rot01":[["rotfl",.1/.75]],"x:pott2":[["pott2",1]],"x:pott05":[["pott05",1]]});return m})();
 function invEvk(){const e=S.event||{};return e.evId||((e.name||"")+"|"+(e.date||""))}
-function invUse(){const out={};try{if(typeof ARCH==="function"&&ARCH())return out;abrTotals().secs.forEach(sec=>sec.rows.forEach(r=>{const m=INV_USE[r.key];if(!m||!r.tot)return;m.forEach(([id,f])=>{out[id]=(out[id]||0)+r.tot*f})}))}catch(e){}return out}
+function invUse(force){const out={};try{if(!force&&typeof ARCH==="function"&&ARCH())return out;abrTotals().secs.forEach(sec=>sec.rows.forEach(r=>{const m=INV_USE[r.key];if(!m||!r.tot)return;m.forEach(([id,f])=>{out[id]=(out[id]||0)+r.tot*f})}))}catch(e){}return out}
 /* Einmalig: ab jetzt alles bei 0 (Wunsch Robin 14.12.2026). Läuft erst, wenn der Stand aus der Cloud da ist, damit nichts überschrieben wird */
 function invStartZero(){if(INV.z)return;const old=["d_mango","d_pfirsich","d_orange","d_banane_kirsch","d_multi","twix","ballisto","mars","snickers","mms","p_original","p_paprika","p_hot","p_bbq","p_sco"];
   if(INV.items&&INV.items.some(x=>old.includes(x.id))){const L=INV.items.filter(x=>!old.includes(x.id));INV_DEF.filter(d=>["d_alle","riegel","p_alle"].includes(d[0])).forEach(([id,n,s2,c,per,kn])=>{if(!L.some(x=>x.id===id))L.push({id,n,s:s2,c,per,kn})});INV.items=L;INV.it=Date.now()}
@@ -4965,6 +4978,18 @@ function invLive(lastInv){const u=invUse(),ek=invEvk(),out={};const verbs=INV.lo
   Object.keys(u).forEach(id=>{let x=u[id];const li=lastInv[id];if(li&&li.evk===ek)x-=+obj(li.base)[id]||0;verbs.forEach(v=>{if(!li||v.t>li.t)x-=+obj(v.q)[id]||0});if(Math.abs(x)>1e-6)out[id]=x});return out}
 function invBookEvent(name,date){try{if(!INV.z)return;const q=invCalc().live;if(!Object.keys(q).length)return;
   INV.log=INV.log.concat([{id:"i"+Date.now().toString(36)+"v",t:Date.now(),k:"verb",d:date||isoD(),q,note:"Verbrauch "+(name||""),evk:invEvk()}]);invSave()}catch(e){}}
+/* Korrektur im Kassenbericht einer abgeschlossenen Veranstaltung landet direkt im Bestand (Wunsch Robin 14.12.2026).
+   Ein Eintrag pro Veranstaltung (fix:1), wird bei jeder Änderung neu gerechnet. Veranstaltungen vor „Start bei 0“ zählen nicht */
+function invArchFix(name){try{if(!INV.z||!ARCH())return;const ek=invEvk();const u=invUse(true);
+  const L=INV.log.filter(e=>e.evk===ek);const li=L.filter(e=>e.k==="inv").sort((a,b)=>a.t-b.t).pop();
+  const verbs=L.filter(e=>e.k==="verb"&&!e.fix&&(!li||e.t>li.t));if(!li&&!verbs.length)return;
+  const acc={};const add=q=>Object.keys(obj(q)).forEach(id=>acc[id]=(acc[id]||0)+(+q[id]||0));if(li)add(li.base);verbs.forEach(v=>add(v.q));
+  const q={};new Set([...Object.keys(u),...Object.keys(acc)]).forEach(id=>{const d=Math.round(((u[id]||0)-(acc[id]||0))*1000)/1000;if(Math.abs(d)>1e-6)q[id]=d});
+  const id="ifx_"+ek.replace(/[^A-Za-z0-9]/g,"").slice(0,40);const old=INV.log.find(e=>e.id===id);
+  if(old?JSON.stringify(obj(old.q))===JSON.stringify(q):!Object.keys(q).length)return;
+  const t=Math.max(...L.filter(e=>!e.fix).map(e=>e.t))+1;const S0=S.event||{};
+  const ne={id,t,k:"verb",fix:1,d:S0.date||isoD(),q,note:"Korrektur Kassenbericht "+(name||S0.name||""),evk:ek};
+  INV.log=INV.log.filter(e=>e.id!==id).concat([ne]);INV.del=(INV.del||[]).filter(x=>x!==id);invSave()}catch(e){}}
 let INV={items:null,it:0,log:[],del:[]},invT=null;
 const INV_LS=()=>DEMO?"casahub_inv_demo":"casahub_inv_v1";
 function invNorm(d){d=obj(d);return{items:Array.isArray(d.items)&&d.items.length?d.items.filter(x=>x&&x.id):null,it:+d.it||0,log:Array.isArray(d.log)?d.log.filter(x=>x&&x.id):[],del:Array.isArray(d.del)?d.del:[],z:+d.z||0,al:obj(d.al)}}
@@ -5017,11 +5042,11 @@ function invFormView(k){const d=invDraft(k);const inv=k==="inventur";const st=in
       <div class="inv-in">${per>1||dr?`<label><input type="number" min="0" inputmode="numeric" data-invq="${k}|${esc(it.id)}|k" value="${esc(v.k==null?"":v.k)}" placeholder="0"><span>${esc(INV_KN[it.kn||"Kiste"]||it.kn||"Kisten")}</span></label>`:""}<label><input type="number" min="0" inputmode="numeric" data-invq="${k}|${esc(it.id)}|s" value="${esc(v.s==null?"":v.s)}" placeholder="0"><span>${dr?"Flaschen":"Stück"}</span></label><b class="inv-sum" data-invsum="${esc(it.id)}">${u==null?"":"= "+invQty(u,it)}</b></div></div>`}).join("")}</div>`).join("");
   const n=Object.keys(d.q).filter(id=>{const it=invItems().find(x=>x.id===id);return it&&invUnits(it,d.q[id])!=null}).length;
   return top+rows+`<div class="inv-bar"><button class="ghost" data-invclear="${k}">Alles leeren</button><button class="btn-solid big" data-invsave="${k}">${inv?"Inventur speichern":"Lieferung buchen"} <small data-invcount>(${n} Produkte)</small></button></div>`}
-function invHistView(){const L=invLogSorted().reverse();if(!L.length)return `<div class="m-empty">Noch nichts gespeichert. Hier stehen später alle Inventuren und Bestellungen.</div>`;
+function invHistView(){const L=invLogSorted().reverse().filter(e=>!e.fix||Object.keys(obj(e.q)).length);if(!L.length)return `<div class="m-empty">Noch nichts gespeichert. Hier stehen später alle Inventuren und Bestellungen.</div>`;
   const items=invItems();
   return L.map(e=>{const q=obj(e.q);const ids=Object.keys(q);const its=ids.map(id=>[items.find(x=>x.id===id)||{id,n:id,per:1},q[id]]);
     const kist=its.reduce((a,[it,v])=>a+(+it.per>1?Math.floor((+v||0)/+it.per):0),0);
-    return `<details class="inv-ev"><summary><span class="d">${fdS(e.d)}</span><span class="t"><b>${e.k==="inv"?(e.note==="Start bei 0"?"Start bei 0":e.note==="Korrektur"?"Bestand geändert":"Inventur"):e.k==="verb"?"Verbrauch laut Kassenbericht":"Bestellung"}</b>${e.note&&e.note!=="Start bei 0"&&e.note!=="Korrektur"?` <small>${esc(e.note)}</small>`:""}<small>${ids.length} Produkte${kist?", "+kist+" volle Kisten und Kartons":""}</small></span></summary>
+    return `<details class="inv-ev"><summary><span class="d">${fdS(e.d)}</span><span class="t"><b>${e.k==="inv"?(e.note==="Start bei 0"?"Start bei 0":e.note==="Korrektur"?"Bestand geändert":"Inventur"):e.k==="verb"?(e.fix?"Korrektur Kassenbericht":"Verbrauch laut Kassenbericht"):"Bestellung"}</b>${e.note&&e.note!=="Start bei 0"&&e.note!=="Korrektur"?` <small>${esc(e.note)}</small>`:""}<small>${ids.length} Produkte${kist?", "+kist+" volle Kisten und Kartons":""}</small></span></summary>
       <table class="inv-tbl"><tbody>${its.map(([it,v])=>`<tr><td>${invName(it)}</td><td>${invQty(v,it)}</td></tr>`).join("")}</tbody></table>
       <button class="ghost danger" data-invdel="${esc(e.id)}">${AS.invDel===e.id?"Wirklich löschen?":"Löschen"}</button></details>`}).join("")}
 function invProdView(){const L=invItems();const cs=c=>INV_CATS.map(([k,n])=>`<option value="${k}"${k===c?" selected":""}>${esc(n)}</option>`).join("");const ks=k=>Object.keys(INV_KN).map(x=>`<option${x===(k||"Kiste")?" selected":""}>${x}</option>`).join("");
