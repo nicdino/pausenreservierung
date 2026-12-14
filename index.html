@@ -311,6 +311,9 @@ body.stdedit .plan3 .ed-foot [data-ea="done"]::after{content:" & speichern"}
 .es-row.next{border-color:var(--accent)}
 .es-row.past .d,.es-row.past .t{opacity:.75}
 .es-row.past{grid-template-columns:86px minmax(0,1fr) auto auto}
+.invmark{display:flex;align-items:center;gap:10px;margin:6px 2px;color:#2e9e5b;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.invmark::before,.invmark::after{content:"";flex:1;height:2px;background:color-mix(in srgb,#2e9e5b 45%,transparent);border-radius:2px}
+.evmenu .invmark{margin:6px 10px;font-size:11px}
 .htodo{display:inline-block;padding:8px 12px;border-radius:10px;font-size:15px;font-weight:700;line-height:1.25;max-width:260px}
 .htodo.ok{background:color-mix(in srgb,#2e9e5b 16%,transparent);color:#2e9e5b}.htodo.bad{background:color-mix(in srgb,#d9822b 18%,transparent);color:#c0661a}
 .evmenu .htodo{margin-left:auto;font-size:13px;padding:6px 10px;flex:0 0 auto;max-width:200px}
@@ -1692,9 +1695,10 @@ let LSK="pausenres_v2",LSD="pausenres_draft",DEMO=false;
 const ARCH=()=>S.viewHist!=null;const LV=()=>ARCH()?S.live:S;
 /* Archiv bearbeiten: Änderungen an einer früheren Veranstaltung landen direkt in ihrem Eintrag im Verlauf (config/history), nicht in der laufenden */
 let archT=null;function archSave(){clearTimeout(archT);archT=setTimeout(()=>{archT=null;if(!ARCH())return;const H=S.history||[];let i=H.findIndex(h=>h.saved===S.viewSaved);if(i<0)i=S.viewHist;const h=H[i];if(!h)return;
+  let oldU=null;if(typeof invUse==="function"){const ka=S.abr,kr=S.res;try{S.abr=Object.assign(newAbr(),clone(h.abrRaw||{}));S.res=clone(h.data||{});oldU=invUse(true)}catch(e){}finally{S.abr=ka;S.res=kr}}
   const s=statSnapshot();const keep={};s.keys.forEach(k=>keep[k]=clone(S.res[k]));
   Object.assign(h,{rev:Math.round(s.rev*100)/100,items:s.items,res:s.keys.length,cats:s.cats,prod:s.prod,top:Object.entries(s.prod).sort((a,b)=>b[1]-a[1]).slice(0,3),data:keep,abr:abrSnap(),abrRaw:clone(S.abr),edited:Date.now()});
-  saveDoc("config/history",{items:S.history});if(typeof invArchFix==="function")invArchFix(h.name)},600)}
+  saveDoc("config/history",{items:S.history});if(typeof invArchFix==="function")invArchFix(h.name,oldU)},600)}
 let archToastT=0;function archBlock(){if(Date.now()-archToastT>4000){archToastT=Date.now();toast("Archiv: Änderungen werden hier nicht gespeichert.")}}
 function lsSave(){const L=LV();try{localStorage.setItem(LSK,JSON.stringify({res:L.res,layout:L.layout,event:L.event,custom:S.custom,abr:L.abr,events:S.events,evMonth:S.evMonth,history:S.history,std:S.std||null}))}catch(e){}}
 function lsLoad(){try{const d=JSON.parse(localStorage.getItem(LSK)||(DEMO?null:localStorage.getItem("pausenres_v1"))||"null");if(d){S.res=d.res||{};if(d.layout&&d.layout.tables&&d.layout.v===DEFAULT_LAYOUT.v)S.layout=normLayout(d.layout);if(d.event)S.event=d.event;if(Array.isArray(d.events)){S.events=d.events;S.evMonth=d.evMonth||""}if(Array.isArray(d.history))S.history=d.history;if(d.std&&d.std.tables)S.std=d.std;if(Array.isArray(d.custom))S.custom=d.custom;if(d.abr)S.abrLoaded=d.abr}}catch(e){}buildProducts(S.custom)}
@@ -2471,7 +2475,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="14.12. N";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="14.12. O";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 function packBonPrint(){const bons=packBonOps();if(!bons.length){toast("Noch keine Pausenreservierungen.");return}
   const c=AX.printers&&AX.printers.foyer;if(!c||c.mode==="dialog")toast("Foyer-Drucker ist nicht eingerichtet, darum geht das Druckfenster auf.");
   printJobs(bons.map(ops=>({p:"foyer",ops,html:fyHtml(ops)})));toast(bons.length+" Bons Packliste gehen an den Drucker (Version "+APP_STAND+")")}
@@ -3201,12 +3205,18 @@ function renderEvPick(){renderLiveBar();const b=$("evpick");if(!b)return;const n
   $("evbox").hidden=info&&!name;b.classList.toggle("on",!!name);b.classList.toggle("none",!name);b.classList.toggle("static",info);b.disabled=info;
   $("evk").textContent=ARCH()?"Archiv":name?"Läuft gerade":"Veranstaltung";$("evpick").classList.toggle("arch",ARCH());$("evv").textContent=name||"Veranstaltung auswählen";if(info)closeEvMenu()}
 /* Was bei einer abgeschlossenen Veranstaltung noch fehlt (Wunsch Robin 14.12.2026) */
-function histTodo(x){const a=obj(x.abrRaw),s=x.abr||{};if(!(s.sum>0))return {c:"bad",t:"Kassenbericht fehlt"};
+function histTodo(x){if(x.todoOk)return {c:"ok",t:"Alles stimmt"};const a=obj(x.abrRaw),s=x.abr||{};if(!(s.sum>0))return {c:"bad",t:"Kassenbericht fehlt"};
   const tot=kbSum(obj(a.kb1&&a.kb1.n));if(!(tot>0))return {c:"bad",t:"Kasse noch nicht gezählt"};
   const d=Math.round((tot-(pnum(a.start==null?500:a.start)+(+s.bar||0)))*100)/100;
   if(d>=0.01)return {c:"bad",t:eur(d)+" zu viel in der Kasse, Kassenbericht korrigieren"};
   if(d<=-0.01)return {c:"bad",t:eur(-d)+" fehlen in der Kasse, Kassenbericht prüfen"};
   return {c:"ok",t:"Alles stimmt"}}
+function histMark(list,html){let done=false;return list.map(([x,i],j)=>{let pre="";if(!done&&j>0&&(x.date||"")<INV_START_D){done=true;pre=html}return pre}).map((pre,j)=>pre)}
+/* Einmalig (Wunsch Robin 14.12.2026): Silent Night 6.12. als erledigt, Eintrag ohne Namen vom 6.12. raus */
+function histFix1(){if(DEMO||!Array.isArray(S.history))return;let ch=false;
+  const L=S.history.filter(h=>{if(h&&h.date==="2026-12-06"&&!String(h.name||"").trim()){ch=true;return false}return true});
+  L.forEach(h=>{if(h.date==="2026-12-06"&&/silent\s*night/i.test(h.name||"")&&!h.todoOk){h.todoOk=1;ch=true}});
+  if(!ch)return;S.history=L;if(mode==="db")saveDoc("config/history",{items:S.history});else lsSave()}
 function histTodoHtml(x){const o=histTodo(x);return `<span class="htodo ${o.c}">${o.c==="ok"?"✓ ":"! "}${esc(o.t)}</span>`}
 function openEvMenu(){const ups=upcoming().filter(e=>!e.noCasa);const cur=S.event&&S.event.evId;
   let h=`<div class="mh">Kommende Veranstaltungen, zum Starten</div>`+(ups.length?ups.map(e=>{const m=evMeta(e);const done=e.id!==cur&&histIdxFor(e)>=0;return `<button role="option" data-evp="${esc(e.id)}" aria-selected="${e.id===cur}"><span class="d">${esc(evDe(e))}</span><span><b>${esc(e.name)}</b><small>${done?"Abgeschlossen, zum Ansehen und Bearbeiten":esc([m.where,e.pause&&e.pause!=="keine"?"Pause "+e.pause:""].filter(Boolean).join(", "))}</small></span></button>`}).join("")
@@ -3216,7 +3226,7 @@ function openEvMenu(){const ups=upcoming().filter(e=>!e.noCasa);const cur=S.even
   h+=`<div class="sep"></div><button data-evp="__own"><span class="d">✎</span><span><b>Eigenen Namen eingeben</b><small>für Veranstaltungen, die nicht in der Liste stehen</small></span></button>`;
   const H=S.history||[];
   if(H.length){const n=S.evPast?200:12;h+=`<div class="sep"></div><div class="mh">Abgeschlossen, zum Ansehen und Bearbeiten</div>`;
-    h+=H.map((x,i)=>[x,i]).reverse().slice(0,n).map(([x,i])=>{const ks=x.abr&&x.abr.sum;return `<button class="past" data-hist="${i}"><span class="d">${esc(deDate(x.date).slice(0,6))}</span><span><b>${esc(x.name)}</b><small>${ks?"Kasse "+eur(ks)+(x.abr.bar?", davon bar "+eur(x.abr.bar):""):"Kassenbericht leer"}${x.res?", "+x.res+" Reservierung"+(x.res===1?"":"en")+" "+eur(x.rev||0):""}</small></span>${histTodoHtml(x)}</button>`}).join("");
+    {const LL=H.map((x,i)=>[x,i]).reverse().slice(0,n);const MK=histMark(LL,`<div class="invmark">↑ Ab hier wird der Warenbestand notiert ↑</div>`);h+=LL.map(([x,i],j)=>{const ks=x.abr&&x.abr.sum;return MK[j]+`<button class="past" data-hist="${i}"><span class="d">${esc(deDate(x.date).slice(0,6))}</span><span><b>${esc(x.name)}</b><small>${ks?"Kasse "+eur(ks)+(x.abr.bar?", davon bar "+eur(x.abr.bar):""):"Kassenbericht leer"}${x.res?", "+x.res+" Reservierung"+(x.res===1?"":"en")+" "+eur(x.rev||0):""}</small></span>${histTodoHtml(x)}</button>`}).join("")}
     if(H.length>12)h+=`<button data-evp="__past" aria-expanded="${!!S.evPast}"><span class="d">${S.evPast?"▴":"▾"}</span><span><b>${S.evPast?"Weniger anzeigen":"Alle "+H.length+" anzeigen"}</b></span></button>`}
   $("evmenu").innerHTML=h;$("evmenu").hidden=false;$("evpick").setAttribute("aria-expanded","true");const f=$("evmenu").querySelector('[aria-selected="true"]')||$("evmenu").querySelector("button");if(f)f.focus()}
 function closeEvMenu(){$("evmenu").hidden=true;$("evpick").setAttribute("aria-expanded","false")}
@@ -3258,8 +3268,8 @@ function renderEvStart(){const e=S.event||{};const on=!!e.name;let sum=0;try{sum
     :`<div class="es-none">Noch keine kommenden Termine drin. Unter „Kalender“ die Monats-PDF hochladen, dann stehen sie hier.</div>`;
   h+=`<p class="es-h">Nicht in der Liste?</p><div class="es-own"><input id="es-name" placeholder="Name der Veranstaltung" autocomplete="off" aria-label="Name der Veranstaltung"><button class="ghost" data-es="own" type="button">Mit diesem Namen starten</button></div>`;
   const H=S.history||[];
-  if(H.length){h+=`<p class="es-h">Abgeschlossen, zum Ansehen und Bearbeiten</p><div class="es-list">${H.map((x,i)=>[x,i]).reverse().slice(0,8).map(([x,i])=>{const ks=x.abr&&x.abr.sum;
-      return `<div class="es-row past">${dBox(x.date)}<span class="t"><b>${esc(x.name)}</b><small>${ks?"Kasse "+eur(ks):"Kassenbericht leer"}${x.res?", "+x.res+" Reservierung"+(x.res===1?"":"en"):""}</small></span>${histTodoHtml(x)}<button class="ghost" data-es-hist="${i}" type="button">Ansehen</button></div>`}).join("")}</div>`;
+  if(H.length){h+=`<p class="es-h">Abgeschlossen, zum Ansehen und Bearbeiten</p><div class="es-list">${(LL=>{const MK=histMark(LL,`<div class="invmark">↑ Ab hier wird der Warenbestand notiert ↑</div>`);return LL.map(([x,i],j)=>{const ks=x.abr&&x.abr.sum;
+      return MK[j]+`<div class="es-row past">${dBox(x.date)}<span class="t"><b>${esc(x.name)}</b><small>${ks?"Kasse "+eur(ks):"Kassenbericht leer"}${x.res?", "+x.res+" Reservierung"+(x.res===1?"":"en"):""}</small></span>${histTodoHtml(x)}<button class="ghost" data-es-hist="${i}" type="button">Ansehen</button></div>`}).join("")})(H.map((x,i)=>[x,i]).reverse().slice(0,8))}</div>`;
     if(H.length>8)h+=`<p class="rm-hint">Ältere findest du unter „Statistiken“.</p>`}
   $("esbox").innerHTML=h}
 $("evstart").addEventListener("click",e=>{const t=e.target;
@@ -3909,7 +3919,7 @@ function attachDb(){
   db.doc("config/inv").onSnapshot(snap=>{if(invT)return;if(snap.exists)invRemote(snap.data());if(!INV.z&&!DEMO)invStartZero()},()=>{});
   db.doc("config/products").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.custom=clone(d.items);buildProducts(S.custom);brotMigrate();renderAll();if(S.addOpen)renderAddForm()}}},()=>{});
   db.doc("config/abr").onSnapshot(snap=>{if(snap.exists&&!abrT){const d=snap.data();if(d&&typeof d==="object"){const sub=LV().abr.sub;LV().abr=Object.assign(newAbr(),clone(d));LV().abr.sub=sub;if(typeof FP!=="undefined"&&FP.open&&!ARCH())fposRender();if(S.tab==="abr"&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#abr")))renderAbr();if(S.tab==="kh")renderKh()}}},()=>{});
-  db.doc("config/history").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.history=clone(d.items);if(S.tab==="stat")renderStats()}}},()=>{});
+  db.doc("config/history").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.history=clone(d.items);histFix1();if(S.tab==="stat")renderStats()}}},()=>{});
   db.doc("config/events").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.events=clone(d.items);S.evMonth=d.month||"";if(S.tab==="ev")renderEvents()}}},()=>{});
   db.doc("config/event").onSnapshot(snap=>{if(snap.exists){LV().event=clone(snap.data());renderSummary()}},()=>{});
   db.doc("config/areas").onSnapshot(snap=>{if(!snap.exists)return;const d=snap.data();if(!d||!d.events)return;
@@ -4980,14 +4990,19 @@ function invBookEvent(name,date){try{if(!INV.z)return;const q=invCalc().live;if(
   INV.log=INV.log.concat([{id:"i"+Date.now().toString(36)+"v",t:Date.now(),k:"verb",d:date||isoD(),q,note:"Verbrauch "+(name||""),evk:invEvk()}]);invSave()}catch(e){}}
 /* Korrektur im Kassenbericht einer abgeschlossenen Veranstaltung landet direkt im Bestand (Wunsch Robin 14.12.2026).
    Ein Eintrag pro Veranstaltung (fix:1), wird bei jeder Änderung neu gerechnet. Veranstaltungen vor „Start bei 0“ zählen nicht */
-function invArchFix(name){try{if(!INV.z||!ARCH())return;const ek=invEvk();const u=invUse(true);
+const INV_START_D="2026-12-13";/* ab dieser Veranstaltung wird der Warenbestand notiert (Wunsch Robin 14.12.2026) */
+function invArchFix(name,oldU){try{if(!INV.z||!ARCH())return;const ek=invEvk();const u=invUse(true);
   const L=INV.log.filter(e=>e.evk===ek);const li=L.filter(e=>e.k==="inv").sort((a,b)=>a.t-b.t).pop();
-  const verbs=L.filter(e=>e.k==="verb"&&!e.fix&&(!li||e.t>li.t));if(!li&&!verbs.length)return;
-  const acc={};const add=q=>Object.keys(obj(q)).forEach(id=>acc[id]=(acc[id]||0)+(+q[id]||0));if(li)add(li.base);verbs.forEach(v=>add(v.q));
-  const q={};new Set([...Object.keys(u),...Object.keys(acc)]).forEach(id=>{const d=Math.round(((u[id]||0)-(acc[id]||0))*1000)/1000;if(Math.abs(d)>1e-6)q[id]=d});
-  const id="ifx_"+ek.replace(/[^A-Za-z0-9]/g,"").slice(0,40);const old=INV.log.find(e=>e.id===id);
+  const verbs=L.filter(e=>e.k==="verb"&&!e.fix&&(!li||e.t>li.t));
+  const id="ifx_"+ek.replace(/[^A-Za-z0-9]/g,"").slice(0,40);const old=INV.log.find(e=>e.id===id);const q={};
+  if(!li&&!verbs.length){/* abgeschlossen ohne gebuchten Verbrauch: nur die Änderung zählt */
+    if(!oldU||((S.event&&S.event.date)||"")<INV_START_D)return;const acc=Object.assign({},obj(old&&old.q));
+    new Set([...Object.keys(u),...Object.keys(oldU)]).forEach(k=>{acc[k]=(acc[k]||0)+(u[k]||0)-(oldU[k]||0)});
+    Object.keys(acc).forEach(k=>{const d=Math.round(acc[k]*1000)/1000;if(Math.abs(d)>1e-6)q[k]=d})}
+  else{const acc={};const add=x=>Object.keys(obj(x)).forEach(k=>acc[k]=(acc[k]||0)+(+x[k]||0));if(li)add(li.base);verbs.forEach(v=>add(v.q));
+    new Set([...Object.keys(u),...Object.keys(acc)]).forEach(k=>{const d=Math.round(((u[k]||0)-(acc[k]||0))*1000)/1000;if(Math.abs(d)>1e-6)q[k]=d})}
   if(old?JSON.stringify(obj(old.q))===JSON.stringify(q):!Object.keys(q).length)return;
-  const t=Math.max(...L.filter(e=>!e.fix).map(e=>e.t))+1;const S0=S.event||{};
+  const t=L.filter(e=>!e.fix).length?Math.max(...L.filter(e=>!e.fix).map(e=>e.t))+1:(old?old.t:Date.now());const S0=S.event||{};
   const ne={id,t,k:"verb",fix:1,d:S0.date||isoD(),q,note:"Korrektur Kassenbericht "+(name||S0.name||""),evk:ek};
   INV.log=INV.log.filter(e=>e.id!==id).concat([ne]);INV.del=(INV.del||[]).filter(x=>x!==id);invSave()}catch(e){}}
 let INV={items:null,it:0,log:[],del:[]},invT=null;
@@ -5278,7 +5293,7 @@ setInterval(()=>{if(AREA!=="mondo"||document.hidden||mdrag)return;const a=docume
 $("hslogo").src=CASA_LOGO;
 /* ---------- Start ---------- */
 function setSync(on,txt){$("syncdot").classList.toggle("on",on);$("synctxt").textContent=txt}
-lsLoad();if(S.abrLoaded){S.abr=Object.assign(newAbr(),S.abrLoaded);delete S.abrLoaded}loadDraft();brotMigrate();setSync(false,"Gespeichert auf diesem Gerät");
+lsLoad();if(S.abrLoaded){S.abr=Object.assign(newAbr(),S.abrLoaded);delete S.abrLoaded}loadDraft();brotMigrate();histFix1();setSync(false,"Gespeichert auf diesem Gerät");
 {let a="foyer";try{a=localStorage.getItem("casahub_area")||"foyer"}catch(e){}if(!AREAS[a])a="foyer";AREA=a;Object.keys(AREAS).forEach(k=>document.body.classList.toggle("area-"+k,k===a));$("areaname").textContent=AREAS[a];}
 invLoad();renderAll();if(AREA!=="foyer")renderArea();if(!STD_EDITOR)showStart();
 (async()=>{
