@@ -929,7 +929,10 @@ body.area-foyer .offarea,body.area-foyer #view-area,body:not(.area-foyer) .foyer
 .inv-miss{display:grid;grid-template-columns:1fr minmax(150px,1fr) 70px 100px auto;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.inv-miss select,.inv-miss input{padding:9px 8px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0}
 @media (max-width:700px){.inv-miss{grid-template-columns:1fr 1fr}.inv-miss small{grid-column:1/-1}}
 .inv-mix{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;font-size:15px}.inv-mix input{width:74px;padding:10px 8px;font:inherit;font-size:18px;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-.inv-neg{color:var(--accent)}.inv-sum{min-width:130px;text-align:right;font-variant-numeric:tabular-nums}
+.inv-neg{color:var(--accent)}
+.inv-pm{min-width:52px;min-height:48px;font-size:24px;font-weight:700;padding:4px 10px}
+.inv-miss-list{display:grid;gap:6px;margin-bottom:14px}.inv-mrow{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:12px;font-size:17px}
+.inv-mrow.neg{background:color-mix(in srgb,var(--accent) 10%,transparent)}.inv-mrow.neg b{color:var(--accent)}.inv-mrow.pos{background:color-mix(in srgb,#2e9e5b 12%,transparent)}.inv-mrow.pos b{color:#2e9e5b}.inv-sum{min-width:130px;text-align:right;font-variant-numeric:tabular-nums}
 .inv-bar{position:sticky;bottom:0;display:flex;gap:10px;justify-content:flex-end;padding:12px 0;margin-top:14px;background:var(--bg);border-top:1px solid var(--line)}.inv-bar .big{padding:16px 22px;font-size:18px}
 .inv-ev{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px;background:var(--surface)}.inv-ev summary{display:flex;gap:14px;cursor:pointer;list-style:none;align-items:baseline}.inv-ev summary .d{font-weight:700;min-width:96px}.inv-ev summary small{display:block;color:var(--muted)}.inv-ev .inv-tbl{margin:10px 0}
 .inv-prod .inv-ph,.inv-pr{display:grid;grid-template-columns:minmax(140px,2.2fr) minmax(60px,.8fr) 72px minmax(80px,.9fr) minmax(110px,1.2fr) auto;gap:6px;align-items:center}
@@ -2475,7 +2478,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="14.12. O";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="14.12. P";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 function packBonPrint(){const bons=packBonOps();if(!bons.length){toast("Noch keine Pausenreservierungen.");return}
   const c=AX.printers&&AX.printers.foyer;if(!c||c.mode==="dialog")toast("Foyer-Drucker ist nicht eingerichtet, darum geht das Druckfenster auf.");
   printJobs(bons.map(ops=>({p:"foyer",ops,html:fyHtml(ops)})));toast(bons.length+" Bons Packliste gehen an den Drucker (Version "+APP_STAND+")")}
@@ -4116,7 +4119,7 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#st
    Daten der neuen Bereiche liegen getrennt vom Foyer: localStorage casahub_areas_v1, online config/areas */
 var AREA="foyer";
 const AREAS={foyer:"Foyer",gross:"Großveranstaltungen",aussen:"Außerhaus",mondo:"Mondo",inv:"Bestand"};
-const AREA_TABS={mondo:[["plan","Tischplan"],["res","Gästeliste"],["open","Offene Rechnungen"],["paid","Bezahlte Rechnungen"],["abr","Abrechnung"],["ev","Veranstaltungen"]],gross:[["ev","Veranstaltungen"]],aussen:[["ev","Veranstaltungen"]],inv:[["bestand","Bestand"],["inventur","Inventur"],["lief","Bestellung eintragen"],["verlauf","Verlauf"],["prod","Produkte"]]};
+const AREA_TABS={mondo:[["plan","Tischplan"],["res","Gästeliste"],["open","Offene Rechnungen"],["paid","Bezahlte Rechnungen"],["abr","Abrechnung"],["ev","Veranstaltungen"]],gross:[["ev","Veranstaltungen"]],aussen:[["ev","Veranstaltungen"]],inv:[["bestand","Theoretisch"],["ist","Tatsächlich"],["inventur","Inventur"],["lief","Bestellung eintragen"],["verlauf","Verlauf"],["prod","Produkte"]]};
 const AREA_IC={bestand:'<path d="M3 8l9-5 9 5v8l-9 5-9-5Z M3 8l9 5 9-5M12 13v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',inventur:'<rect x="5" y="4" width="14" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 4V2h6v2M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',lief:'<rect x="2" y="7" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 10h4l3 3v4h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/>',verlauf:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',prod:'<path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.5" fill="currentColor"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/><circle cx="4" cy="18" r="1.5" fill="currentColor"/>',abr:'<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M9 9v11M15 9v11" stroke="currentColor" stroke-width="2"/>',res:'<path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.5" fill="currentColor"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/><circle cx="4" cy="18" r="1.5" fill="currentColor"/>',open:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',paid:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',plan:'<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="8" width="4" height="3" fill="currentColor"/><rect x="13" y="8" width="4" height="3" fill="currentColor"/><rect x="7" y="14" width="4" height="3" fill="currentColor"/><rect x="13" y="14" width="4" height="3" fill="currentColor"/>',
   kasse:'<rect x="3" y="10" width="18" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10V5h10v5M7 15h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   ev:'<rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
@@ -5022,10 +5025,32 @@ function invRemote(d){INV=invMerge(INV,invNorm(d));try{localStorage.setItem(INV_
 function invRerender(){if(AREA!=="inv")return;const a=document.activeElement;if(a&&a.closest&&a.closest("#view-area")&&a.matches("input,select,textarea"))return;renderArea()}
 function invItems(){return INV.items||INV_DEF.map(([id,n,s,c,per,kn])=>({id,n,s,c,per,kn}))}
 function invLogSorted(){return INV.log.slice().sort((a,b)=>a.t-b.t)}
-function invCalc(){const st={},li={};invLogSorted().forEach(e=>{const q=obj(e.q);Object.keys(q).forEach(id=>{const v=+q[id]||0;if(e.k==="inv"){st[id]=v;li[id]=e}else if(e.k==="verb")st[id]=(st[id]||0)-v;else st[id]=(st[id]||0)+v})});
-  const live=invLive(li);Object.keys(live).forEach(id=>{if(st[id]!=null||INV.z)st[id]=(st[id]||0)-live[id]});return{st,live}}
+/* Theoretisch (st): Start, Bestellungen, minus Kassenbericht. Tatsächlich = theoretisch + Abweichungen (dif).
+   Abweichungen kommen aus Inventuren (gezählt minus erwartet, gespeichert in dq) und Plus/Minus beim tatsächlichen Bestand (Eintrag "dif") (Wunsch Robin 14.12.2026) */
+function invIsCount(e){return e.k==="inv"&&e.note!=="Start bei 0"&&e.note!=="Korrektur"&&(+e.t||0)>(+INV.z||0)}
+function invCalc(){const st={},li={},dif={};invLogSorted().forEach(e=>{const q=obj(e.q);
+    if(invIsCount(e)){const dq=e.dq?obj(e.dq):null;Object.keys(q).forEach(id=>{const d=dq?(+dq[id]||0):(+q[id]||0)-((st[id]||0)+(dif[id]||0));dif[id]=(dif[id]||0)+d});return}
+    if(e.k==="dif"){Object.keys(q).forEach(id=>{dif[id]=(dif[id]||0)+(+q[id]||0)});return}
+    Object.keys(q).forEach(id=>{const v=+q[id]||0;if(e.k==="inv"){st[id]=v;li[id]=e;if(e.note==="Start bei 0"||!INV.z||e.t<=INV.z)dif[id]=0}else if(e.k==="verb")st[id]=(st[id]||0)-v;else st[id]=(st[id]||0)+v})});
+  const live=invLive(li);Object.keys(live).forEach(id=>{if(st[id]!=null||INV.z)st[id]=(st[id]||0)-live[id]});
+  const ist={};new Set([...Object.keys(st),...Object.keys(dif)]).forEach(id=>{ist[id]=(st[id]||0)+(dif[id]||0)});return{st,live,dif,ist}}
 function invStock(){return invCalc().st}
-function invLastInv(){const l=invLogSorted().filter(e=>e.k==="inv");return l[l.length-1]||null}
+function invIst(){return invCalc().ist}
+function invDifTxt(v,it){v=Math.round(+v||0);return v<0?invQty(-v,it)+" fehlen":v>0?invQty(v,it)+" mehr":"stimmt"}
+function invIstView(){const c=invCalc();const L=invItems();
+  const miss=L.filter(it=>Math.round(c.dif[it.id]||0)!==0).sort((a,b)=>(c.dif[a.id]||0)-(c.dif[b.id]||0));
+  let h=`<div class="inv-top"><div><b>Tatsächlicher Bestand</b><small>So viel ist wirklich da. Das ist der theoretische Bestand plus alles, was bei Inventuren gefehlt hat oder zu viel war. Fehlt was (verschenkt, kaputt), einfach mit Minus abziehen, ist mehr da, mit Plus.</small></div></div>`;
+  h+=`<div class="inv-actions"><button class="btn-solid" data-invgo="inventur">Inventur machen</button><button class="ghost" data-invgo="bestand">Theoretischer Bestand</button></div>`;
+  h+=`<h3 class="inv-h">Was fehlt im Vergleich zu den Kassenberichten</h3>`+(miss.length?`<div class="inv-miss-list">${miss.map(it=>{const d=Math.round(c.dif[it.id]);return `<div class="inv-mrow ${d<0?"neg":"pos"}"><span>${invName(it)}</span><b>${invDifTxt(d,it)}</b></div>`}).join("")}</div>`
+    :`<div class="m-empty inv-hint">Bis jetzt fehlt nichts. Nach der nächsten Inventur oder wenn du hier Plus oder Minus drückst, steht hier, was fehlt.</div>`);
+  h+=invGroups().map(([cn,l])=>`<h3 class="inv-h">${esc(cn)}</h3><div class="inv-rows">${l.map(it=>{const v=Math.round(c.ist[it.id]||0);const d=Math.round(c.dif[it.id]||0);
+    return `<div class="inv-row"><div class="inv-n">${invName(it)}<small>${d?invDifTxt(d,it)+" gegenüber theoretisch":"wie theoretisch"}</small></div>
+      <div class="inv-in"><b class="inv-sum${v<0?" inv-neg":""}">${invQty(v,it)}</b><button class="ghost inv-pm" data-invdif="${esc(it.id)}|-1" aria-label="${esc(it.n)} eins weniger">−</button><button class="ghost inv-pm" data-invdif="${esc(it.id)}|1" aria-label="${esc(it.n)} eins mehr">+</button></div></div>`}).join("")}</div>`).join("");
+  return h}
+function invAddDif(id,n){const last=INV.log.length?invLogSorted()[INV.log.length-1]:null;
+  if(last&&last.k==="dif"&&Date.now()-last.t<15*60000){const e=INV.log.find(x=>x.id===last.id);const q=Object.assign({},obj(e.q));q[id]=(+q[id]||0)+n;if(!q[id])delete q[id];e.q=q;if(!Object.keys(q).length){INV.log=INV.log.filter(x=>x!==e);INV.del=(INV.del||[]).concat([e.id])}}
+  else INV.log=INV.log.concat([{id:"i"+Date.now().toString(36)+"d",t:Date.now(),k:"dif",d:isoD(),q:{[id]:n},note:""}]);invSave()}
+function invLastInv(){const l=invLogSorted().filter(invIsCount);return l[l.length-1]||null}
 function invKn(it,n){const k=it.kn||"Kiste";return n===1?k:(INV_KN[k]||k)}
 function invQty(n,it){n=Math.round(+n||0);if(n<0)return "minus "+invQty(-n,it);const per=+it.per||1;const U=x=>INV_DRINK.includes(it.c)?(x===1?" Flasche":" Flaschen"):" Stück";if(per<=1)return n+U(n);const k=Math.floor(n/per),r=n-k*per;
   return (k?k+" "+invKn(it,k):"")+(k&&r?" + ":"")+(r||!k?r+U(r):"")}
@@ -5037,7 +5062,7 @@ function invUnits(it,v){v=obj(v);const per=+it.per||1;const k=parseInt(v.k,10),s
 function invBtns(){return `<div class="inv-actions"><button class="btn-solid" data-invgo="inventur">Inventur machen</button><button class="btn-solid" data-invgo="lief">Bestellung eintragen</button><button class="ghost" data-invprint="blank">Zählliste drucken</button><button class="ghost" data-invprint="stock">Bestand drucken</button></div>`}
 /* Bestand ist immer aktuell und direkt änderbar (Wunsch Robin 14.12.2026). Eine Änderung wird als Korrektur gespeichert (Eintrag inv mit nur diesem Produkt) */
 function invStockView(){const st=invStock();const li=invLastInv();
-  const head=`<div class="inv-top"><div><b>Aktueller Bestand</b><small>Bestellungen kommen dazu, alles aus dem Kassenbericht wird abgezogen, auch von der laufenden Veranstaltung. Stimmt was nicht, einfach die Zahl hier ändern, das wird sofort gespeichert.</small></div></div>`;
+  const head=`<div class="inv-top"><div><b>Theoretischer Bestand</b><small>So viel müsste laut Kassenberichten da sein. Bestellungen kommen dazu, alles aus dem Kassenbericht wird abgezogen, auch von der laufenden Veranstaltung. Was wirklich da ist, steht unter „Tatsächlicher Bestand“.</small></div></div>`;
   return head+invBtns()+invGroups().map(([cn,l])=>`<h3 class="inv-h">${esc(cn)}</h3><div class="inv-rows">${l.map(it=>{const v=Math.round(st[it.id]||0);const per=+it.per||1;const dr=INV_DRINK.includes(it.c);const kist=per>1||dr;
     const kk=v>0&&per>1?Math.floor(v/per):0,ss=v-kk*per;
     return `<div class="inv-row"><div class="inv-n">${invName(it)}<small>${per>1?esc(it.kn||"Kiste")+" = "+per+(dr?" Flaschen":" Stück"):"nur Stück"}</small></div>
@@ -5049,20 +5074,20 @@ function invSetStock(id,units){const st=invStock();const cur=Math.round(st[id]||
     const e=INV.log.find(x=>x.id===last.id);e.q=Object.assign({},e.q,{[id]:units});e.base=Object.assign({},e.base,{[id]:u[id]||0})}
   else INV.log=INV.log.concat([{id:"i"+Date.now().toString(36)+"k",t:Date.now(),k:"inv",d:isoD(),q:{[id]:units},note:"Korrektur",base:{[id]:u[id]||0},evk:ek}]);
   invSave()}
-function invFormView(k){const d=invDraft(k);const inv=k==="inventur";const st=invStock();
+function invFormView(k){const d=invDraft(k);const inv=k==="inventur";const st=inv?invIst():invStock();
   const top=`<div class="inv-form-top"><div class="field"><label for="inv-d">Datum</label><input type="date" id="inv-d" data-invdate="${k}" value="${esc(d.d)}"></div>${inv?"":`<div class="field m-grow"><label for="inv-note">Lieferant oder Notiz</label><input id="inv-note" data-invnote="${k}" value="${esc(d.note||"")}" autocomplete="off" placeholder="z. B. Getränke Brinkhoff"></div>`}</div>
-    ${inv?"":invImpView()}<div class="m-empty inv-hint">${inv?"Trag ein, was gerade da ist. Ganze Kisten links, einzelne Flaschen rechts. Leer lassen heißt nicht gezählt, dann bleibt der alte Wert.":"Trag ein, was geliefert wurde. Ganze Kisten links, einzelne Stück rechts. Das wird zum Bestand dazugerechnet."}</div>${inv?`<div class="inv-actions"><button class="ghost" data-invprint="blank">Zählliste drucken</button></div>`:""}`;
+    ${inv?"":invImpView()}<div class="m-empty inv-hint">${inv?"Trag ein, was gerade wirklich da ist. Ganze Kisten links, einzelne Flaschen rechts. Leer lassen heißt nicht gezählt. Was fehlt oder zu viel ist, landet beim tatsächlichen Bestand, der theoretische bleibt wie er ist.":"Trag ein, was geliefert wurde. Ganze Kisten links, einzelne Stück rechts. Das wird zum Bestand dazugerechnet."}</div>${inv?`<div class="inv-actions"><button class="ghost" data-invprint="blank">Zählliste drucken</button></div>`:""}`;
   const rows=invGroups().map(([cn,l,c])=>`<h3 class="inv-h">${esc(cn)}</h3>${invMixCtl(k,c,l)}<div class="inv-rows">${l.map(it=>{const v=obj(d.q[it.id]);const per=+it.per||1;const u=invUnits(it,v);const dr=INV_DRINK.includes(it.c);
-    return `<div class="inv-row"><div class="inv-n">${invName(it)}<small>${per>1?esc(it.kn||"Kiste")+" = "+per+(dr?" Flaschen":" Stück"):"nur Stück"}${inv&&st[it.id]!=null?", bisher "+invQty(st[it.id],it):""}</small></div>
+    return `<div class="inv-row"><div class="inv-n">${invName(it)}<small>${per>1?esc(it.kn||"Kiste")+" = "+per+(dr?" Flaschen":" Stück"):"nur Stück"}${inv&&st[it.id]!=null?", erwartet "+invQty(st[it.id],it):""}</small></div>
       <div class="inv-in">${per>1||dr?`<label><input type="number" min="0" inputmode="numeric" data-invq="${k}|${esc(it.id)}|k" value="${esc(v.k==null?"":v.k)}" placeholder="0"><span>${esc(INV_KN[it.kn||"Kiste"]||it.kn||"Kisten")}</span></label>`:""}<label><input type="number" min="0" inputmode="numeric" data-invq="${k}|${esc(it.id)}|s" value="${esc(v.s==null?"":v.s)}" placeholder="0"><span>${dr?"Flaschen":"Stück"}</span></label><b class="inv-sum" data-invsum="${esc(it.id)}">${u==null?"":"= "+invQty(u,it)}</b></div></div>`}).join("")}</div>`).join("");
   const n=Object.keys(d.q).filter(id=>{const it=invItems().find(x=>x.id===id);return it&&invUnits(it,d.q[id])!=null}).length;
   return top+rows+`<div class="inv-bar"><button class="ghost" data-invclear="${k}">Alles leeren</button><button class="btn-solid big" data-invsave="${k}">${inv?"Inventur speichern":"Lieferung buchen"} <small data-invcount>(${n} Produkte)</small></button></div>`}
 function invHistView(){const L=invLogSorted().reverse().filter(e=>!e.fix||Object.keys(obj(e.q)).length);if(!L.length)return `<div class="m-empty">Noch nichts gespeichert. Hier stehen später alle Inventuren und Bestellungen.</div>`;
   const items=invItems();
   return L.map(e=>{const q=obj(e.q);const ids=Object.keys(q);const its=ids.map(id=>[items.find(x=>x.id===id)||{id,n:id,per:1},q[id]]);
-    const kist=its.reduce((a,[it,v])=>a+(+it.per>1?Math.floor((+v||0)/+it.per):0),0);
-    return `<details class="inv-ev"><summary><span class="d">${fdS(e.d)}</span><span class="t"><b>${e.k==="inv"?(e.note==="Start bei 0"?"Start bei 0":e.note==="Korrektur"?"Bestand geändert":"Inventur"):e.k==="verb"?(e.fix?"Korrektur Kassenbericht":"Verbrauch laut Kassenbericht"):"Bestellung"}</b>${e.note&&e.note!=="Start bei 0"&&e.note!=="Korrektur"?` <small>${esc(e.note)}</small>`:""}<small>${ids.length} Produkte${kist?", "+kist+" volle Kisten und Kartons":""}</small></span></summary>
-      <table class="inv-tbl"><tbody>${its.map(([it,v])=>`<tr><td>${invName(it)}</td><td>${invQty(v,it)}</td></tr>`).join("")}</tbody></table>
+    const kist=e.k==="dif"?0:its.reduce((a,[it,v])=>a+(+it.per>1?Math.floor((+v||0)/+it.per):0),0);
+    return `<details class="inv-ev"><summary><span class="d">${fdS(e.d)}</span><span class="t"><b>${e.k==="dif"?"Tatsächlicher Bestand angepasst":e.k==="inv"?(e.note==="Start bei 0"?"Start bei 0":e.note==="Korrektur"?"Theoretischer Bestand geändert":"Inventur"):e.k==="verb"?(e.fix?"Korrektur Kassenbericht":"Verbrauch laut Kassenbericht"):"Bestellung"}</b>${e.note&&e.note!=="Start bei 0"&&e.note!=="Korrektur"?` <small>${esc(e.note)}</small>`:""}<small>${ids.length} Produkte${kist?", "+kist+" volle Kisten und Kartons":""}</small></span></summary>
+      <table class="inv-tbl"><tbody>${its.map(([it,v])=>`<tr><td>${invName(it)}</td><td>${e.k==="dif"?invDifTxt(v,it):invQty(v,it)+(e.dq&&+obj(e.dq)[it.id]?`, <span class="${+e.dq[it.id]<0?"inv-neg":""}">${invDifTxt(e.dq[it.id],it)}</span>`:"")}</td></tr>`).join("")}</tbody></table>
       <button class="ghost danger" data-invdel="${esc(e.id)}">${AS.invDel===e.id?"Wirklich löschen?":"Löschen"}</button></details>`}).join("")}
 function invProdView(){const L=invItems();const cs=c=>INV_CATS.map(([k,n])=>`<option value="${k}"${k===c?" selected":""}>${esc(n)}</option>`).join("");const ks=k=>Object.keys(INV_KN).map(x=>`<option${x===(k||"Kiste")?" selected":""}>${x}</option>`).join("");
   return `<div class="m-empty inv-hint">Hier stehen alle Produkte für den Bestand. Ändern geht direkt in der Zeile, wird sofort gespeichert. „Stück pro Kiste“ auf 1 heißt, es wird nur in Stück gezählt.</div>
@@ -5120,7 +5145,7 @@ function invMix(k,c,n){const {L,w}=invMixWeights(c);if(!L.length||!(n>0))return 
   const d=invDraft(k);out.forEach(o=>{if(!o.n)return;const v=d.q[o.it.id]=obj(d.q[o.it.id]);v.k=String((k==="inventur"?0:(parseInt(v.k,10)||0))+o.n);if(k==="inventur"&&v.s==null)v.s=""});invDraftSave();return out.filter(o=>o.n).length}
 function invMixCtl(k,c,l){if(!INV_DRINK.includes(c)||l.filter(x=>+x.per>1).length<2)return "";
   return `<div class="inv-mix"><span>Gemischt ${k==="inventur"?"gezählt":"geliefert"}</span><input type="number" min="0" inputmode="numeric" data-invmix="${k}|${c}" placeholder="0"><span>Kisten</span><button class="ghost" data-invmixgo="${k}|${c}">Verteilen</button></div>`}
-function invView(tab){if(!INV.z&&mode!=="db")invStartZero();return tab==="inventur"||tab==="lief"?invFormView(tab):tab==="verlauf"?invHistView():tab==="prod"?invProdView():invStockView()}
+function invView(tab){if(!INV.z&&mode!=="db")invStartZero();return tab==="inventur"||tab==="lief"?invFormView(tab):tab==="verlauf"?invHistView():tab==="prod"?invProdView():tab==="ist"?invIstView():invStockView()}
 function invPrint(kind){const st=invStock();const blank=kind==="blank";const now=new Date();
   const body=invGroups().map(([cn,l])=>`<h3 class="gl-h">${esc(cn)}</h3><table class="gl"><thead><tr><th>Produkt</th><th>Gebinde</th>${blank?"<th>Volle Kisten</th><th>Einzeln</th>":"<th>Bestand</th><th>Stück</th>"}</tr></thead><tbody>${l.map(it=>`<tr><td>${esc(it.n)}${it.s?" "+esc(it.s):""}</td><td>${+it.per>1?esc(it.kn||"Kiste")+" "+(+it.per):"Stück"}</td>${blank?`<td style="width:24mm"></td><td style="width:24mm"></td>`:`<td>${st[it.id]==null?"":invQty(st[it.id],it)}</td><td class="c">${st[it.id]==null?"":Math.round(st[it.id])}</td>`}</tr>`).join("")}</tbody></table>`).join("");
   $("printout").innerHTML=`<div class="glp"><h2>${blank?"Inventur Zählliste":"Bestand"}</h2><p>${blank?"Datum: ______________ &nbsp; Gezählt von: ______________________":"Stand "+now.toLocaleDateString("de-DE")+", "+hm(Date.now())+" Uhr"}</p>${body}</div>`;
@@ -5137,8 +5162,10 @@ function invClick(T,g){let b;
   if(b=g("data-invclear")){const k=b.dataset.invclear;AS.invDraft=obj(AS.invDraft);delete AS.invDraft[k];invDraftSave();renderArea();return true}
   if(b=g("data-invsave")){const k=b.dataset.invsave;const d=invDraft(k);const q={};invItems().forEach(it=>{const u=invUnits(it,d.q[it.id]);if(u!=null)q[it.id]=u});
     if(!Object.keys(q).length){toast("Noch nichts eingetragen.");return true}
-    INV.log=INV.log.concat([{id:"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:Date.now(),k:k==="inventur"?"inv":"lief",d:d.d||isoD(),q,note:(d.note||"").trim(),...(k==="inventur"?{base:invUse(),evk:invEvk()}:{})}]);
-    delete AS.invDraft[k];invDraftSave();invSave();toast(k==="inventur"?"Inventur gespeichert":"Lieferung gebucht");goTab("bestand");return true}
+    let dq=null;if(k==="inventur"){const ist=invIst();dq={};Object.keys(q).forEach(id=>{const x=Math.round((q[id]-(ist[id]||0))*1000)/1000;if(x)dq[id]=x})}
+    INV.log=INV.log.concat([{id:"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:Date.now(),k:k==="inventur"?"inv":"lief",d:d.d||isoD(),q,note:(d.note||"").trim(),...(k==="inventur"?{base:invUse(),evk:invEvk(),dq}:{})}]);
+    delete AS.invDraft[k];invDraftSave();invSave();if(dq){const n=Object.keys(dq).length;toast(n?"Inventur gespeichert, bei "+n+" Produkt"+(n===1?"":"en")+" stimmt es nicht":"Inventur gespeichert, alles stimmt")}else toast("Lieferung gebucht");goTab(k==="inventur"?"ist":"bestand");return true}
+  if(b=g("data-invdif")){const [id,n]=b.dataset.invdif.split("|");invAddDif(id,+n);renderArea();return true}
   if(b=g("data-invdel")){const id=b.dataset.invdel;if(AS.invDel!==id){AS.invDel=id;renderArea();const el=document.querySelector(`[data-invdel="${id}"]`);if(el)el.closest("details").open=true;return true}
     AS.invDel=null;INV.log=INV.log.filter(x=>x.id!==id);INV.del=INV.del.concat([id]);invSave();renderArea();toast("Gelöscht");return true}
   if(b=g("data-invpdel")){const id=b.dataset.invpdel;if(AS.invPDel!==id){AS.invPDel=id;renderArea();return true}AS.invPDel=null;invEditItems(L=>{const i=L.findIndex(x=>x.id===id);if(i>=0)L.splice(i,1)});renderArea();return true}
