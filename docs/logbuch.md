@@ -4,6 +4,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
 ## 15.12.2026, Robin
 - Bestand: Weiß- und Rotwein jetzt auch als 1-l-Flasche (Sekt bleibt 0,75 l). Verkaufte Gläser werden nach Litern auf 0,75 l und 1 l verteilt, je nachdem, wie viel von welcher Größe da ist. Version „V 15.12. A“
+- Capri-Sonne und Schokoriegel aus der Pausenreservierung kommen jetzt automatisch in den Kassenbericht (wie die Flaschen), Brezeln nicht. Für schon abgeschlossene Veranstaltungen einmalig nachgetragen, auch im Bestand. Offen: Robin klärt, ob Haribo, Pringles, Durstlöscher, Tic Tac und Brötchen aus der Pause auch automatisch rein sollen. Version „V 15.12. B“
 
 ## 13.12.2026 (abends), Robin
 - Menü im Foyer aufgeräumt: oben nur noch Verbrauch (früher Abrechnung), Pausenreservierung, Kassenfunktion und Kalender. Statistiken und Packliste stehen unten bei Tischkarten, Cocktailstation usw. Kühlhaus ist aus dem Menü raus. Kalender zeigt die Veranstaltungen als Liste, Knopf „Monatsansicht“ wechselt zum Monat (Umbau per kleinem Skript am Ende von `index.html`, Knöpfe behalten ihre IDs)

@@ -2480,7 +2480,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="15.12. A";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="15.12. B";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
 (function(){if(!/^https?:$/.test(location.protocol)||(window.claude&&window.claude.use))return;
@@ -2647,9 +2647,11 @@ function kasseOn(){return !!(S.abr&&S.abr.sales&&S.abr.sales.length)}
 const pKey=id=>{const p=P[id];return p.custom?"c:"+id:(ID2ROW[id]||"x:"+id)};
 /* Nur die Flaschen aus dem Kühlhaus der Pause (für die Auffüllliste) */
 function pauseCrate(){const o={};for(const k in S.res){const r=S.res[k];if(isEmpty(r))continue;const it=r.items||{};for(const id in it){const p=P[id];if(!p||!p.crate||!(it[id]>0))continue;const key=pKey(id);o[key]=(o[key]||0)+it[id]}}return o}
+/* Snacks aus der Pause, die auch ohne Kasse direkt in den Kassenbericht kommen (Wunsch Robin 15.12.2026). Brezeln nicht */
+const PAUSE_KB=["capri","twix","ballisto","mars","snickers","mms"];
 function pauseCounts(){const kasse=kasseOn();const out={};const w01={};for(const k in S.res){const r=S.res[k];if(isEmpty(r))continue;const it=r.items||{};
   if(r.flgl&&!kasse)for(const id in r.flgl){const k=ID2ROW[FLGL[id]];if(k&&it[id]>0&&r.flgl[id]>0){out[k]=(out[k]||0)-r.flgl[id];out["fg:"+k]=(out["fg:"+k]||0)+r.flgl[id]}}
-  for(const id in it){const p=P[id];if(!p||!(it[id]>0))continue;if(WINE01[id]&&!kasse){w01[id]=(w01[id]||0)+it[id];continue}if(!p.crate&&!kasse)continue;const key=pKey(id);out[key]=(out[key]||0)+it[id]}}
+  for(const id in it){const p=P[id];if(!p||!(it[id]>0))continue;if(WINE01[id]&&!kasse){w01[id]=(w01[id]||0)+it[id];continue}if(!p.crate&&!PAUSE_KB.includes(id)&&!kasse)continue;const key=pKey(id);out[key]=(out[key]||0)+it[id]}}
   /* 0,1-l-Wein: am Ende als normales Glas mitgezählt, 2× 0,1 l = 1× 0,2 l, abgerundet */
   for(const id in w01){const n=w01[id];const k=ID2ROW[WINE01[id]];if(k){out[k]=(out[k]||0)-Math.ceil(n/2);out["w01:"+k]=n}}
   return out}
@@ -3235,6 +3237,18 @@ function histFix1(){if(DEMO||!Array.isArray(S.history))return;let ch=false;
   const L=S.history.filter(h=>{if(h&&h.date==="2026-12-06"&&!String(h.name||"").trim()){ch=true;return false}return true});
   L.forEach(h=>{if(h.date==="2026-12-06"&&/silent\s*night/i.test(h.name||"")&&!h.todoOk){h.todoOk=1;ch=true}});
   if(!ch)return;S.history=L;if(mode==="db")saveDoc("config/history",{items:S.history});else lsSave()}
+/* Einmalig nachtragen: Capri-Sonne und Riegel aus der Pause in abgeschlossene Veranstaltungen (Kassenbericht und Bestand) */
+function histKbDelta(h){const out={};if(((obj(h.abrRaw).sales)||[]).length)return out;Object.values(obj(h.data)).forEach(r=>{const it=obj(r&&r.items);PAUSE_KB.forEach(id=>{const n=+it[id]||0;if(n>0&&P[id]){const k=pKey(id);(INV_USE[k]||[]).forEach(([iid,f])=>{out[iid]=(out[iid]||0)+n*f})}})});return out}
+function histFix2(){if(DEMO||!Array.isArray(S.history)||ARCH())return;let ch=false;
+  S.history.forEach(h=>{if(h.kbfx||!Object.keys(histKbDelta(h)).length)return;const keep={res:S.res,abr:S.abr,event:S.event};
+    try{S.res=clone(h.data||{});S.abr=Object.assign(newAbr(),clone(h.abrRaw||{}));S.event={name:h.name,date:h.date,evId:h.evId||""};const sn=abrSnap();if(sn)h.abr=sn}catch(e){}finally{S.res=keep.res;S.abr=keep.abr;S.event=keep.event}
+    h.kbfx=1;ch=true});
+  if(ch){if(mode==="db")saveDoc("config/history",{items:S.history});else lsSave()}invKbFix()}
+function invKbFix(){try{if(!INV.z||!invGot||!Array.isArray(S.history))return;let ch=false;
+  S.history.forEach(h=>{if((h.date||"")<INV_START_D)return;const ek=h.evId||((h.name||"")+"|"+(h.date||""));const id="ikb_"+ek.replace(/[^A-Za-z0-9]/g,"").slice(0,40);
+    if(INV.log.some(e=>e.id===id)||(INV.del||[]).includes(id))return;const v=INV.log.filter(e=>e.k==="verb"&&e.evk===ek&&!e.fix&&!e.kb);if(!v.length)return;
+    const q=histKbDelta(h);if(!Object.keys(q).length)return;INV.log=INV.log.concat([{id,t:Math.max(...v.map(e=>e.t))+1,k:"verb",kb:1,d:h.date,q,note:"Nachtrag Capri-Sonne und Riegel aus der Pause "+(h.name||""),evk:ek}]);ch=true});
+  if(ch)invSave()}catch(e){}}
 function histTodoHtml(x){const o=histTodo(x);return `<span class="htodo ${o.c}">${o.c==="ok"?"✓ ":"! "}${esc(o.t)}</span>`}
 function openEvMenu(){const ups=upcoming().filter(e=>!e.noCasa);const cur=S.event&&S.event.evId;
   let h=`<div class="mh">Kommende Veranstaltungen, zum Starten</div>`+(ups.length?ups.map(e=>{const m=evMeta(e);const done=e.id!==cur&&histIdxFor(e)>=0;return `<button role="option" data-evp="${esc(e.id)}" aria-selected="${e.id===cur}"><span class="d">${esc(evDe(e))}</span><span><b>${esc(e.name)}</b><small>${done?"Abgeschlossen, zum Ansehen und Bearbeiten":esc([m.where,e.pause&&e.pause!=="keine"?"Pause "+e.pause:""].filter(Boolean).join(", "))}</small></span></button>`}).join("")
@@ -3937,7 +3951,7 @@ function attachDb(){
   db.doc("config/inv").onSnapshot(snap=>{if(invT)return;if(snap.exists)invRemote(snap.data());if(!INV.z&&!DEMO)invStartZero()},()=>{});
   db.doc("config/products").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.custom=clone(d.items);buildProducts(S.custom);brotMigrate();renderAll();if(S.addOpen)renderAddForm()}}},()=>{});
   db.doc("config/abr").onSnapshot(snap=>{if(snap.exists&&!abrT){const d=snap.data();if(d&&typeof d==="object"){const sub=LV().abr.sub;LV().abr=Object.assign(newAbr(),clone(d));LV().abr.sub=sub;if(typeof FP!=="undefined"&&FP.open&&!ARCH())fposRender();if(S.tab==="abr"&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#abr")))renderAbr();if(S.tab==="kh")renderKh()}}},()=>{});
-  db.doc("config/history").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.history=clone(d.items);histFix1();if(S.tab==="stat")renderStats()}}},()=>{});
+  db.doc("config/history").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.history=clone(d.items);histFix1();histFix2();if(S.tab==="stat")renderStats()}}},()=>{});
   db.doc("config/events").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.events=clone(d.items);S.evMonth=d.month||"";if(S.tab==="ev")renderEvents()}}},()=>{});
   db.doc("config/event").onSnapshot(snap=>{if(snap.exists){LV().event=clone(snap.data());renderSummary()}},()=>{});
   db.doc("config/areas").onSnapshot(snap=>{if(!snap.exists)return;const d=snap.data();if(!d||!d.events)return;
@@ -5019,7 +5033,7 @@ function invArchFix(name,oldU){try{if(!INV.z||!ARCH())return;const ek=invEvk();c
   const L=INV.log.filter(e=>e.evk===ek);const li=L.filter(e=>e.k==="inv").sort((a,b)=>a.t-b.t).pop();
   const verbs=L.filter(e=>e.k==="verb"&&!e.fix&&(!li||e.t>li.t));
   const id="ifx_"+ek.replace(/[^A-Za-z0-9]/g,"").slice(0,40);const old=INV.log.find(e=>e.id===id);const q={};
-  if(!li&&!verbs.length){/* abgeschlossen ohne gebuchten Verbrauch: nur die Änderung zählt */
+  if(!li&&!verbs.filter(v=>!v.kb).length){/* abgeschlossen ohne gebuchten Verbrauch: nur die Änderung zählt */
     if(!oldU||((S.event&&S.event.date)||"")<INV_START_D)return;const acc=Object.assign({},obj(old&&old.q));
     new Set([...Object.keys(u),...Object.keys(oldU)]).forEach(k=>{acc[k]=(acc[k]||0)+(u[k]||0)-(oldU[k]||0)});
     Object.keys(acc).forEach(k=>{const d=Math.round(acc[k]*1000)/1000;if(Math.abs(d)>1e-6)q[k]=d})}
@@ -5029,7 +5043,7 @@ function invArchFix(name,oldU){try{if(!INV.z||!ARCH())return;const ek=invEvk();c
   const t=L.filter(e=>!e.fix).length?Math.max(...L.filter(e=>!e.fix).map(e=>e.t))+1:(old?old.t:Date.now());const S0=S.event||{};
   const ne={id,t,k:"verb",fix:1,d:S0.date||isoD(),q,note:"Korrektur Kassenbericht "+(name||S0.name||""),evk:ek};
   INV.log=INV.log.filter(e=>e.id!==id).concat([ne]);INV.del=(INV.del||[]).filter(x=>x!==id);invSave()}catch(e){}}
-let INV={items:null,it:0,log:[],del:[]},invT=null;
+let INV={items:null,it:0,log:[],del:[]},invT=null,invGot=false;
 const INV_LS=()=>DEMO?"casahub_inv_demo":"casahub_inv_v1";
 function invNorm(d){d=obj(d);return{items:Array.isArray(d.items)&&d.items.length?d.items.filter(x=>x&&x.id):null,it:+d.it||0,log:Array.isArray(d.log)?d.log.filter(x=>x&&x.id):[],del:Array.isArray(d.del)?d.del:[],z:+d.z||0,al:obj(d.al)}}
 function invMerge(a,b){const z=Math.max(+a.z||0,+b.z||0)||0;const r=invMerge0(a,b);if(z)r.z=z;const al=Object.assign({},obj(b.al),obj(a.al));if(Object.keys(al).length)r.al=al;return r}
@@ -5042,7 +5056,7 @@ function invSave(){try{localStorage.setItem(INV_LS(),JSON.stringify(INV))}catch(
     try{const s=await ref.get();if(s.exists)INV=invMerge(INV,invNorm(s.data()))}catch(e){}
     try{await ref.set(clone(INV))}catch(e){toast("Speichern hat nicht geklappt.")}
     invT=null;try{localStorage.setItem(INV_LS(),JSON.stringify(INV))}catch(e){}invRerender()},300)}}
-function invRemote(d){INV=invMerge(INV,invNorm(d));try{localStorage.setItem(INV_LS(),JSON.stringify(INV))}catch(e){}invRerender()}
+function invRemote(d){INV=invMerge(INV,invNorm(d));invGot=true;setTimeout(()=>{if(typeof invKbFix==="function")invKbFix()},0);try{localStorage.setItem(INV_LS(),JSON.stringify(INV))}catch(e){}invRerender()}
 function invRerender(){if(AREA!=="inv")return;const a=document.activeElement;if(a&&a.closest&&a.closest("#view-area")&&a.matches("input,select,textarea"))return;renderArea()}
 function invItems(){if(INV.items){const L=INV.items.slice();[["weissfl","weissfl1"],["rotfl","rotfl1"]].forEach(([a,b])=>{if(L.some(x=>x.id===b))return;const d=INV_DEF.find(x=>x[0]===b);const i=L.findIndex(x=>x.id===a);const it={id:b,n:d[1],s:d[2],c:d[3],per:d[4],kn:d[5]};if(i>=0)L.splice(i+1,0,it);else L.push(it)});return L}return INV.items||INV_DEF.map(([id,n,s,c,per,kn])=>({id,n,s,c,per,kn}))}
 function invLogSorted(){return INV.log.slice().sort((a,b)=>a.t-b.t)}
@@ -5341,9 +5355,9 @@ setInterval(()=>{if(AREA!=="mondo"||document.hidden||mdrag)return;const a=docume
 $("hslogo").src=CASA_LOGO;
 /* ---------- Start ---------- */
 function setSync(on,txt){$("syncdot").classList.toggle("on",on);$("synctxt").textContent=txt}
-lsLoad();if(S.abrLoaded){S.abr=Object.assign(newAbr(),S.abrLoaded);delete S.abrLoaded}loadDraft();brotMigrate();histFix1();setSync(false,"Gespeichert auf diesem Gerät");
+lsLoad();if(S.abrLoaded){S.abr=Object.assign(newAbr(),S.abrLoaded);delete S.abrLoaded}loadDraft();brotMigrate();histFix1();histFix2();setSync(false,"Gespeichert auf diesem Gerät");
 {let a="foyer";try{a=localStorage.getItem("casahub_area")||"foyer"}catch(e){}if(!AREAS[a])a="foyer";AREA=a;Object.keys(AREAS).forEach(k=>document.body.classList.toggle("area-"+k,k===a));$("areaname").textContent=AREAS[a];}
-invLoad();renderAll();if(AREA!=="foyer")renderArea();if(!STD_EDITOR)showStart();
+invLoad();invGot=true;invKbFix();renderAll();if(AREA!=="foyer")renderArea();if(!STD_EDITOR)showStart();
 (async()=>{
   try{
     if(!window.claude||!window.claude.use){if(!STD_EDITOR)fbStart();return}
