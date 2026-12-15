@@ -2,6 +2,9 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 15.12.2026, Robin
+- Bestand: Weiß- und Rotwein jetzt auch als 1-l-Flasche (Sekt bleibt 0,75 l). Verkaufte Gläser werden nach Litern auf 0,75 l und 1 l verteilt, je nachdem, wie viel von welcher Größe da ist. Version „V 15.12. A“
+
 ## 13.12.2026 (abends), Robin
 - Menü im Foyer aufgeräumt: oben nur noch Verbrauch (früher Abrechnung), Pausenreservierung, Kassenfunktion und Kalender. Statistiken und Packliste stehen unten bei Tischkarten, Cocktailstation usw. Kühlhaus ist aus dem Menü raus. Kalender zeigt die Veranstaltungen als Liste, Knopf „Monatsansicht“ wechselt zum Monat (Umbau per kleinem Skript am Ende von `index.html`, Knöpfe behalten ihre IDs)
 - Tischnummern im 3D-Plan größer (leichter anzutippen), Bestellfenster der Pausenreservierung größer: Produktkacheln, Name, bestellte Artikel, Plus/Minus und Summe. Version „V 14.12. K“

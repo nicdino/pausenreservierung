@@ -2480,7 +2480,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="14.12. Q";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="15.12. A";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
 (function(){if(!/^https?:$/.test(location.protocol)||(window.claude&&window.claude.use))return;
@@ -4980,7 +4980,7 @@ const INV_DEF=[
  ["bitter","Bitter Lemon","0,2 l","soft",24,"Kiste"],["schorle","Apfelschorle","0,25 l","soft",24,"Kiste"],["apfel","Apfelsaft","0,2 l","soft",24,"Kiste"],["orange","Orangensaft","0,2 l","soft",24,"Kiste"],
  ["pils","Bitburger Pils","0,33 l","bier",24,"Kiste"],["pils0","Bitburger Pils alkoholfrei","0,33 l","bier",24,"Kiste"],["radler","Bitburger Radler","0,33 l","bier",24,"Kiste"],["radler0","Bitburger Radler alkoholfrei","0,33 l","bier",24,"Kiste"],
  ["weizen","Benediktiner Weißbier","0,33 l","bier",24,"Kiste"],["weizen0","Benediktiner Weißbier alkoholfrei","0,33 l","bier",24,"Kiste"],["hell0","Benediktiner Hell alkoholfrei","0,33 l","bier",24,"Kiste"],
- ["weissfl","Weißwein Chardonnay","0,75 l","wein",6,"Karton"],["rotfl","Rotwein Merlot","0,75 l","wein",6,"Karton"],["sektfl","Sekt Selection No.1","0,75 l","wein",6,"Karton"],["sekt0fl","Sekt alkoholfrei","0,75 l","wein",6,"Karton"],
+ ["weissfl","Weißwein Chardonnay","0,75 l","wein",6,"Karton"],["weissfl1","Weißwein","1 l","wein",6,"Karton"],["rotfl","Rotwein Merlot","0,75 l","wein",6,"Karton"],["rotfl1","Rotwein","1 l","wein",6,"Karton"],["sektfl","Sekt Selection No.1","0,75 l","wein",6,"Karton"],["sekt0fl","Sekt alkoholfrei","0,75 l","wein",6,"Karton"],
  ["i_aperol","Aperol","0,7 l","spir",6,"Karton"],["i_lillet","Lillet Blanc","0,75 l","spir",6,"Karton"],["i_gin","Gin","0,7 l","spir",6,"Karton"],["i_havana","Havana Club","0,7 l","spir",6,"Karton"],
  ["i_tonic","Tonic Water","0,2 l","spir",24,"Kiste"],["i_wildberry","Schweppes Wild Berry","0,2 l","spir",24,"Kiste"],["pott2","Pottbrenner Mini","2 cl","spir",20,"Karton"],["pott05","Pottbrenner","0,5 l","spir",6,"Karton"],
  ["d_alle","Durstlöscher alle Sorten","0,5 l","durst",12,"Karton"],["capri","Capri-Sonne","0,2 l","durst",10,"Karton"],
@@ -4994,7 +4994,13 @@ const INV_USE=(()=>{const m={};["sprudel","naturell","schorle","cola","colazero"
   Object.assign(m,{d_mango:[["d_alle",1]],p_original:[["p_alle",1]],twix:[["riegel",1]],weiss:[["weissfl",.2/.75]],rot:[["rotfl",.2/.75]],weinschorle:[["weissfl",.1/.75]],sekt:[["sektfl",.1/.75]],sekt0:[["sekt0fl",.1/.75]],
     "x:weiss01":[["weissfl",.1/.75]],"x:rot01":[["rotfl",.1/.75]],"x:pott2":[["pott2",1]],"x:pott05":[["pott05",1]]});return m})();
 function invEvk(){const e=S.event||{};return e.evId||((e.name||"")+"|"+(e.date||""))}
-function invUse(force){const out={};try{if(!force&&typeof ARCH==="function"&&ARCH())return out;abrTotals().secs.forEach(sec=>sec.rows.forEach(r=>{const m=INV_USE[r.key];if(!m||!r.tot)return;m.forEach(([id,f])=>{out[id]=(out[id]||0)+r.tot*f})}))}catch(e){}return out}
+function invUse(force){const out={};try{if(!force&&typeof ARCH==="function"&&ARCH())return out;abrTotals().secs.forEach(sec=>sec.rows.forEach(r=>{const m=INV_USE[r.key];if(!m||!r.tot)return;m.forEach(([id,f])=>{out[id]=(out[id]||0)+r.tot*f})}));invWineSplit(out)}catch(e){}return out}
+/* Weiß- und Rotwein gibt es als 0,75 l und 1 l (Sekt nur 0,75 l, Wunsch Robin 15.12.2026). Verbrauch wird in Litern
+   nach dem theoretischen Bestand auf beide Größen verteilt, ohne 1-l-Flaschen alles von 0,75 l */
+const INV_WINE1=[["weissfl","weissfl1"],["rotfl","rotfl1"]];
+function invWineSplit(out){if(!INV_WINE1.some(([a])=>out[a]))return;let st={};try{st=invCalc(true).st}catch(e){}
+  INV_WINE1.forEach(([a,b])=>{if(!out[a])return;const L=out[a]*.75;const l75=Math.max(0,st[a]||0)*.75,l1=Math.max(0,st[b]||0);const sh=l1>0?l1/(l1+l75):0;
+    out[a]=L*(1-sh)/.75;if(sh)out[b]=(out[b]||0)+L*sh;if(!out[a])delete out[a]})}
 /* Einmalig: ab jetzt alles bei 0 (Wunsch Robin 14.12.2026). Läuft erst, wenn der Stand aus der Cloud da ist, damit nichts überschrieben wird */
 function invStartZero(){if(INV.z)return;const old=["d_mango","d_pfirsich","d_orange","d_banane_kirsch","d_multi","twix","ballisto","mars","snickers","mms","p_original","p_paprika","p_hot","p_bbq","p_sco"];
   if(INV.items&&INV.items.some(x=>old.includes(x.id))){const L=INV.items.filter(x=>!old.includes(x.id));INV_DEF.filter(d=>["d_alle","riegel","p_alle"].includes(d[0])).forEach(([id,n,s2,c,per,kn])=>{if(!L.some(x=>x.id===id))L.push({id,n,s:s2,c,per,kn})});INV.items=L;INV.it=Date.now()}
@@ -5038,16 +5044,16 @@ function invSave(){try{localStorage.setItem(INV_LS(),JSON.stringify(INV))}catch(
     invT=null;try{localStorage.setItem(INV_LS(),JSON.stringify(INV))}catch(e){}invRerender()},300)}}
 function invRemote(d){INV=invMerge(INV,invNorm(d));try{localStorage.setItem(INV_LS(),JSON.stringify(INV))}catch(e){}invRerender()}
 function invRerender(){if(AREA!=="inv")return;const a=document.activeElement;if(a&&a.closest&&a.closest("#view-area")&&a.matches("input,select,textarea"))return;renderArea()}
-function invItems(){return INV.items||INV_DEF.map(([id,n,s,c,per,kn])=>({id,n,s,c,per,kn}))}
+function invItems(){if(INV.items){const L=INV.items.slice();[["weissfl","weissfl1"],["rotfl","rotfl1"]].forEach(([a,b])=>{if(L.some(x=>x.id===b))return;const d=INV_DEF.find(x=>x[0]===b);const i=L.findIndex(x=>x.id===a);const it={id:b,n:d[1],s:d[2],c:d[3],per:d[4],kn:d[5]};if(i>=0)L.splice(i+1,0,it);else L.push(it)});return L}return INV.items||INV_DEF.map(([id,n,s,c,per,kn])=>({id,n,s,c,per,kn}))}
 function invLogSorted(){return INV.log.slice().sort((a,b)=>a.t-b.t)}
 /* Theoretisch (st): Start, Bestellungen, minus Kassenbericht. Tatsächlich = theoretisch + Abweichungen (dif).
    Abweichungen kommen aus Inventuren (gezählt minus erwartet, gespeichert in dq) und Plus/Minus beim tatsächlichen Bestand (Eintrag "dif") (Wunsch Robin 14.12.2026) */
 function invIsCount(e){return e.k==="inv"&&e.note!=="Start bei 0"&&e.note!=="Korrektur"&&(+e.t||0)>(+INV.z||0)}
-function invCalc(){const st={},li={},dif={};invLogSorted().forEach(e=>{const q=obj(e.q);
+function invCalc(noLive){const st={},li={},dif={};invLogSorted().forEach(e=>{const q=obj(e.q);
     if(invIsCount(e)){const dq=e.dq?obj(e.dq):null;Object.keys(q).forEach(id=>{const d=dq?(+dq[id]||0):(+q[id]||0)-((st[id]||0)+(dif[id]||0));dif[id]=(dif[id]||0)+d});return}
     if(e.k==="dif"){Object.keys(q).forEach(id=>{dif[id]=(dif[id]||0)+(+q[id]||0)});return}
     Object.keys(q).forEach(id=>{const v=+q[id]||0;if(e.k==="inv"){st[id]=v;li[id]=e;if(e.note==="Start bei 0"||!INV.z||e.t<=INV.z)dif[id]=0}else if(e.k==="verb")st[id]=(st[id]||0)-v;else st[id]=(st[id]||0)+v})});
-  const live=invLive(li);Object.keys(live).forEach(id=>{if(st[id]!=null||INV.z)st[id]=(st[id]||0)-live[id]});
+  const live=noLive?{}:invLive(li);Object.keys(live).forEach(id=>{if(st[id]!=null||INV.z)st[id]=(st[id]||0)-live[id]});
   const ist={};new Set([...Object.keys(st),...Object.keys(dif)]).forEach(id=>{ist[id]=(st[id]||0)+(dif[id]||0)});return{st,live,dif,ist}}
 function invStock(){return invCalc().st}
 function invIst(){return invCalc().ist}
