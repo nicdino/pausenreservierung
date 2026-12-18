@@ -2,6 +2,9 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 18.12.2026, Robin
+- Volksbühne (15.12.) nicht mehr zu finden. Mögliche Ursache gefunden: Wer eine neue Veranstaltung gestartet hat, während die laufende nur Kassenbericht und keine Reservierungen hatte, wurde nicht gefragt. Die alte Veranstaltung wurde nicht gespeichert, ihre Abrechnung lief unter dem neuen Namen weiter. Jetzt kommt in dem Fall immer das Abschließen-Fenster (`resBusy`). Version „V 18.12. A“. Offen: Robin prüft, wo die Zahlen der Volksbühne stecken
+
 ## 15.12.2026, Robin
 - Bestand: Weiß- und Rotwein jetzt auch als 1-l-Flasche (Sekt bleibt 0,75 l). Verkaufte Gläser werden nach Litern auf 0,75 l und 1 l verteilt, je nachdem, wie viel von welcher Größe da ist. Version „V 15.12. A“
 - Capri-Sonne und Schokoriegel aus der Pausenreservierung kommen jetzt automatisch in den Kassenbericht (wie die Flaschen), Brezeln nicht. Für schon abgeschlossene Veranstaltungen einmalig nachgetragen, auch im Bestand. Offen: Robin klärt, ob Haribo, Pringles, Durstlöscher, Tic Tac und Brötchen aus der Pause auch automatisch rein sollen. Version „V 15.12. B“
