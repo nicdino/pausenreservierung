@@ -2496,7 +2496,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="18.12. E";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="18.12. F";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
 (function(){if(!/^https?:$/.test(location.protocol)||(window.claude&&window.claude.use))return;
@@ -3254,6 +3254,11 @@ function histFix1(){if(DEMO||!Array.isArray(S.history))return;let ch=false;
   const L=S.history.filter(h=>{if(h&&h.date==="2026-12-06"&&!String(h.name||"").trim()){ch=true;return false}return true});
   L.forEach(h=>{if(h.date==="2026-12-06"&&/silent\s*night/i.test(h.name||"")&&!h.todoOk){h.todoOk=1;ch=true}});
   if(!ch)return;S.history=L;if(mode==="db")saveDoc("config/history",{items:S.history});else lsSave()}
+/* Einmalig (Wunsch Robin 18.12.2026): „Volksbühne (2)“ vom 15.12. ist die richtige, wird zu „Volksbühne“, die wiederhergestellte alte fliegt raus */
+function histFix3(){if(DEMO||!Array.isArray(S.history)||ARCH())return;const D="2026-12-15";const isV=h=>h&&h.date===D&&/^volksb/i.test(h.name||"");
+  const two=S.history.find(h=>isV(h)&&/\(2\)\s*$/.test(h.name));if(!two)return;
+  S.history=S.history.filter(h=>h===two||!isV(h));two.name=two.name.replace(/\s*\(2\)\s*$/,"");
+  if(mode==="db")saveDoc("config/history",{items:S.history});else lsSave()}
 /* Einmalig nachtragen: Capri-Sonne und Riegel aus der Pause in abgeschlossene Veranstaltungen (Kassenbericht und Bestand) */
 function histKbDelta(h){const out={};if(((obj(h.abrRaw).sales)||[]).length)return out;Object.values(obj(h.data)).forEach(r=>{const it=obj(r&&r.items);PAUSE_KB.forEach(id=>{const n=+it[id]||0;if(n>0&&P[id]){const k=pKey(id);(INV_USE[k]||[]).forEach(([iid,f])=>{out[iid]=(out[iid]||0)+n*f})}})});return out}
 function histFix2(){if(DEMO||!Array.isArray(S.history)||ARCH())return;let ch=false;
@@ -3971,7 +3976,7 @@ function attachDb(){
   db.doc("config/inv").onSnapshot(snap=>{if(invT)return;if(snap.exists)invRemote(snap.data());if(!INV.z&&!DEMO)invStartZero()},()=>{});
   db.doc("config/products").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.custom=clone(d.items);buildProducts(S.custom);brotMigrate();renderAll();if(S.addOpen)renderAddForm()}}},()=>{});
   db.doc("config/abr").onSnapshot(snap=>{if(snap.exists&&!abrT){const d=snap.data();if(d&&typeof d==="object"){const sub=LV().abr.sub;LV().abr=Object.assign(newAbr(),clone(d));LV().abr.sub=sub;if(typeof FP!=="undefined"&&FP.open&&!ARCH())fposRender();if(S.tab==="abr"&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#abr")))renderAbr();if(S.tab==="kh")renderKh()}}},()=>{});
-  db.doc("config/history").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.history=clone(d.items);histFix1();histFix2();histGot=true;setTimeout(invVbFix,0);if(S.tab==="stat")renderStats()}}},()=>{});
+  db.doc("config/history").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.history=clone(d.items);histFix1();histFix2();histFix3();histGot=true;setTimeout(invVbFix,0);if(S.tab==="stat")renderStats()}}},()=>{});
   db.doc("config/events").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.events=clone(d.items);S.evMonth=d.month||"";if(S.tab==="ev")renderEvents()}}},()=>{});
   db.doc("config/event").onSnapshot(snap=>{if(snap.exists){LV().event=clone(snap.data());renderSummary()}},()=>{});
   db.doc("config/areas").onSnapshot(snap=>{if(!snap.exists)return;const d=snap.data();if(!d||!d.events)return;
@@ -5152,6 +5157,10 @@ function invRestoreInfo(e){const ek=e.evk||"";let name="",date=e.d||"",evId="";
 /* Volksbühne 15.12.2026 einmalig automatisch aus dem Verbrauch wiederherstellen (Robin fand sie auch mit Knopf nicht) */
 let histGot=false;
 function invVbFix(){try{if(DEMO||!invGot||(mode==="db"&&!histGot)||ARCH()||!Array.isArray(S.history))return;
+  /* Volksbühne nur einmal im Bestand abziehen: von doppelten Verbrauchseinträgen bleibt der neueste (der von „Volksbühne (2)“) */
+  {const V=INV.log.filter(x=>x.k==="verb"&&!x.fix&&!x.kb&&x.d==="2026-12-15"&&/volksb/i.test(x.note||"")).sort((a,b)=>b.t-a.t);
+   if(S.history.some(h=>h.date==="2026-12-15"&&h.name==="Volksbühne"&&!h.restored)&&(V.length>1||(V[0]&&/\(2\)/.test(V[0].note)))){const rm=V.slice(1).map(x=>x.id);
+     INV.log=INV.log.filter(x=>!rm.includes(x.id));INV.del=INV.del.concat(rm);if(V[0])V[0].note="Verbrauch Volksbühne";invSave()}}
   if(S.history.some(h=>/volksb/i.test(h.name||"")&&h.date==="2026-12-15"))return;
   const e=INV.log.filter(x=>x.k==="verb"&&!x.fix&&!x.kb&&(/volksb/i.test(x.note||"")||x.d==="2026-12-15")).sort((a,b)=>b.t-a.t)[0];if(!e)return;
   if(!/volksb/i.test(e.note||"")){if(S.history.some(h=>h.date==="2026-12-15"))return;e.note="Verbrauch Volksbühne";invSave()}
@@ -5480,7 +5489,7 @@ setInterval(()=>{if(AREA!=="mondo"||document.hidden||mdrag)return;const a=docume
 $("hslogo").src=CASA_LOGO;
 /* ---------- Start ---------- */
 function setSync(on,txt){$("syncdot").classList.toggle("on",on);$("synctxt").textContent=txt}
-lsLoad();if(S.abrLoaded){S.abr=Object.assign(newAbr(),S.abrLoaded);delete S.abrLoaded}loadDraft();brotMigrate();histFix1();histFix2();setSync(false,"Gespeichert auf diesem Gerät");
+lsLoad();if(S.abrLoaded){S.abr=Object.assign(newAbr(),S.abrLoaded);delete S.abrLoaded}loadDraft();brotMigrate();histFix1();histFix2();histFix3();setSync(false,"Gespeichert auf diesem Gerät");
 {let a="foyer";try{a=localStorage.getItem("casahub_area")||"foyer"}catch(e){}if(!AREAS[a])a="foyer";AREA=a;Object.keys(AREAS).forEach(k=>document.body.classList.toggle("area-"+k,k===a));$("areaname").textContent=AREAS[a];}
 invLoad();invGot=true;invKbFix();if(mode!=="db")invVbFix();renderAll();if(AREA!=="foyer")renderArea();if(!STD_EDITOR)showStart();
 (async()=>{
