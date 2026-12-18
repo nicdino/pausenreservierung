@@ -2495,7 +2495,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="18.12. C";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="18.12. D";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
 (function(){if(!/^https?:$/.test(location.protocol)||(window.claude&&window.claude.use))return;
@@ -3967,7 +3967,7 @@ function attachDb(){
   db.doc("config/inv").onSnapshot(snap=>{if(invT)return;if(snap.exists)invRemote(snap.data());if(!INV.z&&!DEMO)invStartZero()},()=>{});
   db.doc("config/products").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.custom=clone(d.items);buildProducts(S.custom);brotMigrate();renderAll();if(S.addOpen)renderAddForm()}}},()=>{});
   db.doc("config/abr").onSnapshot(snap=>{if(snap.exists&&!abrT){const d=snap.data();if(d&&typeof d==="object"){const sub=LV().abr.sub;LV().abr=Object.assign(newAbr(),clone(d));LV().abr.sub=sub;if(typeof FP!=="undefined"&&FP.open&&!ARCH())fposRender();if(S.tab==="abr"&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#abr")))renderAbr();if(S.tab==="kh")renderKh()}}},()=>{});
-  db.doc("config/history").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.history=clone(d.items);histFix1();histFix2();if(S.tab==="stat")renderStats()}}},()=>{});
+  db.doc("config/history").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.history=clone(d.items);histFix1();histFix2();histGot=true;setTimeout(invVbFix,0);if(S.tab==="stat")renderStats()}}},()=>{});
   db.doc("config/events").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.events=clone(d.items);S.evMonth=d.month||"";if(S.tab==="ev")renderEvents()}}},()=>{});
   db.doc("config/event").onSnapshot(snap=>{if(snap.exists){LV().event=clone(snap.data());renderSummary()}},()=>{});
   db.doc("config/areas").onSnapshot(snap=>{if(!snap.exists)return;const d=snap.data();if(!d||!d.events)return;
@@ -5072,7 +5072,7 @@ function invSave(){try{localStorage.setItem(INV_LS(),JSON.stringify(INV))}catch(
     try{const s=await ref.get();if(s.exists)INV=invMerge(INV,invNorm(s.data()))}catch(e){}
     try{await ref.set(clone(INV))}catch(e){toast("Speichern hat nicht geklappt.")}
     invT=null;try{localStorage.setItem(INV_LS(),JSON.stringify(INV))}catch(e){}invRerender()},300)}}
-function invRemote(d){INV=invMerge(INV,invNorm(d));invGot=true;setTimeout(()=>{if(typeof invKbFix==="function")invKbFix()},0);try{localStorage.setItem(INV_LS(),JSON.stringify(INV))}catch(e){}invRerender()}
+function invRemote(d){INV=invMerge(INV,invNorm(d));invGot=true;setTimeout(invVbFix,0);setTimeout(()=>{if(typeof invKbFix==="function")invKbFix()},0);try{localStorage.setItem(INV_LS(),JSON.stringify(INV))}catch(e){}invRerender()}
 function invRerender(){if(AREA!=="inv")return;const a=document.activeElement;if(a&&a.closest&&a.closest("#view-area")&&a.matches("input,select,textarea"))return;renderArea()}
 function invItems(){if(INV.items){const L=INV.items.slice();[["weissfl","weissfl1"],["rotfl","rotfl1"]].forEach(([a,b])=>{if(L.some(x=>x.id===b))return;const d=INV_DEF.find(x=>x[0]===b);const i=L.findIndex(x=>x.id===a);const it={id:b,n:d[1],s:d[2],c:d[3],per:d[4],kn:d[5]};if(i>=0)L.splice(i+1,0,it);else L.push(it)});return L}return INV.items||INV_DEF.map(([id,n,s,c,per,kn])=>({id,n,s,c,per,kn}))}
 function invLogSorted(){return INV.log.slice().sort((a,b)=>a.t-b.t)}
@@ -5141,16 +5141,25 @@ function invRestoreCnt(q){const c={};const add=(k,n)=>{n=Math.round(n);if(n>0)c[
   Object.keys(q).forEach(id=>{if(["weissfl","weissfl1","rotfl","rotfl1","sektfl","sekt0fl"].includes(id))return;const m=INV_USE[id];const k=map[id]||(m&&m[0]&&m[0][0]===id?id:null);if(k)add(k,v(id))});return c}
 function invRestoreInfo(e){const ek=e.evk||"";let name="",date=e.d||"",evId="";
   if(ek.includes("|")){const i=ek.lastIndexOf("|");name=ek.slice(0,i);date=ek.slice(i+1)||date}else if(ek){evId=ek;const ev=(S.events||[]).find(x=>x.id===ek);if(ev){name=evLabel(ev);date=ev.date||date}}
-  if(!name)name=String(e.note||"").replace(/^Verbrauch\s*/,"").trim()||"Wiederhergestellt";
-  const there=(S.history||[]).some(h=>(evId&&h.evId===evId)||(h.name===name&&h.date===date));return {ek,name,date,evId,there}}
-function invRestoreEvent(id){const e=INV.log.find(x=>x.id===id);if(!e)return;if(ARCH()){toast("Erst das Archiv verlassen, dann geht das.");return}
+  /* Name aus dem Eintrag selbst hat Vorrang: lief die Abrechnung unter einer anderen Veranstaltung weiter (Fehler bis 18.12.), steht im Schlüssel die falsche */
+  const nn=String(e.note||"").replace(/^Verbrauch\s*/,"").trim();if(nn&&nn!==name){name=nn;date=e.d||date;evId=""}
+  if(!name)name="Wiederhergestellt";
+  const there=(S.history||[]).some(h=>(evId&&h.evId===evId)||(h.name===name&&h.date===date));return {ek,name,date,evId,there,note:e.note||""}}
+/* Volksbühne 15.12.2026 einmalig automatisch aus dem Verbrauch wiederherstellen (Robin fand sie auch mit Knopf nicht) */
+let histGot=false;
+function invVbFix(){try{if(DEMO||!invGot||(mode==="db"&&!histGot)||ARCH()||!Array.isArray(S.history))return;
+  if(S.history.some(h=>/volksb/i.test(h.name||"")&&h.date==="2026-12-15"))return;
+  const e=INV.log.filter(x=>x.k==="verb"&&!x.fix&&!x.kb&&(/volksb/i.test(x.note||"")||x.d==="2026-12-15")).sort((a,b)=>b.t-a.t)[0];if(!e)return;
+  if(!/volksb/i.test(e.note||"")){if(S.history.some(h=>h.date==="2026-12-15"))return;e.note="Verbrauch Volksbühne";invSave()}
+  invRestoreEvent(e.id,true)}catch(x){}}
+function invRestoreEvent(id,auto){const e=INV.log.find(x=>x.id===id);if(!e)return;if(ARCH()){if(!auto)toast("Erst das Archiv verlassen, dann geht das.");return}
   const I=invRestoreInfo(e);if(I.there){toast("„"+I.name+"“ steht schon unter Abgeschlossen.");return}
-  const q={};INV.log.filter(x=>x.k==="verb"&&I.ek&&x.evk===I.ek).forEach(x=>Object.keys(obj(x.q)).forEach(k=>{q[k]=(q[k]||0)+(+x.q[k]||0)}));if(!I.ek)Object.assign(q,obj(e.q));
+  const q={};INV.log.filter(x=>x.k==="verb"&&I.ek&&x.evk===I.ek&&(x.kb||(x.note||"")===I.note)&&!x.fix).forEach(x=>Object.keys(obj(x.q)).forEach(k=>{q[k]=(q[k]||0)+(+x.q[k]||0)}));if(!I.ek)Object.assign(q,obj(e.q));
   const abrRaw=Object.assign(newAbr(),{date:I.date,cnt:invRestoreCnt(q)});let sn=null;const keep={res:S.res,abr:S.abr,event:S.event};
   try{S.res={};S.abr=abrRaw;S.event={name:I.name,date:I.date,evId:I.evId};sn=abrSnap()}finally{S.res=keep.res;S.abr=keep.abr;S.event=keep.event}
   const h={name:I.name,date:I.date,saved:e.t||Date.now(),rev:0,items:0,res:0,pax:0,room:"",wd:"",cats:{},prod:{},top:[],data:{},abr:sn,abrRaw:clone(abrRaw),evId:I.evId,restored:1};
   S.history=(S.history||[]).concat(h).sort((a,b)=>a.date<b.date?-1:1);if(mode==="db")saveDoc("config/history",{items:S.history});else lsSave();
-  renderArea();toast("„"+I.name+"“ steht wieder unter Abgeschlossen"+(sn?", Kasse "+eur(sn.sum):""))}
+  if(AREA!=="foyer")renderArea();else if(typeof renderEvStart==="function"&&!$("evstart").hidden)renderEvStart();toast("„"+I.name+"“ steht wieder unter Abgeschlossen"+(sn?", Kasse "+eur(sn.sum):""))}
 function invHistView(){const L=invLogSorted().reverse().filter(e=>!e.fix||Object.keys(obj(e.q)).length);if(!L.length)return `<div class="m-empty">Noch nichts gespeichert. Hier stehen später alle Inventuren und Bestellungen.</div>`;
   const items=invItems();
   return L.map(e=>{const q=obj(e.q);const ids=Object.keys(q);const its=ids.map(id=>[items.find(x=>x.id===id)||{id,n:id,per:1},q[id]]);
@@ -5469,7 +5478,7 @@ $("hslogo").src=CASA_LOGO;
 function setSync(on,txt){$("syncdot").classList.toggle("on",on);$("synctxt").textContent=txt}
 lsLoad();if(S.abrLoaded){S.abr=Object.assign(newAbr(),S.abrLoaded);delete S.abrLoaded}loadDraft();brotMigrate();histFix1();histFix2();setSync(false,"Gespeichert auf diesem Gerät");
 {let a="foyer";try{a=localStorage.getItem("casahub_area")||"foyer"}catch(e){}if(!AREAS[a])a="foyer";AREA=a;Object.keys(AREAS).forEach(k=>document.body.classList.toggle("area-"+k,k===a));$("areaname").textContent=AREAS[a];}
-invLoad();invGot=true;invKbFix();renderAll();if(AREA!=="foyer")renderArea();if(!STD_EDITOR)showStart();
+invLoad();invGot=true;invKbFix();if(mode!=="db")invVbFix();renderAll();if(AREA!=="foyer")renderArea();if(!STD_EDITOR)showStart();
 (async()=>{
   try{
     if(!window.claude||!window.claude.use){if(!STD_EDITOR)fbStart();return}
