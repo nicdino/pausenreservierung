@@ -2480,7 +2480,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="18.12. A";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="18.12. B";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
 (function(){if(!/^https?:$/.test(location.protocol)||(window.claude&&window.claude.use))return;
@@ -5118,12 +5118,31 @@ function invFormView(k){const d=invDraft(k);const inv=k==="inventur";const st=in
       <div class="inv-in">${per>1||dr?`<label><input type="number" min="0" inputmode="numeric" data-invq="${k}|${esc(it.id)}|k" value="${esc(v.k==null?"":v.k)}" placeholder="0"><span>${esc(INV_KN[it.kn||"Kiste"]||it.kn||"Kisten")}</span></label>`:""}<label><input type="number" min="0" inputmode="numeric" data-invq="${k}|${esc(it.id)}|s" value="${esc(v.s==null?"":v.s)}" placeholder="0"><span>${dr?"Flaschen":"Stück"}</span></label><b class="inv-sum" data-invsum="${esc(it.id)}">${u==null?"":"= "+invQty(u,it)}</b></div></div>`}).join("")}</div>`).join("");
   const n=Object.keys(d.q).filter(id=>{const it=invItems().find(x=>x.id===id);return it&&invUnits(it,d.q[id])!=null}).length;
   return top+rows+`<div class="inv-bar"><button class="ghost" data-invclear="${k}">Alles leeren</button><button class="btn-solid big" data-invsave="${k}">${inv?"Inventur speichern":"Lieferung buchen"} <small data-invcount>(${n} Produkte)</small></button></div>`}
+/* Veranstaltung aus dem Verbrauch im Bestand wiederherstellen (Wunsch Robin 18.12.2026, Volksbühne war weg).
+   Rechnet die Bestandsmengen zurück in Kassenbericht-Zeilen: Wein in 0,2-l-Gläser, Sekt in 0,1-l-Gläser, alles bar */
+function invRestoreCnt(q){const c={};const add=(k,n)=>{n=Math.round(n);if(n>0)c[k]=(c[k]||0)+n};const v=id=>+q[id]||0;
+  add("weiss",(v("weissfl")*.75+v("weissfl1"))/.2);add("rot",(v("rotfl")*.75+v("rotfl1"))/.2);add("sekt",v("sektfl")*.75/.1);add("sekt0",v("sekt0fl")*.75/.1);
+  const map={d_alle:"d_mango",p_alle:"p_original",riegel:"twix",pott2:"x:pott2",pott05:"x:pott05"};
+  Object.keys(q).forEach(id=>{if(["weissfl","weissfl1","rotfl","rotfl1","sektfl","sekt0fl"].includes(id))return;const m=INV_USE[id];const k=map[id]||(m&&m[0]&&m[0][0]===id?id:null);if(k)add(k,v(id))});return c}
+function invRestoreInfo(e){const ek=e.evk||"";let name="",date=e.d||"",evId="";
+  if(ek.includes("|")){const i=ek.lastIndexOf("|");name=ek.slice(0,i);date=ek.slice(i+1)||date}else if(ek){evId=ek;const ev=(S.events||[]).find(x=>x.id===ek);if(ev){name=evLabel(ev);date=ev.date||date}}
+  if(!name)name=String(e.note||"").replace(/^Verbrauch\s*/,"").trim()||"Wiederhergestellt";
+  const there=(S.history||[]).some(h=>(evId&&h.evId===evId)||(h.name===name&&h.date===date));return {ek,name,date,evId,there}}
+function invRestoreEvent(id){const e=INV.log.find(x=>x.id===id);if(!e)return;if(ARCH()){toast("Erst das Archiv verlassen, dann geht das.");return}
+  const I=invRestoreInfo(e);if(I.there){toast("„"+I.name+"“ steht schon unter Abgeschlossen.");return}
+  const q={};INV.log.filter(x=>x.k==="verb"&&I.ek&&x.evk===I.ek).forEach(x=>Object.keys(obj(x.q)).forEach(k=>{q[k]=(q[k]||0)+(+x.q[k]||0)}));if(!I.ek)Object.assign(q,obj(e.q));
+  const abrRaw=Object.assign(newAbr(),{date:I.date,cnt:invRestoreCnt(q)});let sn=null;const keep={res:S.res,abr:S.abr,event:S.event};
+  try{S.res={};S.abr=abrRaw;S.event={name:I.name,date:I.date,evId:I.evId};sn=abrSnap()}finally{S.res=keep.res;S.abr=keep.abr;S.event=keep.event}
+  const h={name:I.name,date:I.date,saved:e.t||Date.now(),rev:0,items:0,res:0,pax:0,room:"",wd:"",cats:{},prod:{},top:[],data:{},abr:sn,abrRaw:clone(abrRaw),evId:I.evId,restored:1};
+  S.history=(S.history||[]).concat(h).sort((a,b)=>a.date<b.date?-1:1);if(mode==="db")saveDoc("config/history",{items:S.history});else lsSave();
+  renderArea();toast("„"+I.name+"“ steht wieder unter Abgeschlossen"+(sn?", Kasse "+eur(sn.sum):""))}
 function invHistView(){const L=invLogSorted().reverse().filter(e=>!e.fix||Object.keys(obj(e.q)).length);if(!L.length)return `<div class="m-empty">Noch nichts gespeichert. Hier stehen später alle Inventuren und Bestellungen.</div>`;
   const items=invItems();
   return L.map(e=>{const q=obj(e.q);const ids=Object.keys(q);const its=ids.map(id=>[items.find(x=>x.id===id)||{id,n:id,per:1},q[id]]);
     const kist=e.k==="dif"?0:its.reduce((a,[it,v])=>a+(+it.per>1?Math.floor((+v||0)/+it.per):0),0);
     return `<details class="inv-ev"><summary><span class="d">${fdS(e.d)}</span><span class="t"><b>${e.k==="dif"?"Tatsächlicher Bestand angepasst":e.k==="inv"?(e.note==="Start bei 0"?"Start bei 0":e.note==="Korrektur"?"Theoretischer Bestand geändert":"Inventur"):e.k==="verb"?(e.fix?"Korrektur Kassenbericht":"Verbrauch laut Kassenbericht"):"Bestellung"}</b>${e.note&&e.note!=="Start bei 0"&&e.note!=="Korrektur"?` <small>${esc(e.note)}</small>`:""}<small>${ids.length} Produkte${kist?", "+kist+" volle Kisten und Kartons":""}</small></span></summary>
       <table class="inv-tbl"><tbody>${its.map(([it,v])=>`<tr><td>${invName(it)}</td><td>${e.k==="dif"?invDifTxt(v,it):invQty(v,it)+(e.dq&&+obj(e.dq)[it.id]?`, <span class="${+e.dq[it.id]<0?"inv-neg":""}">${invDifTxt(e.dq[it.id],it)}</span>`:"")}</td></tr>`).join("")}</tbody></table>
+      ${e.k==="verb"&&!e.fix&&!e.kb&&!invRestoreInfo(e).there?`<button class="btn-solid" data-invrest="${esc(e.id)}">Als abgeschlossene Veranstaltung wiederherstellen</button>`:""}
       <button class="ghost danger" data-invdel="${esc(e.id)}">${AS.invDel===e.id?"Wirklich löschen?":"Löschen"}</button></details>`}).join("")}
 function invProdView(){const L=invItems();const cs=c=>INV_CATS.map(([k,n])=>`<option value="${k}"${k===c?" selected":""}>${esc(n)}</option>`).join("");const ks=k=>Object.keys(INV_KN).map(x=>`<option${x===(k||"Kiste")?" selected":""}>${x}</option>`).join("");
   return `<div class="m-empty inv-hint">Hier stehen alle Produkte für den Bestand. Ändern geht direkt in der Zeile, wird sofort gespeichert. „Stück pro Kiste“ auf 1 heißt, es wird nur in Stück gezählt.</div>
@@ -5201,6 +5220,7 @@ function invClick(T,g){let b;
     let dq=null;if(k==="inventur"){const ist=invIst();dq={};Object.keys(q).forEach(id=>{const x=Math.round((q[id]-(ist[id]||0))*1000)/1000;if(x)dq[id]=x})}
     INV.log=INV.log.concat([{id:"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:Date.now(),k:k==="inventur"?"inv":"lief",d:d.d||isoD(),q,note:(d.note||"").trim(),...(k==="inventur"?{base:invUse(),evk:invEvk(),dq}:{})}]);
     delete AS.invDraft[k];invDraftSave();invSave();if(dq){const n=Object.keys(dq).length;toast(n?"Inventur gespeichert, bei "+n+" Produkt"+(n===1?"":"en")+" stimmt es nicht":"Inventur gespeichert, alles stimmt")}else toast("Lieferung gebucht");goTab(k==="inventur"?"ist":"bestand");return true}
+  if(b=g("data-invrest")){invRestoreEvent(b.dataset.invrest);return true}
   if(b=g("data-invdif")){const [id,n]=b.dataset.invdif.split("|");invAddDif(id,+n);renderArea();return true}
   if(b=g("data-invdel")){const id=b.dataset.invdel;if(AS.invDel!==id){AS.invDel=id;renderArea();const el=document.querySelector(`[data-invdel="${id}"]`);if(el)el.closest("details").open=true;return true}
     AS.invDel=null;INV.log=INV.log.filter(x=>x.id!==id);INV.del=INV.del.concat([id]);invSave();renderArea();toast("Gelöscht");return true}

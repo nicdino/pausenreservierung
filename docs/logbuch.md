@@ -4,6 +4,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
 ## 18.12.2026, Robin
 - Volksbühne (15.12.) nicht mehr zu finden. Mögliche Ursache gefunden: Wer eine neue Veranstaltung gestartet hat, während die laufende nur Kassenbericht und keine Reservierungen hatte, wurde nicht gefragt. Die alte Veranstaltung wurde nicht gespeichert, ihre Abrechnung lief unter dem neuen Namen weiter. Jetzt kommt in dem Fall immer das Abschließen-Fenster (`resBusy`). Version „V 18.12. A“. Offen: Robin prüft, wo die Zahlen der Volksbühne stecken
+- Volksbühne ist im Bestand-Verlauf noch als Verbrauch da. Neuer Knopf dort „Als abgeschlossene Veranstaltung wiederherstellen“ baut daraus den Kassenbericht wieder (Wein und Sekt als Gläser geschätzt, alles bar, Reservierungen und Kassenzählung fehlen). Offen: Robin schaut auf dem anderen Gerät, ob dort die echte Volksbühne noch liegt. Version „V 18.12. B“
 
 ## 15.12.2026, Robin
 - Bestand: Weiß- und Rotwein jetzt auch als 1-l-Flasche (Sekt bleibt 0,75 l). Verkaufte Gläser werden nach Litern auf 0,75 l und 1 l verteilt, je nachdem, wie viel von welcher Größe da ist. Version „V 15.12. A“
