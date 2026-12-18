@@ -12,6 +12,7 @@ Stand 26.11.2026. Schreibweise in der App und überall: **CaSa**.
 - **Developer** (`dev`): kann alles; nur ein Developer kann Developer-Konten anlegen, ändern oder entfernen (auch in den Regeln abgesichert)
 - **Admin**: alles, plus Team verwalten (außer Developer-Konten)
 - **Team** (`member`): liest und schreibt alle Live-Daten
+- **Mitarbeiter** (`staff`, seit 18.12.2026): sieht nur den Dienstplan, sagt, wann er kann, und sieht seine Schichten
 - **Demo**: sieht nur eine eigene Spielwiese mit Beispieldaten auf seinem Gerät (localStorage `pausenres_demo_v1`), hat keinen Zugriff auf res/config
 
 ## So kommt jemand rein
@@ -38,3 +39,16 @@ Wunsch von Nico: bei neuen Konten eine Mail bekommen und direkt per Mail freisch
 - Standardplan liegt in `config/stdlayout`; „Neue Veranstaltung" setzt den Plan auf den Standardplan zurück (Häkchen „nur Testdaten" verhindert das Speichern im Verlauf)
 - Frühere Veranstaltungen (config/history) lassen sich in den Statistiken ansehen, bearbeiten und löschen
 - „Ohne Konto nur auf diesem Gerät arbeiten" bleibt als lokaler Modus
+
+## Dienstplan (seit 18.12.2026), Regel muss Nico noch eintragen
+Daten: `plan/main` (Einteilung, Liste der kommenden Veranstaltungen, Namen, schreibt Admin/Team) und `plan/av_<uid>` (wann jemand kann, schreibt jeder selbst). In den Firestore-Regeln ergänzen:
+
+```
+function staff() { return signedIn() && exists(/databases/$(database)/documents/team/$(request.auth.uid))
+  && get(/databases/$(database)/documents/team/$(request.auth.uid)).data.role == 'staff'; }
+match /plan/{doc} {
+  allow read: if member() || staff();
+  allow write: if member() || (staff() && doc == 'av_' + request.auth.uid);
+}
+```
+(`signedIn()` ggf. durch `request.auth != null` ersetzen, je nachdem wie die Hilfsfunktionen in den Regeln heißen.) Ohne die Regel funktioniert der Dienstplan nur auf dem jeweiligen Gerät, die App zeigt dann einen Hinweis.
