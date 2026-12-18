@@ -326,6 +326,7 @@ span.dp-chip{cursor:default}.dp-chip i{font-style:normal;font-size:12px;backgrou
 .dp-chip.on{background:#2e9e5b;border-color:#2e9e5b;color:#fff;opacity:1;border-style:solid}.dp-chip.on i{background:rgba(255,255,255,.25);color:#fff}
 .dp-tbl td,.dp-tbl th{white-space:nowrap}.dp-warn{padding:12px 14px;border-radius:12px;background:var(--hot-soft);color:var(--hot);font-weight:600;margin-bottom:12px}@media (max-width:560px){.dp-b{font-size:16px;padding:4px}.dp-time{text-align:left}.dp-date span{font-size:17px}}.dp-add{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.dp-add input{flex:1;min-width:180px;font:inherit;font-size:18px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
 body.staffonly .hs-tile:not([data-area="dienst"]),body.staffonly #teambtn{display:none!important}
+body.lim .hs-tile:not([data-area="foyer"]):not([data-area="dienst"]),body.lim #tab-fpos,body.lim #tab-pack,body.lim #tab-kh,body.lim #tab-kasse,body.lim #tab-ev,body.lim #tab-cal,body.lim #tab-stat,body.lim #cardsbtn2,body.lim #fprnbtn,body.lim #pdfbtn2,body.lim #abrseg,body.lim #abr-dl,body.lim #abr-close,body.lim .abr-money,body.lim #abr-allsum,body.lim [data-ssum],body.lim #abr .an small.num,body.lim #s-sum,body.lim .summary div:has(#s-sum),body.lim #lbclose,body.lim .es-end,body.lim #teambtn{display:none!important}
 .invmark{display:flex;align-items:center;gap:10px;margin:6px 2px;color:#2e9e5b;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .invmark::before,.invmark::after{content:"";flex:1;height:2px;background:color-mix(in srgb,#2e9e5b 45%,transparent);border-radius:2px}
 .evmenu .invmark{margin:6px 10px;font-size:11px}
@@ -2495,7 +2496,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="18.12. D";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="18.12. E";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
 (function(){if(!/^https?:$/.test(location.protocol)||(window.claude&&window.claude.use))return;
@@ -2619,6 +2620,7 @@ function renderKasse(){
 }
 
 function renderAll(){
+  if(LIM()&&!["abr","plan"].includes(S.tab))S.tab="plan";
   if(S.tab!=="plan"&&document.body.classList.contains("p3full"))setFull(false);
   ["plan","pack","kh","kasse","abr","ev","cal","stat"].forEach(t=>{$("view-"+t).hidden=S.tab!==t;$("tab-"+t).setAttribute("aria-selected",S.tab===t)});
   if(S.tab!=="stat"){stop3D();renderStats.sig=null}
@@ -2718,7 +2720,7 @@ function cashGrid(which,n,editable,opt){
     ${editable?`<div class="cstep"><button class="ghost" data-cdec aria-label="${dName(d)} weniger">−</button><input class="num" inputmode="numeric" data-cin="${which}" value="${c||""}" placeholder="0" aria-label="Anzahl ${dName(d)}"><button class="ghost" data-cinc aria-label="${dName(d)} mehr">+</button></div>`:`<div class="cfix num">${c}×</div>`}</div>`}).join("")}</div>`;
 }
 function renderAbr(){
-  ensureDate();const a=S.abr;const sub=a.sub||"bericht";
+  ensureDate();const a=S.abr;const sub=LIM()?"bericht":a.sub||"bericht";
   ["bericht","kb1","kb2"].forEach(x=>{const b=$("ab-"+x);if(b)b.setAttribute("aria-pressed",sub===x)});
   const t=abrTotals();let h="";
   if(sub==="bericht"){
@@ -3233,7 +3235,7 @@ $("evfile").addEventListener("change",async e=>{const f=e.target.files&&e.target
 /* Immer sichtbar, ob gerade eine Veranstaltung läuft (Wunsch Robin 14.12.2026) */
 function renderLiveBar(){const lb=$("livebar");if(!lb)return;if(ARCH()){lb.hidden=true;return}lb.hidden=false;const e=S.event||{};const on=!!e.name;lb.classList.toggle("none",!on);
   $("lbtag").textContent=on?"Läuft gerade":"Keine Veranstaltung";let sum=0;try{sum=abrTotals().sum}catch(x){}
-  $("lbtxt").innerHTML=on?`<b>${esc(e.name)}</b><small>${e.date?deDate(e.date):"ohne Datum"}${sum>0?", bisher "+eur(sum):""}</small>`:"<b>Keine Veranstaltung gewählt</b><small>Tippe auf „Auswählen“</small>";
+  $("lbtxt").innerHTML=on?`<b>${esc(e.name)}</b><small>${e.date?deDate(e.date):"ohne Datum"}${sum>0&&!LIM()?", bisher "+eur(sum):""}</small>`:"<b>Keine Veranstaltung gewählt</b><small>Tippe auf „Auswählen“</small>";
   $("lbmenu").textContent=on?"Wechseln":"Auswählen";$("lbclose").hidden=!on;
   if(!$("evstart").hidden&&!(document.activeElement&&document.activeElement.id==="es-name"))renderEvStart()}
 function renderEvPick(){renderLiveBar();const b=$("evpick");if(!b)return;const name=(S.event&&S.event.name)||"";const info=S.tab==="cal"||S.tab==="ev";
@@ -3306,7 +3308,7 @@ function renderEvStart(){const e=S.event||{};const on=!!e.name;let sum=0;try{sum
   const wd=iso=>{const d=new Date(iso+"T12:00:00");return isNaN(d)?"":["So","Mo","Di","Mi","Do","Fr","Sa"][d.getDay()]};
   const dBox=iso=>iso?`<span class="d"><span>${wd(iso)}</span><b>${iso.slice(8,10)}.${iso.slice(5,7)}.</b></span>`:`<span class="d"><b>–</b></span>`;
   let h=`<div class="es-head"><img src="${$("hslogo").src||""}" alt=""><div><h2>Foyer</h2><small>Welche Veranstaltung machst du gerade?</small></div><button class="ghost" data-es="area" type="button">Bereich wechseln</button></div>`;
-  h+=on?`<div class="es-cur"><span class="k">Läuft gerade</span><b>${esc(e.name)}</b><span class="m">${e.date?deDate(e.date):"ohne Datum"}${nRes?", "+nRes+" Reservierung"+(nRes===1?"":"en"):""}${sum>0?", Umsatz bisher "+eur(sum):""}</span>
+  h+=on?`<div class="es-cur"><span class="k">Läuft gerade</span><b>${esc(e.name)}</b><span class="m">${e.date?deDate(e.date):"ohne Datum"}${nRes?", "+nRes+" Reservierung"+(nRes===1?"":"en"):""}${sum>0&&!LIM()?", Umsatz bisher "+eur(sum):""}</span>
       <div class="bt"><button class="es-go" data-es="cont" type="button">Weitermachen</button><button class="es-end" data-es="close" type="button">Abschließen</button></div></div>`
     :`<div class="es-none"><b>Gerade läuft keine Veranstaltung.</b><br>Tipp unten auf „Starten“ bei der Veranstaltung, die heute dran ist.</div>`;
   const ups=upcoming().filter(x=>!x.noCasa&&x.id!==cur);
@@ -3315,7 +3317,7 @@ function renderEvStart(){const e=S.event||{};const on=!!e.name;let sum=0;try{sum
       return `<div class="es-row${i===0&&!on?" next":""}">${dBox(x.date)}<span class="t"><b>${esc(x.name)}</b><small>${esc([m.where,x.pause&&x.pause!=="keine"?"Pause "+x.pause:""].filter(Boolean).join(", "))||"&nbsp;"}</small></span>${hi>=0?`<button class="ghost" data-es-hist="${hi}" type="button">Ansehen</button>`:`<button class="${i===0&&!on?"btn-solid":"ghost"}" data-es-ev="${esc(x.id)}" type="button">Starten</button>`}</div>`}).join("")}</div>`
     :`<div class="es-none">Noch keine kommenden Termine drin. Unter „Kalender“ die Monats-PDF hochladen, dann stehen sie hier.</div>`;
   h+=`<p class="es-h">Nicht in der Liste?</p><div class="es-own"><input id="es-name" placeholder="Name der Veranstaltung" autocomplete="off" aria-label="Name der Veranstaltung"><button class="ghost" data-es="own" type="button">Mit diesem Namen starten</button></div>`;
-  const H=S.history||[];
+  const H=LIM()?[]:S.history||[];
   if(H.length){h+=`<p class="es-h">Abgeschlossen, zum Ansehen und Bearbeiten</p><div class="es-list">${(LL=>{const MK=histMark(LL,`<div class="invmark">↑ Ab hier wird der Warenbestand notiert ↑</div>`);return LL.map(([x,i],j)=>{const ks=x.abr&&x.abr.sum;
       return MK[j]+`<div class="es-row past">${dBox(x.date)}<span class="t"><b>${esc(x.name)}</b><small>${ks?"Kasse "+eur(ks):"Kassenbericht leer"}${x.res?", "+x.res+" Reservierung"+(x.res===1?"":"en"):""}</small></span>${histTodoHtml(x)}<button class="ghost" data-es-hist="${i}" type="button">Ansehen</button></div>`}).join("")})(H.map((x,i)=>[x,i]).reverse().slice(0,8))}</div>`;
     if(H.length>8)h+=`<p class="rm-hint">Ältere findest du unter „Statistiken“.</p>`}
@@ -3802,6 +3804,8 @@ function markAF(root){if(!root)return;const w=document.createTreeWalker(root,Nod
 const FB_CONFIG={apiKey:"AIzaSyBW1SN71VTkV_2wFIAMWMAT8rWpkAW-vnA",authDomain:"casa-hub-37c76.firebaseapp.com",projectId:"casa-hub-37c76",storageBucket:"casa-hub-37c76.firebasestorage.app",messagingSenderId:"492725742682",appId:"1:492725742682:web:46f06869b5c669c378bc63"};
 const FB_VER="10.12.2";
 let FB=null; /* {auth,fs,user,role} */
+/* Eingeschränkt (Rolle Team, Wunsch Robin 18.12.2026): nur Verbrauch ohne Summen, Pausenreservierung, Cocktailstation und Dienstplan. Alles andere nur Admin und Developer */
+const LIM=()=>!!(FB&&FB.role==="member");
 /* Daten werden als JSON-Text gespeichert, große Dokumente (Verlauf) in Teilen */
 function fbAdapter(fs){
   const PART=300000;
@@ -3893,8 +3897,8 @@ async function fbStart(){
     agShow("load");
     teamUnsub=fs.doc("team/"+u.uid).onSnapshot(s=>{
       if(s.exists){const r=(s.data()||{}).role||"member";
-        if(FB.role&&FB.role!==r&&(FB.role==="demo"||r==="demo"||FB.role==="staff"||r==="staff")){location.reload();return}
-        FB.role=r;if(r==="demo"){enterDemo();return}if(r==="staff"){enterStaff();return}
+        if(FB.role&&FB.role!==r){location.reload();return}
+        FB.role=r;document.body.classList.toggle("lim",r==="member");if(r==="member"&&!["abr","plan"].includes(S.tab))S.tab="plan";if(r==="member"&&!["foyer","dienst"].includes(AREA))setArea("foyer");if(r==="demo"){enterDemo();return}if(r==="staff"){enterStaff();return}
         fbEnter();
         if((FB.role==="admin"||FB.role==="dev")&&!reqUnsub){$("teambtn").hidden=false;$("teambtn").onclick=openTeam;
           reqUnsub=fs.collection("requests").onSnapshot(q=>{FB.requests=q.docs.map(d=>Object.assign({uid:d.id},d.data()));const n=FB.requests.length;$("teamcount").hidden=!n;$("teamcount").textContent=n;if(!$("teammodal").hidden)renderTeam()},()=>{})}
@@ -3941,12 +3945,12 @@ async function renderTeam(){
   const fs=FB.fs,box=$("tmbody");let team=[];
   try{const q=await fs.collection("team").get();team=q.docs.map(d=>Object.assign({uid:d.id},d.data()))}catch(e){}
   const req=FB.requests||[];const dt=t=>t?new Date(t).toLocaleDateString("de-DE"):"";
-  box.innerHTML=(req.length?`<p class="tmh">Wartet auf Freischaltung</p><div class="tmlist">${req.map(r=>`<div class="tmrow"><div class="who"><b>${esc(r.email||"")}</b><small>${esc(r.name||"")}${r.name?", ":""}seit ${dt(r.ts)}</small></div><button class="ok" data-ok="${esc(r.uid)}">Freischalten</button><button data-ok="${esc(r.uid)}" data-as="staff">Als Mitarbeiter</button><button data-ok="${esc(r.uid)}" data-as="demo">Als Demo</button><button data-no="${esc(r.uid)}">Ablehnen</button></div>`).join("")}</div>`:`<p class="agok">Gerade wartet niemand auf Freischaltung.</p>`)
+  box.innerHTML=(req.length?`<p class="tmh">Wartet auf Freischaltung</p><div class="tmlist">${req.map(r=>`<div class="tmrow"><div class="who"><b>${esc(r.email||"")}</b><small>${esc(r.name||"")}${r.name?", ":""}seit ${dt(r.ts)}</small></div><button class="ok" data-ok="${esc(r.uid)}">Freischalten</button><button data-ok="${esc(r.uid)}" data-as="staff">Nur Dienstplan</button><button data-ok="${esc(r.uid)}" data-as="demo">Als Demo</button><button data-no="${esc(r.uid)}">Ablehnen</button></div>`).join("")}</div>`:`<p class="agok">Gerade wartet niemand auf Freischaltung.</p>`)
    +`<p class="tmh">Freigeschaltet</p><div class="tmlist">${team.sort((a,b)=>(b.role==="dev")-(a.role==="dev")).map(m=>{const me=m.uid===FB.user.uid,isDev=FB.role==="dev",locked=m.role==="dev"&&!isDev;
-     const lab=({dev:"Developer, verwaltet das Tool",admin:"Admin",demo:"Demo, sieht nur Beispieldaten",staff:"Mitarbeiter, sieht nur den Dienstplan"})[m.role]||"Team";
-     return `<div class="tmrow"><div class="who"><b>${esc(m.email||m.uid)}</b><small>${esc(m.name||"")}${m.name?", ":""}${lab}</small></div>${me?`<small class="agok">Das bist du</small>`:locked?`<small class="agok">Kann nur der Developer ändern</small>`:`<select data-role-of="${esc(m.uid)}" aria-label="Rolle von ${esc(m.email||"")}"><option value="staff"${m.role==="staff"?" selected":""}>Mitarbeiter</option><option value="member"${!["admin","demo","dev","staff"].includes(m.role)?" selected":""}>Team</option><option value="admin"${m.role==="admin"?" selected":""}>Admin</option><option value="demo"${m.role==="demo"?" selected":""}>Demo</option>${isDev?`<option value="dev"${m.role==="dev"?" selected":""}>Developer</option>`:""}</select><button data-del="${esc(m.uid)}">Entfernen</button>`}</div>`}).join("")}</div>`;
+     const lab=({dev:"Developer, verwaltet das Tool",admin:"Admin",demo:"Demo, sieht nur Beispieldaten",staff:"Sieht nur den Dienstplan"})[m.role]||"Mitarbeiter, sieht Verbrauch ohne Summen, Pause, Cocktailstation und Dienstplan";
+     return `<div class="tmrow"><div class="who"><b>${esc(m.email||m.uid)}</b><small>${esc(m.name||"")}${m.name?", ":""}${lab}</small></div>${me?`<small class="agok">Das bist du</small>`:locked?`<small class="agok">Kann nur der Developer ändern</small>`:`<select data-role-of="${esc(m.uid)}" aria-label="Rolle von ${esc(m.email||"")}"><option value="staff"${m.role==="staff"?" selected":""}>Nur Dienstplan</option><option value="member"${!["admin","demo","dev","staff"].includes(m.role)?" selected":""}>Mitarbeiter</option><option value="admin"${m.role==="admin"?" selected":""}>Admin</option><option value="demo"${m.role==="demo"?" selected":""}>Demo</option>${isDev?`<option value="dev"${m.role==="dev"?" selected":""}>Developer</option>`:""}</select><button data-del="${esc(m.uid)}">Entfernen</button>`}</div>`}).join("")}</div>`;
   box.querySelectorAll("[data-ok]").forEach(b=>b.onclick=async()=>{const r=req.find(x=>x.uid===b.dataset.ok);if(!r)return;b.disabled=true;
-    try{const bt=fs.batch();const role=b.dataset.as==="demo"?"demo":b.dataset.as==="staff"?"staff":"member";bt.set(fs.doc("team/"+r.uid),{email:r.email||"",name:r.name||"",role,ts:Date.now(),by:FB.user.email||""});bt.delete(fs.doc("requests/"+r.uid));await bt.commit();toast((r.email||"Konto")+(role==="demo"?" hat jetzt einen Demo-Zugang.":role==="staff"?" ist als Mitarbeiter drin und sieht den Dienstplan.":" ist freigeschaltet."))}catch(e){toast("Freischalten hat nicht geklappt.")}renderTeam()});
+    try{const bt=fs.batch();const role=b.dataset.as==="demo"?"demo":b.dataset.as==="staff"?"staff":"member";bt.set(fs.doc("team/"+r.uid),{email:r.email||"",name:r.name||"",role,ts:Date.now(),by:FB.user.email||""});bt.delete(fs.doc("requests/"+r.uid));await bt.commit();toast((r.email||"Konto")+(role==="demo"?" hat jetzt einen Demo-Zugang.":role==="staff"?" sieht jetzt nur den Dienstplan.": " ist als Mitarbeiter freigeschaltet."))}catch(e){toast("Freischalten hat nicht geklappt.")}renderTeam()});
   box.querySelectorAll("[data-no]").forEach(b=>b.onclick=async()=>{try{await fs.doc("requests/"+b.dataset.no).delete()}catch(e){}renderTeam()});
   box.querySelectorAll("[data-role-of]").forEach(sel=>sel.onchange=async()=>{try{await fs.doc("team/"+sel.dataset.roleOf).update({role:sel.value});toast("Rolle geändert.")}catch(e){toast("Ändern hat nicht geklappt.")}renderTeam()});
   box.querySelectorAll("[data-del]").forEach(b=>{let armed=false;b.onclick=async()=>{if(!armed){armed=true;b.textContent="Wirklich entfernen?";setTimeout(()=>{armed=false;b.textContent="Entfernen"},3000);return}
@@ -4278,7 +4282,7 @@ function mGrp(p){if(p.cat==="bier")return "bier";if(p.cat==="snack")return "snac
   if(p.cat==="heiss")return /gluehwein|hotaperol/.test(p.id)?"wein":"afg";
   if(["wein","aper","fl","schnaps"].includes(p.cat))return "wein";return "afg"}
 
-function setArea(a){if(!AREAS[a])a="foyer";if(DP_STAFF)a="dienst";if(typeof FP!=="undefined"&&FP.open){FP.open=false;document.body.classList.remove("f-pos");$("view-fpos").hidden=true}AREA=a;try{localStorage.setItem("casahub_area",a)}catch(e){}
+function setArea(a){if(!AREAS[a])a="foyer";if(DP_STAFF)a="dienst";if(LIM()&&a!=="dienst")a="foyer";if(typeof FP!=="undefined"&&FP.open){FP.open=false;document.body.classList.remove("f-pos");$("view-fpos").hidden=true}AREA=a;try{localStorage.setItem("casahub_area",a)}catch(e){}
   Object.keys(AREAS).forEach(k=>document.body.classList.toggle("area-"+k,k===a));
   $("areaname").textContent=AREAS[a];$("hubstart").hidden=true;AS.pos=null;AS.split=null;AS.edit=null;AS.delq=null;AS.medit=false;posMode(false);
   if(a==="foyer"){renderAll();openEvStart();return}
@@ -5328,7 +5332,7 @@ function dpView2(tab,L,me){
       return `<div class="dp-card${e.as.includes(me.id)?" in":""}">${dpHead(e)}<div class="dp-who">${n.length?n.map(x=>`<span class="dp-chip on">${esc(x)}</span>`).join(""):`<span class="dp-muted">Noch niemand eingeteilt</span>`}</div></div>`}):empty)}
   const P=dpPeople();const cnt={};L.forEach(e=>e.as.forEach(x=>{const k=x+"|"+e.date.slice(0,7);cnt[k]=(cnt[k]||0)+1;cnt[x]=(cnt[x]||0)+1}));
   if(tab==="leute"){const ms=[...new Set(L.map(e=>e.date.slice(0,7)))].slice(0,3);const mn=k=>new Date(k+"-15T12:00").toLocaleDateString("de-DE",{month:"short"});
-    return `<div class="inv-top"><div><b>Mitarbeiter</b><small>Wie viele Schichten jeder hat, damit es fair bleibt. Wer ein Konto anlegt, kommt im Team-Fenster als „Mitarbeiter“ rein und sieht nur den Dienstplan. Leute ohne Konto kannst du unten von Hand eintragen.</small></div></div>`
+    return `<div class="inv-top"><div><b>Mitarbeiter</b><small>Wie viele Schichten jeder hat, damit es fair bleibt. Wer ein Konto anlegt, wird im Team-Fenster freigeschaltet und kann dann hier eintragen, wann er kann. Leute ohne Konto kannst du unten von Hand eintragen.</small></div></div>`
       +(P.length?`<table class="inv-tbl dp-tbl"><thead><tr><th>Name</th>${ms.map(k=>`<th>${mn(k)}</th>`).join("")}<th>Gesamt</th><th>Geantwortet</th><th></th></tr></thead><tbody>${P.map(p=>{const a=obj(obj(DP.av[p.id]).ev);const ans=L.filter(e=>a[e.id]).length;
         return `<tr><td><b>${esc(p.n)}</b>${p.x?`<small class="dp-muted"> ohne Konto</small>`:""}</td>${ms.map(k=>`<td>${cnt[p.id+"|"+k]||0}</td>`).join("")}<td><b>${cnt[p.id]||0}</b></td><td>${p.x?"":ans+" von "+L.length}</td><td>${p.x?`<button class="ghost danger" data-dpdel="${esc(p.id)}" type="button">${AS.delq==="dp"+p.id?"Sicher?":"Entfernen"}</button>`:""}</td></tr>`}).join("")}</tbody></table>`:`<div class="m-empty">Noch keine Mitarbeiter drin.</div>`)
       +`<div class="dp-add"><input id="dp-newp" placeholder="Name eintragen" aria-label="Name von Mitarbeiter ohne Konto"><button class="btn-solid" data-dpadd type="button">Hinzufügen</button></div>`}
