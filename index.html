@@ -326,7 +326,7 @@ span.dp-chip{cursor:default}.dp-chip i{font-style:normal;font-size:12px;backgrou
 .dp-chip.on{background:#2e9e5b;border-color:#2e9e5b;color:#fff;opacity:1;border-style:solid}.dp-chip.on i{background:rgba(255,255,255,.25);color:#fff}
 .dp-tbl td,.dp-tbl th{white-space:nowrap}.dp-warn{padding:12px 14px;border-radius:12px;background:var(--hot-soft);color:var(--hot);font-weight:600;margin-bottom:12px}@media (max-width:560px){.dp-b{font-size:16px;padding:4px}.dp-time{text-align:left}.dp-date span{font-size:17px}}.dp-add{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.dp-add input{flex:1;min-width:180px;font:inherit;font-size:18px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
 body.staffonly .hs-tile:not([data-area="dienst"]),body.staffonly #teambtn{display:none!important}
-body.lim .hs-tile:not([data-area="foyer"]):not([data-area="dienst"]),body.lim #tab-fpos,body.lim #tab-pack,body.lim #tab-kh,body.lim #tab-kasse,body.lim #tab-ev,body.lim #tab-cal,body.lim #tab-stat,body.lim #cardsbtn2,body.lim #fprnbtn,body.lim #pdfbtn2,body.lim #abrseg,body.lim #abr-dl,body.lim #abr-close,body.lim .abr-money,body.lim #abr-allsum,body.lim [data-ssum],body.lim #abr .an small.num,body.lim #s-sum,body.lim .summary div:has(#s-sum),body.lim #lbclose,body.lim .es-end,body.lim #teambtn{display:none!important}
+body.lim .hs-tile:not([data-area="foyer"]):not([data-area="dienst"]),body.lim #tab-fpos,body.lim #tab-kh,body.lim #tab-kasse,body.lim #tab-ev,body.lim #tab-cal,body.lim #tab-stat,body.lim #fprnbtn,body.lim #pdfbtn2,body.lim #abrseg,body.lim #abr-dl,body.lim #abr-close,body.lim .abr-money,body.lim #abr-allsum,body.lim [data-ssum],body.lim #abr .an small.num,body.lim #s-sum,body.lim .summary div:has(#s-sum),body.lim #lbclose,body.lim .es-end,body.lim #teambtn{display:none!important}
 .invmark{display:flex;align-items:center;gap:10px;margin:6px 2px;color:#2e9e5b;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .invmark::before,.invmark::after{content:"";flex:1;height:2px;background:color-mix(in srgb,#2e9e5b 45%,transparent);border-radius:2px}
 .evmenu .invmark{margin:6px 10px;font-size:11px}
@@ -888,7 +888,7 @@ table.list td .sz{color:var(--muted)}
 .demobar .dtxt{flex:1;min-width:200px;font-weight:600;line-height:1.35}
 .demobar button{font:inherit;font-weight:600;border-radius:8px;padding:7px 11px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .tmrow select{font:inherit;font-weight:600;border-radius:8px;padding:7px 9px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
-#authgate{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));overflow:auto}
+#namegate,#authgate{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));overflow:auto}
 .agbox{width:100%;max-width:400px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px 24px;display:grid;gap:14px;box-shadow:0 24px 60px rgba(0,0,0,.18)}
 .aghead{display:flex;align-items:center;gap:14px}
 .aghead img{width:52px;height:52px;border-radius:12px}
@@ -896,9 +896,9 @@ table.list td .sz{color:var(--muted)}
 .aghead small{color:var(--muted);font-size:14px}
 .agsub{margin:0;color:var(--muted);line-height:1.45}
 #agform{display:grid;gap:10px}
-#agform label{display:grid;gap:4px;font-weight:600;font-size:14px}
-#agform input{font:inherit;font-size:17px;padding:12px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
-#agform input:focus{outline:2px solid var(--accent);outline-offset:1px}
+#agform label,#ngform label{display:grid;gap:4px;font-weight:600;font-size:14px}
+#agform input,#ngform input{font:inherit;font-size:17px;padding:12px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+#agform input:focus,#ngform input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .agmain{background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;padding:13px;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
 .agmain[disabled]{opacity:.6;cursor:wait}
 .agrow{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -1378,12 +1378,13 @@ button.pos-choice{cursor:pointer}button.pos-choice:hover{border-color:var(--acce
 </head>
 <body>
 
+<div id="namegate" class="gate" hidden role="dialog" aria-modal="true" aria-labelledby="ngtitle"><form class="agbox" id="ngform" novalidate><h2 id="ngtitle" style="margin:0">Wie heißt du?</h2><p class="agsub">Trag einmal deinen Vor- und Nachnamen ein. So sehen die anderen im Dienstplan, wer du bist.</p><label>Vor- und Nachname<input id="ngname" autocomplete="name" placeholder="z. B. Max Mustermann"></label><button class="agmain" type="submit">Speichern</button><p class="agerr" id="ngerr" role="alert"></p></form></div>
 <div id="authgate" hidden role="dialog" aria-modal="true" aria-labelledby="agtitle"><div class="agbox">
   <div class="aghead"><img id="aglogo" alt="CaSa"><div><h2 id="agtitle">CaSa Hub</h2><small>Catering Saalbau Witten</small></div></div>
   <div id="agload" class="agwait"><div class="agspin" aria-hidden="true"></div><p class="agsub" style="text-align:center">Verbinde…</p></div>
   <form id="agform" hidden novalidate>
     <p class="agsub" id="agsub">Melde dich mit deinem Team-Konto an.</p>
-    <label id="agnamel" hidden>Name<input id="agname" autocomplete="name" placeholder="z. B. Nico"></label>
+    <label id="agnamel" hidden>Vor- und Nachname<input id="agname" autocomplete="name" placeholder="z. B. Max Mustermann"></label>
     <label>E-Mail<input id="agmail" type="email" autocomplete="username" inputmode="email" required></label>
     <label>Passwort<input id="agpw" type="password" autocomplete="current-password" minlength="6" required></label>
     <button class="agmain" id="agsubmit" type="submit">Anmelden</button>
@@ -2496,7 +2497,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="18.12. F";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="18.12. G";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
 (function(){if(!/^https?:$/.test(location.protocol)||(window.claude&&window.claude.use))return;
@@ -2620,7 +2621,7 @@ function renderKasse(){
 }
 
 function renderAll(){
-  if(LIM()&&!["abr","plan"].includes(S.tab))S.tab="plan";
+  if(LIM()&&!["abr","plan","pack"].includes(S.tab))S.tab="plan";
   if(S.tab!=="plan"&&document.body.classList.contains("p3full"))setFull(false);
   ["plan","pack","kh","kasse","abr","ev","cal","stat"].forEach(t=>{$("view-"+t).hidden=S.tab!==t;$("tab-"+t).setAttribute("aria-selected",S.tab===t)});
   if(S.tab!=="stat"){stop3D();renderStats.sig=null}
@@ -3856,6 +3857,16 @@ function agShow(which){
   if(which==="login")setTimeout(()=>{try{($("agmail").value?$("agpw"):$("agmail")).focus()}catch(e){}},50);
 }
 let agReg=false;
+/* Vor- und Nachname einmal abfragen (Wunsch Robin 18.12.2026), sonst stand überall nur der Anfang der E-Mail */
+const fullName=n=>/\S+\s+\S+/.test(String(n||"").trim());
+function nameCheck(){if(!FB||FB.nameDone)return;FB.nameDone=1;const u=FB.user;if(!u||fullName(u.displayName)){nameSync();return}const g=$("namegate");g.hidden=false;const i=$("ngname");i.value=u.displayName||"";setTimeout(()=>i.focus(),50);
+  $("ngform").onsubmit=async ev=>{ev.preventDefault();const n=i.value.trim().replace(/\s+/g," ");if(!fullName(n)){$("ngerr").textContent="Bitte Vor- und Nachnamen eintragen.";i.focus();return}
+    try{await u.updateProfile({displayName:n})}catch(e){}g.hidden=true;nameSync();toast("Danke, "+n.split(" ")[0]+"!");if(AREA==="dienst"){if(DP.av[u.uid])dpSaveAv();renderArea()}}}
+/* Name für Admins sichtbar machen: config/names (Feld je Konto), Admins übertragen ihn ins Team-Dokument */
+function nameSync(){const u=FB&&FB.user;if(!u||!fullName(u.displayName)||!FB.fs)return;
+  if(FB.role!=="staff")FB.fs.doc("config/names").set({[u.uid]:u.displayName},{merge:true}).catch(()=>{});
+  if(FB.role==="admin"||FB.role==="dev")FB.fs.doc("team/"+u.uid).update({name:u.displayName}).catch(()=>{})}
+async function teamNames(){try{const s=await FB.fs.doc("config/names").get();const d=s.exists?s.data()||{}:{};delete d.j;return d}catch(e){return {}}}
 function agMode(reg){agReg=reg;$("agnamel").hidden=!reg;$("agsubmit").textContent=reg?"Konto erstellen":"Anmelden";
   $("agswitch").textContent=reg?"Ich habe schon ein Konto":"Neues Konto erstellen";$("agforgot").hidden=reg;
   $("agsub").textContent=reg?"Leg dir ein Konto an. Ein Admin schaltet dich danach frei.":"Melde dich mit deinem Team-Konto an.";
@@ -3885,6 +3896,7 @@ async function fbStart(){
     try{await auth.sendPasswordResetEmail(m);$("agerr").textContent="";toast("Link zum Zurücksetzen ist unterwegs. Schau auch im Spam nach.")}catch(e){$("agerr").textContent=agMsg(e)}};
   $("agform").onsubmit=async ev=>{ev.preventDefault();const m=$("agmail").value.trim(),pw=$("agpw").value;$("agerr").textContent="";$("agsubmit").disabled=true;
     try{
+      if(agReg&&!/\S+\s+\S+/.test($("agname").value.trim())){$("agerr").textContent="Bitte Vor- und Nachnamen eintragen.";$("agname").focus();return}
       if(agReg){const c=await auth.createUserWithEmailAndPassword(m,pw);const n=$("agname").value.trim();if(n)try{await c.user.updateProfile({displayName:n})}catch(e){}}
       else await auth.signInWithEmailAndPassword(m,pw);
       $("agpw").value="";
@@ -3903,8 +3915,8 @@ async function fbStart(){
     teamUnsub=fs.doc("team/"+u.uid).onSnapshot(s=>{
       if(s.exists){const r=(s.data()||{}).role||"member";
         if(FB.role&&FB.role!==r){location.reload();return}
-        FB.role=r;document.body.classList.toggle("lim",r==="member");if(r==="member"&&!["abr","plan"].includes(S.tab))S.tab="plan";if(r==="member"&&!["foyer","dienst"].includes(AREA))setArea("foyer");if(r==="demo"){enterDemo();return}if(r==="staff"){enterStaff();return}
-        fbEnter();
+        FB.role=r;document.body.classList.toggle("lim",r==="member");if(r==="member"&&!["abr","plan","pack"].includes(S.tab))S.tab="plan";if(r==="member"&&!["foyer","dienst"].includes(AREA))setArea("foyer");if(r==="demo"){enterDemo();return}if(r==="staff"){enterStaff();return}
+        fbEnter();nameCheck();
         if((FB.role==="admin"||FB.role==="dev")&&!reqUnsub){$("teambtn").hidden=false;$("teambtn").onclick=openTeam;
           reqUnsub=fs.collection("requests").onSnapshot(q=>{FB.requests=q.docs.map(d=>Object.assign({uid:d.id},d.data()));const n=FB.requests.length;$("teamcount").hidden=!n;$("teamcount").textContent=n;if(!$("teammodal").hidden)renderTeam()},()=>{})}
       }else{
@@ -3949,11 +3961,12 @@ function openTeam(){renderTeam();$("teammodal").hidden=false;$("tmclose").onclic
 async function renderTeam(){
   const fs=FB.fs,box=$("tmbody");let team=[];
   try{const q=await fs.collection("team").get();team=q.docs.map(d=>Object.assign({uid:d.id},d.data()))}catch(e){}
+  {const nm=await teamNames();team.forEach(m=>{const n=nm[m.uid];if(n&&n!==m.name){m.name=n;fs.doc("team/"+m.uid).update({name:n}).catch(()=>{})}})}
   const req=FB.requests||[];const dt=t=>t?new Date(t).toLocaleDateString("de-DE"):"";
-  box.innerHTML=(req.length?`<p class="tmh">Wartet auf Freischaltung</p><div class="tmlist">${req.map(r=>`<div class="tmrow"><div class="who"><b>${esc(r.email||"")}</b><small>${esc(r.name||"")}${r.name?", ":""}seit ${dt(r.ts)}</small></div><button class="ok" data-ok="${esc(r.uid)}">Freischalten</button><button data-ok="${esc(r.uid)}" data-as="staff">Nur Dienstplan</button><button data-ok="${esc(r.uid)}" data-as="demo">Als Demo</button><button data-no="${esc(r.uid)}">Ablehnen</button></div>`).join("")}</div>`:`<p class="agok">Gerade wartet niemand auf Freischaltung.</p>`)
+  box.innerHTML=(req.length?`<p class="tmh">Wartet auf Freischaltung</p><div class="tmlist">${req.map(r=>`<div class="tmrow"><div class="who"><b>${esc(r.name||r.email||"")}</b><small>${r.name?esc(r.email||"")+", ":""}seit ${dt(r.ts)}</small></div><button class="ok" data-ok="${esc(r.uid)}">Freischalten</button><button data-ok="${esc(r.uid)}" data-as="staff">Nur Dienstplan</button><button data-ok="${esc(r.uid)}" data-as="demo">Als Demo</button><button data-no="${esc(r.uid)}">Ablehnen</button></div>`).join("")}</div>`:`<p class="agok">Gerade wartet niemand auf Freischaltung.</p>`)
    +`<p class="tmh">Freigeschaltet</p><div class="tmlist">${team.sort((a,b)=>(b.role==="dev")-(a.role==="dev")).map(m=>{const me=m.uid===FB.user.uid,isDev=FB.role==="dev",locked=m.role==="dev"&&!isDev;
      const lab=({dev:"Developer, verwaltet das Tool",admin:"Admin",demo:"Demo, sieht nur Beispieldaten",staff:"Sieht nur den Dienstplan"})[m.role]||"Mitarbeiter, sieht Verbrauch ohne Summen, Pause, Cocktailstation und Dienstplan";
-     return `<div class="tmrow"><div class="who"><b>${esc(m.email||m.uid)}</b><small>${esc(m.name||"")}${m.name?", ":""}${lab}</small></div>${me?`<small class="agok">Das bist du</small>`:locked?`<small class="agok">Kann nur der Developer ändern</small>`:`<select data-role-of="${esc(m.uid)}" aria-label="Rolle von ${esc(m.email||"")}"><option value="staff"${m.role==="staff"?" selected":""}>Nur Dienstplan</option><option value="member"${!["admin","demo","dev","staff"].includes(m.role)?" selected":""}>Mitarbeiter</option><option value="admin"${m.role==="admin"?" selected":""}>Admin</option><option value="demo"${m.role==="demo"?" selected":""}>Demo</option>${isDev?`<option value="dev"${m.role==="dev"?" selected":""}>Developer</option>`:""}</select><button data-del="${esc(m.uid)}">Entfernen</button>`}</div>`}).join("")}</div>`;
+     return `<div class="tmrow"><div class="who"><b>${esc(m.name||m.email||m.uid)}</b><small>${m.name?esc(m.email||"")+", ":""}${lab}</small></div>${me?`<small class="agok">Das bist du</small>`:locked?`<small class="agok">Kann nur der Developer ändern</small>`:`<select data-role-of="${esc(m.uid)}" aria-label="Rolle von ${esc(m.email||"")}"><option value="staff"${m.role==="staff"?" selected":""}>Nur Dienstplan</option><option value="member"${!["admin","demo","dev","staff"].includes(m.role)?" selected":""}>Mitarbeiter</option><option value="admin"${m.role==="admin"?" selected":""}>Admin</option><option value="demo"${m.role==="demo"?" selected":""}>Demo</option>${isDev?`<option value="dev"${m.role==="dev"?" selected":""}>Developer</option>`:""}</select><button data-del="${esc(m.uid)}">Entfernen</button>`}</div>`}).join("")}</div>`;
   box.querySelectorAll("[data-ok]").forEach(b=>b.onclick=async()=>{const r=req.find(x=>x.uid===b.dataset.ok);if(!r)return;b.disabled=true;
     try{const bt=fs.batch();const role=b.dataset.as==="demo"?"demo":b.dataset.as==="staff"?"staff":"member";bt.set(fs.doc("team/"+r.uid),{email:r.email||"",name:r.name||"",role,ts:Date.now(),by:FB.user.email||""});bt.delete(fs.doc("requests/"+r.uid));await bt.commit();toast((r.email||"Konto")+(role==="demo"?" hat jetzt einen Demo-Zugang.":role==="staff"?" sieht jetzt nur den Dienstplan.": " ist als Mitarbeiter freigeschaltet."))}catch(e){toast("Freischalten hat nicht geklappt.")}renderTeam()});
   box.querySelectorAll("[data-no]").forEach(b=>b.onclick=async()=>{try{await fs.doc("requests/"+b.dataset.no).delete()}catch(e){}renderTeam()});
@@ -5321,8 +5334,8 @@ function dpAttach(staff){pdb=fbAdapter(FB.fs);DP_STAFF=!!staff;const err=()=>{DP
     const me=dpMe();pdb.doc("plan/av_"+me.id).onSnapshot(s=>{if(dpAvT)return;if(s.exists)DP.av[me.id]=s.data();dpRerender()},()=>{});return}
   pdb.collection("plan").onSnapshot(q=>{DP.err=false;let main=null;q.docs.forEach(d=>{if(!d.exists)return;if(d.id==="main")main=d.data();else if(d.id.startsWith("av_")&&!(dpAvT&&d.id==="av_"+dpMe().id))DP.av[d.id.slice(3)]=d.data()});
     if(main)dpMain(main);else{DP.got=true;if(dpAdmin())dpSaveMain();dpRerender()}},err);
-  FB.fs.collection("team").get().then(q=>{q.docs.forEach(d=>{const v=d.data()||{};DP.team[d.id]={name:v.name||"",email:v.email||"",role:v.role||"member"}});dpRerender()}).catch(()=>{})}
-function enterStaff(){DP_STAFF=true;document.body.classList.add("staffonly");agShow("none");$("teambtn").hidden=true;setSync(navigator.onLine!==false,"Dienstplan");dpAttach(true);setArea("dienst")}
+  FB.fs.collection("team").get().then(async q=>{const nm=await teamNames();q.docs.forEach(d=>{const v=d.data()||{};DP.team[d.id]={name:nm[d.id]||v.name||"",email:v.email||"",role:v.role||"member"}});dpRerender()}).catch(()=>{})}
+function enterStaff(){setTimeout(nameCheck,0);DP_STAFF=true;document.body.classList.add("staffonly");agShow("none");$("teambtn").hidden=true;setSync(navigator.onLine!==false,"Dienstplan");dpAttach(true);setArea("dienst")}
 function dpTabs(){return DP_STAFF||!dpAdmin()?[["wann","Wann kann ich?"],["meine","Meine Schichten"],["dplan","Dienstplan"]]:[["einteilen","Einteilen"],["dplan","Dienstplan"],["leute","Mitarbeiter"],["wann","Wann kann ich?"],["meine","Meine Schichten"]]}
 const DP_AV={ja:["Kann","ok"],vl:["Vielleicht","vl"],nein:["Kann nicht","no"]};
 function dpHead(e,extra){return `<div class="dp-head"><div class="dp-date"><b>${esc(e.wd?e.wd+", ":"")}${fdS(e.date)}</b><span>${esc(e.name)}${e.room?`<small> ${esc(e.room)}</small>`:""}</span></div><div class="dp-time">${e.beg?`<b>Beginn ${esc(e.beg)}</b>`:`<b class="inv-neg">Beginn fehlt</b>`}${e.end?`<small>bis ca. ${esc(e.end)}</small>`:""}</div>${extra||""}</div>`}
