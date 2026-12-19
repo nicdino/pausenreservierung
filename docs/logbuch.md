@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 19.12.2026, Robin
+- Inventur in Bereiche aufgeteilt: oben große Knöpfe „Flaschen und Kisten“, „Wein und Sekt“, „Schnaps und Spirituosen“, „Snacks und Sonstiges“ (`invGrp`). Bei Schnaps gibt es pro Produkt volle Flaschen plus angebrochene Flaschen mit Füllstand: Strich in der Flasche hoch und runter ziehen (5-%-Schritte, auch Pfeiltasten), die App rechnet die Liter aus (`invFill`, `invVol` aus der Größe, z. B. „0,7 l“). Neu Wodka 0,7 l, Lillet jetzt 0,7 l (nur bei neuen Produktlisten, sonst unter „Produkte“ ändern)
+- Dienstplan: auch alle Termine der Jahresübersicht 2027 (Großveranstaltungen, Außerhaus, Mondo), die sind wichtig und rot umrandet. Robin kann pro Termin „Wichtig“ umschalten und Beginn und Ende eintragen. Wie viele Leute gebraucht werden, sehen jetzt alle, ändern kann nur Robin. Vier Termine laut neuer Jahresübersicht verschoben (Frühlingsfest 27.03., Beaujolais 20.11., Wildes Mondo 17.12., Abiball Willy-Brandt 25.06., `axFix27`)
+- Menü Foyer: Cocktailstation und Veranstaltung wählen stehen oben bei den Hauptpunkten. Packliste, Tischkarten und PDF speichern sind Knöpfe in der Pausenreservierung über dem Plan. Statistiken unten gingen nach dem Menü-Umbau nicht mehr auf, repariert. Version „V 19.12. B“
+
 ## 19.12.2026, Nico
 - Firebase-Regel für den Dienstplan (`plan/*`) in der Firebase-Konsole eingetragen und veröffentlicht (Nico), Dienstplan speichert jetzt in der Cloud
 - CaSa Hub lässt sich als App installieren (Chrome: drei Punkte, „Streamen, speichern und teilen“, „Seite als App installieren“, oder Symbol in der Adressleiste). Dazu `manifest.webmanifest` und Symbole in `icons/` (CaSa-Haus). Bewusst ohne Service Worker, damit nichts zwischengespeichert wird und Updates wie im Browser sofort ankommen. Version „V 19.12. A“

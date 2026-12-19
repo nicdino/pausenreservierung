@@ -317,6 +317,7 @@ body.stdedit .plan3 .ed-foot [data-ea="done"]::after{content:" & speichern"}
 .dp-card{border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}.dp-card.in{border-left-color:#2e9e5b}
 .dp-head{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}.dp-date{flex:1;min-width:200px}.dp-date b{display:block;font-size:15px;color:var(--muted)}.dp-date span{font-size:19px;font-weight:700}.dp-date small{font-weight:400;color:var(--muted);font-size:14px}
 .dp-time{text-align:right}.dp-time b{display:block;font-size:20px}.dp-time small{color:var(--muted)}
+.dp-card.prio{border:3px solid var(--accent);border-left-width:6px}.dp-prio{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700;vertical-align:1px}.dp-time small{display:block}.dp-pbtn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .dp-tag{padding:5px 10px;border-radius:99px;background:var(--sunk);font-size:14px;font-weight:700}.dp-tag.ok{background:#dff3e6;color:#1d6b3c}
 .dp-avb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.dp-b{min-height:54px;font:inherit;font-size:18px;font-weight:700;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);cursor:pointer}
 .dp-b.ok[aria-pressed=true]{background:#2e9e5b;border-color:#2e9e5b;color:#fff}.dp-b.vl[aria-pressed=true]{background:#e0a21b;border-color:#e0a21b;color:#1f1a1b}.dp-b.no[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -330,6 +331,14 @@ span.dp-chip{cursor:default}.dp-chip i{font-style:normal;font-size:12px;backgrou
 .dp-tbl td,.dp-tbl th{white-space:nowrap}.dp-warn{padding:12px 14px;border-radius:12px;background:var(--hot-soft);color:var(--hot);font-weight:600;margin-bottom:12px}@media (max-width:560px){.dp-b{font-size:16px;padding:4px}.dp-time{text-align:left}.dp-date span{font-size:17px}}.dp-add{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.dp-add input{flex:1;min-width:180px;font:inherit;font-size:18px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
 body.staffonly .hs-tile:not([data-area="dienst"]),body.staffonly #teambtn{display:none!important}
 body.lim .hs-tile:not([data-area="foyer"]):not([data-area="dienst"]),body.lim #tab-fpos,body.lim #tab-kh,body.lim #tab-kasse,body.lim #tab-ev,body.lim #tab-cal,body.lim #tab-stat,body.lim #fprnbtn,body.lim #pdfbtn2,body.lim #abrseg,body.lim #abr-dl,body.lim #abr-close,body.lim .abr-money,body.lim #abr-allsum,body.lim [data-ssum],body.lim #abr .an small.num,body.lim #s-sum,body.lim .summary div:has(#s-sum),body.lim #lbclose,body.lim .es-end,body.lim #teambtn{display:none!important}
+.inv-grp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:4px 0 14px}.inv-grp button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;text-align:left}.inv-grp button b{font-size:18px}.inv-grp button small{color:var(--muted)}.inv-grp button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.inv-open{flex-basis:100%;display:flex;flex-direction:column;gap:6px}.inv-oh{color:var(--muted)}.inv-ol{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.inv-bw{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:76px}.inv-bw small{color:var(--muted)}.inv-x{padding:4px 10px;font-size:13px}
+.inv-btl{position:relative;width:54px;height:132px;border:3px solid var(--ink);border-radius:18px 18px 12px 12px;background:var(--paper);overflow:hidden;touch-action:none;cursor:ns-resize;outline-offset:3px}
+.inv-btl::before{content:"";position:absolute;left:50%;top:-3px;width:20px;height:16px;transform:translateX(-50%);border:3px solid var(--ink);border-top:0;border-radius:0 0 6px 6px;background:var(--surface);z-index:2}
+.inv-btl i{position:absolute;left:0;right:0;bottom:0;height:var(--l);background:#e0a21b;border-top:4px solid var(--ink);transition:height .05s}
+.inv-oadd{align-self:center;padding:12px 14px}
+#tab-pack,#cardsbtn2,#pdfbtn2{display:none!important}.ptools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.ptools .ghost{padding:10px 16px;font-size:16px}body.lim [data-pgo="pdfbtn2"],body.stdedit .ptools{display:none!important}
 .invmark{display:flex;align-items:center;gap:10px;margin:6px 2px;color:#2e9e5b;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .invmark::before,.invmark::after{content:"";flex:1;height:2px;background:color-mix(in srgb,#2e9e5b 45%,transparent);border-radius:2px}
 .evmenu .invmark{margin:6px 10px;font-size:11px}
@@ -1475,6 +1484,7 @@ button.pos-choice{cursor:pointer}button.pos-choice:hover{border-color:var(--acce
           <button class="btn-solid" id="nodraft">+ Neue Bestellung</button>
           <button class="ghost" id="editbtn">Editor</button>
         </div>
+        <div class="ptools foyeronly" role="group" aria-label="Packliste und Drucken"><button class="ghost" type="button" data-pgo="tab-pack">Packliste</button><button class="ghost" type="button" data-pgo="cardsbtn2">Tischkarten</button><button class="ghost" type="button" data-pgo="pdfbtn2">PDF speichern</button></div>
         <div class="assignbar" id="assignbar" hidden></div>
         <div class="plan3" id="plan3d" hidden><div class="p3hint" id="p3hint">Ziehen verschiebt, rechte Maustaste oder zwei Finger drehen, Mausrad zoomt</div></div>
         <div class="planwrap"><div class="plan" id="plan"></div></div>
@@ -2500,7 +2510,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="19.12. A";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="19.12. B";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
 (function(){if(!/^https?:$/.test(location.protocol)||(window.claude&&window.claude.use))return;
@@ -2961,7 +2971,7 @@ async function downloadHistXlsx(i,btn){const h=(S.history||[])[i];if(!h||!h.abrR
   try{await downloadXlsx(btn)}finally{S.res=keep.res;S.abr=keep.abr;S.event=keep.event}}
 
 /* ---------- Events ---------- */
-$("ftabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;S.tab=b.dataset.tab;S.confirmReset=false;renderAll();sideOpen(false)});
+$("side").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;S.tab=b.dataset.tab;S.confirmReset=false;renderAll();sideOpen(false)});
 /* Seitenleiste: einklappbar, auf dem Handy als ausfahrbares Menü */
 function sideOpen(o){document.body.classList.toggle("side-open",o);$("scrim").hidden=!o;$("menubtn").setAttribute("aria-expanded",o)}
 function sideMini(m){document.body.classList.toggle("side-mini",m);$("sidetog").setAttribute("aria-expanded",!m);$("sidetog").setAttribute("aria-label",m?"Menü ausklappen":"Menü einklappen");$("sidetog").title=m?"Menü ausklappen":"Menü einklappen";try{localStorage.setItem("casahub_mini",m?"1":"0")}catch(e){}setTimeout(()=>{if(S3&&S3.resize)S3.resize()},260)}
@@ -3998,6 +4008,7 @@ function attachDb(){
   db.doc("config/areas").onSnapshot(snap=>{if(!snap.exists)return;const d=snap.data();if(!d||!d.events)return;
     AX=normAX(AXB||axT?merge3(AXB||{},AX,clone(d)):clone(d));AXB=clone(d);try{localStorage.setItem(AX_LS(),JSON.stringify(AX))}catch(e){}
     if(!DEMO&&!AX.fx.mordClr1){AX.mord={};AX.fx=Object.assign({},AX.fx,{mordClr1:Date.now()});axSave()}
+    axFix27();
     axRerender()},()=>{});
   startPrintHub();barListen();
 }
@@ -4195,10 +4206,10 @@ const AREA_IC={einteilen:'<circle cx="9" cy="8" r="3.5" fill="none" stroke="curr
   ev:'<rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
 /* Termine 2027 aus der Jahresübersicht (rot = Mondo, grün = Außerhaus, grau und hellblau = Großveranstaltungen). q = in der Liste mit ??? markiert */
 const AREA_EV0={
-  mondo:[["2027-01-16","Jahresauftakt"],["2027-03-20","Frühlingsfest"],["2027-05-26","MayDay"],["2027-07-24","Sommergrillen #1"],["2027-08-28","Sommergrillen #2"],["2027-11-18","Beaujolais Primeur"],["2027-12-11","Wildes Mondo"]].map(([d,t])=>({d,t,s:"Das Mondo lebt"})),
+  mondo:[["2027-01-16","Jahresauftakt"],["2027-03-27","Frühlingsfest"],["2027-05-26","MayDay"],["2027-07-24","Sommergrillen #1"],["2027-08-28","Sommergrillen #2"],["2027-11-20","Beaujolais Primeur"],["2027-12-17","Wildes Mondo"]].map(([d,t])=>({d,t,s:"Das Mondo lebt"})),
   aussen:["2027-05-29","2027-06-26","2027-07-31","2027-08-28","2027-09-25","2027-10-23"].map(d=>({d,t:"Schmaus & Braus"})),
   gross:[{d:"2027-02-02",t:"Sparkassen Gesprächsforum"},{d:"2027-02-13",t:"Turbo_Club",q:1},{d:"2027-03-19",e:"2027-03-21",t:"Tangofestival Rhein-Ruhr"},
-    {d:"2027-05-25",t:"Abiball Willy-Brandt-Gesamtschule",k:"Abiball"},{d:"2027-06-28",t:"Volksbank Vertreterversammlung"},
+    {d:"2027-06-25",t:"Abiball Willy-Brandt-Gesamtschule",k:"Abiball"},{d:"2027-06-28",t:"Volksbank Vertreterversammlung"},
     {d:"2027-07-01",t:"Zeugnisvergabe Ruhr-Schiller",k:"Schule"},{d:"2027-07-02",t:"Abiball AMG",k:"Abiball"},{d:"2027-07-03",t:"Abiball Lessing-Schule",k:"Abiball"},
     {d:"2027-07-09",t:"Abiball Geschwister-Scholl",k:"Abiball"},{d:"2027-07-10",t:"Abiball Holzkamp-Gesamtschule",k:"Abiball"},
     {d:"2027-07-16",t:"Abiball Friedrich-Harkort-Schule",k:"Abiball"},{d:"2027-07-17",t:"Abiball Gesamtschule Hattingen",k:"Abiball",q:1}]
@@ -4258,6 +4269,9 @@ function merge3(b,l,r){
     new Set([...Object.keys(B),...Object.keys(l),...Object.keys(r)]).forEach(k=>{const v=merge3(B[k],l[k],r[k]);if(v!==undefined)o[k]=v});return o}
   return JSON.stringify(l)===JSON.stringify(b)?r:l}
 function axRerender(){const a=document.activeElement;if(AREA!=="foyer"&&!(a&&a.closest&&a.closest("#view-area form")))renderArea()}
+/* Einmalig: Termine 2027 laut neuer Jahresübersicht von Robin (19.12.2026) verschieben, nur wenn noch das alte Datum drinsteht */
+function axFix27(){if(DEMO||AX.fx.ev27b)return;const mv=[["mondo","Frühlingsfest","2027-03-20","2027-03-27"],["mondo","Beaujolais Primeur","2027-11-18","2027-11-20"],["mondo","Wildes Mondo","2027-12-11","2027-12-17"],["gross","Abiball Willy-Brandt-Gesamtschule","2027-05-25","2027-06-25"]];
+  mv.forEach(([a,t,o,n])=>(AX.events[a]||[]).forEach(x=>{if(x&&x.t===t&&x.d===o)x.d=n}));AX.fx=Object.assign({},AX.fx,{ev27b:Date.now()});axSave()}
 function axSave(){try{localStorage.setItem(AX_LS(),JSON.stringify(AX))}catch(e){}
   if(mode==="db"&&db&&!DEMO){clearTimeout(axT);axT=setTimeout(async()=>{
     const ref=db.doc("config/areas");let r=null;
@@ -5036,7 +5050,7 @@ const INV_DEF=[
  ["pils","Bitburger Pils","0,33 l","bier",24,"Kiste"],["pils0","Bitburger Pils alkoholfrei","0,33 l","bier",24,"Kiste"],["radler","Bitburger Radler","0,33 l","bier",24,"Kiste"],["radler0","Bitburger Radler alkoholfrei","0,33 l","bier",24,"Kiste"],
  ["weizen","Benediktiner Weißbier","0,33 l","bier",24,"Kiste"],["weizen0","Benediktiner Weißbier alkoholfrei","0,33 l","bier",24,"Kiste"],["hell0","Benediktiner Hell alkoholfrei","0,33 l","bier",24,"Kiste"],
  ["weissfl","Weißwein Chardonnay","0,75 l","wein",6,"Karton"],["weissfl1","Weißwein","1 l","wein",6,"Karton"],["rotfl","Rotwein Merlot","0,75 l","wein",6,"Karton"],["rotfl1","Rotwein","1 l","wein",6,"Karton"],["sektfl","Sekt Selection No.1","0,75 l","wein",6,"Karton"],["sekt0fl","Sekt alkoholfrei","0,75 l","wein",6,"Karton"],
- ["i_aperol","Aperol","0,7 l","spir",6,"Karton"],["i_lillet","Lillet Blanc","0,75 l","spir",6,"Karton"],["i_gin","Gin","0,7 l","spir",6,"Karton"],["i_havana","Havana Club","0,7 l","spir",6,"Karton"],
+ ["i_aperol","Aperol","0,7 l","spir",6,"Karton"],["i_lillet","Lillet Blanc","0,7 l","spir",6,"Karton"],["i_gin","Gin","0,7 l","spir",6,"Karton"],["i_havana","Havana Club","0,7 l","spir",6,"Karton"],["i_wodka","Wodka","0,7 l","spir",6,"Karton"],
  ["i_tonic","Tonic Water","0,2 l","spir",24,"Kiste"],["i_wildberry","Schweppes Wild Berry","0,2 l","spir",24,"Kiste"],["pott2","Pottbrenner Mini","2 cl","spir",20,"Karton"],["pott05","Pottbrenner","0,5 l","spir",6,"Karton"],
  ["d_alle","Durstlöscher alle Sorten","0,5 l","durst",12,"Karton"],["capri","Capri-Sonne","0,2 l","durst",10,"Karton"],
  ["haribo","Haribo","","snack",1,"Karton"],["riegel","Schokoriegel (Twix, Ballisto, Mars, Snickers, M&Ms)","","snack",1,"Karton"],["tictac","Tic Tac","","snack",1,"Karton"],["p_alle","Pringles alle Sorten","","snack",1,"Karton"],
@@ -5099,7 +5113,7 @@ function invSave(){try{localStorage.setItem(INV_LS(),JSON.stringify(INV))}catch(
     invT=null;try{localStorage.setItem(INV_LS(),JSON.stringify(INV))}catch(e){}invRerender()},300)}}
 function invRemote(d){INV=invMerge(INV,invNorm(d));invGot=true;setTimeout(invVbFix,0);setTimeout(()=>{if(typeof invKbFix==="function")invKbFix()},0);try{localStorage.setItem(INV_LS(),JSON.stringify(INV))}catch(e){}invRerender()}
 function invRerender(){if(AREA!=="inv")return;const a=document.activeElement;if(a&&a.closest&&a.closest("#view-area")&&a.matches("input,select,textarea"))return;renderArea()}
-function invItems(){if(INV.items){const L=INV.items.slice();[["weissfl","weissfl1"],["rotfl","rotfl1"]].forEach(([a,b])=>{if(L.some(x=>x.id===b))return;const d=INV_DEF.find(x=>x[0]===b);const i=L.findIndex(x=>x.id===a);const it={id:b,n:d[1],s:d[2],c:d[3],per:d[4],kn:d[5]};if(i>=0)L.splice(i+1,0,it);else L.push(it)});return L}return INV.items||INV_DEF.map(([id,n,s,c,per,kn])=>({id,n,s,c,per,kn}))}
+function invItems(){if(INV.items){const L=INV.items.slice();[["weissfl","weissfl1"],["rotfl","rotfl1"],["i_havana","i_wodka"]].forEach(([a,b])=>{if(L.some(x=>x.id===b))return;const d=INV_DEF.find(x=>x[0]===b);const i=L.findIndex(x=>x.id===a);const it={id:b,n:d[1],s:d[2],c:d[3],per:d[4],kn:d[5]};if(i>=0)L.splice(i+1,0,it);else L.push(it)});return L}return INV.items||INV_DEF.map(([id,n,s,c,per,kn])=>({id,n,s,c,per,kn}))}
 function invLogSorted(){return INV.log.slice().sort((a,b)=>a.t-b.t)}
 /* Theoretisch (st): Start, Bestellungen, minus Kassenbericht. Tatsächlich = theoretisch + Abweichungen (dif).
    Abweichungen kommen aus Inventuren (gezählt minus erwartet, gespeichert in dq) und Plus/Minus beim tatsächlichen Bestand (Eintrag "dif") (Wunsch Robin 14.12.2026) */
@@ -5128,13 +5142,20 @@ function invAddDif(id,n){const last=INV.log.length?invLogSorted()[INV.log.length
   else INV.log=INV.log.concat([{id:"i"+Date.now().toString(36)+"d",t:Date.now(),k:"dif",d:isoD(),q:{[id]:n},note:""}]);invSave()}
 function invLastInv(){const l=invLogSorted().filter(invIsCount);return l[l.length-1]||null}
 function invKn(it,n){const k=it.kn||"Kiste";return n===1?k:(INV_KN[k]||k)}
-function invQty(n,it){n=Math.round(+n||0);if(n<0)return "minus "+invQty(-n,it);const per=+it.per||1;const U=x=>INV_DRINK.includes(it.c)?(x===1?" Flasche":" Flaschen"):" Stück";if(per<=1)return n+U(n);const k=Math.floor(n/per),r=n-k*per;
+/* Inventur in drei Bereichen (Wunsch Robin 19.12.2026): Flaschen und Kisten, Wein und Sekt, Schnaps mit Füllstand */
+const INV_GRPS=[["flaschen","Flaschen und Kisten"],["wein","Wein und Sekt"],["schnaps","Schnaps und Spirituosen"],["sonst","Snacks und Sonstiges"]];
+function invFill(it){return it.fl!=null?!!+it.fl:(it.c==="spir"&&!/0,2|cl/i.test(it.s||""))}
+function invVol(it){const m=/(\d+(?:[.,]\d+)?)\s*l\b/i.exec(it.s||"");return m?parseFloat(m[1].replace(",",".")):0.7}
+function invGrp(it){if(invFill(it))return "schnaps";if(it.c==="wein")return "wein";if(["wasser","soft","bier","durst","spir"].includes(it.c))return "flaschen";return "sonst"}
+const invLtr=x=>(Math.round(x*100)/100).toFixed(2).replace(".",",").replace(/0$/,"")+" l";
+function invQty(n,it){if(invFill(it)&&Math.abs((+n||0)-Math.round(+n||0))>0.004){let v=+n||0;const neg=v<0;v=Math.abs(v);const f=Math.floor(v+1e-6),r=v-f;return (neg?"minus ":"")+(f?f+(f===1?" Flasche":" Flaschen")+" + ":"")+invLtr(r*invVol(it))}
+  n=Math.round(+n||0);if(n<0)return "minus "+invQty(-n,it);const per=+it.per||1;const U=x=>INV_DRINK.includes(it.c)?(x===1?" Flasche":" Flaschen"):" Stück";if(per<=1)return n+U(n);const k=Math.floor(n/per),r=n-k*per;
   return (k?k+" "+invKn(it,k):"")+(k&&r?" + ":"")+(r||!k?r+U(r):"")}
 function invName(it){return esc(it.n)+(it.s?` <span class="sz">${esc(it.s)}</span>`:"")}
 function invGroups(){const L=invItems();return INV_CATS.map(([c,cn])=>[cn,L.filter(x=>(INV_CATS.some(y=>y[0]===x.c)?x.c:"sonst")===c),c]).filter(g=>g[1].length)}
 function invDraft(k){AS.invDraft=obj(AS.invDraft);const d=AS.invDraft[k]=obj(AS.invDraft[k]);d.q=obj(d.q);if(!d.d)d.d=isoD();return d}
 function invDraftSave(){try{localStorage.setItem("casahub_inv_draft",JSON.stringify(AS.invDraft||{}))}catch(e){}}
-function invUnits(it,v){v=obj(v);const per=+it.per||1;const k=parseInt(v.k,10),s=parseInt(v.s,10);if(isNaN(k)&&isNaN(s))return null;return (isNaN(k)?0:k)*per+(isNaN(s)?0:s)}
+function invUnits(it,v){v=obj(v);const per=+it.per||1;const k=parseInt(v.k,10),s=parseInt(v.s,10);const F=Array.isArray(v.f)?v.f:[];if(isNaN(k)&&isNaN(s)&&!F.length)return null;return Math.round(((isNaN(k)?0:k)*per+(isNaN(s)?0:s)+F.reduce((a,x)=>a+(+x||0),0))*1000)/1000}
 function invBtns(){return `<div class="inv-actions"><button class="btn-solid" data-invgo="inventur">Inventur machen</button><button class="btn-solid" data-invgo="lief">Bestellung eintragen</button><button class="ghost" data-invprint="blank">Zählliste drucken</button><button class="ghost" data-invprint="stock">Bestand drucken</button></div>`}
 /* Bestand ist immer aktuell und direkt änderbar (Wunsch Robin 14.12.2026). Eine Änderung wird als Korrektur gespeichert (Eintrag inv mit nur diesem Produkt) */
 function invStockView(){const st=invStock();const li=invLastInv();
@@ -5150,12 +5171,19 @@ function invSetStock(id,units){const st=invStock();const cur=Math.round(st[id]||
     const e=INV.log.find(x=>x.id===last.id);e.q=Object.assign({},e.q,{[id]:units});e.base=Object.assign({},e.base,{[id]:u[id]||0})}
   else INV.log=INV.log.concat([{id:"i"+Date.now().toString(36)+"k",t:Date.now(),k:"inv",d:isoD(),q:{[id]:units},note:"Korrektur",base:{[id]:u[id]||0},evk:ek}]);
   invSave()}
+function invBtlHtml(k,it,i,x){const p=Math.round((+x||0)*100);return `<div class="inv-bw"><div class="inv-btl" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-label="Füllstand ${esc(it.n)}, angebrochene Flasche ${i+1}" data-invfl="${k}|${esc(it.id)}|${i}" style="--l:${p}%"><i></i></div><b data-invflt>${p} %</b><small data-invfll>${invLtr((+x||0)*invVol(it))}</small><button type="button" class="ghost inv-x" data-invflx="${k}|${esc(it.id)}|${i}" aria-label="Angebrochene Flasche entfernen">Weg</button></div>`}
+function invOpenView(k,it,v){const F=Array.isArray(v.f)?v.f:[];return `<div class="inv-open"><small class="inv-oh">Angebrochene Flaschen: Strich auf den Füllstand ziehen</small><div class="inv-ol">${F.map((x,i)=>invBtlHtml(k,it,i,x)).join("")}<button type="button" class="ghost inv-oadd" data-invfladd="${k}|${esc(it.id)}">+ Angebrochene Flasche</button></div></div>`}
+function invFlSet(el,x){const [k,id,i]=el.dataset.invfl.split("|");const it=invItems().find(y=>y.id===id);if(!it)return;x=Math.max(0,Math.min(1,Math.round(x*20)/20));const d=invDraft(k);const v=d.q[id]=obj(d.q[id]);v.f=Array.isArray(v.f)?v.f:[];v.f[+i]=x;
+  const p=Math.round(x*100);el.style.setProperty("--l",p+"%");el.setAttribute("aria-valuenow",p);const w=el.closest(".inv-bw");w.querySelector("[data-invflt]").textContent=p+" %";w.querySelector("[data-invfll]").textContent=invLtr(x*invVol(it));
+  const sm=document.querySelector(`[data-invsum="${id}"]`);if(sm){const u=invUnits(it,v);sm.textContent=u==null?"":"= "+invQty(u,it)}}
 function invFormView(k){const d=invDraft(k);const inv=k==="inventur";const st=inv?invIst():invStock();
   const top=`<div class="inv-form-top"><div class="field"><label for="inv-d">Datum</label><input type="date" id="inv-d" data-invdate="${k}" value="${esc(d.d)}"></div>${inv?"":`<div class="field m-grow"><label for="inv-note">Lieferant oder Notiz</label><input id="inv-note" data-invnote="${k}" value="${esc(d.note||"")}" autocomplete="off" placeholder="z. B. Getränke Brinkhoff"></div>`}</div>
     ${inv?"":invImpView()}<div class="m-empty inv-hint">${inv?"Trag ein, was gerade wirklich da ist. Ganze Kisten links, einzelne Flaschen rechts. Leer lassen heißt nicht gezählt. Was fehlt oder zu viel ist, landet beim tatsächlichen Bestand, der theoretische bleibt wie er ist.":"Trag ein, was geliefert wurde. Ganze Kisten links, einzelne Stück rechts. Das wird zum Bestand dazugerechnet."}</div>${inv?`<div class="inv-actions"><button class="ghost" data-invprint="blank">Zählliste drucken</button></div>`:""}`;
-  const rows=invGroups().map(([cn,l,c])=>`<h3 class="inv-h">${esc(cn)}</h3>${invMixCtl(k,c,l)}<div class="inv-rows">${l.map(it=>{const v=obj(d.q[it.id]);const per=+it.per||1;const u=invUnits(it,v);const dr=INV_DRINK.includes(it.c);
+  const G=INV_GRPS.some(x=>x[0]===AS.invGrp)?AS.invGrp:"flaschen";
+  const gtabs=`<div class="inv-grp" role="group" aria-label="Bereich">${INV_GRPS.map(([g,n])=>{const c=invItems().filter(it=>invGrp(it)===g&&invUnits(it,d.q[it.id])!=null).length;return `<button type="button" data-invgrp="${g}" aria-pressed="${g===G}"><b>${n}</b><small>${c?c+" eingetragen":"&nbsp;"}</small></button>`}).join("")}</div>`;
+  const rows=gtabs+invGroups().map(([cn,l,c])=>[cn,l.filter(it=>invGrp(it)===G),c]).filter(x=>x[1].length).map(([cn,l,c])=>`<h3 class="inv-h">${esc(cn)}</h3>${invMixCtl(k,c,l)}<div class="inv-rows">${l.map(it=>{const v=obj(d.q[it.id]);const per=+it.per||1;const u=invUnits(it,v);const dr=INV_DRINK.includes(it.c);const fl=inv&&invFill(it);
     return `<div class="inv-row"><div class="inv-n">${invName(it)}<small>${per>1?esc(it.kn||"Kiste")+" = "+per+(dr?" Flaschen":" Stück"):"nur Stück"}${inv&&st[it.id]!=null?", erwartet "+invQty(st[it.id],it):""}</small></div>
-      <div class="inv-in">${per>1||dr?`<label><input type="number" min="0" inputmode="numeric" data-invq="${k}|${esc(it.id)}|k" value="${esc(v.k==null?"":v.k)}" placeholder="0"><span>${esc(INV_KN[it.kn||"Kiste"]||it.kn||"Kisten")}</span></label>`:""}<label><input type="number" min="0" inputmode="numeric" data-invq="${k}|${esc(it.id)}|s" value="${esc(v.s==null?"":v.s)}" placeholder="0"><span>${dr?"Flaschen":"Stück"}</span></label><b class="inv-sum" data-invsum="${esc(it.id)}">${u==null?"":"= "+invQty(u,it)}</b></div></div>`}).join("")}</div>`).join("");
+      <div class="inv-in">${per>1||dr?`<label><input type="number" min="0" inputmode="numeric" data-invq="${k}|${esc(it.id)}|k" value="${esc(v.k==null?"":v.k)}" placeholder="0"><span>${esc(INV_KN[it.kn||"Kiste"]||it.kn||"Kisten")}</span></label>`:""}<label><input type="number" min="0" inputmode="numeric" data-invq="${k}|${esc(it.id)}|s" value="${esc(v.s==null?"":v.s)}" placeholder="0"><span>${fl?"volle Flaschen":dr?"Flaschen":"Stück"}</span></label><b class="inv-sum" data-invsum="${esc(it.id)}">${u==null?"":"= "+invQty(u,it)}</b></div>${fl?invOpenView(k,it,v):""}</div>`}).join("")}</div>`).join("");
   const n=Object.keys(d.q).filter(id=>{const it=invItems().find(x=>x.id===id);return it&&invUnits(it,d.q[id])!=null}).length;
   return top+rows+`<div class="inv-bar"><button class="ghost" data-invclear="${k}">Alles leeren</button><button class="btn-solid big" data-invsave="${k}">${inv?"Inventur speichern":"Lieferung buchen"} <small data-invcount>(${n} Produkte)</small></button></div>`}
 /* Veranstaltung aus dem Verbrauch im Bestand wiederherstellen (Wunsch Robin 18.12.2026, Volksbühne war weg).
@@ -5260,6 +5288,9 @@ function invPrint(kind){const st=invStock();const blank=kind==="blank";const now
   document.body.classList.add("print-list");setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove("print-list"),500)},50)}
 function invEditItems(fn){const L=clone(invItems());fn(L);INV.items=L;INV.it=Date.now();invSave()}
 function invClick(T,g){let b;
+  if(b=g("data-invgrp")){AS.invGrp=b.dataset.invgrp;renderArea();return true}
+  if(b=g("data-invfladd")){const [k,id]=b.dataset.invfladd.split("|");const d=invDraft(k);const v=d.q[id]=obj(d.q[id]);v.f=(Array.isArray(v.f)?v.f:[]).concat([0.5]);invDraftSave();renderArea();return true}
+  if(b=g("data-invflx")){const [k,id,i]=b.dataset.invflx.split("|");const d=invDraft(k);const v=obj(d.q[id]);if(Array.isArray(v.f))v.f.splice(+i,1);if(v.f&&!v.f.length)delete v.f;if(!v.f&&(v.k==null||v.k==="")&&(v.s==null||v.s===""))delete d.q[id];invDraftSave();renderArea();return true}
   if(b=g("data-invgo")){goTab(b.dataset.invgo);return true}
   if(b=g("data-invmixgo")){const [k,c]=b.dataset.invmixgo.split("|");const inp=document.querySelector(`[data-invmix="${k}|${c}"]`);const n=parseInt(inp&&inp.value,10);
     if(!(n>0)){toast("Erst eintragen, wie viele Kisten es gemischt sind.");return true}const m=invMix(k,c,n);renderArea();toast(n+" Kisten auf "+m+" Sorten verteilt, bitte kurz prüfen");return true}
@@ -5281,7 +5312,7 @@ function invClick(T,g){let b;
   if(g("data-invpadd")){const n=$("invn-n").value.trim();if(!n){toast("Bitte einen Namen eingeben.");return true}
     invEditItems(L=>L.push({id:"ip"+Date.now().toString(36),n,s:$("invn-s").value.trim(),per:Math.max(1,parseInt($("invn-per").value,10)||1),kn:$("invn-kn").value,c:$("invn-c").value}));renderArea();toast(n+" hinzugefügt");return true}
   return false}
-function invInput(T){if(T.dataset.invq){const [k,id,f]=T.dataset.invq.split("|");const d=invDraft(k);const v=d.q[id]=obj(d.q[id]);v[f]=T.value;if(v.k===""&&v.s==="")delete d.q[id];invDraftSave();
+function invInput(T){if(T.dataset.invq){const [k,id,f]=T.dataset.invq.split("|");const d=invDraft(k);const v=d.q[id]=obj(d.q[id]);v[f]=T.value;if(v.k===""&&v.s===""&&!(v.f&&v.f.length))delete d.q[id];invDraftSave();
     const it=invItems().find(x=>x.id===id);const s=document.querySelector(`[data-invsum="${id}"]`);if(it&&s){const u=invUnits(it,d.q[id]);s.textContent=u==null?"":"= "+invQty(u,it)}
     const c=document.querySelector("[data-invcount]");if(c)c.textContent="("+Object.keys(d.q).filter(x=>{const i=invItems().find(y=>y.id===x);return i&&invUnits(i,d.q[x])!=null}).length+" Produkte)";return}
   if(T.dataset.invdate){invDraft(T.dataset.invdate).d=T.value;invDraftSave();return}
@@ -5315,8 +5346,12 @@ function dpT2m(t){const m=/^(\d{1,2})[:.](\d{2})/.exec(t||"");return m?+m[1]*60+
 function dpM2t(v){v=((v%1440)+1440)%1440;return String(Math.floor(v/60)).padStart(2,"0")+":"+String(v%60).padStart(2,"0")}
 /* Ende ungefähr: Pause (20 Minuten) plus eine Stunde, ohne Pause das Ende der Veranstaltung */
 function dpEnd(e){const p=dpT2m(e.pause);if(p!=null)return dpM2t(p+80);const n=dpT2m(e.ende);return n!=null?dpM2t(n):""}
-function dpList(){const t=isoD();return (S.events||[]).filter(e=>e&&e.date>=t&&!e.noCasa).sort((a,b)=>(a.date+(a.beginn||""))<(b.date+(b.beginn||""))?-1:1).map(e=>{const o=obj(DP.o[e.id]);
-  return {id:e.id,date:e.date,wd:e.wd||"",name:e.name||"",room:e.room||"",beg:o.beg||e.beginn||"",end:o.end||dpEnd(e),need:+o.need||0,as:Array.isArray(o.as)?o.as.slice():[]}})}
+const DP_WD=["So","Mo","Di","Mi","Do","Fr","Sa"];const dpWd=d=>{const x=new Date(d+"T12:00:00");return isNaN(x)?"":DP_WD[x.getDay()]};
+/* Foyer-Termine aus dem Kalender plus alle Termine der Jahresübersicht (Großveranstaltungen, Außerhaus, Mondo). Die aus der Jahresübersicht sind wichtig (umrandet), Robin kann das pro Termin umschalten */
+function dpList(){const t=isoD();const out=[];const pack=(e,x)=>{const o=obj(DP.o[e.id]);return Object.assign({id:e.id,date:e.date,wd:e.wd||dpWd(e.date),name:e.name||"",room:e.room||"",to:e.to||"",beg:o.beg||e.beginn||"",end:o.end||e.end||"",need:+o.need||0,prio:o.prio!=null?!!o.prio:!!e.prio,as:Array.isArray(o.as)?o.as.slice():[]},x||{})};
+  (S.events||[]).filter(e=>e&&e.date>=t&&!e.noCasa).forEach(e=>out.push(pack({id:e.id,date:e.date,wd:e.wd,name:e.name,room:e.room,beginn:e.beginn,end:dpEnd(e)})));
+  ["gross","aussen","mondo"].forEach(a=>(obj(AX.events)[a]||[]).forEach(x=>{if(!x||!x.d||(x.e||x.d)<t)return;out.push(pack({id:x.id,date:x.d,to:x.e||"",name:(a==="mondo"&&x.s?x.s+", ":"")+(x.t||""),room:AREAS[a],prio:1}))}));
+  return out.sort((a,b)=>(a.date+(a.beg||""))<(b.date+(b.beg||""))?-1:1)}
 function dpEvents(){const t=isoD();return DP_STAFF?(DP.list||[]).filter(e=>e.date>=t):dpList()}
 function dpPeople(){const P={};const add=(id,n,x)=>{if(!id||!n)return;P[id]=Object.assign(P[id]||{id},{n:(P[id]&&P[id].n)||n},x||{})};
   Object.keys(DP.team).forEach(id=>{const m=DP.team[id];if(m.role!=="demo")add(id,m.name||(m.email||"").split("@")[0])});
@@ -5341,20 +5376,20 @@ function dpAttach(staff){pdb=fbAdapter(FB.fs);DP_STAFF=!!staff;const err=()=>{DP
 function enterStaff(){setTimeout(nameCheck,0);DP_STAFF=true;document.body.classList.add("staffonly");agShow("none");$("teambtn").hidden=true;setSync(navigator.onLine!==false,"Dienstplan");dpAttach(true);setArea("dienst")}
 function dpTabs(){return DP_STAFF||!dpAdmin()?[["wann","Wann kann ich?"],["meine","Meine Schichten"],["dplan","Dienstplan"]]:[["einteilen","Einteilen"],["dplan","Dienstplan"],["leute","Mitarbeiter"],["wann","Wann kann ich?"],["meine","Meine Schichten"]]}
 const DP_AV={ja:["Kann","ok"],vl:["Vielleicht","vl"],nein:["Kann nicht","no"]};
-function dpHead(e,extra){return `<div class="dp-head"><div class="dp-date"><b>${esc(e.wd?e.wd+", ":"")}${fdS(e.date)}</b><span>${esc(e.name)}${e.room?`<small> ${esc(e.room)}</small>`:""}</span></div><div class="dp-time">${e.beg?`<b>Beginn ${esc(e.beg)}</b>`:`<b class="inv-neg">Beginn fehlt</b>`}${e.end?`<small>bis ca. ${esc(e.end)}</small>`:""}</div>${extra||""}</div>`}
+function dpHead(e,extra){return `<div class="dp-head"><div class="dp-date"><b>${esc(e.wd?e.wd+", ":"")}${fdS(e.date)}${e.to?" bis "+fdS(e.to):""}${e.prio?` <span class="dp-prio">Wichtig</span>`:""}</b><span>${esc(e.name)}${e.room?`<small> ${esc(e.room)}</small>`:""}</span></div><div class="dp-time">${e.beg?`<b>Beginn ${esc(e.beg)}</b>`:`<b class="dp-muted">Zeit kommt noch</b>`}${e.end?`<small>bis ca. ${esc(e.end)}</small>`:""}${e.need?`<small>${e.need===1?"1 Person":e.need+" Leute"} gebraucht</small>`:""}</div>${extra||""}</div>`}
 function dpMonth(l,fn){let m="",h="";l.forEach(e=>{const k=e.date.slice(0,7);if(k!==m){m=k;h+=`<h3 class="inv-h">${new Date(e.date+"T12:00").toLocaleDateString("de-DE",{month:"long",year:"numeric"})}</h3>`}h+=fn(e)});return h}
 function dpWait(){if(DP.err&&!DP_STAFF)return `<div class="dp-warn">Der Dienstplan ist noch nicht mit dem Team verbunden. Nico muss ihn einmal in Firebase freischalten. Bis dahin wird nur auf diesem Gerät gespeichert.</div>`;if(DP.err)return `<div class="m-empty">Der Dienstplan lädt gerade nicht. Sag Robin oder Nico Bescheid.</div>`;if(DP_STAFF&&!DP.got)return `<div class="m-empty">Dienstplan wird geladen …</div>`;return ""}
-function dpView(tab){const w=dpWait();if(w&&(DP_STAFF||!DP.err))return w;const L=dpEvents();const me=dpMe();
+function dpView(tab){if(!DP_STAFF&&dpAdmin()&&DP.got&&!dpT&&JSON.stringify(DP.list)!==JSON.stringify(dpList()))dpSaveMain();const w=dpWait();if(w&&(DP_STAFF||!DP.err))return w;const L=dpEvents();const me=dpMe();
   return w+dpView2(tab,L,me)}
 function dpView2(tab,L,me){
   const empty=`<div class="m-empty">Gerade stehen keine Veranstaltungen an.${DP_STAFF?"":" Neue kommen über den Kalender im Foyer rein."}</div>`;
   if(tab==="wann"){const a=obj(obj(DP.av[me.id]).ev);const open=L.filter(e=>!a[e.id]).length;
     return `<div class="inv-top"><div><b>Wann kannst du arbeiten?</b><small>Tipp bei jeder Veranstaltung an, ob du kannst. Robin teilt danach die Schichten ein.${open?` Noch ${open} offen.`:""}</small></div></div>`+(L.length?dpMonth(L,e=>{const v=a[e.id]||"";const ein=e.as.includes(me.id);
-      return `<div class="dp-card${ein?" in":""}">${dpHead(e,ein?`<span class="dp-tag ok">Du bist eingeteilt</span>`:"")}<div class="dp-avb" role="group" aria-label="Kannst du am ${fdS(e.date)}?">${Object.keys(DP_AV).map(k=>`<button type="button" class="dp-b ${DP_AV[k][1]}" data-dpav="${esc(e.id)}|${k}" aria-pressed="${v===k}">${DP_AV[k][0]}</button>`).join("")}</div></div>`}):empty)}
+      return `<div class="dp-card${e.prio?" prio":""}${ein?" in":""}">${dpHead(e,ein?`<span class="dp-tag ok">Du bist eingeteilt</span>`:"")}<div class="dp-avb" role="group" aria-label="Kannst du am ${fdS(e.date)}?">${Object.keys(DP_AV).map(k=>`<button type="button" class="dp-b ${DP_AV[k][1]}" data-dpav="${esc(e.id)}|${k}" aria-pressed="${v===k}">${DP_AV[k][0]}</button>`).join("")}</div></div>`}):empty)}
   if(tab==="meine"){const m=L.filter(e=>e.as.includes(me.id));
-    return `<div class="inv-top"><div><b>Deine Schichten</b><small>${m.length?(m.length===1?"Eine Schicht":m.length+" Schichten")+" eingeteilt.":"Du bist gerade für keine Schicht eingeteilt."}</small></div></div>`+(m.length?dpMonth(m,e=>`<div class="dp-card in">${dpHead(e)}<div class="dp-who">Mit dir: ${e.as.filter(x=>x!==me.id).map(x=>esc(DP_STAFF?(DP.names[x]||"?"):dpName(x))).join(", ")||"noch niemand"}</div></div>`):"")}
+    return `<div class="inv-top"><div><b>Deine Schichten</b><small>${m.length?(m.length===1?"Eine Schicht":m.length+" Schichten")+" eingeteilt.":"Du bist gerade für keine Schicht eingeteilt."}</small></div></div>`+(m.length?dpMonth(m,e=>`<div class="dp-card in${e.prio?" prio":""}">${dpHead(e)}<div class="dp-who">Mit dir: ${e.as.filter(x=>x!==me.id).map(x=>esc(DP_STAFF?(DP.names[x]||"?"):dpName(x))).join(", ")||"noch niemand"}</div></div>`):"")}
   if(tab==="dplan"){return `<div class="inv-top"><div><b>Dienstplan</b><small>Wer wann arbeitet. Beginn ist die Zeit, ab der ihr da seid.</small></div></div>`+(L.length?dpMonth(L,e=>{const n=e.as.map(x=>DP_STAFF?(DP.names[x]||"?"):dpName(x));
-      return `<div class="dp-card${e.as.includes(me.id)?" in":""}">${dpHead(e)}<div class="dp-who">${n.length?n.map(x=>`<span class="dp-chip on">${esc(x)}</span>`).join(""):`<span class="dp-muted">Noch niemand eingeteilt</span>`}</div></div>`}):empty)}
+      return `<div class="dp-card${e.prio?" prio":""}${e.as.includes(me.id)?" in":""}">${dpHead(e)}<div class="dp-who">${n.length?n.map(x=>`<span class="dp-chip on">${esc(x)}</span>`).join(""):`<span class="dp-muted">Noch niemand eingeteilt</span>`}</div></div>`}):empty)}
   const P=dpPeople();const cnt={};L.forEach(e=>e.as.forEach(x=>{const k=x+"|"+e.date.slice(0,7);cnt[k]=(cnt[k]||0)+1;cnt[x]=(cnt[x]||0)+1}));
   if(tab==="leute"){const ms=[...new Set(L.map(e=>e.date.slice(0,7)))].slice(0,3);const mn=k=>new Date(k+"-15T12:00").toLocaleDateString("de-DE",{month:"short"});
     return `<div class="inv-top"><div><b>Mitarbeiter</b><small>Wie viele Schichten jeder hat, damit es fair bleibt. Wer ein Konto anlegt, wird im Team-Fenster freigeschaltet und kann dann hier eintragen, wann er kann. Leute ohne Konto kannst du unten von Hand eintragen.</small></div></div>`
@@ -5365,20 +5400,26 @@ function dpView2(tab,L,me){
   return `<div class="inv-top"><div><b>Schichten einteilen</b><small>Tipp Namen an, um jemanden einzuteilen. Grün kann, gelb vielleicht, rot kann nicht. Die Zahl zeigt, wie viele Schichten die Person in dem Monat schon hat.</small></div></div>`
     +(L.length?dpMonth(L,e=>{const ord=p=>e.as.includes(p.id)?0:({ja:1,vl:2,"":3,nein:4})[dpAv(p.id,e.id)];const pl=P.slice().sort((a,b)=>ord(a)-ord(b)||(cnt[a.id+"|"+e.date.slice(0,7)]||0)-(cnt[b.id+"|"+e.date.slice(0,7)]||0));
       const nj=P.filter(p=>dpAv(p.id,e.id)==="ja").length,nv=P.filter(p=>dpAv(p.id,e.id)==="vl").length;const full=e.need&&e.as.length>=e.need;
-      return `<div class="dp-card${full?" in":""}">${dpHead(e,`<span class="dp-tag${full?" ok":""}">${e.as.length}${e.need?" von "+e.need:""} eingeteilt</span>`)}
-      <div class="dp-ctl"><label>Beginn <input type="time" data-dpbeg="${esc(e.id)}" value="${esc(e.beg)}"></label><span class="dp-need">Gebraucht <button type="button" class="ghost inv-pm" data-dpneed="${esc(e.id)}|-1" aria-label="Eine Person weniger">−</button><b>${e.need||"–"}</b><button type="button" class="ghost inv-pm" data-dpneed="${esc(e.id)}|1" aria-label="Eine Person mehr">+</button></span><small class="dp-muted">${nj} können${nv?`, ${nv} vielleicht`:""}</small></div>
+      return `<div class="dp-card${e.prio?" prio":""}${full?" in":""}">${dpHead(e,`<span class="dp-tag${full?" ok":""}">${e.as.length}${e.need?" von "+e.need:""} eingeteilt</span>`)}
+      <div class="dp-ctl"><label>Beginn <input type="time" data-dpbeg="${esc(e.id)}" value="${esc(e.beg)}"></label><label>Ende ca. <input type="time" data-dpend="${esc(e.id)}" value="${esc(e.end)}"></label><button type="button" class="ghost dp-pbtn" data-dpprio="${esc(e.id)}" aria-pressed="${!!e.prio}">${e.prio?"Wichtig":"Als wichtig markieren"}</button><span class="dp-need">Gebraucht <button type="button" class="ghost inv-pm" data-dpneed="${esc(e.id)}|-1" aria-label="Eine Person weniger">−</button><b>${e.need||"–"}</b><button type="button" class="ghost inv-pm" data-dpneed="${esc(e.id)}|1" aria-label="Eine Person mehr">+</button></span><small class="dp-muted">${nj} können${nv?`, ${nv} vielleicht`:""}</small></div>
       <div class="dp-who">${pl.length?pl.map(p=>{const v=dpAv(p.id,e.id);const c=cnt[p.id+"|"+e.date.slice(0,7)]||0;return `<button type="button" class="dp-chip ${v?DP_AV[v][1]:""}${e.as.includes(p.id)?" on":""}" data-dpas="${esc(e.id)}|${esc(p.id)}" aria-pressed="${e.as.includes(p.id)}" title="${v?DP_AV[v][0]:"Noch keine Antwort"}">${esc(p.n)}${c?`<i>${c}</i>`:""}</button>`}).join(""):`<span class="dp-muted">Noch keine Mitarbeiter. Unter „Mitarbeiter“ eintragen.</span>`}</div></div>`}):empty)}
 function dpO(id){return DP.o[id]=obj(DP.o[id])}
 function dpClick(T,g){let b;
   if(b=g("data-dpav")){const [id,k]=b.dataset.dpav.split("|");const me=dpMe();const a=DP.av[me.id]=obj(DP.av[me.id]);a.name=me.n;a.ev=obj(a.ev);if(a.ev[id]===k)delete a.ev[id];else a.ev[id]=k;dpSaveAv();renderArea();return}
   if(DP_STAFF||!dpAdmin())return;
   if(b=g("data-dpas")){const [id,p]=b.dataset.dpas.split("|");const o=dpO(id);o.as=Array.isArray(o.as)?o.as:[];const i=o.as.indexOf(p);if(i>=0)o.as.splice(i,1);else o.as.push(p);dpSaveMain();renderArea();return}
+  if(b=g("data-dpprio")){const id=b.dataset.dpprio;const e=dpList().find(x=>x.id===id);const o=dpO(id);o.prio=e?!e.prio:!o.prio;dpSaveMain();renderArea();return}
   if(b=g("data-dpneed")){const [id,d]=b.dataset.dpneed.split("|");const o=dpO(id);o.need=Math.max(0,(+o.need||0)+ +d);dpSaveMain();renderArea();return}
   if(b=g("data-dpadd")){const i=$("dp-newp");const n=(i.value||"").trim();if(!n){i.focus();return}DP.ppl["x_"+Date.now().toString(36)]={n};dpSaveMain();renderArea();toast(n+" ist drin.");return}
   if(b=g("data-dpdel")){const id=b.dataset.dpdel;if(AS.delq!=="dp"+id){AS.delq="dp"+id;renderArea();return}AS.delq=null;delete DP.ppl[id];Object.values(DP.o).forEach(o=>{if(Array.isArray(o.as))o.as=o.as.filter(x=>x!==id)});dpSaveMain();renderArea();return}}
-function dpChange(t){if(t.dataset.dpbeg!=null){const o=dpO(t.dataset.dpbeg);const e=(S.events||[]).find(x=>x.id===t.dataset.dpbeg);if(t.value&&e&&t.value===e.beginn)delete o.beg;else if(t.value)o.beg=t.value;dpSaveMain();t.blur();renderArea()}}
+function dpChange(t){if(t.dataset.dpend!=null){const o=dpO(t.dataset.dpend);if(t.value)o.end=t.value;else delete o.end;dpSaveMain();t.blur();renderArea();return}if(t.dataset.dpbeg!=null){const o=dpO(t.dataset.dpbeg);const e=(S.events||[]).find(x=>x.id===t.dataset.dpbeg);if(t.value&&e&&t.value===e.beginn)delete o.beg;else if(t.value)o.beg=t.value;dpSaveMain();t.blur();renderArea()}}
 function dpNext(){const me=dpMe();const n=dpEvents().find(e=>e.as.includes(me.id));if(n)return "Nächste Schicht "+fdS(n.date)+", "+n.beg;const a=obj(obj(DP.av[me.id]).ev);const o=dpEvents().filter(e=>!a[e.id]).length;return o?o+" Termine ohne Antwort":"Alles beantwortet"}
 $("view-area").addEventListener("input",e=>{if(AREA==="inv")invInput(e.target)});
+{let drag=null;const at=(el,y)=>{const r=el.getBoundingClientRect();invFlSet(el,1-(y-r.top)/r.height)};
+  $("view-area").addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("[data-invfl]");if(!el)return;e.preventDefault();drag=el;try{el.setPointerCapture(e.pointerId)}catch(x){}at(el,e.clientY)});
+  $("view-area").addEventListener("pointermove",e=>{if(drag)at(drag,e.clientY)});
+  const end=()=>{if(drag){drag=null;invDraftSave()}};$("view-area").addEventListener("pointerup",end);$("view-area").addEventListener("pointercancel",end);
+  $("view-area").addEventListener("keydown",e=>{const el=e.target.closest&&e.target.closest("[data-invfl]");if(!el)return;const d={ArrowUp:.05,ArrowRight:.05,ArrowDown:-.05,ArrowLeft:-.05}[e.key];if(d==null)return;e.preventDefault();invFlSet(el,(+el.getAttribute("aria-valuenow")||0)/100+d);invDraftSave()})}
 $("view-area").addEventListener("change",e=>{if(AREA==="inv")invChange(e.target);if(AREA==="dienst")dpChange(e.target)});
 $("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closest("["+s+"]");let b;if(AREA==="inv"){invClick(T,g);return}if(AREA==="dienst"){dpClick(T,g);return}const ev=mEv();
   if(b=g("data-mev")){AS.ev=b.dataset.mev;AS.pos=null;AS.delq=null;renderArea();return}
@@ -5528,6 +5569,9 @@ invLoad();invGot=true;invKbFix();if(mode!=="db")invVbFix();renderAll();if(AREA!=
     var foot=document.querySelector('.side-foot');if(!foot||$('ftabs2'))return;
     var nav=document.createElement('nav');nav.className='tabs foyeronly';nav.id='ftabs2';nav.setAttribute('role','tablist');nav.setAttribute('aria-orientation','vertical');
     ['tab-stat','tab-pack'].forEach(function(id){var b=$(id);if(b)nav.appendChild(b)});
+    /* Wunsch Robin 19.12.2026: Cocktailstation und Veranstaltung wählen nach oben, Packliste, Tischkarten und PDF speichern stehen in der Pausenreservierung */
+    var ft=$('ftabs');['barbtn','newevent'].forEach(function(id){var b=$(id);if(b&&ft){b.classList.remove('sideact','danger');b.type='button';ft.appendChild(b)}});
+    document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-pgo]');if(!g)return;var t=$(g.dataset.pgo);if(t)t.click()});
     foot.insertBefore(nav,foot.firstChild);
     document.querySelectorAll('.side nav.tabs [data-tab]').forEach(function(b){
       b.addEventListener('click',function(){setTimeout(function(){
