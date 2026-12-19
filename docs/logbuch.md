@@ -3,7 +3,7 @@
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
 ## 19.12.2026, Nico
-- Firebase-Regel für den Dienstplan (`plan/*`) in der Firebase-Konsole eingefügt (Nico). Offen: bestätigen, dass „Veröffentlichen“ geklappt hat
+- Firebase-Regel für den Dienstplan (`plan/*`) in der Firebase-Konsole eingetragen und veröffentlicht (Nico), Dienstplan speichert jetzt in der Cloud
 - CaSa Hub lässt sich als App installieren (Chrome: drei Punkte, „Streamen, speichern und teilen“, „Seite als App installieren“, oder Symbol in der Adressleiste). Dazu `manifest.webmanifest` und Symbole in `icons/` (CaSa-Haus). Bewusst ohne Service Worker, damit nichts zwischengespeichert wird und Updates wie im Browser sofort ankommen. Version „V 19.12. A“
 
 ## 18.12.2026, Robin
