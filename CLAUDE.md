@@ -35,6 +35,7 @@ Schreibweise immer und überall **CaSa** (z. B. „CaSa Hub“), nie „Casa“ 
 - Daten lokal im `localStorage` (`pausenres_v2`, `pausenres_draft`, `pausenres_theme`, Demo: `pausenres_demo_v1`), mit Konto zusätzlich in Firestore (Projekt `casa-hub-37c76`, Daten als JSON-Text im Feld `j`).
 - Die Datei läuft auch als Claude-Artefakt. Firebase startet nur, wenn kein `window.claude` da ist.
 - Im Saalbau läuft das Tool meistens auf demselben Laptop. Kollegen nutzen den GitHub-Pages-Link.
+- Als App installierbar (`manifest.webmanifest`, Symbole in `icons/`), absichtlich ohne Service Worker, damit Updates sofort ankommen.
 
 ## Zusammenarbeit Nico und Robin
 

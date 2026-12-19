@@ -40,7 +40,7 @@ Wunsch von Nico: bei neuen Konten eine Mail bekommen und direkt per Mail freisch
 - Frühere Veranstaltungen (config/history) lassen sich in den Statistiken ansehen, bearbeiten und löschen
 - „Ohne Konto nur auf diesem Gerät arbeiten" bleibt als lokaler Modus
 
-## Dienstplan (seit 18.12.2026), Regel muss Nico noch eintragen
+## Dienstplan (seit 18.12.2026), Regel am 19.12.2026 eingetragen
 Daten: `plan/main` (Einteilung, Liste der kommenden Veranstaltungen, Namen, schreibt Admin/Team) und `plan/av_<uid>` (wann jemand kann, schreibt jeder selbst). In den Firestore-Regeln ergänzen:
 
 ```
