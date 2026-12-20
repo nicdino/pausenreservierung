@@ -1079,6 +1079,25 @@ body.f-pos .toast{z-index:60}
 .m-theke{padding:14px;font-size:19px}
 .m-rrow.warn{border-color:var(--hot);background:var(--hot-soft)}
 .mp-ch{fill:var(--muted);opacity:.7}
+.mp-ch.on{fill:var(--hot);opacity:1}
+.legend i.gpl{width:18px;height:8px;border-radius:3px;border-color:var(--hot);background:linear-gradient(90deg,var(--hot) 50%,transparent 50%)}.legend i.ch{width:10px;height:8px;border-radius:2px;border:0;background:var(--hot)}.legend i.dt{border:0;background:var(--hot)}
+.m-rrow .gp{margin-right:6px}
+.mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:14px}
+.mcards.small{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.mc{display:grid;gap:8px;align-content:start;text-align:left;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;min-height:150px}
+.mc.on{border-color:var(--hot)}.mc.warn{border-color:var(--hot);background:var(--hot-soft)}
+.mc-h{display:flex;align-items:baseline;gap:8px}.mc-h b{font-size:34px;line-height:1;font-family:var(--f-ui)}.mc-h small{color:var(--muted);font-size:13px}
+.mc-new{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--hot);border-radius:20px;padding:3px 9px}
+.mc-g{display:flex;align-items:center;gap:4px;font-weight:700;font-size:17px}.mc-g .gp i{width:20px;height:11px}.mc-g small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.mc-r{display:flex;justify-content:space-between;align-items:flex-end;gap:6px;font-size:15px}.mc-r small{display:block;color:var(--muted);font-size:13px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mc-r b{font-size:20px;white-space:nowrap}
+.mc-f{color:var(--muted);font-size:13px}
+.mcards.small .mc{min-height:0;padding:10px 12px;gap:4px;border-width:1px}.mcards.small .mc-h b{font-size:24px}
+.mc.res{background:var(--accent-soft);border-color:var(--accent)}.mc.free{opacity:.8}
+#mplansvg .mp-t rect.gp{fill:none!important;stroke:var(--hot)!important;stroke-width:3!important;stroke-dasharray:none!important}
+#mplansvg .mp-t rect.gp.on{fill:var(--hot)!important}
+#mplansvg .mp-t.res rect.gp{stroke:var(--on-accent)!important}#mplansvg .mp-t.res rect.gp.on{fill:var(--on-accent)!important}
+.mp-dot circle{fill:var(--hot);stroke:var(--surface);stroke-width:3}#mplansvg .mp-dot text{fill:#fff;font-weight:800}
+.gp{display:inline-flex;gap:3px;vertical-align:middle;margin-right:6px}.gp i{width:14px;height:8px;border-radius:3px;border:2px solid var(--hot);box-sizing:border-box}.gp i.on{background:var(--hot)}
 .mp-thk.act{cursor:pointer}.mp-thk.act:hover .mp-theke{fill:var(--accent)}.mp-thk.ord .mp-theke{stroke:var(--hot);stroke-width:14}
 .mp-thl{fill:var(--bg);font-family:var(--f-ui);font-size:34px;font-weight:700;letter-spacing:.08em;pointer-events:none}
 #mplansvg.editing{touch-action:none}#mplansvg.editing .mp-t{cursor:grab}
@@ -1234,8 +1253,15 @@ body.f-pos .toast{z-index:60}
 .pos-chk{display:flex;align-items:center;gap:8px;font-size:15px}.pos-form b{font-family:var(--f-ui);font-size:18px}
 /* Mondo-Kasse im Vollbild */
 body.m-pos .side,body.m-pos header.top,body.m-pos .scrim,body.m-pos .demobar{display:none!important}
-body.m-pos #view-area{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+body.m-pos #view-area:not(:has(.pos-gang)){grid-template-rows:auto minmax(0,1fr)}
+body.m-pos #view-area{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;grid-template-rows:auto auto minmax(0,1fr);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 .pos-top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
+.pos-gang{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
+.pos-gang .lb{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.pos-gang .seg button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+.pos-gang small{color:var(--muted)}.pos-gang .pos-evenrow{display:flex;align-items:center;gap:6px;margin:0}.pos-gang .pos-evenrow b{min-width:28px;text-align:center}
+.pos-turn{margin-left:auto;color:var(--muted)}.pos-turn b{color:var(--ink);font-size:18px;margin-left:6px}
+.om-gang .om-seg{grid-template-columns:repeat(3,1fr)}
 .pos-top .ghost{padding:12px 16px;font-size:17px}
 .pos-back{font-size:19px!important;font-weight:700}
 .pos-title{flex:1;min-width:160px;display:flex;flex-direction:column}.pos-title b{font-family:var(--f-ui);font-size:32px;line-height:1.05}.pos-title small{color:var(--muted);font-size:14px}
@@ -1413,6 +1439,9 @@ body.lan .hs-tile:not([data-area="mondo"]){display:none}
 .om-t.on{background:var(--accent-soft);border-color:var(--accent)}
 .om-t.mine{box-shadow:inset 0 0 0 3px var(--accent)}
 .om-t.pend{background:var(--hot-soft);border-color:var(--hot)}
+.om-t .gp{margin:1px 0 0;gap:2px}.om-t .gp i{width:8px;height:5px;border-width:1.5px;border-radius:2px}
+.om-gang{display:flex;gap:8px;align-items:center;padding:8px 10px 0}.om-gang .om-seg{flex:1;padding:0;margin:0}
+.om-pers{display:flex;align-items:center;gap:4px}.om-pers button{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:22px}.om-pers b{min-width:40px;text-align:center;font-size:15px}
 .om-bdg{position:absolute;top:3px;right:3px;min-width:20px;height:20px;border-radius:10px;background:var(--hot);color:#fff;font:700 13px/20px var(--f-ui);padding:0 5px;text-align:center}
 .om-seg{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:6px 6px 0;flex:none}
 .om-seg button{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 16px var(--f-ui)}
@@ -2608,7 +2637,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="20.12. C";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="20.12. D";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -4457,6 +4486,16 @@ const linesSum=l=>(l||[]).reduce((a,x)=>a+x.price*x.q,0);
 const linesN=l=>(l||[]).reduce((a,x)=>a+x.q,0);
 const pendN=l=>(l||[]).reduce((a,x)=>a+Math.max(0,x.q-(x.s||0)),0);
 const isFood=l=>!!l.f||String(l.k).startsWith("m:");
+/* Gänge, Personen und Umsatz pro Tisch (Wunsch Robin 20.12.2026). Rechnung: g = aktueller Gang (0 nur Getränke, 1 bis 3), gt = seit wann, p = Personen (sonst aus der Reservierung) */
+const bG=b=>Math.max(0,Math.min(3,+(b&&b.g)||0));
+const GANG_L=["Noch kein Gang","1. Gang","2. Gang","3. Gang"];
+function tPers(ev,n,b){const r=n!=="T"?mRes(ev.id)[n]:null;return +(b&&b.p)||+(r&&r.pers)||0}
+function tPaid(ev,n){return (AX.mpaid[ev.id]||[]).filter(x=>String(x.n)===String(n)).reduce((a,x)=>a+(+x.sum||0),0)}
+function tTurn(ev,n){const b=openBill(ev.id,n);return (b?linesSum(b.lines):0)+tPaid(ev,n)}
+function gangSent(bill,ts){const c=bill.lines.filter(l=>l.q>(l.s||0)&&isFood(l)&&+l.g>0).map(l=>+l.g);if(c.length){const m=Math.min(...c);if(m>bG(bill)){bill.g=m;bill.gt=ts}}}
+function gangSet(bill,g){if(bG(bill)===g)g--;bill.g=Math.max(0,g);bill.gt=Date.now()}
+const gangPips=g=>`<span class="gp" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=g?"on":""}"></i>`).join("")}</span>`;
+const eur0=v=>Math.round(v).toLocaleString("de-DE")+" €";
 const openBill=(ev,n)=>{const b=mBill(ev,n);return b&&linesN(b.lines)>0?b:null};
 function evenShares(total,n){const c=cents(total),base=Math.floor(c/n),r=c-base*n;return Array.from({length:n},(_,i)=>(base+(i<r?1:0))/100)}
 const mDishes=ev=>AX.dishes.filter(d=>!d.ev||d.ev===ev);
@@ -4500,13 +4539,13 @@ function evBar(){const cur=mEv()||M_TEST;const l=evSort(AX.events.mondo);
   return `<div class="m-evbar" role="group" aria-label="Veranstaltung wählen">${tb}${l.map(e=>{const nr=Object.keys(mRes(e.id)).length;return `<button class="m-ev" data-mev="${esc(e.id)}" aria-pressed="${e.id===cur.id}"><b>${esc(e.t)}</b><small>${fdS(e.d)}${nr?`, ${nr} reserviert`:""}</small></button>`}).join("")}</div>${clr}`}
 
 /* Tischplan, gedreht wie Nicos Skizze (links Theke, rechts Glasfront). Bildschirm X = 2330 − y, Y = x − 370 */
-function chairsOf(t){if(t.r!=="in")return "";const lx=t.w>=t.h;const nA=Math.ceil(t.pl/2),nB=t.pl-nA;
+function chairsOf(t,on){if(t.r!=="in")return "";on=+on||0;let ci=0;const lx=t.w>=t.h;const nA=Math.ceil(t.pl/2),nB=t.pl-nA;
   const sides=lx?["-y","+y"]:["-x","+x"];let plan;
   if(t.b&&sides.includes(t.b)){const open=sides.find(s=>s!==t.b);plan=[[open,nA]]}else plan=[[sides[0],nA],[sides[1],nB]];
   const L=lx?t.w:t.h,cw=Math.min(24,L/Math.max(1,nA)-6),cd=14,gap=5;let out="";
   plan.forEach(([s,k])=>{for(let i=0;i<k;i++){const a=-L/2+L*(i+0.5)/k;
-    if(lx){const y=s==="-y"?t.y-t.h/2-gap-cd:t.y+t.h/2+gap;out+=`<rect class="mp-ch" x="${t.x+a-cw/2}" y="${y}" width="${cw}" height="${cd}" rx="4"/>`}
-    else{const x=s==="-x"?t.x-t.w/2-gap-cd:t.x+t.w/2+gap;out+=`<rect class="mp-ch" x="${x}" y="${t.y+a-cw/2}" width="${cd}" height="${cw}" rx="4"/>`}}});
+    if(lx){const y=s==="-y"?t.y-t.h/2-gap-cd:t.y+t.h/2+gap;out+=`<rect class="mp-ch${ci++<on?" on":""}" x="${t.x+a-cw/2}" y="${y}" width="${cw}" height="${cd}" rx="4"/>`}
+    else{const x=s==="-x"?t.x-t.w/2-gap-cd:t.x+t.w/2+gap;out+=`<rect class="mp-ch${ci++<on?" on":""}" x="${x}" y="${t.y+a-cw/2}" width="${cd}" height="${cw}" rx="4"/>`}}});
   return `<g data-ch="${t.n}">${out}</g>`}
 function mPlanSvg(){const ev=mEv();const R=ev?mRes(ev.id):{};const reg=AS.reg;const T=mT().filter(t=>t.r===reg);
   const pts=l=>l.map(([x,y])=>x+","+y).join(" ");const thb=ev&&openBill(ev.id,"T");
@@ -4531,11 +4570,19 @@ function mPlanSvg(){const ev=mEv();const R=ev?mRes(ev.id):{};const reg=AS.reg;co
     <rect class="mp-block" x="390" y="750" width="1190" height="720"/><path class="mp-glass" d="M390 1446V750H1580V1470" fill="none"/>`;
     labels=`<text class="mp-lbl" x="985" y="1120" text-anchor="middle">Gastraum</text><text class="mp-lbl" x="1680" y="1000" text-anchor="middle" transform="rotate(90 1680 1000)">Terrasse</text>`}
   const rot=reg==="in";
-  const SC=1.12;const tb=T.map(t0=>{const t=Object.assign({},t0,{w:t0.w*SC,h:t0.h*SC});const {n,pl,est}=t;const X=rot?2330-(t.y+t.h/2):t.x-t.w/2,Y=rot?t.x-t.w/2-370:t.y-t.h/2,W=rot?t.h:t.w,H=rot?t.w:t.h;const r=R[n];const b=ev&&openBill(ev.id,n);const m=b?mins(b.t):null;
+  const SC=1.15;const tb=T.map(t0=>{const t=Object.assign({},t0,{w:t0.w*SC,h:t0.h*SC});const {n,pl,est}=t;const X=rot?2330-(t.y+t.h/2):t.x-t.w/2,Y=rot?t.x-t.w/2-370:t.y-t.h/2,W=rot?t.h:t.w,H=rot?t.w:t.h;const r=R[n];const b=ev&&openBill(ev.id,n);const m=b?mins(b.t):null;
+    const pend=b?pendN(b.lines):0;const gg=bG(b);const pers=ev?tPers(ev,n,b):0;
     const cls=["mp-t",r?"res":"",b?"ord":"",b&&m>=20?"warn":"",est?"est":"",AS.medit&&AS.esel===n?"sel":""].filter(Boolean).join(" ");
-    const fs=Math.min(46,W*0.62,H*0.55);const sub=AS.medit?pl+" Pl.":b?(m<1?"jetzt":m+" Min."):r?(+r.pers||pl)+" P.":pl+" Pl.";
-    return `<g class="${cls}" data-mt="${n}" tabindex="0" role="button" aria-label="Tisch ${n}, ${pl} Plätze${r?", reserviert für "+esc(r.name):""}${b?", zuletzt bedient "+agoTxt(b.t):""}"><rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="8"/><text x="${X+W/2}" y="${Y+H/2+fs*0.18}" font-size="${fs}" text-anchor="middle">${n}</text>${H>=60?`<text class="ps" x="${X+W/2}" y="${Y+H/2+fs*0.18+24}" font-size="${b?22:19}" text-anchor="middle">${sub}</text>`:""}</g>`}).join("");
-  return `<svg id="mplansvg" class="${AS.medit?"editing":""}" viewBox="${vb}" role="group" aria-label="Tischplan Mondo"><g${rot?' transform="matrix(0 1 -1 0 2330 -370)"':""}>${g}${T.map(t=>chairsOf(Object.assign({},t,{w:t.w*1.12,h:t.h*1.12}))).join("")}</g>${labels}${tb}</svg>`}
+    const cx=X+W/2;let inner;
+    if(b&&!AS.medit){const fs=Math.min(44,W*0.42,H*0.36);const pw=Math.min(26,(W-24)/3-5),ph=Math.max(8,Math.min(12,H*0.09));const y1=Y+fs*0.95+4,y2=y1+10,y3=y2+ph+Math.min(24,W*0.2)+2;const fs3=Math.min(22,W*0.19);
+      inner=`<text x="${cx}" y="${y1}" font-size="${fs}" text-anchor="middle">${n}</text>`+[0,1,2].map(i=>`<rect class="gp${i<gg?" on":""}" x="${cx-(pw*1.5+5)+i*(pw+5)}" y="${y2}" width="${pw}" height="${ph}" rx="3"/>`).join("")
+        +(H>=y3-Y+4?`<text class="ps" x="${cx}" y="${y3}" font-size="${fs3}" text-anchor="middle">${eur0(tTurn(ev,n))}</text>`:"")
+        +(H>=y3-Y+30?`<text class="ps" x="${cx}" y="${y3+fs3+4}" font-size="${fs3*0.9}" text-anchor="middle">${m<1?"jetzt":m+" Min."}</text>`:"")
+        +(pend?`<g class="mp-dot"><circle cx="${X+W-4}" cy="${Y+4}" r="17"/><text x="${X+W-4}" y="${Y+11}" font-size="20" text-anchor="middle">${pend}</text></g>`:"")}
+    else{const fs=Math.min(46,W*0.62,H*0.55);const sub=AS.medit?pl+" Pl.":r?(+r.pers||pl)+" P.":pl+" Pl.";
+      inner=`<text x="${cx}" y="${Y+H/2+fs*0.18}" font-size="${fs}" text-anchor="middle">${n}</text>${H>=60?`<text class="ps" x="${cx}" y="${Y+H/2+fs*0.18+24}" font-size="19" text-anchor="middle">${sub}</text>`:""}`}
+    return `<g class="${cls}" data-mt="${n}" tabindex="0" role="button" aria-label="Tisch ${n}, ${pl} Plätze${r?", reserviert für "+esc(r.name):""}${b?", "+GANG_L[gg]+(pers?", "+pers+" Personen":"")+", "+eur(tTurn(ev,n))+", zuletzt bedient "+agoTxt(b.t):""}"><rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="8"/>${inner}</g>`}).join("");
+  return `<svg id="mplansvg" class="${AS.medit?"editing":""}" viewBox="${vb}" role="group" aria-label="Tischplan Mondo"><g${rot?' transform="matrix(0 1 -1 0 2330 -370)"':""}>${g}${T.map(t=>{const b=ev&&!AS.medit&&openBill(ev.id,t.n);return chairsOf(Object.assign({},t,{w:t.w*SC,h:t.h*SC}),b?tPers(ev,t.n,b):0)}).join("")}</g>${labels}${tb}</svg>`}
 const SIZES=[[60,80],[80,80],[120,80],[160,80],[80,120],[80,160]]; /* Breite × Höhe so wie im Plan zu sehen */
 function editPanel(){const t=AS.esel!=null?mTby(AS.esel):null;
   let h=`<div class="m-sh"><h3 class="m-h">Plan anpassen</h3><button class="btn-solid" data-medit>Fertig</button></div><p class="sub">Tisch antippen zum Ändern, ziehen zum Verschieben.</p>`;
@@ -4545,18 +4592,29 @@ function editPanel(){const t=AS.esel!=null?mTby(AS.esel):null;
       <span class="m-edl">Größe in cm</span><div class="m-sizes">${SIZES.map(([w,hh])=>`<button class="ghost" data-msize="${w}x${hh}" aria-pressed="${sw===w&&sh===hh}">${w} × ${hh}</button>`).join("")}</div>
       <div class="m-pay"><button class="ghost" data-mrot>Drehen</button><button class="ghost" data-mlayreset>Wie vorher</button></div></div>`}
   h+=`<button class="ghost danger" data-mlayall>${AS.delq==="lay"?"Wirklich alles zurücksetzen?":"Ganzen Plan zurücksetzen"}</button>`;return h}
+/* Große Tischkarten: wie weit ist jeder Tisch (Wunsch Robin 20.12.2026) */
+function mCardsView(ev){const R=mRes(ev.id);const L=mT().slice().sort((a,b)=>(a.r==="ter")-(b.r==="ter")||a.n-b.n).concat([{n:"T",pl:0}]);
+  const card=t=>{const n=t.n;const b=openBill(ev.id,n);const r=n!=="T"?R[n]:null;const paid=tPaid(ev,n);if(n==="T"&&!b&&!paid)return "";
+    const gg=bG(b),pend=b?pendN(b.lines):0,pers=tPers(ev,n,b),m=b?mins(b.t):null,gm=b&&b.gt?mins(b.gt):null;
+    const st=b?(m>=20?"warn":"on"):r?"res":paid?"done":"free";
+    return `<button class="mc ${st}" data-mt="${n}"><span class="mc-h"><b>${n==="T"?"Theke":n}</b>${t.r==="ter"?`<small>Terrasse</small>`:""}${pend?`<i class="mc-new">${pend} neu</i>`:""}</span>
+      ${b?`<span class="mc-g">${gangPips(gg)}<span>${GANG_L[gg]}${gg&&gm!=null?`<small>seit ${gm} Min.</small>`:""}</span></span>`:""}
+      <span class="mc-r"><span>${pers?pers+" Pers.":t.pl?t.pl+" Plätze":""}${r?`<small>${esc(r.name)}</small>`:""}</span>${b||paid?`<b>${eur(tTurn(ev,n))}</b>`:""}</span>
+      <span class="mc-f">${b?(m<1?"gerade bedient":"bedient "+agoTxt(b.t)):paid?"bezahlt, frei":r?"reserviert":"frei"}</span></button>`};
+  const act=L.filter(t=>openBill(ev.id,t.n)),rest=L.filter(t=>!openBill(ev.id,t.n));
+  return `<div class="mcards">${act.map(card).join("")}</div>${act.length?"":`<p class="sub">Gerade sitzt niemand. Tisch antippen, dann geht die Kasse auf.</p>`}<h4 class="m-month">Freie und reservierte Tische</h4><div class="mcards small">${rest.map(card).join("")}</div>`}
 function mPlanView(){const ev=mEv();if(!ev)return evBar();const R=mRes(ev.id);const nr=Object.keys(R).length;const pers=Object.values(R).reduce((a,r)=>a+(+r.pers||0),0);
   const open=mT().concat([{n:"T"}]).map(t=>[t.n,openBill(ev.id,t.n)]).filter(x=>x[1]).sort((a,b)=>a[1].t-b[1].t);
   const paid=AX.mpaid[ev.id]||[];const ps=paid.reduce((a,b)=>a+b.sum,0);
   const side=AS.medit?editPanel():`<h3 class="m-h">${esc(ev.t)}</h3><p class="sub">${fdW(ev.d)}, ${fdS(ev.d)}</p>
       <div class="m-kpis"><button class="kpi" data-atab2="open"><b>${open.length}</b><span>offene Rechnungen</span></button><button class="kpi" data-atab2="paid"><b>${eur(ps)}</b><span>bezahlt</span></button></div>
       <button class="btn-solid m-theke" data-mt="T">Theke ohne Tisch</button>
-      ${open.length?`<div class="m-rlist"><h4 class="m-month">Offen, am längsten wartend zuerst</h4>${open.map(([n,b])=>`<button class="m-rrow${mins(b.t)>=20?" warn":""}" data-mt="${n}"><b>${n==="T"?"T":n}</b><span>${eur(linesSum(b.lines))}${pendN(b.lines)?` <i class="m-new">${pendN(b.lines)} noch nicht gesendet</i>`:""}<small>zuletzt ${hm(b.t)} Uhr, ${agoTxt(b.t)}</small></span></button>`).join("")}</div>`:`<p class="sub">Tisch antippen, dann geht die Kasse auf.</p>`}
+      ${open.length?`<div class="m-rlist"><h4 class="m-month">Offen, am längsten wartend zuerst</h4>${open.map(([n,b])=>{const pr=tPers(ev,n,b);return `<button class="m-rrow${mins(b.t)>=20?" warn":""}" data-mt="${n}"><b>${n==="T"?"T":n}</b><span>${gangPips(bG(b))}${GANG_L[bG(b)]}${pr?", "+pr+" Pers.":""}${pendN(b.lines)?` <i class="m-new">${pendN(b.lines)} noch nicht gesendet</i>`:""}<small>${eur(tTurn(ev,n))}, bedient ${agoTxt(b.t)}</small></span></button>`}).join("")}</div>`:`<p class="sub">Tisch antippen, dann geht die Kasse auf.</p>`}
       ${nr?`<div class="m-rlist"><h4 class="m-month">Reservierungen${pers?`, ${pers} Personen`:""}</h4><button class="ghost m-resprint" data-mresprint>Gästeliste drucken</button>${Object.keys(R).sort((a,b)=>a-b).map(n=>`<button class="m-rrow" data-mt="${n}"><b>${n}</b><span>${esc(R[n].name)}<small>${esc(R[n].pers||"")} Personen${R[n].note?", "+esc(R[n].note):""}</small></span></button>`).join("")}</div>`:""}`;
-  return evBar()+`<div class="m-tool"><div class="seg" role="group" aria-label="Bereich"><button data-mreg="in" aria-pressed="${AS.reg==="in"}">Innen</button><button data-mreg="ter" aria-pressed="${AS.reg==="ter"}">Terrasse</button></div>
-      <button class="${AS.medit?"btn-solid":"ghost"} m-editbtn" data-medit>${AS.medit?"Fertig":"Plan anpassen"}</button></div>
-    <div class="m-planwrap"><div><div class="m-plan">${mPlanSvg()}</div>
-    <div class="legend" style="margin-top:8px"><span><i></i>frei</span><span><i class="r"></i>reserviert</span><span><i class="o"></i>offen, Minuten seit letzter Bedienung</span><span><i class="w"></i>über 20 Min.</span><span><i class="e"></i>Lage geschätzt</span></div></div>
+  return evBar()+`<div class="m-tool"><div class="seg" role="group" aria-label="Bereich"><button data-mreg="in" aria-pressed="${AS.reg==="in"}">Innen</button><button data-mreg="ter" aria-pressed="${AS.reg==="ter"}">Terrasse</button>${AS.medit?"":`<button data-mreg="list" aria-pressed="${AS.reg==="list"}">Tische groß</button>`}</div>
+      ${AS.reg==="list"?"":`<button class="${AS.medit?"btn-solid":"ghost"} m-editbtn" data-medit>${AS.medit?"Fertig":"Plan anpassen"}</button>`}</div>
+    <div class="m-planwrap"><div>${AS.reg==="list"?mCardsView(ev):`<div class="m-plan">${mPlanSvg()}</div>
+    <div class="legend" style="margin-top:8px"><span><i></i>frei</span><span><i class="r"></i>reserviert</span><span><i class="o"></i>offen</span><span><i class="w"></i>über 20 Min. nicht bedient</span><span><i class="gpl"></i>Gang 1 bis 3</span><span><i class="ch"></i>Personen</span><span><i class="dt"></i>noch nicht gesendet</span></div>`}</div>
     <aside class="m-side">${side}</aside></div>`}
 
 /* Gästeliste: Reservierungen pro Veranstaltung, nach Name (Eingang) und nach Tisch (Eindecken) */
@@ -4821,12 +4879,15 @@ function posView(){const ev=mEv();const n=AS.pos;const t=n!=="T"?mTby(n):null;co
   let tiles;
   const PL=mProds(ev.id);const own=Array.isArray(AX.mprod.all);const de=AS.menuEdit&&AS.dedit?PL.find(p=>p.id===AS.dedit):null;const food=grp.id==="menu";
   tiles=PL.filter(p=>p.g===grp.id).map(p=>{const k="p:"+p.id;const q=onBill(k);return `<button class="pos-p${food?" food":""}${q?" on":""}${AS.dedit===p.id&&AS.menuEdit?" sel":""}" data-padd="${esc(k)}"><span class="pn">${esc(p.name)}</span>${p.d?`<span class="pd">${esc(p.d)}</span>`:""}<span class="pp">${p.size?esc(p.size)+", ":""}${+p.price?eur(+p.price):`<i class="m-new">Preis fehlt</i>`}</span>${q?`<span class="q">${q}</span>`:""}${AS.menuEdit?`<span class="pos-del" data-mdish="${esc(p.id)}" role="button" aria-label="${esc(p.name)} von der Karte nehmen">×</span>`:""}</button>`}).join("")
-    +(AS.menuEdit?`<form class="pos-p pos-form" id="mdishform"><b>${de?"Ändern":"Neu auf die Karte"}</b><input id="md-name" placeholder="Name" autocomplete="off" aria-label="Name" value="${esc(de?de.name:"")}"><input id="md-size" placeholder="Menge, z. B. 0,2 l" autocomplete="off" aria-label="Menge" value="${esc(de?de.size:"")}"><input id="md-price" placeholder="Preis, z. B. 14,50" inputmode="decimal" aria-label="Preis" value="${de&&+de.price?String(de.price).replace(".",","):""}"><input id="md-ab" placeholder="Kürzel fürs Handy, z. B. Pils 0,5" autocomplete="off" aria-label="Kürzel fürs Handy" maxlength="18" value="${esc(de?de.ab||"":"")}">${food?`<input id="md-desc" placeholder="Beschreibung" autocomplete="off" aria-label="Beschreibung" value="${esc(de?de.d:"")}">`:""}<button class="btn-solid" type="submit">${de?"Speichern":"Hinzufügen"}</button><small class="sub">Gilt nur für ${esc(ev.t)} am ${fdS(ev.d)}</small></form>`:"")
+    +(AS.menuEdit?`<form class="pos-p pos-form" id="mdishform"><b>${de?"Ändern":"Neu auf die Karte"}</b><input id="md-name" placeholder="Name" autocomplete="off" aria-label="Name" value="${esc(de?de.name:"")}"><input id="md-size" placeholder="Menge, z. B. 0,2 l" autocomplete="off" aria-label="Menge" value="${esc(de?de.size:"")}"><input id="md-price" placeholder="Preis, z. B. 14,50" inputmode="decimal" aria-label="Preis" value="${de&&+de.price?String(de.price).replace(".",","):""}"><input id="md-ab" placeholder="Kürzel fürs Handy, z. B. Pils 0,5" autocomplete="off" aria-label="Kürzel fürs Handy" maxlength="18" value="${esc(de?de.ab||"":"")}">${food?`<input id="md-desc" placeholder="Beschreibung" autocomplete="off" aria-label="Beschreibung" value="${esc(de?de.d:"")}"><select id="md-gang" aria-label="Gang">${["Gang egal","Vorspeise (1. Gang)","Hauptgang (2. Gang)","Dessert (3. Gang)"].map((l,i)=>`<option value="${i}"${de&&+de.gang===i?" selected":""}>${l}</option>`).join("")}</select>`:""}<button class="btn-solid" type="submit">${de?"Speichern":"Hinzufügen"}</button><small class="sub">Gilt nur für ${esc(ev.t)} am ${fdS(ev.d)}</small></form>`:"")
     +`<button class="pos-p pos-edit" data-mmenuedit>${AS.menuEdit?"Fertig":"Mondo-Preise und Karte ändern"}</button>${AS.menuEdit&&own?`<button class="pos-p pos-edit" data-mprodreset>${AS.delq==="prod"?"Wirklich? Nochmal tippen":"Zurück zur ursprünglichen Karte"}</button>`:""}`;
   const top=`<div class="pos-top"><button class="ghost pos-back" data-pback aria-label="Zurück zum Tischplan">← Tischplan</button>
     <div class="pos-title"><b>${tLabel(n)}</b><small>${t?t.pl+" Plätze, ":""}${esc(ev.t)}${r?`, reserviert für ${esc(r.name)}${r.pers?" ("+esc(r.pers)+" P.)":""}`:""}</small></div>
     <div class="pos-ago${b&&mins(b.t)>=20&&lines.length?" warn":""}"><small>Zuletzt bedient</small><b id="pos-ago">${b&&lines.length?hm(b.t)+" Uhr, "+agoTxt(b.t):"noch nicht"}</b></div>
-    ${lines.length?`<button class="ghost" data-pserved>Jetzt bedient</button>`:""}${n!=="T"?`<button class="ghost" data-pres>${r?"Reservierung":"Reservieren"}</button>`:""}</div>`;
+    ${lines.length?`<button class="ghost" data-pserved>Jetzt bedient</button>`:""}${n!=="T"?`<button class="ghost" data-pres>${r?"Reservierung":"Reservieren"}</button>`:""}</div>`
+    +(n!=="T"?`<div class="pos-gang"><span class="lb">Gang</span><div class="seg" role="group" aria-label="Welcher Gang ist dran">${[1,2,3].map(i=>`<button data-pgang="${i}" aria-pressed="${bG(b)>=i}">${i}. Gang</button>`).join("")}</div>${b&&b.gt&&bG(b)?`<small>seit ${hm(b.gt)} Uhr</small>`:""}
+      <span class="lb">Personen</span><div class="pos-evenrow"><button class="ghost" data-ppers="-1" aria-label="Eine Person weniger">−</button><b>${tPers(ev,n,b)||"?"}</b><button class="ghost" data-ppers="1" aria-label="Eine Person mehr">+</button></div>
+      <span class="pos-turn">Umsatz Tisch <b>${eur(tTurn(ev,n))}</b></span></div>`:"");
   const left=`<div class="pos-main"><div class="pos-mainseg" role="group" aria-label="Getränke oder Speisen"><button data-pmain="g" aria-pressed="${main==="g"}">Getränke</button><button data-pmain="s" aria-pressed="${main==="s"}">Speisen</button></div>
     <div class="pos-sub" role="group" aria-label="Kategorie">${MG.filter(g=>g.main===main).map(g=>`<button data-pgrp="${g.id}" aria-pressed="${g.id===grp.id}">${esc(g.name)}</button>`).join("")}</div>
     <div class="pos-grid${lockAdd?" off":""}" data-keepscroll="grid">${tiles||`<p class="sub">Hier ist noch nichts drin.</p>`}</div></div>`;
@@ -5601,7 +5662,7 @@ $("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closes
     if(AS.menuEdit&&k.startsWith("p:")){AS.dedit=k.slice(2);renderArea();const i=$("md-price");if(i){i.focus();i.select()}return}
     const bill=mBill(ev.id,AS.pos,true);if(bill.even){toast("Rechnung ist geteilt. Erst „Teilen aufheben“");return}
     const p=mProds(ev.id).find(x=>"p:"+x.id===k);if(!p)return;const name=p.name+(p.size?" "+p.size:""),price=+p.price||0,f=p.g==="menu"?1:0;
-    const l=bill.lines.find(x=>x.k===k&&!x.note&&x.price===price);if(l)l.q++;else bill.lines.push({i:uid("l"),k,name,price,q:1,s:0,f});bill.t=Date.now();axSave();renderArea();return}
+    const l=bill.lines.find(x=>x.k===k&&!x.note&&x.price===price);if(l)l.q++;else bill.lines.push({i:uid("l"),k,name,price,q:1,s:0,f,...(f&&+p.gang?{g:+p.gang}:{})});bill.t=Date.now();axSave();renderArea();return}
   if(b=g("data-pdec")){const bill=mBill(ev.id,AS.pos);if(!bill)return;const l=bill.lines.find(x=>x.i===b.dataset.pdec);if(l){l.q--;if((l.s||0)>l.q)l.s=l.q;bill.lines=bill.lines.filter(x=>x.q>0)}closeIfEmpty(ev,AS.pos);axSave();renderArea();return}
   if(b=g("data-pub")){AS.ub=b.dataset.pub;renderArea();const i=$("ub-in");if(i)i.focus();return}
   if(g("data-pubx")){AS.ub=null;renderArea();return}
@@ -5610,7 +5671,9 @@ $("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closes
     const ts=Date.now();const dr=items.filter(x=>!x.food),fo=items.filter(x=>x.food);const note=bill.on||"";
     const jobs=[];if(dr.length)jobs.push({p:"theke",ops:opsOrder("THEKE",AS.pos,dr,note,ts),html:orderBon("THEKE",AS.pos,dr,note,ts)});if(fo.length)jobs.push({p:"kueche",ops:opsOrder("KÜCHE",AS.pos,fo,note,ts),html:orderBon("KÜCHE",AS.pos,fo,note,ts)});printJobs(jobs);
     const L=AX.mbons[ev.id]=AX.mbons[ev.id]||[];if(dr.length)L.push({n:AS.pos,dest:"theke",at:ts,items:dr,note});if(fo.length)L.push({n:AS.pos,dest:"kueche",at:ts,items:fo,note});if(L.length>300)L.splice(0,L.length-300);
-    bill.lines.forEach(l=>{l.s=l.q;delete l.ub});bill.on="";bill.t=ts;axSave();toast(dr.length&&fo.length?"Bons für Theke und Küche":fo.length?"Bon für die Küche":"Bon für die Theke");renderArea();return}
+    gangSent(bill,ts);bill.lines.forEach(l=>{l.s=l.q;delete l.ub});bill.on="";bill.t=ts;axSave();toast(dr.length&&fo.length?"Bons für Theke und Küche":fo.length?"Bon für die Küche":"Bon für die Theke");renderArea();return}
+  if(b=g("data-pgang")){const bill=mBill(ev.id,AS.pos,true);gangSet(bill,+b.dataset.pgang);axSave();renderArea();return}
+  if(b=g("data-ppers")){const bill=mBill(ev.id,AS.pos,true);bill.p=Math.max(1,tPers(ev,AS.pos,bill)+(+b.dataset.ppers));axSave();renderArea();return}
   if(g("data-pserved")){const bill=mBill(ev.id,AS.pos);if(bill){bill.t=Date.now();axSave();toast("Als bedient markiert")}renderArea();return}
   if(g("data-pres")){AS.resEdit=!AS.resEdit;AS.delq=null;renderArea();if(AS.resEdit){const i=$("mr-name");if(i&&!i.value)i.focus()}return}
   if(g("data-mdelres")){if(AS.delq!=="res"){AS.delq="res";renderArea();return}if(AX.mres[ev.id]){delete AX.mres[ev.id][AS.pos];axSave()}AS.delq=null;AS.resEdit=false;toast("Reservierung gelöscht");renderArea();return}
@@ -5679,10 +5742,10 @@ $("view-area").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&
 $("view-area").addEventListener("submit",e=>{e.preventDefault();const f=e.target;const ev=mEv();
   if(f.id==="mresform"){const name=$("mr-name").value.trim();if(!name){toast("Bitte einen Namen eintragen");$("mr-name").focus();return}
     (AX.mres[ev.id]=AX.mres[ev.id]||{})[AS.pos]={name,pers:$("mr-pers").value.trim(),note:$("mr-note").value.trim()};axSave();toast(`${tLabel(AS.pos)} reserviert für ${name}`);AS.resEdit=false;renderArea();return}
-  if(f.id==="mdishform"){const name=$("md-name").value.trim();const pr=$("md-price").value.replace(/\s|€/g,"").replace(",",".");const price=pr===""?0:parseFloat(pr);const size=$("md-size").value.trim();const dd=$("md-desc");const desc=dd?dd.value.trim():"";const ab=($("md-ab")||{value:""}).value.trim();
+  if(f.id==="mdishform"){const name=$("md-name").value.trim();const pr=$("md-price").value.replace(/\s|€/g,"").replace(",",".");const price=pr===""?0:parseFloat(pr);const size=$("md-size").value.trim();const dd=$("md-desc");const desc=dd?dd.value.trim():"";const ab=($("md-ab")||{value:""}).value.trim();const gs=$("md-gang");const gang=gs?+gs.value||0:0;
     if(!name||!(price>=0)){toast("Bitte Name und Preis eintragen");return}
     const L=mProdsEdit(ev.id);const d=AS.dedit?L.find(x=>x.id===AS.dedit):null;
-    if(d){d.name=name;d.price=price;d.size=size;if(dd)d.d=desc;if(ab)d.ab=ab;else delete d.ab}else L.push(Object.assign({g:AS.grp,id:uid("x"),name,size,price,d:desc},ab?{ab}:{}));toast("Gespeichert, gilt für alle Mondo-Abende");
+    if(d){d.name=name;d.price=price;d.size=size;if(dd)d.d=desc;if(ab)d.ab=ab;else delete d.ab;if(gs){if(gang)d.gang=gang;else delete d.gang}}else L.push(Object.assign({g:AS.grp,id:uid("x"),name,size,price,d:desc},ab?{ab}:{},gang?{gang}:{}));toast("Gespeichert, gilt für alle Mondo-Abende");
     AS.dedit=null;axSave();renderArea();const i=$("md-name");if(i)i.focus();return}
   if(f.dataset.ubform){const bill=mBill(ev.id,AS.pos);const l=bill&&bill.lines.find(x=>x.i===f.dataset.ubform);const note=$("ub-in").value.trim();
     if(l){const sent=(l.s||0)>=l.q;
@@ -5738,7 +5801,7 @@ function omTables(ev){const T=mT();const all=[];
   const cols=omCols(9);const rows=[];
   [["in","Innen"],["ter","Terrasse"]].forEach(([r,lab])=>{const l=T.filter(t=>t.r===r).sort((a,b)=>a.n-b.n);if(r==="in")l.push({n:"T"});if(l.length){all.push({sec:lab});rows.push("auto");l.forEach(t=>all.push(t));rows.push(`repeat(${Math.ceil(l.length/cols)},minmax(52px,1fr))`)}});
   const btn=t=>{const b=openBill(ev.id,t.n);const sum=b?linesSum(b.lines):0;const pend=b?pendN(b.lines):0;const mine=b&&OM.who&&b.w===OM.who;const r=t.n!=="T"&&mRes(ev.id)[t.n];
-    return `<button class="om-t${b?" on":""}${mine?" mine":""}${pend?" pend":""}" data-omt="${t.n}"><b>${t.n==="T"?"Theke":t.n}</b>${b?`<small>${eur(sum).replace(" €","")}</small><i>${agoShort(b.t)}</i>`:r?`<small class="res">${esc(String(r.name).split(" ")[0])}</small>`:""}${pend?`<span class="om-bdg">${pend}</span>`:""}</button>`};
+    return `<button class="om-t${b?" on":""}${mine?" mine":""}${pend?" pend":""}" data-omt="${t.n}"><b>${t.n==="T"?"Theke":t.n}</b>${b?`<small>${eur(sum).replace(" €","")}</small>${bG(b)?gangPips(bG(b)):""}<i>${agoShort(b.t)}</i>`:r?`<small class="res">${esc(String(r.name).split(" ")[0])}</small>`:""}${pend?`<span class="om-bdg">${pend}</span>`:""}</button>`};
   const html=all.map(x=>x.sec?`<p class="om-sec">${x.sec}</p>`:btn(x)).join("");
   if(OM.move)return omHead(`<button class="om-ib" data-om="movex" aria-label="Abbrechen">←</button>`,`<b>${tLabel(OM.n)} umziehen</b><small>Auf welchen Tisch? Offene Rechnungen werden zusammengelegt</small>`)
     +`<div class="om-tables" style="--c:${cols};grid-template-rows:${rows.join(" ")}">${html.replace(new RegExp(`data-omt="${OM.n}"`),'data-omt="'+OM.n+'" disabled')}</div>`;
@@ -5767,6 +5830,7 @@ function omBill(ev){const n=OM.n;const b=mBill(ev.id,n);const lines=b?b.lines.fi
   const rows=lines.map(l=>`<div class="om-bl${l.q>(l.s||0)?" new":""}"><span>${l.q}×</span><span>${esc(l.name)}${l.note?`<small class="nt">${esc(l.note)}</small>`:""}${l.q>(l.s||0)?`<small>noch nicht gesendet</small>`:""}</span><b>${eur(l.price*l.q)}</b></div>`).join("");
   const p=OM.pay;
   return omHead(`<button class="om-ib" data-om="order" aria-label="Zurück zur Bestellung">←</button>`,`<b>Rechnung ${tLabel(n)}</b><small>${lines.length?linesN(lines)+" Artikel":"leer"}</small>`)
+   +(n!=="T"?`<div class="om-gang"><div class="om-seg">${[1,2,3].map(i=>`<button data-omgang="${i}" aria-pressed="${bG(b)>=i}">${i}. Gang</button>`).join("")}</div><div class="om-pers"><button data-ompers="-1" aria-label="Eine Person weniger">−</button><b>${tPers(ev,n,b)||"?"} P.</b><button data-ompers="1" aria-label="Eine Person mehr">+</button></div></div>`:"")
    +`<div class="om-bill">${rows||`<p class="om-empty">Noch nichts auf der Rechnung.</p>`}</div>
    <div class="om-foot"><div class="om-total"><span>Summe</span><b>${eur(sum)}</b></div>
    ${b&&b.even?`<p class="om-hint">Die Rechnung ist geteilt. Bitte an der großen Kasse abrechnen.</p>`:pn?`<p class="om-hint">Erst senden, dann abrechnen.</p>`:lines.length?`
@@ -5775,7 +5839,7 @@ function omBill(ev){const n=OM.n;const b=mBill(ev.id,n);const lines=b?b.lines.fi
      <div class="om-acts"><button class="om-nb wide" data-om="zw">Zwischenrechnung</button><button class="om-nb wide" data-om="move">Tisch wechseln</button></div>`:""}</div>`}
 function omAdd(k){const ev=mEv()||M_TEST;const bill=mBill(ev.id,OM.n,true);if(bill.even){toast("Rechnung ist geteilt, bitte an der großen Kasse");return}
   const p=mProds(ev.id).find(x=>"p:"+x.id===k);if(!p)return;const name=p.name+(p.size?" "+p.size:""),price=+p.price||0,f=p.g==="menu"?1:0;
-  const l=bill.lines.find(x=>x.k===k&&!x.note&&x.price===price);if(l)l.q++;else bill.lines.push({i:uid("l"),k,name,price,q:1,s:0,f});
+  const l=bill.lines.find(x=>x.k===k&&!x.note&&x.price===price);if(l)l.q++;else bill.lines.push({i:uid("l"),k,name,price,q:1,s:0,f,...(f&&+p.gang?{g:+p.gang}:{})});
   bill.t=Date.now();if(OM.who)bill.w=OM.who;axSave();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}omRender()}
 function omDec(i){const ev=mEv()||M_TEST;const bill=mBill(ev.id,OM.n);if(!bill)return;const l=bill.lines.find(x=>x.i===i);if(!l||l.q<=(l.s||0))return;
   l.q--;bill.lines=bill.lines.filter(x=>x.q>0);closeIfEmpty(ev,OM.n);axSave();omRender()}
@@ -5785,7 +5849,7 @@ function omSend(){if(OM.edit)omEditLine();const ev=mEv()||M_TEST;const n=OM.n;co
   const jobs=[];if(dr.length)jobs.push({p:"theke",ops:opsOrder("THEKE",n,dr,note,ts,who),html:orderBon("THEKE",n,dr,note,ts,who)});if(fo.length)jobs.push({p:"kueche",ops:opsOrder("KÜCHE",n,fo,note,ts,who),html:orderBon("KÜCHE",n,fo,note,ts,who)});
   printJobs(jobs);
   const L=AX.mbons[ev.id]=AX.mbons[ev.id]||[];if(dr.length)L.push({n,dest:"theke",at:ts,items:dr,note,by:who});if(fo.length)L.push({n,dest:"kueche",at:ts,items:fo,note,by:who});if(L.length>300)L.splice(0,L.length-300);
-  bill.lines.forEach(l=>{l.s=l.q;delete l.ub});bill.on="";bill.t=ts;if(who)bill.w=who;axSave();
+  gangSent(bill,ts);bill.lines.forEach(l=>{l.s=l.q;delete l.ub});bill.on="";bill.t=ts;if(who)bill.w=who;axSave();
   toast(dr.length&&fo.length?"Gesendet an Theke und Küche":fo.length?"Gesendet an die Küche":"Gesendet an die Theke");OM.n=null;OM.note=false;omRender()}
 function omPay(pay){const ev=mEv()||M_TEST;const n=OM.n;const bill=mBill(ev.id,n);if(!bill||bill.even||pendN(bill.lines))return;
   if(OM.pay!==pay){OM.pay=pay;omRender();clearTimeout(omPay.t);omPay.t=setTimeout(()=>{OM.pay=null;omRender()},4000);return}
@@ -5793,7 +5857,7 @@ function omPay(pay){const ev=mEv()||M_TEST;const n=OM.n;const bill=mBill(ev.id,n
   if(OM.beleg)printReceipt(rec,OM.beleg);toast(`${eur(rec.sum)} ${pay==="bar"?"bar":"mit Karte"} bezahlt`);OM.n=null;OM.bill=false;omRender()}
 function omEditLine(){const ev=mEv()||M_TEST;const bill=mBill(ev.id,OM.n);const l=bill&&bill.lines.find(x=>x.i===OM.edit);const i=$("om-inote");
   if(l&&i){const note=i.value.trim();if(note!==(l.note||"")){const pq=l.q-(l.s||0);
-      if(pq>1||(l.s||0)>0){l.q--;bill.lines.splice(bill.lines.indexOf(l)+1,0,{i:uid("l"),k:l.k,name:l.name,price:l.price,q:1,s:0,note,f:l.f})}else l.note=note;axSave()}}
+      if(pq>1||(l.s||0)>0){l.q--;bill.lines.splice(bill.lines.indexOf(l)+1,0,{i:uid("l"),k:l.k,name:l.name,price:l.price,q:1,s:0,note,f:l.f,g:l.g})}else l.note=note;axSave()}}
   OM.edit=null}
 function omMove(to){const ev=mEv()||M_TEST;const from=OM.n;if(to===from)return;const src=mBill(ev.id,from);if(!src){OM.move=false;omRender();return}if(src.even){toast("Geteilte Rechnung bitte an der großen Kasse umziehen");return}
   const dst=openBill(ev.id,to);if(dst){dst.lines=dst.lines.concat(src.lines);dst.t=Math.max(dst.t||0,src.t||0);if(src.on)dst.on=(dst.on?dst.on+", ":"")+src.on}else AX.mord[ev.id][to]=src;
@@ -5808,6 +5872,8 @@ $("om").addEventListener("click",e=>{const g=a=>e.target.closest&&e.target.close
     if(+b.dataset.omei>0){l.q++;bill.t=Date.now();axSave();omRender()}else{if(l.q-(l.s||0)<=1)OM.edit=null;omDec(l.i)}return}
   if(b=g("data-omiq")){const i=$("om-inote");if(i){const q=b.dataset.omiq;i.value=i.value?(i.value.includes(q)?i.value:i.value+", "+q):q}return}
   if(b=g("data-ombk")){OM.beleg=b.dataset.ombk;omRender();return}
+  if(b=g("data-omgang")){const ev=mEv()||M_TEST;const bill=mBill(ev.id,OM.n,true);gangSet(bill,+b.dataset.omgang);axSave();omRender();return}
+  if(b=g("data-ompers")){const ev=mEv()||M_TEST;const bill=mBill(ev.id,OM.n,true);bill.p=Math.max(1,tPers(ev,OM.n,bill)+(+b.dataset.ompers));axSave();omRender();return}
   if(b=g("data-omt")){const v=b.dataset.omt;if(OM.move){omMove(v==="T"?"T":+v);return}OM.n=v==="T"?"T":+v;OM.page="g";OM.note=false;OM.bill=false;OM.edit=null;omRender();return}
   if(b=g("data-ompage")){OM.page=b.dataset.ompage;omRender();return}
   if(b=g("data-omqn")){const i=$("om-note");if(i){const q=b.dataset.omqn;i.value=i.value?(i.value.includes(q)?i.value:i.value+", "+q):q;const ev=mEv()||M_TEST;const bill=mBill(ev.id,OM.n,true);bill.on=i.value;axSave()}return}

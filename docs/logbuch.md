@@ -8,6 +8,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - Orderman erweitert: Hinweis pro Getränk oder Essen (unten antippen), Tisch wechseln, Bewirtungsbeleg am Handy. Lillet steht im Bestand jetzt immer als 0,7 l, auch in alten Produktlisten. Version „V 20.12. B“
 - Logo-Entwürfe (nur Bilder, nichts in der App): Robin will CA oben und SA unten im Rechteck, darunter „CATERING SAALBAU WITTEN“ in einer Zeile, dazu ein gemütliches Dach. Entscheidung offen
 - Startseite: unten steht immer die aktuelle Version. Neu als Experiment: Suche (Feld auf der Startseite, „Suchen“ im Menü, Strg K), Startseite kompakter mit „Als Nächstes“. Knopf „Packliste als Bons“ zeigt jetzt die echte Version statt dem alten „14.12. J“. Version „V 20.12. C“. Offen: Robin sagt, ob es bleibt, sonst Experiment-Block wieder raus
+- Mondo Tischplan: aktive Tische zeigen jetzt Gang (3 Balken), Umsatz und besetzte Stühle, Punkt mit Zahl = noch nicht gesendet. Neue Ansicht „Tische groß“ mit großen Karten (Gang seit wann, Personen, Umsatz, zuletzt bedient). Gang und Personen in Kasse und Orderman einstellbar, Speisen können einen Gang bekommen (Karte ändern), dann springt der Gang beim Senden automatisch. Version „V 20.12. D“
 - Offen: Robin richtet das MacBook mit dem Terminal-Befehl aus `docs/orderman.md` ein und testet mit dem alten Router im Mondo (Adressen 192.168.0.x, DHCP ohne .10/.128/.129). Später Raspberry Pi kaufen
 
 ## 19.12.2026, Robin
