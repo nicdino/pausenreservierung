@@ -1386,6 +1386,91 @@ button.pos-choice{cursor:pointer}button.pos-choice:hover{border-color:var(--acce
 @keyframes sgDraw{to{stroke-dashoffset:0}}
 @keyframes sgBump{40%{transform:scale(1.4);color:#ffd27a;opacity:1}}
 @media (prefers-reduced-motion:reduce){#stage *{animation-duration:.01s!important;animation-iteration-count:1!important}}
+/* ---------- Orderman (Handy im Mondo) ---------- */
+#om{position:fixed;inset:0;z-index:150;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);font-family:var(--f-ui);-webkit-user-select:none;user-select:none;touch-action:manipulation;overflow:hidden}
+#om[hidden]{display:none}
+body.om-on{overflow:hidden}
+body.om-on .toast{z-index:170;bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+body.lan .hs-tile:not([data-area="mondo"]){display:none}
+.om-h{display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--surface);border-bottom:1px solid var(--line);min-height:52px;flex:none}
+.om-ht{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.1}
+.om-ht b{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.om-ht small{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.om-ib{width:44px;height:44px;border:0;border-radius:10px;background:var(--sunk);color:var(--ink);font-size:22px;font-weight:700;flex:none}
+.om-who{height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--sunk);color:var(--ink);font:600 15px var(--f-ui);max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.om-sum{border:0;border-radius:10px;background:var(--accent);color:var(--on-accent);font:700 18px var(--f-ui);padding:4px 12px;display:flex;flex-direction:column;align-items:flex-end;line-height:1.05;min-height:44px;justify-content:center}
+.om-sum small{font-size:11px;font-weight:500;opacity:.9}
+.om-tables{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--c),1fr);grid-auto-rows:minmax(48px,1fr);gap:5px;padding:6px;overflow:auto}
+.om-sec{grid-column:1/-1;margin:2px 2px 0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);align-self:end}
+.om-tables .om-sec{min-height:0}
+.om-t{position:relative;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;line-height:1.05;min-width:0}
+.om-t b{font-size:22px}
+.om-t[data-omt="T"] b{font-size:18px}
+.om-t small{font-size:12px;font-weight:600}
+.om-t small.res{color:var(--muted);font-weight:500;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.om-t i{font-style:normal;font-size:11px;opacity:.85}
+.om-t.on{background:var(--accent-soft);border-color:var(--accent)}
+.om-t.mine{box-shadow:inset 0 0 0 3px var(--accent)}
+.om-t.pend{background:var(--hot-soft);border-color:var(--hot)}
+.om-bdg{position:absolute;top:3px;right:3px;min-width:20px;height:20px;border-radius:10px;background:var(--hot);color:#fff;font:700 13px/20px var(--f-ui);padding:0 5px;text-align:center}
+.om-seg{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:6px 6px 0;flex:none}
+.om-seg button{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 16px var(--f-ui)}
+.om-seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.om-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--c),1fr);grid-template-rows:repeat(var(--r),minmax(44px,1fr));gap:5px;padding:6px;overflow:auto}
+.om-p{position:relative;overflow:hidden;border:0;border-radius:10px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px;line-height:1.08;min-width:0;background:#5b6470}
+.om-p b{font-size:17px;overflow-wrap:anywhere;hyphens:auto}
+.om-p small{font-size:12px;opacity:.85;margin-top:2px}
+.om-grid.dense{gap:4px}
+.om-grid.dense .om-p{padding:2px 3px}
+.om-grid.dense .om-p b{font-size:15px;line-height:1.05}
+.om-grid.dense .om-p small{font-size:11px;margin-top:1px}
+.om-p:active{filter:brightness(1.25);transform:scale(.97)}
+.om-p.g-afg{background:#1f6f9a}.om-p.g-bier{background:#b7790d}.om-p.g-wein{background:#8c1d3b}.om-p.g-kaffee{background:#6b4a32}.om-p.g-menu{background:#2f7a3e}
+.om-p .om-bdg{background:#fff;color:#1f1a1b;top:auto;bottom:3px}
+.om-p.has{box-shadow:inset 0 0 0 3px rgba(255,255,255,.85)}
+.om-foot{flex:none;background:var(--surface);border-top:1px solid var(--line);padding:6px;display:flex;flex-direction:column;gap:6px}
+.om-chips{display:flex;gap:5px;overflow-x:auto;min-height:40px;align-items:center;scrollbar-width:none}
+.om-c{flex:none;height:38px;padding:0 10px;border-radius:19px;border:1px solid var(--line);background:var(--sunk);color:var(--ink);font:500 15px var(--f-ui);white-space:nowrap}
+.om-c b{font-weight:800}
+.om-c.f{border-color:#2f7a3e}
+.om-hint{font-size:13px;color:var(--muted);margin:0;line-height:1.25}
+.om-acts{display:flex;gap:6px}
+.om-nb{height:52px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--sunk);color:var(--ink);font:600 16px var(--f-ui)}
+.om-nb.on{border-color:var(--hot);background:var(--hot-soft)}
+.om-nb.wide{width:100%}
+.om-send{flex:1;height:52px;border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font:700 20px var(--f-ui)}
+.om-send:disabled{opacity:.4}
+.om-note{display:flex;flex-direction:column;gap:5px}
+.om-note input,.om-setup input#om-who{height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 17px var(--f-body);padding:0 12px;width:100%;-webkit-user-select:text;user-select:text}
+.om-qn{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+.om-qn button,.om-names button{flex:none;height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 14px var(--f-ui)}
+.om-bill{flex:1;min-height:0;overflow:auto;padding:6px 10px}
+.om-bl{display:grid;grid-template-columns:34px 1fr auto;gap:6px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;align-items:baseline}
+.om-bl small{display:block;color:var(--hot);font-size:12px}
+.om-bl.new{color:var(--hot)}
+.om-total{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;padding:0 4px}
+.om-total b{font-size:28px}
+.om-pay{flex:1;height:58px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font:700 20px var(--f-ui)}
+.om-pay.ask{background:var(--accent);color:var(--on-accent)}
+.om-chk2{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--sunk);color:var(--ink);font:600 15px var(--f-ui)}
+.om-chk2.on{background:var(--accent-soft);border-color:var(--accent)}
+.om-setup{flex:1;overflow:auto;padding:18px 16px;display:flex;flex-direction:column;gap:12px;max-width:520px;width:100%;margin:0 auto}
+.om-setup label[for]{font-size:20px;font-weight:700}
+.om-names{display:flex;flex-wrap:wrap;gap:6px}
+.om-chk{display:flex;gap:10px;align-items:center;font-size:16px}
+.om-chk input{width:22px;height:22px}
+.om-go{height:56px;border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font:700 20px var(--f-ui)}
+.om-menu{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:6px;max-width:520px;width:100%;margin:0 auto}
+.om-menu button{display:flex;flex-direction:column;align-items:flex-start;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-align:left}
+.om-menu button b{font-size:17px}.om-menu button small{font-size:13px;color:var(--muted)}
+.om-menu button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.om-lbl{margin:8px 2px 0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.om-empty{grid-column:1/-1;color:var(--muted);text-align:center;padding:20px}
+.om-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:12px}
+.om-icard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.om-icard p{margin:0}
+.om-url{font:700 26px var(--f-ui);color:var(--accent);word-break:break-all}
+
 </style>
 </head>
 <body>
@@ -1560,6 +1645,7 @@ button.pos-choice{cursor:pointer}button.pos-choice:hover{border-color:var(--acce
 <div id="barpop" hidden role="alertdialog" aria-label="Neue Bestellung für die Cocktailstation"></div>
 <div class="modal" id="fprnmodal" hidden role="dialog" aria-modal="true" aria-label="Bondrucker Foyer"><div class="modal-box" id="fprnbox"></div></div>
 <div class="modal" id="resetmodal" hidden role="dialog" aria-modal="true" aria-labelledby="rm-title"><div class="modal-box" id="rmbox"></div></div>
+<div id="om" hidden></div>
 <div class="toast" id="toast" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -2510,7 +2596,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="19.12. B";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="20.12. A";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
 (function(){if(!/^https?:$/.test(location.protocol)||(window.claude&&window.claude.use))return;
@@ -2520,7 +2606,7 @@ const APP_STAND="19.12. B";/* bei Änderungen hochzählen, damit man sieht, ob d
   const go=()=>{try{sessionStorage.setItem("casahub_upd",neu||"")}catch(e){}location.reload()};
   const banner=()=>{let b=document.getElementById("updbar");if(!b){b=document.createElement("div");b.id="updbar";b.innerHTML=`<span>Neue Version ist da.</span><button type="button">Jetzt aktualisieren</button>`;b.querySelector("button").onclick=go;document.body.appendChild(b)}};
   const tryGo=()=>{if(!neu)return;if(!busy()){go();return}banner();clearTimeout(busyT);busyT=setTimeout(tryGo,15000)};
-  async function check(){if(neu){tryGo();return}try{const r=await fetch(url,{cache:"reload"});if(!r.ok)return;const t=await r.text();const m=t.match(/const APP_STAND="([^"]+)"/);
+  async function check(){if(neu){tryGo();return}try{const r=await fetch(url,{cache:"reload",headers:{Accept:"text/html"}});if(!r.ok)return;const t=await r.text();const m=t.match(/const APP_STAND="([^"]+)"/);
     if(m&&m[1]!==APP_STAND){neu=m[1];tryGo()}}catch(e){}}
   setInterval(check,120000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});setTimeout(check,20000);
   try{const u=sessionStorage.getItem("casahub_upd");if(u!==null){sessionStorage.removeItem("casahub_upd");setTimeout(()=>{if(typeof toast==="function")toast("Neue Version geladen ("+APP_STAND+")")},1500)}}catch(e){}})();
@@ -3852,6 +3938,56 @@ function fbAdapter(fs){
     }}
   };
 }
+/* ---------- Mondo-Server ohne Internet (Wunsch Robin 20.12.2026) ----------
+   Kommt die Seite von der Druck-Brücke im eigenen Netz (z. B. http://192.168.0.10:9180), liegen die Daten dort
+   statt in der Cloud (tools/druckbruecke.js, /db). Alle Handys im WLAN sehen sich gegenseitig live, gedruckt wird direkt.
+   Gleiche Schnittstelle wie fbAdapter: doc(p).get/set/delete/onSnapshot, collection(p).onSnapshot */
+const LAN={on:false,base:"",ok:false,ips:[]};
+function lanAdapter(base){
+  const D={},subs=[];let rev=-1,ready=false;
+  const snap=p=>{const d=D[p];return {exists:d!=null,id:p.split("/").pop(),data:()=>d==null?undefined:clone(d)}};
+  const kids=c=>Object.keys(D).filter(p=>p.startsWith(c+"/")&&p.indexOf("/",c.length+1)<0);
+  const hit=(x,p)=>x.c?p.startsWith(x.c+"/")&&p.indexOf("/",x.c.length+1)<0:p===x.p;
+  const call=x=>{try{x.cb(x.c?{docs:kids(x.c).map(snap)}:snap(x.p))}catch(e){console.error(e)}};
+  const fire=ch=>subs.slice().forEach(x=>{if(!ch||ch.some(p=>hit(x,p)))call(x)});
+  const sub=x=>{subs.push(x);if(ready)setTimeout(()=>call(x),0);return()=>{const i=subs.indexOf(x);if(i>=0)subs.splice(i,1)}};
+  async function post(b){const r=await fetch(base+"/db/doc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!j.ok)throw new Error(j.error||"Mondo-Server meldet Fehler")}
+  (async function loop(){let fail=0;for(;;){
+    try{const r=await fetch(base+"/db/changes?since="+rev,{cache:"no-store"});const j=await r.json();const nd=j.docs||{};
+      const ch=Object.keys(nd).filter(p=>JSON.stringify(D[p]===undefined?null:D[p])!==JSON.stringify(nd[p]));
+      ch.forEach(p=>{if(nd[p]==null)delete D[p];else D[p]=nd[p]});rev=+j.rev||0;
+      if(!LAN.ok){LAN.ok=true;setSync(true,"Mondo-Server, ohne Internet")}fail=0;
+      if(!ready){ready=true;fire(null)}else if(ch.length)fire(ch)}
+    catch(e){fail++;if(LAN.ok||fail===2){LAN.ok=false;setSync(false,"Mondo-Server nicht erreichbar")}await new Promise(r=>setTimeout(r,Math.min(5000,800*fail)))}}})();
+  return {
+    doc(p){return {
+      async set(d){D[p]=clone(d);fire([p]);await post({p,data:d})},
+      async delete(){delete D[p];fire([p]);await post({p,del:1})},
+      async get(){try{const r=await fetch(base+"/db/doc?p="+encodeURIComponent(p),{cache:"no-store"});const j=await r.json();return {exists:!!j.exists,id:p.split("/").pop(),data:()=>j.exists?j.data:undefined}}catch(e){return snap(p)}},
+      onSnapshot(cb){return sub({p,cb})}}},
+    collection(c){return {onSnapshot(cb){return sub({c,cb})}}}
+  };
+}
+async function lanProbe(){if(location.protocol!=="http:"||/github\.io$/.test(location.hostname))return false;
+  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),2500);
+  try{const r=await fetch(location.origin+"/status",{signal:ctl.signal,cache:"no-store"});const j=await r.json();LAN.ips=Array.isArray(j.ips)?j.ips:[];return !!(j&&j.ok&&j.db)}catch(e){return false}finally{clearTimeout(tm)}}
+function lanEnter(){LAN.on=true;LAN.base=location.origin;document.body.classList.add("lan");
+  if(!AX.fx.mordClr1)AX.fx=Object.assign({},AX.fx,{mordClr1:Date.now()});
+  db=lanAdapter(LAN.base);mode="db";setSync(false,"Verbinde mit dem Mondo-Server …");attachDb();
+  setArea("mondo");omBoot()}
+/* Abgleich Cloud und Mondo-Server, am Gerät mit laufender Druck-Brücke (online geöffnet).
+   Vorher: Mondo-Daten (Karte, Tische, Veranstaltungen, Drucker) zum Server. Nachher: Rechnungen und Abrechnung zurück in die Cloud.
+   lan/base merkt sich, was zuletzt geschickt wurde, damit beim Zurückholen nur echte Änderungen vom Abend zählen */
+async function lanSrv(path,body){const u=brUrl(AX.printers.theke);const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),8000);
+  try{const r=body?await fetch(u+"/db/doc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:ctl.signal}):await fetch(u+"/db/doc?p="+encodeURIComponent(path),{signal:ctl.signal,cache:"no-store"});
+    const j=await r.json();if(!j.ok)throw new Error(j.error||"Fehler");return j}finally{clearTimeout(tm)}}
+async function lanPush(){try{const d=clone(AX);await lanSrv(null,{p:"config/areas",data:d});await lanSrv(null,{p:"lan/base",data:d});toast("Mondo-Daten sind auf dem Mondo-Server")}
+  catch(e){toast("Mondo-Server nicht erreicht. Läuft die Druck-Brücke (Version vom 20.12.)?")}}
+async function lanPull(){try{const s=await lanSrv("config/areas");if(!s.exists){toast("Auf dem Mondo-Server liegt noch nichts.");return}
+    const b=await lanSrv("lan/base");const R=normAX(s.data);
+    AX=normAX(b.exists?merge3(b.data,AX,R):merge3({},R,AX));axSave();await lanSrv(null,{p:"lan/base",data:clone(AX)});await lanSrv(null,{p:"config/areas",data:clone(AX)});
+    renderArea();toast("Rechnungen vom Mondo-Server sind in der Cloud")}
+  catch(e){toast("Mondo-Server nicht erreicht. Läuft die Druck-Brücke (Version vom 20.12.)?")}}
 const agMsg=e=>{const c=(e&&e.code)||"";return({
   "auth/invalid-email":"Die E-Mail-Adresse sieht nicht richtig aus.",
   "auth/missing-password":"Bitte ein Passwort eingeben.",
@@ -4200,8 +4336,8 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#st
    Daten der neuen Bereiche liegen getrennt vom Foyer: localStorage casahub_areas_v1, online config/areas */
 var AREA="foyer";
 const AREAS={foyer:"Foyer",gross:"Großveranstaltungen",aussen:"Außerhaus",mondo:"Mondo",inv:"Bestand",dienst:"Dienstplan"};
-const AREA_TABS={mondo:[["plan","Tischplan"],["res","Gästeliste"],["open","Offene Rechnungen"],["paid","Bezahlte Rechnungen"],["abr","Abrechnung"],["ev","Veranstaltungen"]],gross:[["ev","Veranstaltungen"]],aussen:[["ev","Veranstaltungen"]],inv:[["bestand","Theoretisch"],["ist","Tatsächlich"],["inventur","Inventur"],["lief","Bestellung eintragen"],["verlauf","Verlauf"],["prod","Produkte"]],dienst:[["wann","Wann kann ich?"]]};
-const AREA_IC={einteilen:'<circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 11l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',dplan:'<rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',leute:'<circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 20c.7-3.3 3-5 6-5s5.3 1.7 6 5M15 14.5c3 0 5.2 1.5 6 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',wann:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',meine:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',bestand:'<path d="M3 8l9-5 9 5v8l-9 5-9-5Z M3 8l9 5 9-5M12 13v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',inventur:'<rect x="5" y="4" width="14" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 4V2h6v2M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',lief:'<rect x="2" y="7" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 10h4l3 3v4h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/>',verlauf:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',prod:'<path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.5" fill="currentColor"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/><circle cx="4" cy="18" r="1.5" fill="currentColor"/>',abr:'<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M9 9v11M15 9v11" stroke="currentColor" stroke-width="2"/>',res:'<path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.5" fill="currentColor"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/><circle cx="4" cy="18" r="1.5" fill="currentColor"/>',open:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',paid:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',plan:'<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="8" width="4" height="3" fill="currentColor"/><rect x="13" y="8" width="4" height="3" fill="currentColor"/><rect x="7" y="14" width="4" height="3" fill="currentColor"/><rect x="13" y="14" width="4" height="3" fill="currentColor"/>',
+const AREA_TABS={mondo:[["plan","Tischplan"],["om","Orderman"],["res","Gästeliste"],["open","Offene Rechnungen"],["paid","Bezahlte Rechnungen"],["abr","Abrechnung"],["ev","Veranstaltungen"]],gross:[["ev","Veranstaltungen"]],aussen:[["ev","Veranstaltungen"]],inv:[["bestand","Theoretisch"],["ist","Tatsächlich"],["inventur","Inventur"],["lief","Bestellung eintragen"],["verlauf","Verlauf"],["prod","Produkte"]],dienst:[["wann","Wann kann ich?"]]};
+const AREA_IC={om:'<rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',einteilen:'<circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 11l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',dplan:'<rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',leute:'<circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 20c.7-3.3 3-5 6-5s5.3 1.7 6 5M15 14.5c3 0 5.2 1.5 6 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',wann:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',meine:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',bestand:'<path d="M3 8l9-5 9 5v8l-9 5-9-5Z M3 8l9 5 9-5M12 13v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',inventur:'<rect x="5" y="4" width="14" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 4V2h6v2M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',lief:'<rect x="2" y="7" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 10h4l3 3v4h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/>',verlauf:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',prod:'<path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.5" fill="currentColor"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/><circle cx="4" cy="18" r="1.5" fill="currentColor"/>',abr:'<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M9 9v11M15 9v11" stroke="currentColor" stroke-width="2"/>',res:'<path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.5" fill="currentColor"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/><circle cx="4" cy="18" r="1.5" fill="currentColor"/>',open:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',paid:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',plan:'<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="8" width="4" height="3" fill="currentColor"/><rect x="13" y="8" width="4" height="3" fill="currentColor"/><rect x="7" y="14" width="4" height="3" fill="currentColor"/><rect x="13" y="14" width="4" height="3" fill="currentColor"/>',
   kasse:'<rect x="3" y="10" width="18" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10V5h10v5M7 15h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   ev:'<rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
 /* Termine 2027 aus der Jahresübersicht (rot = Mondo, grün = Außerhaus, grau und hellblau = Großveranstaltungen). q = in der Liste mit ??? markiert */
@@ -4256,7 +4392,7 @@ function normAX(d){d=obj(d);const ev=obj(d.events);
   let dishes=Array.isArray(d.dishes)?d.dishes:clone(DISH0);
   Object.keys(obj(d.menu)).forEach(e=>(d.menu[e]||[]).forEach(x=>{if(x&&!dishes.some(y=>y.id===x.id))dishes.push({id:x.id,name:x.name,price:+x.price||0,ev:e})}));
   return {v:3,events:{mondo:Array.isArray(ev.mondo)?ev.mondo:clone(AREA_EV0.mondo),gross:Array.isArray(ev.gross)?ev.gross:clone(AREA_EV0.gross),aussen:Array.isArray(ev.aussen)?ev.aussen:clone(AREA_EV0.aussen)},
-    mres:obj(d.mres),mord:obj(d.mord),mpaid:obj(d.mpaid),mbons:obj(d.mbons),mlay:obj(d.mlay),mprod:obj(d.mprod),mabr:obj(d.mabr),dishes,firm:Object.assign({},FIRM0,obj(d.firm)),printers:{theke:Object.assign({},PRN0.theke,obj(obj(d.printers).theke)),kueche:Object.assign({},PRN0.kueche,obj(obj(d.printers).kueche)),foyer:Object.assign({},PRN0.foyer,obj(obj(d.printers).foyer)),beleg:obj(d.printers).beleg||PRN0.beleg},rno:+d.rno||0,fx:obj(d.fx)}}
+    mres:obj(d.mres),mord:obj(d.mord),mpaid:obj(d.mpaid),mbons:obj(d.mbons),mlay:obj(d.mlay),mprod:obj(d.mprod),mabr:obj(d.mabr),dishes,firm:Object.assign({},FIRM0,obj(d.firm)),printers:{theke:Object.assign({},PRN0.theke,obj(obj(d.printers).theke)),kueche:Object.assign({},PRN0.kueche,obj(obj(d.printers).kueche)),foyer:Object.assign({},PRN0.foyer,obj(obj(d.printers).foyer)),beleg:obj(d.printers).beleg||PRN0.beleg},rno:+d.rno||0,fx:obj(d.fx),omw:Array.isArray(d.omw)?d.omw.slice(0,30):[]}}
 let AX=normAX(null);
 try{AX=normAX(JSON.parse(localStorage.getItem(AX_LS())||"null"))}catch(e){}
 const AS={tab:{mondo:"plan",gross:"ev",aussen:"ev",inv:"bestand"},ev:null,pos:null,grp:"afg",split:null,resEdit:false,menuEdit:false,dedit:null,ub:null,reg:"in",medit:false,esel:null,edit:null,delq:null};
@@ -4268,7 +4404,7 @@ function merge3(b,l,r){
   if(isO(l)&&isO(r)&&(b===undefined||isO(b))){const B=b||{},o={};
     new Set([...Object.keys(B),...Object.keys(l),...Object.keys(r)]).forEach(k=>{const v=merge3(B[k],l[k],r[k]);if(v!==undefined)o[k]=v});return o}
   return JSON.stringify(l)===JSON.stringify(b)?r:l}
-function axRerender(){const a=document.activeElement;if(AREA!=="foyer"&&!(a&&a.closest&&a.closest("#view-area form")))renderArea()}
+function axRerender(){const a=document.activeElement;if(AREA!=="foyer"&&!(a&&a.closest&&a.closest("#view-area form")))renderArea();if(typeof OM!=="undefined"&&OM.open)omRender()}
 /* Einmalig: Termine 2027 laut neuer Jahresübersicht von Robin (19.12.2026) verschieben, nur wenn noch das alte Datum drinsteht */
 function axFix27(){if(DEMO||AX.fx.ev27b)return;const mv=[["mondo","Frühlingsfest","2027-03-20","2027-03-27"],["mondo","Beaujolais Primeur","2027-11-18","2027-11-20"],["mondo","Wildes Mondo","2027-12-11","2027-12-17"],["gross","Abiball Willy-Brandt-Gesamtschule","2027-05-25","2027-06-25"]];
   mv.forEach(([a,t,o,n])=>(AX.events[a]||[]).forEach(x=>{if(x&&x.t===t&&x.d===o)x.d=n}));AX.fx=Object.assign({},AX.fx,{ev27b:Date.now()});axSave()}
@@ -4339,7 +4475,7 @@ function renderArea(){if(AREA==="foyer")return;
   const box=$("view-area");box.hidden=false;
   const keep=[...box.querySelectorAll("[data-keepscroll]")].map(el=>[el.dataset.keepscroll,el.scrollTop]);
   const pos=AREA==="mondo"&&AS.pos!=null&&ev;posMode(pos);
-  box.innerHTML=AREA==="dienst"?dpView(tab):AREA==="inv"?invView(tab):pos?posView():AREA!=="mondo"||tab==="ev"?evView(AREA):tab==="plan"?mPlanView():tab==="res"?resView():tab==="abr"?mAbrView():tab==="open"?openView():paidView();
+  box.innerHTML=AREA==="dienst"?dpView(tab):AREA==="inv"?invView(tab):pos?posView():AREA!=="mondo"||tab==="ev"?evView(AREA):tab==="plan"?mPlanView():tab==="om"?omInfo():tab==="res"?resView():tab==="abr"?mAbrView():tab==="open"?openView():paidView();
   keep.forEach(([k,v])=>{const el=box.querySelector(`[data-keepscroll="${k}"]`);if(el)el.scrollTop=v})}
 
 function evBar(){const cur=mEv()||M_TEST;const l=evSort(AX.events.mondo);
@@ -4671,7 +4807,7 @@ function posView(){const ev=mEv();const n=AS.pos;const t=n!=="T"?mTby(n):null;co
   let tiles;
   const PL=mProds(ev.id);const own=Array.isArray(AX.mprod.all);const de=AS.menuEdit&&AS.dedit?PL.find(p=>p.id===AS.dedit):null;const food=grp.id==="menu";
   tiles=PL.filter(p=>p.g===grp.id).map(p=>{const k="p:"+p.id;const q=onBill(k);return `<button class="pos-p${food?" food":""}${q?" on":""}${AS.dedit===p.id&&AS.menuEdit?" sel":""}" data-padd="${esc(k)}"><span class="pn">${esc(p.name)}</span>${p.d?`<span class="pd">${esc(p.d)}</span>`:""}<span class="pp">${p.size?esc(p.size)+", ":""}${+p.price?eur(+p.price):`<i class="m-new">Preis fehlt</i>`}</span>${q?`<span class="q">${q}</span>`:""}${AS.menuEdit?`<span class="pos-del" data-mdish="${esc(p.id)}" role="button" aria-label="${esc(p.name)} von der Karte nehmen">×</span>`:""}</button>`}).join("")
-    +(AS.menuEdit?`<form class="pos-p pos-form" id="mdishform"><b>${de?"Ändern":"Neu auf die Karte"}</b><input id="md-name" placeholder="Name" autocomplete="off" aria-label="Name" value="${esc(de?de.name:"")}"><input id="md-size" placeholder="Menge, z. B. 0,2 l" autocomplete="off" aria-label="Menge" value="${esc(de?de.size:"")}"><input id="md-price" placeholder="Preis, z. B. 14,50" inputmode="decimal" aria-label="Preis" value="${de&&+de.price?String(de.price).replace(".",","):""}">${food?`<input id="md-desc" placeholder="Beschreibung" autocomplete="off" aria-label="Beschreibung" value="${esc(de?de.d:"")}">`:""}<button class="btn-solid" type="submit">${de?"Speichern":"Hinzufügen"}</button><small class="sub">Gilt nur für ${esc(ev.t)} am ${fdS(ev.d)}</small></form>`:"")
+    +(AS.menuEdit?`<form class="pos-p pos-form" id="mdishform"><b>${de?"Ändern":"Neu auf die Karte"}</b><input id="md-name" placeholder="Name" autocomplete="off" aria-label="Name" value="${esc(de?de.name:"")}"><input id="md-size" placeholder="Menge, z. B. 0,2 l" autocomplete="off" aria-label="Menge" value="${esc(de?de.size:"")}"><input id="md-price" placeholder="Preis, z. B. 14,50" inputmode="decimal" aria-label="Preis" value="${de&&+de.price?String(de.price).replace(".",","):""}"><input id="md-ab" placeholder="Kürzel fürs Handy, z. B. Pils 0,5" autocomplete="off" aria-label="Kürzel fürs Handy" maxlength="18" value="${esc(de?de.ab||"":"")}">${food?`<input id="md-desc" placeholder="Beschreibung" autocomplete="off" aria-label="Beschreibung" value="${esc(de?de.d:"")}">`:""}<button class="btn-solid" type="submit">${de?"Speichern":"Hinzufügen"}</button><small class="sub">Gilt nur für ${esc(ev.t)} am ${fdS(ev.d)}</small></form>`:"")
     +`<button class="pos-p pos-edit" data-mmenuedit>${AS.menuEdit?"Fertig":"Mondo-Preise und Karte ändern"}</button>${AS.menuEdit&&own?`<button class="pos-p pos-edit" data-mprodreset>${AS.delq==="prod"?"Wirklich? Nochmal tippen":"Zurück zur ursprünglichen Karte"}</button>`:""}`;
   const top=`<div class="pos-top"><button class="ghost pos-back" data-pback aria-label="Zurück zum Tischplan">← Tischplan</button>
     <div class="pos-title"><b>${tLabel(n)}</b><small>${t?t.pl+" Plätze, ":""}${esc(ev.t)}${r?`, reserviert für ${esc(r.name)}${r.pers?" ("+esc(r.pers)+" P.)":""}`:""}</small></div>
@@ -4723,7 +4859,7 @@ function printBons(bons){const ev=mEv();const now=new Date();
   doPrint(bons.map(b=>`<div class="bon"><div class="bon-h">CaSa Mondo</div><div class="bon-m">${esc(ev?ev.t:"")}, ${ev?fdS(ev.d):""}<br>${esc(b.title)}, ${hm(now)} Uhr</div>
     <table>${b.lines.map(l=>`<tr><td>${l.q}×</td><td>${esc(l.name)}${l.note?`<br><i>${esc(l.note)}</i>`:""}</td><td class="r">${eur(l.price*l.q)}</td></tr>`).join("")}</table>
     <div class="bon-s"><span>Summe</span><b>${eur(linesSum(b.lines))}</b></div>${b.extra?`<div class="bon-x"><span>${esc(b.extra[0])}</span><b>${eur(b.extra[1])}</b></div>`:""}<div class="bon-f">Vielen Dank!</div></div>`).join(""))}
-function orderBon(dest,n,items,note,ts){return `<div class="bon obon"><div class="ob-dest">${dest}</div><div class="ob-t">${n==="T"?"THEKE":"TISCH "+n}</div><div class="ob-time">${hm(ts)} Uhr</div>
+function orderBon(dest,n,items,note,ts,who){return `<div class="bon obon"><div class="ob-dest">${dest}</div><div class="ob-t">${n==="T"?"THEKE":"TISCH "+n}</div><div class="ob-time">${hm(ts)} Uhr${who?", "+esc(who):""}</div>
   <table>${items.map(l=>`<tr><td class="ob-q">${l.q}×</td><td>${l.ub?"<b>UMBUCHUNG</b><br>":""}${esc(l.name)}${l.note?`<div class="ob-n">${esc(l.note)}</div>`:""}</td></tr>`).join("")}</table>${note?`<div class="ob-note">${esc(note)}</div>`:""}</div>`}
 
 const vatRate=l=>isFood(l)||(P[l.k]&&P[l.k].cat==="snack")?7:19;
@@ -4750,7 +4886,7 @@ function printReceipt(rec,kind){printJobs([{p:AX.printers.beleg,ops:opsReceipt(r
 /* Druckaufträge als einfache Zeilen: {s,a:"c"|"r",b:fett,z:0 normal|"h" doppelt hoch|"d" doppelt|"t" dreifach}, {line:1} */
 const PW=42;
 const lr=(l,r,w)=>{w=w||PW;l=String(l);r=String(r);return l.slice(0,Math.max(0,w-r.length-1)).padEnd(w-r.length)+r};
-function opsOrder(dest,n,items,note,ts){const o=[{a:"c",b:1,s:"*** "+dest+" ***"},{a:"c",b:1,z:"t",s:n==="T"?"THEKE":"TISCH "+n},{a:"c",z:"d",s:hm(ts)+" Uhr"},{line:1}];
+function opsOrder(dest,n,items,note,ts,who){const o=[{a:"c",b:1,s:"*** "+dest+" ***"},{a:"c",b:1,z:"t",s:n==="T"?"THEKE":"TISCH "+n},{a:"c",z:"d",s:hm(ts)+" Uhr"}];if(who)o.push({a:"c",b:1,z:"h",s:who});o.push({line:1});
   items.forEach(l=>{if(l.ub)o.push({b:1,s:"UMBUCHUNG"});o.push({b:1,z:"d",s:l.q+"x "+l.name});if(l.note)o.push({z:"h",s:"  > "+l.note})});
   if(note)o.push({line:1},{b:1,z:"h",s:"Hinweis: "+note});return o}
 function opsReceipt(rec,kind){const F=AX.firm;const ev=mEv();const d=new Date(rec.ts||Date.now());const dS=d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"});
@@ -4782,7 +4918,7 @@ function escpos(ops){const tear=ops.some(o=>o.tear);ops=wrapOps(ops.filter(o=>!o
 function eposXml(ops){const tear=ops.some(o=>o.tear);ops=wrapOps(ops.filter(o=>!o.tear));const x=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));const SZ={0:[1,1],h:[1,2],d:[2,2],t:[3,3]};
   const body=ops.map(op=>{const [w,hh]=SZ[op.z||0];return `<text lang="de" align="${op.a==="c"?"center":op.a==="r"?"right":"left"}" width="${w}" height="${hh}" em="${op.b?"true":"false"}">${x(op.line?"-".repeat(PW):op.s||"")}&#10;</text>`}).join("");
   return `<?xml version="1.0" encoding="utf-8"?><s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><epos-print xmlns="http://www.epson-pos.com/schemas/2011/03/epos-print">${body}${tear?`<cut type="feed"/>`:`<feed line="3"/><cut type="feed"/>`}</epos-print></s:Body></s:Envelope>`}
-async function sendPrinter(k,ops){const c=AX.printers[k];if(!c||c.mode==="dialog")return "dialog";if(c.mode==="usb"?!c.usb:!c.ip)throw new Error(c.mode==="usb"?"kein Druckername":"keine IP");
+async function sendPrinter(k,ops){let c=AX.printers[k];if(LAN.on&&LAN_PRN[k]&&(!c||c.mode==="dialog"||c.mode==="epos"||(c.mode==="bridge"&&!c.ip)))c={mode:"bridge",ip:LAN_PRN[k]};if(!c||c.mode==="dialog")return "dialog";if(c.mode==="usb"?!c.usb:!c.ip)throw new Error(c.mode==="usb"?"kein Druckername":"keine IP");
   const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),9000);
   try{if(c.mode==="epos"){const r=await fetch(`${location.protocol==="http:"?"http":"https"}://${c.ip}/cgi-bin/epos/service.cgi?devid=local_printer&timeout=8000`,{method:"POST",headers:{"Content-Type":"text/xml; charset=utf-8","If-Modified-Since":"Thu, 01 Jan 1970 00:00:00 GMT","SOAPAction":'""'},body:eposXml(ops),signal:ctl.signal});
       const t=await r.text();if(!/success="true"/.test(t))throw new Error("Drucker meldet Fehler");return "ok"}
@@ -4793,15 +4929,18 @@ async function sendPrinter(k,ops){const c=AX.printers[k];if(!c||c.mode==="dialog
 let BR_LOCK=Promise.resolve();
 function bridgePrint(c,ops,signal){const run=BR_LOCK.then(()=>bridgePrint1(c,ops,signal));BR_LOCK=run.catch(()=>{});run.then(()=>{try{stageEvent(ops)}catch(e){}},()=>{});return run}
 async function bridgePrint1(c,ops,signal){const bytes=escpos(ops);let bin="";bytes.forEach(v=>bin+=String.fromCharCode(v));
-  const r=await fetch(String(c.bridge||PRN0.theke.bridge).replace(/\/+$/,"")+"/print",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(c.mode==="usb"?{usb:c.usb,data:btoa(bin)}:{ip:c.ip,port:9100,data:btoa(bin)}),signal});
+  const r=await fetch(brUrl(c)+"/print",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(c.mode==="usb"?{usb:c.usb,data:btoa(bin)}:{ip:c.ip,port:9100,data:btoa(bin)}),signal});
   const j=await r.json().catch(()=>({}));if(!j.ok)throw new Error(j.error||"Druck-Brücke meldet Fehler")}
 /* Druckzentrale: Geräte ohne eigene Druck-Brücke (z. B. iPad) legen den Bon online ab (config/pq_…),
    das Gerät mit laufender Druck-Brücke (Laptop) holt ihn ab, druckt ihn und löscht ihn wieder.
    pq: 1 = wartet, 2 = wird gedruckt, 3 = Fehler (Feld err) */
 const BRG={ok:null,t:0};
+const brUrl=c=>LAN.on?LAN.base:String((c&&c.bridge)||PRN0.theke.bridge).replace(/\/+$/,"");
+/* Im Mondo-Netz ohne Internet: nicht eingerichtete Drucker gehen an die festen Adressen (Theke .128, Küche .129) */
+const LAN_PRN={theke:"192.168.0.128",kueche:"192.168.0.129"};
 async function localBridge(c){if(BRG.ok!==null&&Date.now()-BRG.t<30000)return BRG.ok;
   const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),1500);
-  try{const r=await fetch(String((c&&c.bridge)||PRN0.theke.bridge).replace(/\/+$/,"")+"/",{signal:ctl.signal});const j=await r.json();BRG.ok=!!(j&&j.ok)}catch(e){BRG.ok=false}
+  try{const r=await fetch(brUrl(c)+"/",{signal:ctl.signal});const j=await r.json();BRG.ok=!!(j&&j.ok)}catch(e){BRG.ok=false}
   finally{clearTimeout(tm)}BRG.t=Date.now();return BRG.ok}
 const waitMs=ms=>new Promise(r=>setTimeout(r,ms));
 async function queuePrint(k,ops){const fs=FB.fs;const ref=fs.doc("config/pq_"+Date.now()+"_"+Math.random().toString(36).slice(2,7));
@@ -5492,6 +5631,9 @@ $("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closes
   if(g("data-mprev")){AS.prev=!AS.prev;AS.firmEdit=false;renderArea();window.scrollTo(0,0);return}
   if(b=g("data-mpvprint")){const k=b.dataset.mpvprint;const x=prevView.html&&prevView.html[k];if(!x)return;const s=prevView.sample;
     printJobs([k==="theke"?{p:"theke",ops:opsOrder("THEKE",24,s.dr,"",Date.now()),html:x}:k==="kueche"?{p:"kueche",ops:opsOrder("KÜCHE",24,s.fo,"Essen erst in 30 Minuten servieren",Date.now()),html:x}:{p:AX.printers.beleg,ops:opsReceipt(s.rec,k),html:x}]);return}
+  if(g("data-omopen")){omOpen();return}
+  if(g("data-lanpush")){lanPush();return}
+  if(g("data-lanpull")){lanPull();return}
   if(g("data-mprn")){AS.prnEdit=!AS.prnEdit;AS.firmEdit=false;AS.prev=false;renderArea();window.scrollTo(0,0);return}
   if(prnClick(g))return;
   if(b=g("data-mreprint")){const x=(AX.mpaid[ev.id]||[]).find(y=>y.id===b.dataset.mreprint);if(x)printReceipt(x,b.dataset.bew?"bew":"beleg");return}
@@ -5523,10 +5665,10 @@ $("view-area").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&
 $("view-area").addEventListener("submit",e=>{e.preventDefault();const f=e.target;const ev=mEv();
   if(f.id==="mresform"){const name=$("mr-name").value.trim();if(!name){toast("Bitte einen Namen eintragen");$("mr-name").focus();return}
     (AX.mres[ev.id]=AX.mres[ev.id]||{})[AS.pos]={name,pers:$("mr-pers").value.trim(),note:$("mr-note").value.trim()};axSave();toast(`${tLabel(AS.pos)} reserviert für ${name}`);AS.resEdit=false;renderArea();return}
-  if(f.id==="mdishform"){const name=$("md-name").value.trim();const pr=$("md-price").value.replace(/\s|€/g,"").replace(",",".");const price=pr===""?0:parseFloat(pr);const size=$("md-size").value.trim();const dd=$("md-desc");const desc=dd?dd.value.trim():"";
+  if(f.id==="mdishform"){const name=$("md-name").value.trim();const pr=$("md-price").value.replace(/\s|€/g,"").replace(",",".");const price=pr===""?0:parseFloat(pr);const size=$("md-size").value.trim();const dd=$("md-desc");const desc=dd?dd.value.trim():"";const ab=($("md-ab")||{value:""}).value.trim();
     if(!name||!(price>=0)){toast("Bitte Name und Preis eintragen");return}
     const L=mProdsEdit(ev.id);const d=AS.dedit?L.find(x=>x.id===AS.dedit):null;
-    if(d){d.name=name;d.price=price;d.size=size;if(dd)d.d=desc}else L.push({g:AS.grp,id:uid("x"),name,size,price,d:desc});toast("Gespeichert, gilt für alle Mondo-Abende");
+    if(d){d.name=name;d.price=price;d.size=size;if(dd)d.d=desc;if(ab)d.ab=ab;else delete d.ab}else L.push(Object.assign({g:AS.grp,id:uid("x"),name,size,price,d:desc},ab?{ab}:{}));toast("Gespeichert, gilt für alle Mondo-Abende");
     AS.dedit=null;axSave();renderArea();const i=$("md-name");if(i)i.focus();return}
   if(f.dataset.ubform){const bill=mBill(ev.id,AS.pos);const l=bill&&bill.lines.find(x=>x.i===f.dataset.ubform);const note=$("ub-in").value.trim();
     if(l){const sent=(l.s||0)>=l.q;
@@ -5539,6 +5681,137 @@ $("view-area").addEventListener("submit",e=>{e.preventDefault();const f=e.target
   if(f.id==="mevadd"){const d=$("mea-d").value,t=$("mea-t").value.trim();if(!d||!t)return;AX.events[AREA].push({id:"u"+Date.now(),d,t});axSave();toast("Termin eingetragen");renderArea();return}
   if(f.dataset.mevform){const x=AX.events[AREA].find(y=>y.id===f.dataset.mevform);const d=f.elements.d.value,t=f.elements.t.value.trim();if(x&&d&&t){x.d=d;x.t=t;if(x.e&&x.e<d)delete x.e;axSave()}AS.edit=null;renderArea();return}
 });
+/* ---------- Orderman (Wunsch Robin 20.12.2026) ----------
+   Bestellen mit dem Handy im Mondo: erst Tisch, dann antippen, was der Tisch bekommt, Senden druckt Getränke an der Theke
+   und Speisen in der Küche. Jedes Gerät merkt sich, wer damit bedient (localStorage casahub_om = {who,auto}), der Name steht auf den Bons.
+   Läuft über dieselben Rechnungen wie die große Kasse (AX.mord), also sieht man alles auch am Laptop. */
+const OM={open:false,who:"",auto:false,n:null,page:"g",note:false,bill:false,menu:false,pay:null,beleg:false,setup:false};
+try{const o=JSON.parse(localStorage.getItem("casahub_om")||"null");if(o){OM.who=o.who||"";OM.auto=!!o.auto}}catch(e){}
+const omStore=()=>{try{localStorage.setItem("casahub_om",JSON.stringify({who:OM.who,auto:OM.auto}))}catch(e){}};
+const OM_AB={sprudel07:"Sprudel 0,7",naturell07:"Still 0,7",sprudel:"Sprudel 0,25",naturell:"Still 0,25",schorle:"Apfel­schorle",cola:"Cola",colazero:"Cola Zero",fanta:"Fanta",sprite:"Sprite",bitter:"Bitter Lemon",
+  pils025:"Pils 0,25",pils05:"Pils 0,5",radler025:"Radler 0,25",radler05:"Radler 0,5",pils0:"Pils 0,0",radler0:"Radler 0,0",weizen:"Weizen",weizen0:"Weizen 0,0",
+  weiss:"Weiß",rot:"Rot",sekt:"Sekt",sekt0:"Sekt 0,0",aperol:"Aperol",lillet:"Lillet",lillet0:"Lillet 0,0",kaffee:"Kaffee",espresso:"Espresso",doppio:"Doppio",cappu:"Cappu",latte:"Latte",
+  pfefferpotthast:"Pfeffer­potthast",pilzragout:"Pilz­ragout",landbrot:"Landbrot",oliven:"Oliven"};
+function omAb(p){if(p.ab)return p.ab;if(OM_AB[p.id])return OM_AB[p.id];
+  let n=String(p.name||"").replace(/^(Gerolsteiner|Bitburger|Benediktiner)\s+/i,"").replace(/^Coca-Cola\s*/i,"Cola ").replace(/\s+vom Fass/i,"").trim();
+  if(n.length>18)n=n.slice(0,17)+".";const sz=String(p.size||"").replace(/\s*l$/,"").trim();return n+(sz&&!n.includes(sz)?" "+sz:"")}
+function omOpen(){if(!mEv()&&!AX.events.mondo.length)AS.ev="__test";OM.open=true;OM.n=null;OM.bill=false;OM.menu=false;OM.setup=!OM.who;document.body.classList.add("om-on");$("om").hidden=false;omRender()}
+function omClose(){OM.open=false;document.body.classList.remove("om-on");$("om").hidden=true;renderArea()}
+/* Beim Start: Handys im Mondo-Netz und Geräte mit „immer Orderman“ gehen direkt rein */
+function omBoot(){if(OM.auto||(LAN.on&&!OM.who&&Math.min(innerWidth,innerHeight)<700))omOpen()}
+const omCols=n=>{const w=innerWidth;const max=w<380?4:w<560?5:w<900?7:9;return Math.max(2,Math.min(max,n))};
+function omHead(left,title,right){return `<header class="om-h">${left}<div class="om-ht">${title}</div>${right||""}</header>`}
+function omRender(){const box=$("om");if(!OM.open)return;
+  const a=document.activeElement;if(a&&box.contains(a)&&a.tagName==="INPUT")return;
+  const ev=mEv()||M_TEST;
+  if(OM.setup){box.innerHTML=omSetup();return}
+  if(OM.menu){box.innerHTML=omMenu(ev);return}
+  if(OM.n==null){box.innerHTML=omTables(ev);return}
+  box.innerHTML=OM.bill?omBill(ev):omOrder(ev)}
+function omSetup(){const names=(AX.omw||[]).filter(n=>n!==OM.who);
+  return omHead(OM.who?`<button class="om-ib" data-om="back" aria-label="Zurück">←</button>`:`<span class="om-ib"></span>`,"Orderman einrichten")
+  +`<form class="om-setup" id="omsetup"><label for="om-who">Wer bedient mit diesem Gerät?</label><input id="om-who" autocomplete="off" placeholder="Vorname" value="${esc(OM.who)}" maxlength="20">
+    ${names.length?`<div class="om-names">${names.map(n=>`<button type="button" data-omname="${esc(n)}">${esc(n)}</button>`).join("")}</div>`:""}
+    <label class="om-chk"><input type="checkbox" id="om-auto"${OM.auto||!OM.who?" checked":""}> Dieses Gerät startet immer im Orderman</label>
+    <button class="om-go" type="submit">Los geht's</button>
+    <p class="om-hint">Der Name steht auf jedem Bon, damit Theke und Küche wissen, wer bestellt hat.</p></form>`}
+function omMenu(ev){const l=evSort(AX.events.mondo);const t=isoD();
+  return omHead(`<button class="om-ib" data-om="back" aria-label="Zurück">←</button>`,"Menü")
+  +`<div class="om-menu"><p class="om-lbl">Veranstaltung</p>${[M_TEST].concat(l.filter(e=>(e.e||e.d)>=t).slice(0,6)).map(e=>`<button data-omev="${esc(e.id)}" aria-pressed="${e.id===ev.id}"><b>${esc(e.t)}</b><small>${e.test?"zum Ausprobieren":fdS(e.d)}</small></button>`).join("")}
+    <p class="om-lbl">Gerät</p><button data-om="who"><b>Bedienung wechseln</b><small>Gerade: ${esc(OM.who||"niemand")}</small></button>
+    <button data-om="close"><b>Orderman schließen</b><small>Zurück zur großen Ansicht</small></button></div>`}
+function omTables(ev){const T=mT();const all=[];
+  const cols=omCols(9);const rows=[];
+  [["in","Innen"],["ter","Terrasse"]].forEach(([r,lab])=>{const l=T.filter(t=>t.r===r).sort((a,b)=>a.n-b.n);if(r==="in")l.push({n:"T"});if(l.length){all.push({sec:lab});rows.push("auto");l.forEach(t=>all.push(t));rows.push(`repeat(${Math.ceil(l.length/cols)},minmax(52px,1fr))`)}});
+  const btn=t=>{const b=openBill(ev.id,t.n);const sum=b?linesSum(b.lines):0;const pend=b?pendN(b.lines):0;const mine=b&&OM.who&&b.w===OM.who;const r=t.n!=="T"&&mRes(ev.id)[t.n];
+    return `<button class="om-t${b?" on":""}${mine?" mine":""}${pend?" pend":""}" data-omt="${t.n}"><b>${t.n==="T"?"Theke":t.n}</b>${b?`<small>${eur(sum).replace(" €","")}</small><i>${agoShort(b.t)}</i>`:r?`<small class="res">${esc(String(r.name).split(" ")[0])}</small>`:""}${pend?`<span class="om-bdg">${pend}</span>`:""}</button>`};
+  const html=all.map(x=>x.sec?`<p class="om-sec">${x.sec}</p>`:btn(x)).join("");
+  return omHead(`<button class="om-ib" data-om="menu" aria-label="Menü">☰</button>`,`<b>${esc(ev.t)}</b><small>${ev.test?"Test":fdS(ev.d)}${LAN.on&&!LAN.ok?", Server nicht erreichbar!":""}</small>`,`<button class="om-who" data-om="who">${esc(OM.who||"Name?")}</button>`)
+    +`<div class="om-tables" style="--c:${cols};grid-template-rows:${rows.join(" ")}">${html}</div>`}
+const agoShort=ts=>{const m=mins(ts);return m==null?"":m<1?"jetzt":m<60?m+" Min":Math.floor(m/60)+" Std"};
+function omOrder(ev){const n=OM.n;const b=mBill(ev.id,n);const lines=b?b.lines.filter(x=>x.q>0):[];const pend=lines.filter(l=>l.q>(l.s||0));const pn=pendN(lines);const sum=linesSum(lines);
+  const PL=mProds(ev.id).filter(p=>OM.page==="s"?p.g==="menu":p.g!=="menu");const pq=k=>pend.filter(l=>l.k===k).reduce((a,l)=>a+l.q-(l.s||0),0);
+  const cols=PL.length<=6?2:PL.length<=12?3:omCols(4)>=4?4:3;const rows=Math.max(1,Math.ceil(PL.length/cols));
+  const grid=PL.map(p=>{const k="p:"+p.id;const q=pq(k);return `<button class="om-p g-${p.g}${q?" has":""}" data-omp="${esc(k)}"><b>${esc(omAb(p))}</b><small>${+p.price?eur(+p.price).replace(" €",""):"?"}</small>${q?`<span class="om-bdg">${q}</span>`:""}</button>`}).join("")||`<p class="om-empty">Hier ist noch nichts auf der Karte.</p>`;
+  const pmap={};mProds(ev.id).forEach(p=>pmap["p:"+p.id]=p);
+  const chips=pend.map(l=>`<button class="om-c${isFood(l)?" f":""}" data-omc="${esc(l.i)}" aria-label="${esc(l.name)} eins weniger"><b>${l.q-(l.s||0)}</b> ${esc(pmap[l.k]?omAb(pmap[l.k]):l.name)}</button>`).join("");
+  const QN=["Ohne Eis","Mit Eis","Zusammen bringen","Eilig","Essen später"];
+  return omHead(`<button class="om-ib" data-om="tables" aria-label="Zurück zu den Tischen">←</button>`,`<b>${tLabel(n)}</b><small>${b&&lines.length?"Zuletzt bedient "+agoTxt(b.t):"Noch nichts bestellt"}</small>`,`<button class="om-sum" data-om="bill">${eur(sum)}<small>Rechnung</small></button>`)
+   +`<div class="om-seg"><button data-ompage="g" aria-pressed="${OM.page!=="s"}">Getränke</button><button data-ompage="s" aria-pressed="${OM.page==="s"}">Speisen</button></div>`
+   +`<div class="om-grid${rows>=7?" dense":""}" style="--c:${cols};--r:${rows}">${grid}</div>`
+   +`<div class="om-foot"><div class="om-chips">${chips||`<span class="om-hint">Antippen, was der Tisch bekommt. Hier unten antippen nimmt eins weg.</span>`}</div>
+     ${OM.note?`<div class="om-note"><input id="om-note" placeholder="Hinweis für Theke und Küche" autocomplete="off" value="${esc(b&&b.on||"")}" maxlength="80"><div class="om-qn">${QN.map(q=>`<button data-omqn="${esc(q)}">${q}</button>`).join("")}</div></div>`:""}
+     <div class="om-acts"><button class="om-nb${b&&b.on?" on":""}" data-om="note">${b&&b.on?"Hinweis ✓":"Hinweis"}</button><button class="om-send" data-om="send"${pn?"":" disabled"}>Senden${pn?" ("+pn+")":""}</button></div></div>`}
+function omBill(ev){const n=OM.n;const b=mBill(ev.id,n);const lines=b?b.lines.filter(x=>x.q>0):[];const sum=linesSum(lines);const pn=pendN(lines);
+  const rows=lines.map(l=>`<div class="om-bl${l.q>(l.s||0)?" new":""}"><span>${l.q}×</span><span>${esc(l.name)}${l.q>(l.s||0)?`<small>noch nicht gesendet</small>`:""}</span><b>${eur(l.price*l.q)}</b></div>`).join("");
+  const p=OM.pay;
+  return omHead(`<button class="om-ib" data-om="order" aria-label="Zurück zur Bestellung">←</button>`,`<b>Rechnung ${tLabel(n)}</b><small>${lines.length?linesN(lines)+" Artikel":"leer"}</small>`)
+   +`<div class="om-bill">${rows||`<p class="om-empty">Noch nichts auf der Rechnung.</p>`}</div>
+   <div class="om-foot"><div class="om-total"><span>Summe</span><b>${eur(sum)}</b></div>
+   ${b&&b.even?`<p class="om-hint">Die Rechnung ist geteilt. Bitte an der großen Kasse abrechnen.</p>`:pn?`<p class="om-hint">Erst senden, dann abrechnen.</p>`:lines.length?`
+     <button class="om-chk2${OM.beleg?" on":""}" data-om="beleg">${OM.beleg?"✓ ":""}Beleg drucken</button>
+     <div class="om-acts"><button class="om-pay${p==="bar"?" ask":""}" data-ompay="bar">${p==="bar"?"Wirklich bar?":"Bar"}</button><button class="om-pay${p==="karte"?" ask":""}" data-ompay="karte">${p==="karte"?"Wirklich Karte?":"Karte"}</button></div>
+     <button class="om-nb wide" data-om="zw">Zwischenrechnung drucken</button>`:""}</div>`}
+function omAdd(k){const ev=mEv()||M_TEST;const bill=mBill(ev.id,OM.n,true);if(bill.even){toast("Rechnung ist geteilt, bitte an der großen Kasse");return}
+  const p=mProds(ev.id).find(x=>"p:"+x.id===k);if(!p)return;const name=p.name+(p.size?" "+p.size:""),price=+p.price||0,f=p.g==="menu"?1:0;
+  const l=bill.lines.find(x=>x.k===k&&!x.note&&x.price===price);if(l)l.q++;else bill.lines.push({i:uid("l"),k,name,price,q:1,s:0,f});
+  bill.t=Date.now();if(OM.who)bill.w=OM.who;axSave();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}omRender()}
+function omDec(i){const ev=mEv()||M_TEST;const bill=mBill(ev.id,OM.n);if(!bill)return;const l=bill.lines.find(x=>x.i===i);if(!l||l.q<=(l.s||0))return;
+  l.q--;bill.lines=bill.lines.filter(x=>x.q>0);closeIfEmpty(ev,OM.n);axSave();omRender()}
+function omSend(){const ev=mEv()||M_TEST;const n=OM.n;const bill=mBill(ev.id,n);if(!bill)return;const ni=$("om-note");if(ni)bill.on=ni.value.trim();
+  const items=bill.lines.filter(l=>l.q>(l.s||0)).map(l=>({name:l.name,q:l.q-(l.s||0),note:l.note||"",ub:!!l.ub,food:isFood(l)}));if(!items.length)return;
+  const ts=Date.now(),dr=items.filter(x=>!x.food),fo=items.filter(x=>x.food),note=bill.on||"",who=OM.who||"";
+  const jobs=[];if(dr.length)jobs.push({p:"theke",ops:opsOrder("THEKE",n,dr,note,ts,who),html:orderBon("THEKE",n,dr,note,ts,who)});if(fo.length)jobs.push({p:"kueche",ops:opsOrder("KÜCHE",n,fo,note,ts,who),html:orderBon("KÜCHE",n,fo,note,ts,who)});
+  printJobs(jobs);
+  const L=AX.mbons[ev.id]=AX.mbons[ev.id]||[];if(dr.length)L.push({n,dest:"theke",at:ts,items:dr,note,by:who});if(fo.length)L.push({n,dest:"kueche",at:ts,items:fo,note,by:who});if(L.length>300)L.splice(0,L.length-300);
+  bill.lines.forEach(l=>{l.s=l.q;delete l.ub});bill.on="";bill.t=ts;if(who)bill.w=who;axSave();
+  toast(dr.length&&fo.length?"Gesendet an Theke und Küche":fo.length?"Gesendet an die Küche":"Gesendet an die Theke");OM.n=null;OM.note=false;omRender()}
+function omPay(pay){const ev=mEv()||M_TEST;const n=OM.n;const bill=mBill(ev.id,n);if(!bill||bill.even||pendN(bill.lines))return;
+  if(OM.pay!==pay){OM.pay=pay;omRender();clearTimeout(omPay.t);omPay.t=setTimeout(()=>{OM.pay=null;omRender()},4000);return}
+  OM.pay=null;const rec=payLines(ev,n,bill.lines.filter(l=>l.q>0),pay,OM.who?"Orderman "+OM.who:"");delete AX.mord[ev.id][n];axSave();
+  if(OM.beleg)printReceipt(rec,"beleg");toast(`${eur(rec.sum)} ${pay==="bar"?"bar":"mit Karte"} bezahlt`);OM.n=null;OM.bill=false;omRender()}
+function omZw(){const ev=mEv()||M_TEST;const n=OM.n;const b=mBill(ev.id,n);if(!b)return;const lines=b.lines.filter(l=>l.q>0);if(!lines.length)return;
+  const o=[{a:"c",b:1,z:"d",s:"Zwischenrechnung"},{a:"c",s:tLabel(n)+", "+hm(Date.now())+" Uhr"},{line:1}];lines.forEach(l=>o.push({s:lr(l.q+"x "+l.name,eur(l.price*l.q))}));o.push({line:1},{b:1,z:"h",s:lr("Summe",eur(linesSum(lines)))},{a:"c",s:"Kein Beleg im Sinne der Kassensicherungsverordnung"});
+  printJobs([{p:AX.printers.beleg==="dialog"?"theke":AX.printers.beleg,ops:o,html:`<div class="bon"><div class="bon-h">Zwischenrechnung</div><div class="bon-m">${tLabel(n)}</div><table>${lines.map(l=>`<tr><td>${l.q}×</td><td>${esc(l.name)}</td><td class="r">${eur(l.price*l.q)}</td></tr>`).join("")}</table><div class="bon-s"><span>Summe</span><b>${eur(linesSum(lines))}</b></div></div>`}]);toast("Zwischenrechnung geht raus")}
+$("om").addEventListener("click",e=>{const g=a=>e.target.closest&&e.target.closest("["+a+"]");let b;
+  if(b=g("data-omp")){omAdd(b.dataset.omp);return}
+  if(b=g("data-omc")){omDec(b.dataset.omc);return}
+  if(b=g("data-omt")){const v=b.dataset.omt;OM.n=v==="T"?"T":+v;OM.page="g";OM.note=false;OM.bill=false;omRender();return}
+  if(b=g("data-ompage")){OM.page=b.dataset.ompage;omRender();return}
+  if(b=g("data-omqn")){const i=$("om-note");if(i){const q=b.dataset.omqn;i.value=i.value?(i.value.includes(q)?i.value:i.value+", "+q):q;const ev=mEv()||M_TEST;const bill=mBill(ev.id,OM.n,true);bill.on=i.value;axSave()}return}
+  if(b=g("data-ompay")){omPay(b.dataset.ompay);return}
+  if(b=g("data-omname")){const i=$("om-who");if(i)i.value=b.dataset.omname;return}
+  if(b=g("data-omev")){AS.ev=b.dataset.omev;OM.menu=false;OM.n=null;omRender();return}
+  if(b=g("data-om")){const w=b.dataset.om;
+    if(w==="menu"){OM.menu=true;omRender()}
+    else if(w==="back"){OM.menu=false;OM.setup=false;omRender()}
+    else if(w==="who"){OM.menu=false;OM.setup=true;omRender();const i=$("om-who");if(i)i.focus()}
+    else if(w==="close")omClose();
+    else if(w==="tables"){const i=$("om-note");if(i){const ev=mEv()||M_TEST;const bill=mBill(ev.id,OM.n);if(bill){bill.on=i.value.trim();axSave()}}OM.n=null;OM.note=false;omRender()}
+    else if(w==="bill"){OM.bill=true;OM.pay=null;omRender()}
+    else if(w==="order"){OM.bill=false;omRender()}
+    else if(w==="note"){const i=$("om-note");if(i){const ev=mEv()||M_TEST;const bill=mBill(ev.id,OM.n,true);bill.on=i.value.trim();if(!bill.on&&!linesN(bill.lines))closeIfEmpty(ev,OM.n);axSave()}OM.note=!OM.note;omRender();if(OM.note){const j=$("om-note");if(j)j.focus()}}
+    else if(w==="send")omSend();
+    else if(w==="beleg"){OM.beleg=!OM.beleg;omRender()}
+    else if(w==="zw")omZw();
+    return}});
+$("om").addEventListener("submit",e=>{if(e.target.id!=="omsetup")return;e.preventDefault();const n=$("om-who").value.trim().replace(/\s+/g," ");if(!n){toast("Bitte einen Namen eintragen");$("om-who").focus();return}
+  OM.who=n;OM.auto=$("om-auto").checked;omStore();AX.omw=[n].concat((AX.omw||[]).filter(x=>x!==n)).slice(0,30);axSave();OM.setup=false;$("om-who").blur();omRender()});
+$("om").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="om-note"){e.preventDefault();omSend()}});
+addEventListener("resize",()=>{if(OM.open&&!(document.activeElement&&document.activeElement.tagName==="INPUT"))omRender()});
+setInterval(()=>{if(OM.open&&OM.n==null&&!OM.menu&&!OM.setup&&!document.hidden)omRender()},30000);
+/* Reiter „Orderman“ am Laptop: Erklärung, Knopf zum Öffnen und Abgleich mit dem Mondo-Server */
+function omInfo(){const loc=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);const ip=LAN.ips.find(x=>/^192\.168\./.test(x))||LAN.ips[0];
+  const url=LAN.on?(loc&&ip?"http://"+ip+(location.port?":"+location.port:""):location.origin):"http://192.168.0.10:9180";
+  return evBar()+`<div class="om-info"><div class="om-icard"><h3 class="m-h">Bestellen mit dem Handy</h3>
+    <p>Erst den Tisch antippen, dann, was der Tisch bekommt. „Senden“ druckt Getränke an der Theke und Speisen in der Küche. Auf jedem Bon steht, wer bestellt hat.</p>
+    <button class="btn-solid" data-omopen>Orderman auf diesem Gerät öffnen</button>
+    <p class="sub">Gerade eingestellt: ${OM.who?esc(OM.who):"noch niemand"}${OM.auto?", startet immer im Orderman":""}</p></div>
+    <div class="om-icard"><h3 class="m-h">Im Mondo ohne Internet</h3>
+    ${LAN.on?`<p><b>Du bist gerade mit dem Mondo-Server verbunden.</b> Alle Handys im Mondo-WLAN öffnen im Browser</p><p class="om-url">${esc(url)}</p><p class="sub">Tipp: Im Browser „Zum Home-Bildschirm“ wählen, dann ist der Orderman eine App.</p>`
+    :`<p>Am MacBook läuft die Druck-Brücke als Mondo-Server. Die Handys im Mondo-WLAN öffnen dann <b>${esc(url)}</b>, ganz ohne Internet.</p>
+    <p class="sub">Vor dem Abend hier am MacBook (mit Internet und laufender Druck-Brücke) „Daten zum Mondo-Server“ tippen. Nach dem Abend „Rechnungen zurückholen“, dann landet alles in der Cloud.</p>
+    <span class="m-evbtns"><button class="ghost" data-lanpush>Daten zum Mondo-Server</button><button class="ghost" data-lanpull>Rechnungen zurückholen</button></span>`}</div></div>`}
 /* Minuten seit der letzten Bedienung laufen mit */
 setInterval(()=>{if(AREA!=="mondo"||document.hidden||mdrag)return;const a=document.activeElement;if(a&&a.closest&&a.closest("#view-area form,#view-area textarea"))return;
   if(AS.pos!=null){const ev=mEv();const b=ev&&openBill(ev.id,AS.pos);const el=$("pos-ago");if(el&&b)el.textContent=hm(b.t)+" Uhr, "+agoTxt(b.t);return}
@@ -5551,7 +5824,7 @@ lsLoad();if(S.abrLoaded){S.abr=Object.assign(newAbr(),S.abrLoaded);delete S.abrL
 invLoad();invGot=true;invKbFix();if(mode!=="db")invVbFix();renderAll();if(AREA!=="foyer")renderArea();if(!STD_EDITOR)showStart();
 (async()=>{
   try{
-    if(!window.claude||!window.claude.use){if(!STD_EDITOR)fbStart();return}
+    if(!window.claude||!window.claude.use){if(await lanProbe()){lanEnter();return}omBoot();if(!STD_EDITOR)fbStart();return}
     const d=await window.claude.use("db");if(!d)return;
     db=d;mode="db";setSync(true,"Online gespeichert");attachDb();
   }catch(e){}

@@ -8,6 +8,7 @@ Stand 03.12.2026. Zwei handelsübliche Bondrucker (80 mm): einer an der Theke (G
 - Beim Bezahlen: Beleg oder Bewirtungsbeleg auf den Drucker, der unter „Belege drucken auf“ gewählt ist (Standard Theke).
 - Einstellung: Mondo, Bezahlte Rechnungen, „Drucker“. Pro Drucker Verbindung, IP-Adresse, Testdruck. Gespeichert in `config/areas` (`printers`).
 - Klappt der Direktdruck nicht, geht automatisch das normale Druckfenster auf.
+- Seit 20.12.2026 bestellen die Handys auch über den **Orderman**, im Mondo-Netz ohne Internet über die Druck-Brücke als Mondo-Server. Siehe `docs/orderman.md`.
 
 ## Drei Wege
 

@@ -2,6 +2,11 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 20.12.2026, Robin
+- Orderman fürs Mondo: Bestellen mit dem Handy. Erst Tisch antippen, dann Getränke oder Speisen (kurze Kürzel, alle Getränke passen auf einen Bildschirm), „Senden“ druckt Getränke an der Theke (.128) und Speisen in der Küche (.129). Jedes Handy merkt sich, wer damit bedient, der Name steht auf den Bons. Rechnung am Handy mit Bar, Karte, Beleg und Zwischenrechnung. Neuer Reiter „Orderman“ im Mondo
+- Mondo-Server ohne Internet: Die Druck-Brücke liefert jetzt auch den CaSa Hub aus und hält die Daten für alle Handys im Mondo-WLAN (`tools/druckbruecke.js`, Version 3). Handys öffnen `http://192.168.0.10`. Vorher „Daten zum Mondo-Server“, nachher „Rechnungen zurückholen“ (Reiter „Orderman“). Startdateien für Mac, Windows und Raspberry Pi, Anleitung in `docs/orderman.md`. Version „V 20.12. A“
+- Offen: Robin richtet das MacBook mit dem Terminal-Befehl aus `docs/orderman.md` ein und testet mit dem alten Router im Mondo (Adressen 192.168.0.x, DHCP ohne .10/.128/.129). Später Raspberry Pi kaufen
+
 ## 19.12.2026, Robin
 - Inventur in Bereiche aufgeteilt: oben große Knöpfe „Flaschen und Kisten“, „Wein und Sekt“, „Schnaps und Spirituosen“, „Snacks und Sonstiges“ (`invGrp`). Bei Schnaps gibt es pro Produkt volle Flaschen plus angebrochene Flaschen mit Füllstand: Strich in der Flasche hoch und runter ziehen (5-%-Schritte, auch Pfeiltasten), die App rechnet die Liter aus (`invFill`, `invVol` aus der Größe, z. B. „0,7 l“). Neu Wodka 0,7 l, Lillet jetzt 0,7 l (nur bei neuen Produktlisten, sonst unter „Produkte“ ändern)
 - Dienstplan: auch alle Termine der Jahresübersicht 2027 (Großveranstaltungen, Außerhaus, Mondo), die sind wichtig und rot umrandet. Robin kann pro Termin „Wichtig“ umschalten und Beginn und Ende eintragen. Wie viele Leute gebraucht werden, sehen jetzt alle, ändern kann nur Robin. Vier Termine laut neuer Jahresübersicht verschoben (Frühlingsfest 27.03., Beaujolais 20.11., Wildes Mondo 17.12., Abiball Willy-Brandt 25.06., `axFix27`)
