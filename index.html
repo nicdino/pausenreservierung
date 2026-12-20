@@ -1607,7 +1607,7 @@ body.lan .hs-tile:not([data-area="mondo"]){display:none}
           <button id="pk-auff" data-pfloor="auff" aria-pressed="false">Auffüllen</button>
         </div>
         <span class="spacer"></span>
-        <button class="btn-solid" id="packbonbtn">Packliste als Bons <small style="opacity:.6;font-weight:400">V 14.12. J</small></button>
+        <button class="btn-solid" id="packbonbtn">Packliste als Bons <small id="packver" style="opacity:.6;font-weight:400"></small></button>
         <button class="ghost" id="cardsbtn">Tischkarten drucken</button>
         <button class="ghost" id="pdfbtn">Als PDF speichern</button>
       </div>
@@ -2609,6 +2609,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     b.push({tear:1});bons.push(b)}
   return bons}
 const APP_STAND="20.12. C";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+{const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
 (function(){if(!/^https?:$/.test(location.protocol)||(window.claude&&window.claude.use))return;
@@ -5855,6 +5856,8 @@ function setSync(on,txt){$("syncdot").classList.toggle("on",on);$("synctxt").tex
 lsLoad();if(S.abrLoaded){S.abr=Object.assign(newAbr(),S.abrLoaded);delete S.abrLoaded}loadDraft();brotMigrate();histFix1();histFix2();histFix3();setSync(false,"Gespeichert auf diesem Gerät");
 {let a="foyer";try{a=localStorage.getItem("casahub_area")||"foyer"}catch(e){}if(!AREAS[a])a="foyer";AREA=a;Object.keys(AREAS).forEach(k=>document.body.classList.toggle("area-"+k,k===a));$("areaname").textContent=AREAS[a];}
 invLoad();invGot=true;invKbFix();if(mode!=="db")invVbFix();renderAll();if(AREA!=="foyer")renderArea();if(!STD_EDITOR)showStart();
+/* Schnittstelle für Zusatzskripte am Ende der Datei (Suche, Startseite) */
+window.CASA_X={S,AS,AREAS,AREA_TABS,AX:()=>AX,AREA:()=>AREA,P:()=>P,dpTabs,setArea,showStart,openEvStart,closeEvStart,enterArchive,renderAll,renderArea,sideOpen,LIM,staff:()=>DP_STAFF,invItems,eur,fdS,isoToday,toast,esc,APP_STAND};
 (async()=>{
   try{
     if(!window.claude||!window.claude.use){if(await lanProbe()){lanEnter();return}omBoot();if(!STD_EDITOR)fbStart();return}
@@ -5894,6 +5897,116 @@ invLoad();invGot=true;invKbFix();if(mode!=="db")invVbFix();renderAll();if(AREA!=
     if(cur&&cur.dataset.tab==='kh'){var p=$('tab-plan');if(p)p.click()}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else setTimeout(init,0);
+})();
+</script>
+<script>
+/* EXPERIMENT 21.12.2026 (Wunsch Robin): Suche und kompakte Startseite.
+   Alles steckt in diesem Block. Zum Rückgängigmachen einfach den ganzen Block löschen. */
+(function(){
+  var X=null;function $(id){return document.getElementById(id)}
+  function fold(s){return String(s||"").toLowerCase().replace(/ä/g,"a").replace(/ö/g,"o").replace(/ü/g,"u").replace(/ß/g,"ss").replace(/[„“"]/g,"")}
+  function E(s){return X.esc(s)}
+  var WD=["So","Mo","Di","Mi","Do","Fr","Sa"];
+  function dLbl(d){var x=new Date(d+"T12:00:00");return isNaN(x)?d:WD[x.getDay()]+" "+X.fdS(d)}
+  function css(){var st=document.createElement("style");st.textContent=[
+   "#qs{position:fixed;inset:0;z-index:400;background:rgba(20,12,10,.45);display:flex;justify-content:center;align-items:flex-start;padding:8vh max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px))}",
+   "#qs[hidden]{display:none}",
+   "#qs .qs-box{width:100%;max-width:640px;max-height:80vh;display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}",
+   "#qs .qs-in{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}",
+   "#qs .qs-in svg{width:24px;height:24px;color:var(--muted);flex:none}",
+   "#qs input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:20px;outline:none;min-width:0}",
+   "#qs .qs-x{border:0;background:transparent;color:var(--muted);font:inherit;font-size:15px;padding:8px;cursor:pointer}",
+   "#qs .qs-l{overflow:auto;padding:6px 0 10px}",
+   "#qs .qs-h{padding:10px 18px 4px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}",
+   "#qs .qs-r{display:flex;width:100%;align-items:center;gap:12px;padding:10px 18px;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}",
+   "#qs .qs-r b{display:block;font-size:17px;font-weight:600}#qs .qs-r small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}",
+   "#qs .qs-r[aria-selected=true]{background:color-mix(in srgb,var(--accent) 14%,transparent)}",
+   "#qs .qs-r i{margin-left:auto;font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}",
+   "#qs .qs-e{padding:22px 18px;color:var(--muted)}",
+   ".qs-open{display:flex;align-items:center;gap:10px;width:100%;padding:14px 18px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted);font:inherit;font-size:17px;text-align:left;cursor:pointer}",
+   ".qs-open:hover,.qs-open:focus-visible{border-color:var(--accent)}.qs-open svg{width:22px;height:22px;flex:none}.qs-open kbd{margin-left:auto;font:inherit;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 7px}",
+   ".side .qs-side{display:flex;align-items:center;gap:12px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);font:inherit;cursor:pointer;white-space:nowrap}",
+   ".side .qs-side svg{width:20px;height:20px;flex:none}",
+   "body.side-mini .side .qs-side{justify-content:center;padding-inline:0}body.side-mini .side .qs-side .lbl{display:none}@media (max-width:899px){body.side-mini .side .qs-side{justify-content:flex-start;padding-inline:12px}body.side-mini .side .qs-side .lbl{display:inline}}",
+   /* kompakte Startseite */
+   ".hs-box{gap:16px}",
+   ".hs-tiles{grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px}",
+   ".hs-tile{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;align-items:center;padding:16px 18px;min-height:0;border-radius:16px}",
+   ".hs-tile svg{grid-row:span 3;width:38px;height:38px;align-self:center}",
+   ".hs-tile b{font-size:21px}.hs-tile span{font-size:14px;line-height:1.35}.hs-tile em{margin-top:4px;font-size:12px}",
+   ".hs-tile em:empty{display:none}",
+   ".hs-next{display:grid;gap:8px}.hs-next h3{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}",
+   ".hs-nl{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}",
+   ".hs-nl button{flex:none;display:grid;gap:2px;text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;max-width:260px}",
+   ".hs-nl button b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hs-nl button small{color:var(--muted);font-size:12.5px}",
+   ".hs-nl button.today{border-color:var(--accent);border-width:2px}",
+   "@media (max-width:600px){.hs-head h2{font-size:26px}.hs-tile{padding:13px 15px}.hs-tile b{font-size:19px}.hs-tile span{display:none}.hs-tile svg{grid-row:span 2;width:32px;height:32px}}"
+  ].join("\n");document.head.appendChild(st)}
+  var IC='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
+  /* was es alles gibt */
+  var FOY=[["tab-plan","Pausenreservierung","tisch tische reservieren plan 3d bestellung pause"],["tab-abr","Verbrauch","abrechnung kassenbericht excel kassenbestand zahlen zaehlen schubladen"],["tab-fpos","Kassenfunktion","kasse verkaufen bon ruckgeld karte bar",1],["tab-pack","Packliste","glaser eindecken kiste kuhlhaus bons auffullen"],["cardsbtn2","Tischkarten","karten drucken namen"],["tab-ev","Kalender","termine veranstaltungen monat pdf hochladen",1],["tab-cal","Monatsansicht","kalender monat",1],["tab-stat","Statistiken","umsatz fruhere veranstaltungen auswertung",1],["barbtn","Cocktailstation","aperol lillet gluhwein cocktails bestellen handy theke"],["fprnbtn","Bondrucker","drucker druckbrucke bon einstellung",1],["pdfbtn2","PDF speichern","pdf drucken",1],["newevent","Veranstaltung wählen","starten abschliessen wechseln neue veranstaltung"],["themebtn","Hell oder dunkel","dunkel dunkelmodus nacht hell farbe"],["teambtn","Team und Rollen","admin mitarbeiter konto rechte rolle",1]];
+  var AKW={gross:"abiball tagung festival",aussen:"catering ausser haus",mondo:"restaurant tisch rechnung orderman kuche",inv:"inventur lager bestellung lieferschein",dienst:"schicht personal mitarbeiter plan wann kann ich"};
+  function allowArea(a){if(document.body.classList.contains("lan"))return a==="mondo";if(X.staff())return a==="dienst";if(X.LIM())return a==="foyer"||a==="dienst";return true}
+  function foyer(fn){var hs=$("hubstart");if(X.AREA()!=="foyer"||hs&&!hs.hidden)X.setArea("foyer");X.closeEvStart();try{X.renderAll()}catch(e){}setTimeout(fn,40)}
+  function areaTab(a,k){if(k)X.AS.tab[a]=k;X.setArea(a)}
+  function build(){var L=[],t=X.isoToday(),S=X.S,AX=X.AX();
+    Object.keys(X.AREAS).forEach(function(a){if(!allowArea(a))return;var nm=X.AREAS[a];
+      L.push({g:"Bereiche",t:nm,s:"Bereich öffnen",k:AKW[a]||"",go:function(){X.setArea(a)}});
+      var tabs=a==="dienst"?X.dpTabs():a==="foyer"?null:X.AREA_TABS[a];
+      if(tabs&&tabs.length>1)tabs.forEach(function(tb){L.push({g:"Bereiche",t:tb[1],s:nm,k:"",go:function(){areaTab(a,tb[0])}})})});
+    if(allowArea("foyer"))FOY.forEach(function(f){var el=$(f[0]);if(!el||el.hidden&&f[0]!=="tab-cal")return;if(f[3]&&X.LIM())return;
+      L.push({g:"Foyer",t:f[1],s:"Foyer",k:f[2],go:function(){foyer(function(){var b=$(f[0]);if(b)b.click()})}})});
+    var ev=[];
+    if(allowArea("foyer"))(S.events||[]).forEach(function(e){if(e.noCasa||e.date<t)return;ev.push({d:e.date,g:"Veranstaltungen",t:e.name||"Veranstaltung",s:"Foyer, "+dLbl(e.date)+(e.beginn?", "+e.beginn:""),k:"foyer "+(e.room||""),go:function(){X.setArea("foyer")}})});
+    ["gross","aussen","mondo"].forEach(function(a){if(!allowArea(a)||X.LIM())return;((AX.events||{})[a]||[]).forEach(function(e){if((e.e||e.d)<t)return;ev.push({d:e.d,g:"Veranstaltungen",t:e.t||"Termin",s:X.AREAS[a]+", "+dLbl(e.d),k:a,go:function(){areaTab(a,"ev")}})})});
+    ev.sort(function(a,b){return a.d<b.d?-1:1});L=L.concat(ev);
+    if(allowArea("foyer")&&!X.LIM())(S.history||[]).forEach(function(h,i){L.push({d:h.date,g:"Abgeschlossen",t:h.name||"Veranstaltung",s:"Abgeschlossen, "+dLbl(h.date)+(h.abr&&h.abr.sum?", Kasse "+X.eur(h.abr.sum):""),k:"fruher archiv alt",old:1,go:function(){foyer(function(){X.enterArchive(i)})}})});
+    if(allowArea("foyer")&&!X.LIM()){var P=X.P();Object.keys(P).forEach(function(id){var p=P[id];L.push({g:"Produkte",t:p.name,s:"Produkt"+(p.size?", "+p.size:"")+(p.ln&&p.ln!==p.name?", "+p.ln:""),r:p.price?X.eur(p.price):"",k:(p.ln||"")+" preis",go:function(){foyer(function(){var b=$("tab-fpos");if(b)b.click()})}})})}
+    if(allowArea("inv")&&!X.LIM()){try{X.invItems().forEach(function(it){L.push({g:"Bestand",t:it.n||it.id,s:"Im Bestand"+(it.s?", "+it.s:""),k:"lager inventur",go:function(){areaTab("inv","bestand")}})})}catch(e){}}
+    return L}
+  var Q={L:[],hit:[],sel:0};
+  function score(x,toks){var T=fold(x.t),A=T+" "+fold(x.s)+" "+fold(x.k);for(var i=0;i<toks.length;i++)if(A.indexOf(toks[i])<0)return -1;
+    var q=toks.join(" "),sc=0;if(T===q)sc+=100;else if(T.indexOf(q)===0)sc+=60;else if((" "+T).indexOf(" "+toks[0])>=0)sc+=40;else if(T.indexOf(toks[0])>=0)sc+=20;
+    if(x.g==="Bereiche"||x.g==="Foyer")sc+=15;if(x.old)sc-=10;return sc}
+  var ORD=["Bereiche","Foyer","Veranstaltungen","Produkte","Bestand","Abgeschlossen"];
+  function render(){var v=fold($("qs-q").value).trim(),box=$("qs-l");
+    if(!v){Q.hit=Q.L.filter(function(x){return x.g==="Bereiche"&&x.s==="Bereich öffnen"||x.g==="Foyer"}).slice(0,14).concat(Q.L.filter(function(x){return x.g==="Veranstaltungen"}).slice(0,5))}
+    else{var toks=v.split(/\s+/);Q.hit=Q.L.map(function(x){return [score(x,toks),x]}).filter(function(a){return a[0]>=0}).sort(function(a,b){return b[0]-a[0]}).slice(0,40).map(function(a){return a[1]});
+      Q.hit.sort(function(a,b){return ORD.indexOf(a.g)-ORD.indexOf(b.g)})}
+    if(Q.sel>=Q.hit.length)Q.sel=0;
+    if(!Q.hit.length){box.innerHTML='<div class="qs-e">Nichts gefunden. Versuch es mit einem anderen Wort.</div>';return}
+    var h="",g="";Q.hit.forEach(function(x,i){if(x.g!==g){g=x.g;h+='<div class="qs-h">'+E(g)+'</div>'}
+      h+='<button type="button" class="qs-r" data-qi="'+i+'" aria-selected="'+(i===Q.sel)+'"><span><b>'+E(x.t)+'</b><small>'+E(x.s)+'</small></span>'+(x.r?'<i>'+E(x.r)+'</i>':'')+'</button>'});
+    box.innerHTML=h}
+  function mark(){var bs=document.querySelectorAll("#qs .qs-r");bs.forEach(function(b,i){b.setAttribute("aria-selected",i===Q.sel)});var c=bs[Q.sel];if(c)c.scrollIntoView({block:"nearest"})}
+  function open(){X=window.CASA_X;if(!X)return;Q.L=build();Q.sel=0;$("qs").hidden=false;try{X.sideOpen(false)}catch(e){}var i=$("qs-q");i.value="";render();setTimeout(function(){i.focus()},20)}
+  function close(){$("qs").hidden=true}
+  function pick(i){var x=Q.hit[i];if(!x)return;close();try{x.go()}catch(e){console.error(e)}}
+  function next(){var hs=$("hubstart");if(!hs||hs.hidden||!X)return;var box=$("hsnext");if(!box)return;var t=X.isoToday(),S=X.S,AX=X.AX(),L=[];
+    if(allowArea("foyer"))(S.events||[]).forEach(function(e){if(!e.noCasa&&e.date>=t)L.push({d:e.date,t:e.name,s:"Foyer"+(e.beginn?", "+e.beginn:""),a:"foyer"})});
+    if(!X.LIM())["gross","aussen","mondo"].forEach(function(a){if(!allowArea(a))return;((AX.events||{})[a]||[]).forEach(function(e){if((e.e||e.d)>=t)L.push({d:e.d,t:e.t,s:X.AREAS[a],a:a})})});
+    L.sort(function(a,b){return a.d<b.d?-1:1});L=L.slice(0,6);
+    if(!L.length){box.hidden=true;return}box.hidden=false;
+    box.innerHTML='<h3>Als Nächstes</h3><div class="hs-nl">'+L.map(function(x){var td=x.d===t;return '<button type="button" class="'+(td?"today":"")+'" data-hsa="'+x.a+'"><b>'+E(x.t||"Termin")+'</b><small>'+(td?"Heute":dLbl(x.d))+', '+E(x.s)+'</small></button>'}).join("")+'</div>'}
+  function init(){if($("qs")||!window.CASA_X)return;X=window.CASA_X;css();
+    var d=document.createElement("div");d.id="qs";d.hidden=true;d.setAttribute("role","dialog");d.setAttribute("aria-label","Suchen");
+    d.innerHTML='<div class="qs-box"><div class="qs-in">'+IC+'<input id="qs-q" type="search" placeholder="Was suchst du?" autocomplete="off" enterkeyhint="go"><button type="button" class="qs-x" id="qs-x">Schließen</button></div><div class="qs-l" id="qs-l"></div></div>';
+    document.body.appendChild(d);
+    d.addEventListener("click",function(e){if(e.target===d||e.target.closest("#qs-x")){close();return}var r=e.target.closest("[data-qi]");if(r)pick(+r.dataset.qi)});
+    $("qs-q").addEventListener("input",function(){Q.sel=0;render()});
+    $("qs-q").addEventListener("keydown",function(e){if(e.key==="ArrowDown"){e.preventDefault();Q.sel=Math.min(Q.hit.length-1,Q.sel+1);mark()}else if(e.key==="ArrowUp"){e.preventDefault();Q.sel=Math.max(0,Q.sel-1);mark()}else if(e.key==="Enter"){e.preventDefault();pick(Q.sel)}else if(e.key==="Escape"){e.preventDefault();close()}});
+    document.addEventListener("keydown",function(e){var tg=e.target,inp=tg&&(tg.tagName==="INPUT"||tg.tagName==="TEXTAREA"||tg.isContentEditable);
+      if((e.ctrlKey||e.metaKey)&&(e.key==="k"||e.key==="K")){e.preventDefault();if($("qs").hidden)open();else close();return}
+      if(e.key==="/"&&!inp&&$("qs").hidden&&!document.body.classList.contains("om-on")){e.preventDefault();open()}});
+    var mac=/Mac|iPhone|iPad/.test(navigator.platform||"");
+    var hb=document.querySelector(".hs-box"),hh=document.querySelector(".hs-head");
+    if(hb&&hh){var b=document.createElement("button");b.type="button";b.className="qs-open";b.innerHTML=IC+'<span>Suchen, zum Beispiel Packliste, Aperol oder Abiball</span><kbd>'+(mac?"⌘ K":"Strg K")+'</kbd>';b.addEventListener("click",open);hh.after(b);
+      var n=document.createElement("div");n.className="hs-next";n.id="hsnext";n.hidden=true;b.after(n);
+      n.addEventListener("click",function(e){var x=e.target.closest("[data-hsa]");if(!x)return;var a=x.dataset.hsa;if(a==="foyer")X.setArea("foyer");else areaTab(a,"ev")});
+      new MutationObserver(next).observe($("hubstart"),{attributes:true,attributeFilter:["hidden"]});next()}
+    var ab=$("areabtn");if(ab){var s=document.createElement("button");s.type="button";s.className="qs-side";s.title="Suchen";s.innerHTML=IC+'<span class="lbl">Suchen</span>';s.addEventListener("click",open);ab.after(s)}
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(init,0)});else setTimeout(init,0);
 })();
 </script>
 </body>
