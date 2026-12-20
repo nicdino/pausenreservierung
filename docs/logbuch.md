@@ -5,6 +5,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 ## 20.12.2026, Robin
 - Orderman fürs Mondo: Bestellen mit dem Handy. Erst Tisch antippen, dann Getränke oder Speisen (kurze Kürzel, alle Getränke passen auf einen Bildschirm), „Senden“ druckt Getränke an der Theke (.128) und Speisen in der Küche (.129). Jedes Handy merkt sich, wer damit bedient, der Name steht auf den Bons. Rechnung am Handy mit Bar, Karte, Beleg und Zwischenrechnung. Neuer Reiter „Orderman“ im Mondo
 - Mondo-Server ohne Internet: Die Druck-Brücke liefert jetzt auch den CaSa Hub aus und hält die Daten für alle Handys im Mondo-WLAN (`tools/druckbruecke.js`, Version 3). Handys öffnen `http://192.168.0.10`. Vorher „Daten zum Mondo-Server“, nachher „Rechnungen zurückholen“ (Reiter „Orderman“). Startdateien für Mac, Windows und Raspberry Pi, Anleitung in `docs/orderman.md`. Version „V 20.12. A“
+- Orderman erweitert: Hinweis pro Getränk oder Essen (unten antippen), Tisch wechseln, Bewirtungsbeleg am Handy. Lillet steht im Bestand jetzt immer als 0,7 l, auch in alten Produktlisten. Version „V 20.12. B“
 - Offen: Robin richtet das MacBook mit dem Terminal-Befehl aus `docs/orderman.md` ein und testet mit dem alten Router im Mondo (Adressen 192.168.0.x, DHCP ohne .10/.128/.129). Später Raspberry Pi kaufen
 
 ## 19.12.2026, Robin

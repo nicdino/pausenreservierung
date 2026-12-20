@@ -7,8 +7,8 @@ Stand 20.12.2026, gebaut für Robin. Technik: `tools/druckbruecke.js` (Druck-Br�
 - **Orderman**: Bestellen mit dem Handy im Mondo. Erst den Tisch antippen, dann antippen, was der Tisch bekommt, unten auf „Senden“. Getränke kommen als Bon an der Theke raus (Drucker 192.168.0.128), Speisen in der Küche (192.168.0.129). Auf jedem Bon steht, wer bestellt hat.
 - Jedes Handy merkt sich einmal, wer damit bedient (wie bei der Cocktailstation die Verkaufsstation). Name ändern geht oben rechts.
 - Die Tische zeigen, wo eine Rechnung offen ist (rot), wo noch etwas nicht gesendet ist (orange, mit Zahl) und welche Tische man selbst bedient (dicker Rand).
-- Unten in der Bestellung stehen die noch nicht gesendeten Sachen. Antippen nimmt eins weg. „Hinweis“ für „Ohne Eis“, „Eilig“, „Essen später“ usw.
-- Oben rechts die Summe antippen öffnet die Rechnung. Dort Bar oder Karte (zweimal tippen), auf Wunsch mit Beleg, oder Zwischenrechnung drucken. Getrennt zahlen und Bewirtungsbeleg gehen weiter an der großen Kasse am Laptop.
+- Unten in der Bestellung stehen die noch nicht gesendeten Sachen. Antippen öffnet Plus/Minus und einen Hinweis nur für dieses Getränk oder Essen (z. B. „Ohne Zwiebeln“, gilt für ein Stück, `omEditLine`). „Hinweis“ daneben gilt für die ganze Bestellung („Ohne Eis“, „Eilig“, „Essen später“ usw.).
+- Oben rechts die Summe antippen öffnet die Rechnung. Dort Ohne Beleg, Beleg oder Bewirtungsbeleg wählen, dann Bar oder Karte (zweimal tippen). Dazu Zwischenrechnung drucken und „Tisch wechseln“ (Gäste ziehen um, hat der neue Tisch schon eine Rechnung, wird zusammengelegt, `omMove`). Getrennt zahlen geht weiter an der großen Kasse am Laptop.
 - Alles läuft über dieselben Rechnungen wie die große Kasse (`AX.mord`, `AX.mpaid`, `AX.mbons` mit `by` = Name), der Laptop sieht also alles live.
 - Kürzel auf den Feldern stehen in `OM_AB`. Eigene Kürzel pro Produkt: in der Kasse „Mondo-Preise und Karte ändern“, Feld „Kürzel fürs Handy“ (`p.ab`).
 - Im Mondo, Reiter „Orderman“, steht alles nochmal und der Knopf „Orderman auf diesem Gerät öffnen“. Mit dem Haken „startet immer im Orderman“ geht das Gerät beim Öffnen direkt rein (`localStorage` `casahub_om`).
