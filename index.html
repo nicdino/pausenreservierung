@@ -2670,7 +2670,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="21.12. V";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="21.12. W";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -5705,6 +5705,28 @@ function dpFristTxt(k){const d=dpAdd(k,-3);return "Freitag "+fdS(d)+", "+DP_FR_H
 function dpWkName(k){const a=new Date(k+"T12:00:00"),b=new Date(dpAdd(k,6)+"T12:00:00");const mo=x=>x.toLocaleDateString("de-DE",{month:"long"});return "Woche vom "+a.getDate()+". "+(a.getMonth()!==b.getMonth()?mo(a)+" ":"")+"bis "+b.getDate()+". "+mo(b)}
 function dpLeft(ms){const h=Math.floor(ms/36e5);if(h<1)return "weniger als eine Stunde";if(h<24)return h===1?"eine Stunde":h+" Stunden";const d=Math.floor(h/24);return d===1?"ein Tag":d+" Tage"}
 function dpWkInfo(k){const pub=obj(DP.wk[k]).pub;if(pub)return `<small class="dp-wks ok">Dienstplan ist fertig</small>`;return dpFrist(k)>Date.now()?`<small class="dp-wks">Abstimmen bis ${dpFristTxt(k)}</small>`:`<small class="dp-wks late">Abstimmung vorbei, Dienstplan kommt</small>`}
+/* Dienstplan als PDF im alten Stil für die WhatsApp-Gruppe, Übergangsphase (Wunsch Robin 21.12.2026). Teilen-Menü am Handy, sonst Download */
+async function dpPdf(k){try{if(!window.jspdf)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js")}catch(e){toast("PDF geht gerade nicht, keine Verbindung?");return}
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:"mm",format:"a4"});const d2=d=>d.slice(8,10)+"."+d.slice(5,7)+"."+d.slice(0,4);
+  const L=dpEvents();const SE={};(S.events||[]).forEach(e=>{if(e&&e.id)SE[e.id]=e});const fn=n=>String(n||"").trim().split(/\s+/)[0];
+  const rows=[];for(let i=0;i<7;i++){const d=dpAdd(k,i);const ev=L.filter(e=>e.date===d||(e.to&&e.date<d&&e.to>=d));
+    if(!ev.length)rows.push({d,v:[],u:[]});ev.forEach(e=>{const o=SE[e.id]||{};const v=[e.name+(e.room&&e.room.length<26?", "+e.room:"")];
+      if(o.id){v.push(["Einlass:",o.einlass||""]);v.push(["Pause:",o.pause||""]);v.push(["Ende:",o.ende||""])}else{if(e.to)v.push(["Bis:",d2(e.to)]);if(e.end)v.push(["Ende:",e.end])}
+      const nm=e.as.map(x=>fn(dpNm(x)));rows.push({d,v,u:[e.beg||"Zeit offen"].concat(nm.length?[nm.join(", ")]:["noch offen"])})})}
+  const X=[18,48,128,192],LH=5.2,top=22;doc.setFontSize(15);doc.setFont("helvetica","bold");doc.text("Dienstplan "+d2(k).slice(0,6)+"-"+d2(dpAdd(k,6)),X[0],15);
+  doc.setFontSize(10);let y=top;const line=(a,b,c,dd)=>{doc.line(a,b,c,dd)};
+  const head=()=>{doc.setFont("helvetica","bold");doc.text("Datum",X[0]+1.5,y+4.2);doc.text("Veranstaltung",X[1]+1.5,y+4.2);doc.text("Uhrzeit und Team",X[2]+1.5,y+4.2);line(X[0],y,X[3],y);line(X[0],y+6,X[3],y+6);[0,1,2,3].forEach(i=>line(X[i],y,X[i],y+6));y+=6;doc.setFont("helvetica","normal")};
+  head();let last="";rows.forEach(r=>{const vL=[];r.v.forEach(x=>{if(Array.isArray(x))vL.push(x);else doc.splitTextToSize(x,X[2]-X[1]-3).forEach(t=>vL.push(t))});
+    const uL=[];r.u.forEach((x,j)=>doc.splitTextToSize(x,X[3]-X[2]-3).forEach(t=>uL.push([t,j===0])));
+    const n=Math.max(2,vL.length,uL.length);const h=n*LH+2;if(y+h>285){doc.addPage();y=15;head()}
+    const same=r.d===last;last=r.d;if(!same){doc.text(dpWdL(r.d),X[0]+1.5,y+4.6);doc.text(d2(r.d),X[0]+1.5,y+4.6+LH)}
+    vL.forEach((x,j)=>{const yy=y+4.6+j*LH;if(Array.isArray(x)){doc.text(x[0],X[1]+1.5,yy);doc.text(x[1],X[1]+24,yy)}else{doc.setFont("helvetica",j===0?"bold":"normal");doc.text(x,X[1]+1.5,yy);doc.setFont("helvetica","normal")}});
+    uL.forEach(([t,b],j)=>{doc.setFont("helvetica",b?"bold":"normal");doc.text(t,X[2]+1.5,y+4.6+j*LH)});doc.setFont("helvetica","normal");
+    line(same?X[1]:X[0],y,X[3],y);[0,1,2,3].forEach(i=>line(X[i],y,X[i],y+h));y+=h});line(X[0],y,X[3],y);
+  doc.setFontSize(8);doc.setTextColor(120);doc.text("Erstellt mit dem CaSa Hub am "+new Date().toLocaleDateString("de-DE"),X[0],y+6);
+  const name="Dienstplan "+d2(k).slice(0,6)+"-"+d2(dpAdd(k,6))+".pdf";const blob=doc.output("blob");
+  try{const f=new File([blob],name,{type:"application/pdf"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==="AbortError")return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
 function dpWeeks(l,fn,extra){let w="",h="";l.forEach(e=>{const k=dpMon(e.date);if(k!==w){w=k;h+=`<h3 class="inv-h dp-wk"><span>${dpWkName(k)}</span>${dpWkInfo(k)}${extra?extra(k):""}</h3>`}h+=fn(e)});return h}
 function dpNm(id){const a=DP.av[id];return DP_STAFF?(DP.names[id]||(a&&a.name)||"?"):dpName(id)}
 function dpCm(evId,me,edit,date){const l=Object.keys(DP.av).map(id=>[id,obj(obj(DP.av[id]).c)[evId]]).filter(x=>x[1]&&!(edit&&x[0]===me.id));
@@ -5750,7 +5772,7 @@ function dpView2(tab,L,me){
       +(m.length?dpWeeks(m,e=>`<div class="dp-my${e.prio?" prio":""}"><div class="dp-myd"><b>${esc(dpWdL(e.date))}</b><span>${fdS(e.date)}</span></div><div class="dp-myt"><b>${e.beg?esc(e.beg)+" Uhr":"Zeit kommt noch"}</b>${e.end?`<small>bis ca. ${esc(e.end)}</small>`:""}</div><div class="dp-myn"><b>${esc(e.name)}</b>${e.room?`<small>${esc(e.room)}</small>`:""}<small>Mit dir: ${e.as.filter(x=>x!==me.id).map(x=>esc(dpNm(x))).join(", ")||"noch niemand"}</small></div><div class="dp-cal"><button type="button" class="ghost" data-dpics="${esc(e.id)}">Apple Kalender</button><a class="ghost" target="_blank" rel="noopener" href="${esc(dpGcal(e))}">Google Kalender</a></div></div>`):"")}
   if(tab==="dplan"){const ws=[...new Set(L.map(e=>dpMon(e.date)))];
     return `<div class="inv-top"><div><b>Dienstplan</b><small>Die ganze Woche auf einen Blick. Beginn ist die Zeit, ab der ihr da seid. Dein Name ist grün.</small></div></div>`+(ws.length?ws.map(k=>{const pub=obj(DP.wk[k]).pub;
-      return `<h3 class="inv-h dp-wk"><span>${dpWkName(k)}</span>${dpWkInfo(k)}</h3><div class="dp-grid">${[0,1,2,3,4,5,6].map(i=>{const d=dpAdd(k,i);const evs=L.filter(e=>e.date===d||(e.to&&e.date<d&&e.to>=d));
+      return `<h3 class="inv-h dp-wk"><span>${dpWkName(k)}</span>${dpWkInfo(k)}${!DP_STAFF&&dpAdmin()?`<button type="button" class="ghost dp-pub" data-dppdf="${k}">PDF für WhatsApp</button>`:""}</h3><div class="dp-grid">${[0,1,2,3,4,5,6].map(i=>{const d=dpAdd(k,i);const evs=L.filter(e=>e.date===d||(e.to&&e.date<d&&e.to>=d));
         return `<div class="dp-day${evs.length?"":" free"}${d===isoD()?" today":""}"><div class="dp-dayh"><b>${DP_WD[(i+1)%7]}</b><span>${fdS(d).slice(0,6)}</span></div>${evs.length?evs.map(e=>`<div class="dp-slot${e.prio?" prio":""}${e.as.includes(me.id)?" me":""}"><b>${e.beg?esc(e.beg):`<small class="dp-muted">Zeit offen</small>`}</b><span>${esc(e.name)}</span><ul>${e.as.length?e.as.map(x=>`<li${x===me.id?' class="me"':""}>${esc(dpNm(x))}</li>`).join(""):`<li class="dp-muted">${pub?"Niemand":"Noch offen"}</li>`}</ul></div>`).join(""):`<small class="dp-muted">frei</small>`}</div>`}).join("")}</div>`}).join(""):empty)}
   if(tab==="news"){const N=dpNews();const ad=!DP_STAFF&&dpAdmin();
     return `<div class="inv-top"><div><b>Infos</b><small>Was alle wissen müssen, statt in der WhatsApp-Gruppe. Neue Infos sieht jeder oben, sobald er die App öffnet.</small></div></div>`
@@ -5768,7 +5790,7 @@ function dpView2(tab,L,me){
       const nj=P.filter(p=>dpAv(p.id,e.id)==="ja").length,nv=P.filter(p=>dpAv(p.id,e.id)==="vl").length;const full=e.need&&e.as.length>=e.need;
       return `<div class="dp-card${e.prio?" prio":""}${full?" in":""}">${dpHead(e,`<span class="dp-tag${full?" ok":""}">${e.as.length}${e.need?" von "+e.need:""} eingeteilt</span>`)}
       <div class="dp-ctl"><label>Beginn <input type="time" data-dpbeg="${esc(e.id)}" value="${esc(e.beg)}"></label><label>Ende ca. <input type="time" data-dpend="${esc(e.id)}" value="${esc(e.end)}"></label><button type="button" class="ghost dp-pbtn" data-dpprio="${esc(e.id)}" aria-pressed="${!!e.prio}">${e.prio?"Wichtig":"Als wichtig markieren"}</button><span class="dp-need">Gebraucht <button type="button" class="ghost inv-pm" data-dpneed="${esc(e.id)}|-1" aria-label="Eine Person weniger">−</button><b>${e.need||"–"}</b><button type="button" class="ghost inv-pm" data-dpneed="${esc(e.id)}|1" aria-label="Eine Person mehr">+</button></span><small class="dp-muted">${nj} können${nv?`, ${nv} vielleicht`:""}</small></div>
-      <div class="dp-who">${pl.length?pl.map(p=>{const v=dpAv(p.id,e.id);const c=cnt[p.id+"|"+e.date.slice(0,7)]||0;return `<button type="button" class="dp-chip ${v?DP_AV[v][1]:""}${e.as.includes(p.id)?" on":""}" data-dpas="${esc(e.id)}|${esc(p.id)}" aria-pressed="${e.as.includes(p.id)}" title="${v?DP_AV[v][0]:"Noch keine Antwort"}">${esc(p.n)}${c?`<i>${c}</i>`:""}</button>`}).join(""):`<span class="dp-muted">Noch keine Mitarbeiter. Unter „Mitarbeiter“ eintragen.</span>`}</div>${dpCm(e.id,me,false)}</div>`},k=>{const pub=obj(DP.wk[k]).pub;return `<button type="button" class="${pub?"ghost":"btn-solid"} dp-pub" data-dppub="${k}">${pub?"Fertig gemeldet, zurücknehmen":"Dienstplan fertig, allen Bescheid geben"}</button>`}):empty)}
+      <div class="dp-who">${pl.length?pl.map(p=>{const v=dpAv(p.id,e.id);const c=cnt[p.id+"|"+e.date.slice(0,7)]||0;return `<button type="button" class="dp-chip ${v?DP_AV[v][1]:""}${e.as.includes(p.id)?" on":""}" data-dpas="${esc(e.id)}|${esc(p.id)}" aria-pressed="${e.as.includes(p.id)}" title="${v?DP_AV[v][0]:"Noch keine Antwort"}">${esc(p.n)}${c?`<i>${c}</i>`:""}</button>`}).join(""):`<span class="dp-muted">Noch keine Mitarbeiter. Unter „Mitarbeiter“ eintragen.</span>`}</div>${dpCm(e.id,me,false)}</div>`},k=>{const pub=obj(DP.wk[k]).pub;return `<button type="button" class="ghost dp-pub" data-dppdf="${k}">PDF für WhatsApp</button><button type="button" class="${pub?"ghost":"btn-solid"} dp-pub" data-dppub="${k}">${pub?"Fertig gemeldet, zurücknehmen":"Dienstplan fertig, allen Bescheid geben"}</button>`}):empty)}
 function dpO(id){return DP.o[id]=obj(DP.o[id])}
 function dpClick(T,g){let b;if(dpNoteClick(T))return;
   if(b=g("data-dpics")){const me=dpMe();const k=b.dataset.dpics;const m=dpEvents().filter(e=>e.as.includes(me.id)&&(k==="all"||e.id===k));if(m.length)dpIcsGet(m,k==="all"?"CaSa-Schichten":"CaSa-Schicht-"+m[0].date);return}
@@ -5776,6 +5798,7 @@ function dpClick(T,g){let b;if(dpNoteClick(T))return;
   if(DP_STAFF||!dpAdmin())return;
   if(b=g("data-dpnews")){const i=$("dp-news");const x=(i.value||"").trim();if(!x){i.focus();return}const me=dpMe();DP.news=dpNews().slice(0,40);DP.news.unshift({t:Date.now(),x:x.slice(0,1000),by:me.n,uid:me.id});dpSaveMain();renderArea();toast("Info ist raus.");return}
   if(b=g("data-dpndel")){const t=+b.dataset.dpndel;if(AS.delq!=="dpn"+t){AS.delq="dpn"+t;renderArea();return}AS.delq=null;DP.news=dpNews().filter(x=>x.t!==t);dpSaveMain();renderArea();return}
+  if(b=g("data-dppdf")){dpPdf(b.dataset.dppdf);return}
   if(b=g("data-dppub")){const k=b.dataset.dppub;const w=obj(DP.wk[k]);if(w.pub){delete DP.wk[k];DP.news=dpNews().filter(x=>x.wk!==k)}else{const me=dpMe();DP.wk[k]={pub:Date.now()};DP.news=dpNews().slice(0,40);DP.news.unshift({t:Date.now(),x:"Der Dienstplan für die "+dpWkName(k)+" ist fertig. Schau unter „Meine Schichten“, wann du dran bist.",by:me.n,uid:me.id,wk:k});toast("Alle sehen es beim nächsten Öffnen.")}dpSaveMain();renderArea();return}
   if(b=g("data-dpas")){const [id,p]=b.dataset.dpas.split("|");const o=dpO(id);o.as=Array.isArray(o.as)?o.as:[];const i=o.as.indexOf(p);if(i>=0)o.as.splice(i,1);else o.as.push(p);dpSaveMain();renderArea();return}
   if(b=g("data-dpprio")){const id=b.dataset.dpprio;const e=dpList().find(x=>x.id===id);const o=dpO(id);o.prio=e?!e.prio:!o.prio;dpSaveMain();renderArea();return}
