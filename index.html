@@ -11,7 +11,7 @@
 <title>CaSa Hub</title>
 <link rel="icon" id="favi">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=3">
 <meta name="theme-color" content="#d9372f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1530,7 +1530,7 @@ body.lan .hs-tile:not([data-area="mondo"]){display:none}
 .om-chk2.on{background:var(--accent-soft);border-color:var(--accent)}
 .om-setup{flex:1;overflow:auto;padding:18px 16px;display:flex;flex-direction:column;gap:12px;max-width:520px;width:100%;margin:0 auto}
 .om-setup label[for]{font-size:20px;font-weight:700}
-.om-names{display:flex;flex-wrap:wrap;gap:6px}
+.om-names{display:flex;flex-wrap:wrap;gap:6px}.om-names.big{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.om-names.big button{height:56px;border-radius:12px;font:700 18px var(--f-ui)}.om-new{display:flex;gap:8px}.om-new input#om-who{height:56px}.om-new .om-go{flex:none;width:90px;margin:0}
 .om-chk{display:flex;gap:10px;align-items:center;font-size:16px}
 .om-chk input{width:22px;height:22px}
 .om-go{height:56px;border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font:700 20px var(--f-ui)}
@@ -2670,7 +2670,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="21.12. T";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="21.12. U";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -4219,7 +4219,7 @@ function attachDb(){
   db.doc("config/areas").onSnapshot(snap=>{if(!snap.exists)return;const d=snap.data();if(!d||!d.events)return;
     AX=normAX(AXB||axT?merge3(AXB||{},AX,clone(d)):clone(d));AXB=clone(d);try{localStorage.setItem(AX_LS(),JSON.stringify(AX))}catch(e){}
     if(!DEMO&&!AX.fx.mordClr1){AX.mord={};AX.fx=Object.assign({},AX.fx,{mordClr1:Date.now()});axSave()}
-    axFix27();axFixJaR();axFixJa();
+    axFix27();axFixJaR();axFixJa();axFixJa("ja27c");
     axRerender()},()=>{});
   startPrintHub();barListen();
 }
@@ -4482,11 +4482,12 @@ function merge3(b,l,r){
 function axRerender(){const a=document.activeElement;if(AREA!=="foyer"&&!(a&&a.closest&&a.closest("#view-area form")))renderArea();if(typeof OM!=="undefined"&&OM.open)omRender()}
 /* Einmalig: Termine 2027 laut neuer Jahresübersicht von Robin (19.12.2026) verschieben, nur wenn noch das alte Datum drinsteht */
 /* Einmalig (Wunsch Robin 21.12.2026): Probe-Buchungen beim Mondo-Jahresauftakt 16.01.2027 nach "Test" verschieben */
-function axFixJa(){if(DEMO||AX.fx.ja27)return;const e=(AX.events.mondo||[]).find(x=>x&&x.d==="2027-01-16"&&/jahresauftakt/i.test(x.t||""));
+/* f = Merker, „ja27c“: am 21.12.2026 aus Versehen beim Jahresauftakt gebucht (ca. 12 €), wieder nach Test (Wunsch Robin) */
+function axFixJa(f){f=f||"ja27";if(DEMO||AX.fx[f])return;const e=(AX.events.mondo||[]).find(x=>x&&x.d==="2027-01-16"&&/jahresauftakt/i.test(x.t||""));
   if(e)["mord","mpaid","mbons","mabr"].forEach(k=>{const v=AX[k]&&AX[k][e.id];if(v==null)return;AX[k]=Object.assign({},AX[k]);
     const has=x=>x&&(Array.isArray(x)?x.length:Object.keys(x).length);const t=AX[k].__test;
     AX[k].__test=Array.isArray(v)?(Array.isArray(t)?t.concat(v):v):Object.assign({},obj(t),v);delete AX[k][e.id];if(!has(AX[k].__test))delete AX[k].__test});
-  AX.fx=Object.assign({},AX.fx,{ja27:Date.now()});axSave()}
+  AX.fx=Object.assign({},AX.fx,{[f]:Date.now()});axSave()}
 /* Reservierungen sollen beim Jahresauftakt bleiben: falls schon nach Test verschoben, zurückholen */
 function axFixJaR(){if(DEMO||AX.fx.ja27r)return;const e=(AX.events.mondo||[]).find(x=>x&&x.d==="2027-01-16"&&/jahresauftakt/i.test(x.t||""));
   if(AX.fx.ja27&&e&&AX.mres&&AX.mres.__test){AX.mres=Object.assign({},AX.mres);const t=obj(AX.mres.__test),own=Object.assign({},obj(AX.mres[e.id]));Object.keys(t).forEach(k=>{if(own[k]==null)own[k]=t[k]});AX.mres[e.id]=own;delete AX.mres.__test}
@@ -5949,13 +5950,17 @@ function omRender(){const box=$("om");if(!OM.open)return;
   if(OM.plan&&OM.n==null&&!OM.move){omClose();return}
   if(OM.n==null||OM.move){box.innerHTML=omTables(ev);return}
   box.innerHTML=OM.bill?omBill(ev):omOrder(ev)}
-function omSetup(){const names=(AX.omw||[]).filter(n=>n!==OM.who);
-  return omHead(OM.who?`<button class="om-ib" data-om="back" aria-label="Zurück">←</button>`:`<span class="om-ib"></span>`,"Orderman einrichten")
-  +`<form class="om-setup" id="omsetup"><label for="om-who">Wer bedient mit diesem Gerät?</label><input id="om-who" autocomplete="off" placeholder="Vorname" value="${esc(OM.who)}" maxlength="20">
-    ${names.length?`<div class="om-names">${names.map(n=>`<button type="button" data-omname="${esc(n)}">${esc(n)}</button>`).join("")}</div>`:""}
-    <label class="om-chk"><input type="checkbox" id="om-auto"${OM.auto||!OM.who?" checked":""}> Dieses Gerät startet immer im Orderman</label>
-    <button class="om-go" type="submit">Los geht's</button>
-    <p class="om-hint">Der Name steht auf jedem Bon, damit Theke und Küche wissen, wer bestellt hat.</p></form>`}
+/* Erster Start im Orderman: nur Namen antippen oder eintippen, fertig (Wunsch Robin 21.12.2026) */
+function omNames(){const L=[];const add=n=>{n=String(n||"").trim().split(/\s+/)[0];if(n&&n!==OM.who&&!L.includes(n))L.push(n)};(AX.omw||[]).forEach(add);
+  try{Object.values(dpPeople()).map(p=>p.n).sort((x,y)=>String(x).localeCompare(String(y),"de")).forEach(add)}catch(e){}return L}
+function omSetWho(n){n=String(n||"").trim().replace(/\s+/g," ");if(!n){toast("Bitte einen Namen antippen oder eintragen");return}
+  if(!OM.who)OM.auto=true;else{const c=$("om-auto");if(c)OM.auto=c.checked}
+  OM.who=n;omStore();AX.omw=[n].concat((AX.omw||[]).filter(x=>x!==n)).slice(0,30);axSave();OM.setup=false;const i=$("om-who");if(i)i.blur();omRender()}
+function omSetup(){const names=omNames();
+  return omHead(OM.who?`<button class="om-ib" data-om="back" aria-label="Zurück">←</button>`:`<span class="om-ib"></span>`,"Wer bist du?")
+  +`<form class="om-setup" id="omsetup">${names.length?`<div class="om-names big">${names.map(n=>`<button type="button" data-omname="${esc(n)}">${esc(n)}</button>`).join("")}</div>`:""}
+    <div class="om-new"><input id="om-who" autocomplete="off" placeholder="${names.length?"Anderer Name":"Dein Vorname"}" maxlength="20"><button class="om-go" type="submit">Los</button></div>
+    ${OM.who?`<label class="om-chk"><input type="checkbox" id="om-auto"${OM.auto?" checked":""}> Dieses Gerät startet immer im Orderman</label>`:""}</form>`}
 function omMenu(ev){const l=evSort(AX.events.mondo);const t=isoD();
   return omHead(`<button class="om-ib" data-om="back" aria-label="Zurück">←</button>`,"Menü")
   +`<div class="om-menu"><p class="om-lbl">Veranstaltung</p><div class="om-evfix"><b>${esc(ev.t)}</b><small>${ev.test?"zum Ausprobieren":fdS(ev.d)}. Wechseln geht nur in der großen Ansicht.</small></div>
@@ -6057,7 +6062,7 @@ $("om").addEventListener("click",e=>{const g=a=>e.target.closest&&e.target.close
   if(b=g("data-ompage")){OM.page=b.dataset.ompage;omRender();return}
   if(b=g("data-omqn")){const i=$("om-note");if(i){const q=b.dataset.omqn;i.value=i.value?(i.value.includes(q)?i.value:i.value+", "+q):q;const ev=mEv()||M_TEST;const bill=mBill(ev.id,OM.n,true);bill.on=i.value;axSave()}return}
   if(b=g("data-ompay")){omPay(b.dataset.ompay);return}
-  if(b=g("data-omname")){const i=$("om-who");if(i)i.value=b.dataset.omname;return}
+  if(b=g("data-omname")){omSetWho(b.dataset.omname);return}
   if(b=g("data-omev")){AS.ev=b.dataset.omev;OM.menu=false;OM.n=null;omRender();return}
   if(b=g("data-om")){const w=b.dataset.om;
     if(w==="undo"){if(OM.last){if(OM.edit===OM.last)OM.edit=null;omDec(OM.last)}return}
@@ -6076,8 +6081,7 @@ $("om").addEventListener("click",e=>{const g=a=>e.target.closest&&e.target.close
     else if(w==="movex"){OM.move=false;omRender()}
     else if(w==="zw")omZw();
     return}});
-$("om").addEventListener("submit",e=>{if(e.target.id!=="omsetup")return;e.preventDefault();const n=$("om-who").value.trim().replace(/\s+/g," ");if(!n){toast("Bitte einen Namen eintragen");$("om-who").focus();return}
-  OM.who=n;OM.auto=$("om-auto").checked;omStore();AX.omw=[n].concat((AX.omw||[]).filter(x=>x!==n)).slice(0,30);axSave();OM.setup=false;$("om-who").blur();omRender()});
+$("om").addEventListener("submit",e=>{if(e.target.id!=="omsetup")return;e.preventDefault();omSetWho($("om-who").value)});
 $("om").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="om-note"){e.preventDefault();omSend()}if(e.key==="Enter"&&e.target.id==="om-inote"){e.preventDefault();omEditLine();omRender()}});
 addEventListener("resize",()=>{if(OM.open&&!(document.activeElement&&document.activeElement.tagName==="INPUT"))omRender()});
 setInterval(()=>{if(OM.open&&OM.n==null&&!OM.menu&&!OM.setup&&!document.hidden)omRender()},30000);
