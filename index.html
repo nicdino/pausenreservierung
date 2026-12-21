@@ -21,17 +21,17 @@
 :root{
   --bg:#f3f1f0; --surface:#ffffff; --sunk:#ebe7e6; --ink:#1f1a1b; --muted:#6e6566; --line:#ddd6d5;
   --accent:#c0202d; --accent-soft:#f8e3e4; --on-accent:#ffffff;
-  --hot:#e3121d; --hot-soft:#fde3e4; --paper:#fbfaf9;
+  --hot:#e3121d; --hot-soft:#fde3e4; --paid:#1d8a4b; --paid-soft:#e2f4e8; --paper:#fbfaf9;
   --f-ui:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
   --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:10px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0a0808; --surface:#151112; --sunk:#201a1b; --ink:#ffffff; --muted:#cbc1c2; --line:#4b3e40;
-  --accent:#e8202e; --accent-soft:#4a1016; --on-accent:#ffffff; --hot:#ff4d55; --hot-soft:#3d1114; --paper:#110d0e; color-scheme:dark}}
+  --accent:#e8202e; --accent-soft:#4a1016; --on-accent:#ffffff; --hot:#ff4d55; --hot-soft:#3d1114; --paid:#4cc983; --paid-soft:#11301f; --paper:#110d0e; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0a0808; --surface:#151112; --sunk:#201a1b; --ink:#ffffff; --muted:#cbc1c2; --line:#4b3e40;
-  --accent:#e8202e; --accent-soft:#4a1016; --on-accent:#ffffff; --hot:#ff4d55; --hot-soft:#3d1114; --paper:#110d0e; color-scheme:dark}
+  --accent:#e8202e; --accent-soft:#4a1016; --on-accent:#ffffff; --hot:#ff4d55; --hot-soft:#3d1114; --paid:#4cc983; --paid-soft:#11301f; --paper:#110d0e; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;margin:0;-webkit-tap-highlight-color:transparent}
@@ -1118,7 +1118,7 @@ body.f-pos .toast{z-index:60}
 .mc-r{display:flex;justify-content:space-between;align-items:flex-end;gap:6px;font-size:15px}.mc-r small{display:block;color:var(--muted);font-size:13px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mc-r b{font-size:20px;white-space:nowrap}
 .mc-f{color:var(--muted);font-size:13px}
 .mcards.small .mc{min-height:0;padding:10px 12px;gap:4px;border-width:1px}.mcards.small .mc-h b{font-size:24px}
-.mc.res{background:var(--accent-soft);border-color:var(--accent)}.mc.free{opacity:.8}
+.mc.res{background:var(--accent-soft);border-color:var(--accent)}.mc.paid{background:var(--paid-soft);border-color:var(--paid)}.mc.paid .mc-f{color:var(--paid);font-weight:700}.mp-t.paid rect{fill:var(--paid-soft);stroke:var(--paid);stroke-width:6}.mp-t.paid .ps{fill:var(--paid);font-weight:700}.om-t.paid{background:var(--paid-soft);border-color:var(--paid)}.om-t small.pd{color:var(--paid);font-weight:700}.legend i.pd{background:var(--paid-soft);border-color:var(--paid);border-width:3px}.mc.free{opacity:.8}
 #mplansvg .mp-t rect.gp{fill:none!important;stroke:var(--hot)!important;stroke-width:3!important;stroke-dasharray:none!important}
 #mplansvg .mp-t rect.gp.on{fill:var(--hot)!important}
 #mplansvg .mp-t.res rect.gp{stroke:var(--on-accent)!important}#mplansvg .mp-t.res rect.gp.on{fill:var(--on-accent)!important}
@@ -2670,7 +2670,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="21.12. U";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="21.12. V";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -4535,6 +4535,8 @@ const bG=b=>Math.max(0,Math.min(3,+(b&&b.g)||0));
 const GANG_L=["Noch kein Gang","1. Gang","2. Gang","3. Gang"];
 function tPers(ev,n,b){const r=n!=="T"?mRes(ev.id)[n]:null;return +(b&&b.p)||+(r&&r.pers)||0}
 function tPaid(ev,n){return (AX.mpaid[ev.id]||[]).filter(x=>String(x.n)===String(n)).reduce((a,x)=>a+(+x.sum||0),0)}
+/* Tisch hat bezahlt und keine offene Rechnung: Zeit der letzten Zahlung, wenn höchstens 2 Stunden her (Wunsch Robin 21.12.2026) */
+function tPaidAt(ev,n){if(!ev||openBill(ev.id,n))return 0;const t=(AX.mpaid[ev.id]||[]).filter(x=>String(x.n)===String(n)).reduce((a,x)=>Math.max(a,+x.ts||0),0);return t&&Date.now()-t<=7200000?t:0}
 function tTurn(ev,n){const b=openBill(ev.id,n);return (b?linesSum(b.lines):0)+tPaid(ev,n)}
 function gangSent(bill,ts){const c=bill.lines.filter(l=>l.q>(l.s||0)&&isFood(l)&&+l.g>0).map(l=>+l.g);if(c.length){const m=Math.min(...c);if(m>bG(bill)){bill.g=m;bill.gt=ts}}}
 function gangSet(bill,g){if(bG(bill)===g)g--;bill.g=Math.max(0,g);bill.gt=Date.now()}
@@ -4616,16 +4618,16 @@ function mPlanSvg(){const ev=mEv();const R=ev?mRes(ev.id):{};const reg=AS.reg;co
   const rot=reg==="in";
   const SC=1.15;const tb=T.map(t0=>{const t=Object.assign({},t0,{w:t0.w*SC,h:t0.h*SC});const {n,pl,est}=t;const X=rot?2330-(t.y+t.h/2):t.x-t.w/2,Y=rot?t.x-t.w/2-370:t.y-t.h/2,W=rot?t.h:t.w,H=rot?t.w:t.h;const r=R[n];const b=ev&&openBill(ev.id,n);const m=b?mins(b.t):null;
     const pend=b?pendN(b.lines):0;const gg=bG(b);const pers=ev?tPers(ev,n,b):0;
-    const cls=["mp-t",r?"res":"",b?"ord":"",b&&m>=20?"warn":"",est?"est":"",AS.medit&&AS.esel===n?"sel":""].filter(Boolean).join(" ");
+    const pa=!b&&!AS.medit?tPaidAt(ev,n):0;const cls=["mp-t",pa?"paid":r?"res":"",b?"ord":"",b&&m>=20?"warn":"",est?"est":"",AS.medit&&AS.esel===n?"sel":""].filter(Boolean).join(" ");
     const cx=X+W/2;let inner;
     if(b&&!AS.medit){const fs=Math.min(44,W*0.42,H*0.36);const pw=Math.min(26,(W-24)/3-5),ph=Math.max(8,Math.min(12,H*0.09));const y1=Y+fs*0.95+4,y2=y1+10,y3=y2+ph+Math.min(24,W*0.2)+2;const fs3=Math.min(22,W*0.19);
       inner=`<text x="${cx}" y="${y1}" font-size="${fs}" text-anchor="middle">${n}</text>`+[0,1,2].map(i=>`<rect class="gp${i<gg?" on":""}" x="${cx-(pw*1.5+5)+i*(pw+5)}" y="${y2}" width="${pw}" height="${ph}" rx="3"/>`).join("")
         +(H>=y3-Y+4?`<text class="ps" x="${cx}" y="${y3}" font-size="${fs3}" text-anchor="middle">${eur0(tTurn(ev,n))}</text>`:"")
         +(H>=y3-Y+30?`<text class="ps" x="${cx}" y="${y3+fs3+4}" font-size="${fs3*0.9}" text-anchor="middle">${m<1?"jetzt":m+" Min."}</text>`:"")
         +(pend?`<g class="mp-dot"><circle cx="${X+W-4}" cy="${Y+4}" r="17"/><text x="${X+W-4}" y="${Y+11}" font-size="20" text-anchor="middle">${pend}</text></g>`:"")}
-    else{const fs=Math.min(46,W*0.62,H*0.55);const sub=AS.medit?pl+" Pl.":r?(+r.pers||pl)+" P.":pl+" Pl.";
+    else{const fs=Math.min(46,W*0.62,H*0.55);const sub=AS.medit?pl+" Pl.":pa?"✓ "+hm(pa):r?(+r.pers||pl)+" P.":pl+" Pl.";
       inner=`<text x="${cx}" y="${Y+H/2+fs*0.18}" font-size="${fs}" text-anchor="middle">${n}</text>${H>=60?`<text class="ps" x="${cx}" y="${Y+H/2+fs*0.18+24}" font-size="19" text-anchor="middle">${sub}</text>`:""}`}
-    return `<g class="${cls}" data-mt="${n}" tabindex="0" role="button" aria-label="Tisch ${n}, ${pl} Plätze${r?", reserviert für "+esc(r.name):""}${b?", "+GANG_L[gg]+(pers?", "+pers+" Personen":"")+", "+eur(tTurn(ev,n))+", zuletzt bedient "+agoTxt(b.t):""}"><rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="8"/>${inner}</g>`}).join("");
+    return `<g class="${cls}" data-mt="${n}" tabindex="0" role="button" aria-label="Tisch ${n}, ${pl} Plätze${r?", reserviert für "+esc(r.name):""}${b?", "+GANG_L[gg]+(pers?", "+pers+" Personen":"")+", "+eur(tTurn(ev,n))+", zuletzt bedient "+agoTxt(b.t):""}${pa?", bezahlt um "+hm(pa):""}"><rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="8"/>${inner}</g>`}).join("");
   return `<svg id="mplansvg" class="${AS.medit?"editing":""}" viewBox="${vb}" role="group" aria-label="Tischplan Mondo"><g${rot?' transform="matrix(0 1 -1 0 2330 -370)"':""}>${g}${T.map(t=>{const b=ev&&!AS.medit&&openBill(ev.id,t.n);return chairsOf(Object.assign({},t,{w:t.w*SC,h:t.h*SC}),b?tPers(ev,t.n,b):0)}).join("")}</g>${labels}${tb}</svg>`}
 const SIZES=[[60,80],[80,80],[120,80],[160,80],[80,120],[80,160]]; /* Breite × Höhe so wie im Plan zu sehen */
 function editPanel(){const t=AS.esel!=null?mTby(AS.esel):null;
@@ -4640,12 +4642,12 @@ function editPanel(){const t=AS.esel!=null?mTby(AS.esel):null;
 function mCardsView(ev){const R=mRes(ev.id);const L=mT().slice().sort((a,b)=>(a.r==="ter")-(b.r==="ter")||a.n-b.n).concat([{n:"T",pl:0}]);
   const card=t=>{const n=t.n;const b=openBill(ev.id,n);const r=n!=="T"?R[n]:null;const paid=tPaid(ev,n);if(n==="T"&&!b&&!paid)return "";
     const gg=bG(b),pend=b?pendN(b.lines):0,pers=tPers(ev,n,b),m=b?mins(b.t):null,gm=b&&b.gt?mins(b.gt):null;
-    const st=b?(m>=20?"warn":"on"):r?"res":paid?"done":"free";
+    const pa=tPaidAt(ev,n);const st=b?(m>=20?"warn":"on"):pa?"paid":r?"res":paid?"done":"free";
     return `<button class="mc ${st}" data-mt="${n}"><span class="mc-h"><b>${n==="T"?"Theke":n}</b>${t.r==="ter"?`<small>Terrasse</small>`:""}${pend?`<i class="mc-new">${pend} neu</i>`:""}</span>
       ${b?`<span class="mc-g">${gangPips(gg)}<span>${GANG_L[gg]}${gg&&gm!=null?`<small>seit ${gm} Min.</small>`:""}</span></span>`:""}
       <span class="mc-r"><span>${pers?pers+" Pers.":t.pl?t.pl+" Plätze":""}${r?`<small>${esc(r.name)}</small>`:""}</span>${b||paid?`<b>${eur(tTurn(ev,n))}</b>`:""}</span>
-      <span class="mc-f">${b?(m<1?"gerade bedient":"bedient "+agoTxt(b.t)):paid?"bezahlt, frei":r?"reserviert":"frei"}</span></button>`};
-  const act=L.filter(t=>openBill(ev.id,t.n)),rest=L.filter(t=>!openBill(ev.id,t.n));
+      <span class="mc-f">${b?(m<1?"gerade bedient":"bedient "+agoTxt(b.t)):pa?"bezahlt um "+hm(pa)+", sitzt evtl. noch":paid?"bezahlt, frei":r?"reserviert":"frei"}</span></button>`};
+  const isAct=t=>openBill(ev.id,t.n)||tPaidAt(ev,t.n);const act=L.filter(isAct),rest=L.filter(t=>!isAct(t));
   return `<div class="mcards">${act.map(card).join("")}</div>${act.length?"":`<p class="sub">Gerade sitzt niemand. Tisch antippen, dann geht die Bestellung auf.</p>`}<h4 class="m-month">Freie und reservierte Tische</h4><div class="mcards small">${rest.map(card).join("")}</div>`}
 function mPlanView(){const ev=mEv();if(!ev)return evBar();const R=mRes(ev.id);const nr=Object.keys(R).length;const pers=Object.values(R).reduce((a,r)=>a+(+r.pers||0),0);
   const open=mT().concat([{n:"T"}]).map(t=>[t.n,openBill(ev.id,t.n)]).filter(x=>x[1]).sort((a,b)=>a[1].t-b[1].t);
@@ -4658,7 +4660,7 @@ function mPlanView(){const ev=mEv();if(!ev)return evBar();const R=mRes(ev.id);co
   return evBar()+`<div class="m-tool"><div class="seg" role="group" aria-label="Bereich"><button data-mreg="in" aria-pressed="${AS.reg==="in"}">Innen</button><button data-mreg="ter" aria-pressed="${AS.reg==="ter"}">Terrasse</button>${AS.medit?"":`<button data-mreg="list" aria-pressed="${AS.reg==="list"}">Tische groß</button>`}</div>
       ${AS.reg==="list"?"":`<button class="${AS.medit?"btn-solid":"ghost"} m-editbtn" data-medit>${AS.medit?"Fertig":"Plan anpassen"}</button>`}</div>
     <div class="m-planwrap"><div>${AS.reg==="list"?mCardsView(ev):`<div class="m-plan">${mPlanSvg()}</div>
-    <div class="legend" style="margin-top:8px"><span><i></i>frei</span><span><i class="r"></i>reserviert</span><span><i class="o"></i>offen</span><span><i class="w"></i>über 20 Min. nicht bedient</span><span><i class="gpl"></i>Gang 1 bis 3</span><span><i class="ch"></i>Personen</span><span><i class="dt"></i>noch nicht gesendet</span></div>`}</div>
+    <div class="legend" style="margin-top:8px"><span><i></i>frei</span><span><i class="r"></i>reserviert</span><span><i class="o"></i>offen</span><span><i class="w"></i>über 20 Min. nicht bedient</span><span><i class="pd"></i>bezahlt, sitzt evtl. noch</span><span><i class="gpl"></i>Gang 1 bis 3</span><span><i class="ch"></i>Personen</span><span><i class="dt"></i>noch nicht gesendet</span></div>`}</div>
     <aside class="m-side">${side}</aside></div>`}
 
 /* Gästeliste: Reservierungen pro Veranstaltung, nach Name (Eingang) und nach Tisch (Eindecken) */
@@ -5969,8 +5971,8 @@ function omMenu(ev){const l=evSort(AX.events.mondo);const t=isoD();
 function omTables(ev){const T=mT();const all=[];
   const cols=omCols(9);const rows=[];
   [["in","Innen"],["ter","Terrasse"]].forEach(([r,lab])=>{const l=T.filter(t=>t.r===r).sort((a,b)=>a.n-b.n);if(r==="in")l.push({n:"T"});if(l.length){all.push({sec:lab});rows.push("auto");l.forEach(t=>all.push(t));rows.push(`repeat(${Math.ceil(l.length/cols)},minmax(52px,1fr))`)}});
-  const btn=t=>{const b=openBill(ev.id,t.n);const sum=b?linesSum(b.lines):0;const pend=b?pendN(b.lines):0;const mine=b&&OM.who&&b.w===OM.who;const r=t.n!=="T"&&mRes(ev.id)[t.n];
-    return `<button class="om-t${b?" on":""}${mine?" mine":""}${pend?" pend":""}" data-omt="${t.n}"><b>${t.n==="T"?"Theke":t.n}</b>${b?`<small>${eur(sum).replace(" €","")}</small>${bG(b)?gangPips(bG(b)):""}<i>${agoShort(b.t)}</i>`:r?`<small class="res">${esc(String(r.name).split(" ")[0])}</small>`:""}${pend?`<span class="om-bdg">${pend}</span>`:""}</button>`};
+  const btn=t=>{const b=openBill(ev.id,t.n);const sum=b?linesSum(b.lines):0;const pend=b?pendN(b.lines):0;const mine=b&&OM.who&&b.w===OM.who;const r=t.n!=="T"&&mRes(ev.id)[t.n];const pa=b?0:tPaidAt(ev,t.n);
+    return `<button class="om-t${b?" on":""}${pa?" paid":""}${mine?" mine":""}${pend?" pend":""}" data-omt="${t.n}"><b>${t.n==="T"?"Theke":t.n}</b>${b?`<small>${eur(sum).replace(" €","")}</small>${bG(b)?gangPips(bG(b)):""}<i>${agoShort(b.t)}</i>`:pa?`<small class="pd">bez. ${hm(pa)}</small>`:r?`<small class="res">${esc(String(r.name).split(" ")[0])}</small>`:""}${pend?`<span class="om-bdg">${pend}</span>`:""}</button>`};
   const html=all.map(x=>x.sec?`<p class="om-sec">${x.sec}</p>`:btn(x)).join("");
   if(OM.move)return omHead(`<button class="om-ib" data-om="movex" aria-label="Abbrechen">←</button>`,`<b>${tLabel(OM.n)} umziehen</b><small>Auf welchen Tisch? Offene Rechnungen werden zusammengelegt</small>`)
     +`<div class="om-tables" style="--c:${cols};grid-template-rows:${rows.join(" ")}">${html.replace(new RegExp(`data-omt="${OM.n}"`),'data-omt="'+OM.n+'" disabled')}</div>`;
