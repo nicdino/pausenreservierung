@@ -2661,7 +2661,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="21.12. O";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="21.12. P";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -4210,7 +4210,7 @@ function attachDb(){
   db.doc("config/areas").onSnapshot(snap=>{if(!snap.exists)return;const d=snap.data();if(!d||!d.events)return;
     AX=normAX(AXB||axT?merge3(AXB||{},AX,clone(d)):clone(d));AXB=clone(d);try{localStorage.setItem(AX_LS(),JSON.stringify(AX))}catch(e){}
     if(!DEMO&&!AX.fx.mordClr1){AX.mord={};AX.fx=Object.assign({},AX.fx,{mordClr1:Date.now()});axSave()}
-    axFix27();axFixJa();
+    axFix27();axFixJaR();axFixJa();
     axRerender()},()=>{});
   startPrintHub();barListen();
 }
@@ -4474,10 +4474,14 @@ function axRerender(){const a=document.activeElement;if(AREA!=="foyer"&&!(a&&a.c
 /* Einmalig: Termine 2027 laut neuer Jahresübersicht von Robin (19.12.2026) verschieben, nur wenn noch das alte Datum drinsteht */
 /* Einmalig (Wunsch Robin 21.12.2026): Probe-Buchungen beim Mondo-Jahresauftakt 16.01.2027 nach "Test" verschieben */
 function axFixJa(){if(DEMO||AX.fx.ja27)return;const e=(AX.events.mondo||[]).find(x=>x&&x.d==="2027-01-16"&&/jahresauftakt/i.test(x.t||""));
-  if(e)["mres","mord","mpaid","mbons","mabr"].forEach(k=>{const v=AX[k]&&AX[k][e.id];if(v==null)return;AX[k]=Object.assign({},AX[k]);
+  if(e)["mord","mpaid","mbons","mabr"].forEach(k=>{const v=AX[k]&&AX[k][e.id];if(v==null)return;AX[k]=Object.assign({},AX[k]);
     const has=x=>x&&(Array.isArray(x)?x.length:Object.keys(x).length);const t=AX[k].__test;
     AX[k].__test=Array.isArray(v)?(Array.isArray(t)?t.concat(v):v):Object.assign({},obj(t),v);delete AX[k][e.id];if(!has(AX[k].__test))delete AX[k].__test});
   AX.fx=Object.assign({},AX.fx,{ja27:Date.now()});axSave()}
+/* Reservierungen sollen beim Jahresauftakt bleiben: falls schon nach Test verschoben, zurückholen */
+function axFixJaR(){if(DEMO||AX.fx.ja27r)return;const e=(AX.events.mondo||[]).find(x=>x&&x.d==="2027-01-16"&&/jahresauftakt/i.test(x.t||""));
+  if(AX.fx.ja27&&e&&AX.mres&&AX.mres.__test){AX.mres=Object.assign({},AX.mres);const t=obj(AX.mres.__test),own=Object.assign({},obj(AX.mres[e.id]));Object.keys(t).forEach(k=>{if(own[k]==null)own[k]=t[k]});AX.mres[e.id]=own;delete AX.mres.__test}
+  AX.fx=Object.assign({},AX.fx,{ja27r:Date.now()});axSave()}
 function axFix27(){if(DEMO||AX.fx.ev27b)return;const mv=[["mondo","Frühlingsfest","2027-03-20","2027-03-27"],["mondo","Beaujolais Primeur","2027-11-18","2027-11-20"],["mondo","Wildes Mondo","2027-12-11","2027-12-17"],["gross","Abiball Willy-Brandt-Gesamtschule","2027-05-25","2027-06-25"]];
   mv.forEach(([a,t,o,n])=>(AX.events[a]||[]).forEach(x=>{if(x&&x.t===t&&x.d===o)x.d=n}));AX.fx=Object.assign({},AX.fx,{ev27b:Date.now()});axSave()}
 function axSave(){try{localStorage.setItem(AX_LS(),JSON.stringify(AX))}catch(e){}
