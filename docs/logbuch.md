@@ -3,7 +3,7 @@
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
 ## 21.12.2026, Robin
-- V 21.12. W: Dienstplan als PDF im alten Stil (Datum, Veranstaltung mit Einlass, Pause und Ende, Uhrzeit und Team) für Thilos WhatsApp-Gruppe in der Übergangszeit. Knopf „PDF für WhatsApp“ pro Woche in „Einteilen“ und „Dienstplan“ (nur Admins), öffnet am Handy direkt das Teilen-Menü (`dpPdf`, jsPDF von cdnjs). Erklärvideo (Anmeldung, Dienstplan, Mondo) ist in Arbeit
+- V 21.12. W: Dienstplan als PDF im alten Stil (Datum, Veranstaltung mit Einlass, Pause und Ende, Uhrzeit und Team) für Thilos WhatsApp-Gruppe in der Übergangszeit. Knopf „PDF für WhatsApp“ pro Woche in „Einteilen“ und „Dienstplan“ (nur Admins), öffnet am Handy direkt das Teilen-Menü (`dpPdf`, jsPDF von cdnjs). Erklärvideo Anmeldung, Dienstplan und Mondo fertig (4:05 Min., quer, an Robin geschickt, Sprechtext in `docs/erklaervideo-mondo.md`)
 - Für Nico (Tagesende): Robin ist zufrieden. Bitte prüfen: Firebase Blaze für Push wirklich kostenlos? Sonst weglassen. Neues App-Symbol auf dem iPhone erst nach Löschen und neu „Zum Home-Bildschirm“
 - V 21.12. V: Tische, die bezahlt haben (höchstens 2 Stunden her, keine offene Rechnung), sind grün mit Uhrzeit, im Plan, bei „Tische groß“ (oben bei den besetzten) und im Orderman (`tPaidAt`)
 - V 21.12. U: Aus Versehen beim Mondo-Jahresauftakt Gebuchtes (ca. 12 €) wandert einmalig nach Test (`axFixJa("ja27c")`), Reservierungen bleiben. Neues App-Symbol: ganz rot mit weißem Dach und CASA, kein Kasten im Kasten mehr (`?v=3`). Orderman beim ersten Mal nur „Wer bist du?“: Namen antippen (aus Orderman und Dienstplan) oder eintippen, fertig
