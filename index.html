@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -84,6 +84,8 @@ body.side-mini .side .sync{justify-content:center;padding-inline:0}
   .pagetitle{font-size:21px}
 }
 header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:6px 12px}
+/* Wunsch Robin 21.12.2026: oben Abstand zur Kamera und Uhr am Handy, kein Zoomen per Doppeltipp */
+.wrap{padding-top:calc(12px + env(safe-area-inset-top,0px))}*{touch-action:manipulation}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .logo{width:34px;height:38px;flex:none}
 .brand h1{font-family:var(--f-ui);font-weight:700;font-size:22px;margin:0;line-height:1.1}
@@ -995,7 +997,7 @@ body.area-foyer .offarea,body.area-foyer #view-area,body:not(.area-foyer) .foyer
 @media (max-width:700px){.inv-ph{display:none}.inv-pr{grid-template-columns:1fr 1fr}.inv-pr input:first-child{grid-column:1/-1}}
 .m-empty{padding:28px;border:2px dashed var(--line);border-radius:var(--r);color:var(--muted);text-align:center;font-size:17px;margin-bottom:14px}
 .m-month{margin:18px 0 8px;font-family:var(--f-ui);font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-#hubstart{position:fixed;inset:0;z-index:150;background:var(--bg);overflow:auto;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+#hubstart{position:fixed;inset:0;z-index:150;background:var(--bg);overflow:auto;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
 .hs-box{width:100%;max-width:1000px;display:grid;gap:24px}
 .hs-head{display:flex;align-items:center;gap:14px}.hs-head img{width:58px;height:58px;object-fit:contain}
 .hs-head h2{margin:0;font-family:var(--f-ui);font-size:32px}.hs-head small{color:var(--muted);font-size:17px}
@@ -1438,6 +1440,7 @@ button.pos-choice{cursor:pointer}button.pos-choice:hover{border-color:var(--acce
 @keyframes sgBump{40%{transform:scale(1.4);color:#ffd27a;opacity:1}}
 @media (prefers-reduced-motion:reduce){#stage *{animation-duration:.01s!important;animation-iteration-count:1!important}}
 /* ---------- Orderman (Handy im Mondo) ---------- */
+@media(min-width:900px){body.om-plan #om{inset:0 auto 0 50%;width:min(860px,100vw);transform:translateX(-50%);box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}}
 #om{position:fixed;inset:0;z-index:150;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);font-family:var(--f-ui);-webkit-user-select:none;user-select:none;touch-action:manipulation;overflow:hidden}
 #om[hidden]{display:none}
 body.om-on{overflow:hidden}
@@ -1483,7 +1486,13 @@ body.lan .hs-tile:not([data-area="mondo"]){display:none}
 .om-p .om-bdg{background:#fff;color:#1f1a1b;top:auto;bottom:3px}
 .om-p.has{box-shadow:inset 0 0 0 3px rgba(255,255,255,.85)}
 .om-foot{flex:none;background:var(--surface);border-top:1px solid var(--line);padding:6px;display:flex;flex-direction:column;gap:6px}
+.om-evfix{padding:12px 14px;border-radius:12px;background:var(--sunk);display:grid;gap:2px}.om-evfix small{color:var(--muted)}
 .om-chips{display:flex;gap:5px;overflow-x:auto;min-height:40px;align-items:center;scrollbar-width:none}
+.om-cw{display:inline-flex;flex:none;align-items:center}.om-cw .om-c{border-radius:19px 0 0 19px;border-right:0}.om-cm{flex:none;height:38px;min-width:40px;border:1px solid var(--line);border-radius:0 19px 19px 0;background:var(--surface);color:var(--hot);font:700 22px var(--f-ui);line-height:1;padding:0 10px 2px 8px}
+.om-undo{flex:0 0 56px!important;font-size:24px!important}
+.om-bl.seat{cursor:pointer}.om-bl.sel{background:var(--accent-soft)}.om-bl small.pl{display:inline-block;margin-top:2px;color:var(--muted);text-decoration:underline}.om-bl small.pl.on{color:#fff;background:#2f6fd6;border-radius:6px;padding:1px 7px;text-decoration:none;font-weight:700}
+.om-pls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 0 10px}.om-pls small{width:100%;color:var(--muted)}.om-pls button{min-width:46px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:700 18px var(--f-ui)}.om-pls button[aria-pressed=true]{background:#2f6fd6;color:#fff;border-color:#2f6fd6}
+.om-hist{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--sunk);display:grid;gap:4px;font-size:14px}.om-hist>b{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.om-hist p{margin:0;display:grid;grid-template-columns:96px 1fr;gap:8px}.om-hist p span{color:var(--muted);font-weight:600}
 .om-c{flex:none;height:38px;padding:0 10px;border-radius:19px;border:1px solid var(--line);background:var(--sunk);color:var(--ink);font:500 15px var(--f-ui);white-space:nowrap}
 .om-c b{font-weight:800}
 .om-c.f{border-color:#2f7a3e}
@@ -2661,7 +2670,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="21.12. P";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="21.12. S";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -4636,14 +4645,14 @@ function mCardsView(ev){const R=mRes(ev.id);const L=mT().slice().sort((a,b)=>(a.
       <span class="mc-r"><span>${pers?pers+" Pers.":t.pl?t.pl+" Plätze":""}${r?`<small>${esc(r.name)}</small>`:""}</span>${b||paid?`<b>${eur(tTurn(ev,n))}</b>`:""}</span>
       <span class="mc-f">${b?(m<1?"gerade bedient":"bedient "+agoTxt(b.t)):paid?"bezahlt, frei":r?"reserviert":"frei"}</span></button>`};
   const act=L.filter(t=>openBill(ev.id,t.n)),rest=L.filter(t=>!openBill(ev.id,t.n));
-  return `<div class="mcards">${act.map(card).join("")}</div>${act.length?"":`<p class="sub">Gerade sitzt niemand. Tisch antippen, dann geht die Kasse auf.</p>`}<h4 class="m-month">Freie und reservierte Tische</h4><div class="mcards small">${rest.map(card).join("")}</div>`}
+  return `<div class="mcards">${act.map(card).join("")}</div>${act.length?"":`<p class="sub">Gerade sitzt niemand. Tisch antippen, dann geht die Bestellung auf.</p>`}<h4 class="m-month">Freie und reservierte Tische</h4><div class="mcards small">${rest.map(card).join("")}</div>`}
 function mPlanView(){const ev=mEv();if(!ev)return evBar();const R=mRes(ev.id);const nr=Object.keys(R).length;const pers=Object.values(R).reduce((a,r)=>a+(+r.pers||0),0);
   const open=mT().concat([{n:"T"}]).map(t=>[t.n,openBill(ev.id,t.n)]).filter(x=>x[1]).sort((a,b)=>a[1].t-b[1].t);
   const paid=AX.mpaid[ev.id]||[];const ps=paid.reduce((a,b)=>a+b.sum,0);
   const side=AS.medit?editPanel():`<h3 class="m-h">${esc(ev.t)}</h3><p class="sub">${fdW(ev.d)}, ${fdS(ev.d)}</p>
       <div class="m-kpis"><button class="kpi" data-atab2="open"><b>${open.length}</b><span>offene Rechnungen</span></button><button class="kpi" data-atab2="paid"><b>${eur(ps)}</b><span>bezahlt</span></button></div>
       <button class="btn-solid m-theke" data-mt="T">Theke ohne Tisch</button>
-      ${open.length?`<div class="m-rlist"><h4 class="m-month">Offen, am längsten wartend zuerst</h4>${open.map(([n,b])=>{const pr=tPers(ev,n,b);return `<button class="m-rrow${mins(b.t)>=20?" warn":""}" data-mt="${n}"><b>${n==="T"?"T":n}</b><span>${gangPips(bG(b))}${GANG_L[bG(b)]}${pr?", "+pr+" Pers.":""}${pendN(b.lines)?` <i class="m-new">${pendN(b.lines)} noch nicht gesendet</i>`:""}<small>${eur(tTurn(ev,n))}, bedient ${agoTxt(b.t)}</small></span></button>`}).join("")}</div>`:`<p class="sub">Tisch antippen, dann geht die Kasse auf.</p>`}
+      ${open.length?`<div class="m-rlist"><h4 class="m-month">Offen, am längsten wartend zuerst</h4>${open.map(([n,b])=>{const pr=tPers(ev,n,b);return `<button class="m-rrow${mins(b.t)>=20?" warn":""}" data-mt="${n}"><b>${n==="T"?"T":n}</b><span>${gangPips(bG(b))}${GANG_L[bG(b)]}${pr?", "+pr+" Pers.":""}${pendN(b.lines)?` <i class="m-new">${pendN(b.lines)} noch nicht gesendet</i>`:""}<small>${eur(tTurn(ev,n))}, bedient ${agoTxt(b.t)}</small></span></button>`}).join("")}</div>`:`<p class="sub">Tisch antippen, dann geht die Bestellung auf.</p>`}
       ${nr?`<div class="m-rlist"><h4 class="m-month">Reservierungen${pers?`, ${pers} Personen`:""}</h4><button class="ghost m-resprint" data-mresprint>Gästeliste drucken</button>${Object.keys(R).sort((a,b)=>a-b).map(n=>`<button class="m-rrow" data-mt="${n}"><b>${n}</b><span>${esc(R[n].name)}<small>${esc(R[n].pers||"")} Personen${R[n].note?", "+esc(R[n].note):""}</small></span></button>`).join("")}</div>`:""}`;
   return evBar()+`<div class="m-tool"><div class="seg" role="group" aria-label="Bereich"><button data-mreg="in" aria-pressed="${AS.reg==="in"}">Innen</button><button data-mreg="ter" aria-pressed="${AS.reg==="ter"}">Terrasse</button>${AS.medit?"":`<button data-mreg="list" aria-pressed="${AS.reg==="list"}">Tische groß</button>`}</div>
       ${AS.reg==="list"?"":`<button class="${AS.medit?"btn-solid":"ghost"} m-editbtn" data-medit>${AS.medit?"Fertig":"Plan anpassen"}</button>`}</div>
@@ -5800,7 +5809,7 @@ $("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closes
   if(b=g("data-mdish")){e.stopPropagation();const L=mProdsEdit(ev.id);AX.mprod.all=L.filter(p=>p.id!==b.dataset.mdish);if(AS.dedit===b.dataset.mdish)AS.dedit=null;axSave();renderArea();return}
   if(b=g("data-mt")){if(Date.now()-dragSkipAt<400)return;const v=b.dataset.mt;
     if(AS.medit&&!AS.pos){if(v!=="T"){AS.esel=+v;AS.delq=null;renderArea()}return}
-    openPos(v==="T"?"T":+v);return}
+    omPlan(v==="T"?"T":+v);return}
   if(g("data-mresprint")){printResList();return}
   if(g("data-pback")){AS.pos=null;AS.split=null;AS.resEdit=false;AS.ub=null;renderArea();window.scrollTo(0,0);return}
   if(b=g("data-pmain")){const m=b.dataset.pmain;if((MG.find(x=>x.id===AS.grp)||{}).main!==m)AS.grp=MG.find(x=>x.main===m).id;renderArea();return}
@@ -5856,7 +5865,7 @@ $("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closes
   if(g("data-mprev")){AS.prev=!AS.prev;AS.firmEdit=false;renderArea();window.scrollTo(0,0);return}
   if(b=g("data-mpvprint")){const k=b.dataset.mpvprint;const x=prevView.html&&prevView.html[k];if(!x)return;const s=prevView.sample;
     printJobs([k==="theke"?{p:"theke",ops:opsOrder("THEKE",24,s.dr,"",Date.now()),html:x}:k==="kueche"?{p:"kueche",ops:opsOrder("KÜCHE",24,s.fo,"Essen erst in 30 Minuten servieren",Date.now()),html:x}:{p:AX.printers.beleg,ops:opsReceipt(s.rec,k),html:x}]);return}
-  if(g("data-omopen")){omOpen();return}
+  if(g("data-omopen")){omOpen(true);return}
   if(g("data-lanpush")){lanPush();return}
   if(g("data-lanpull")){lanPull();return}
   if(g("data-mprn")){AS.prnEdit=!AS.prnEdit;AS.firmEdit=false;AS.prev=false;renderArea();window.scrollTo(0,0);return}
@@ -5910,9 +5919,9 @@ $("view-area").addEventListener("submit",e=>{e.preventDefault();const f=e.target
    Bestellen mit dem Handy im Mondo: erst Tisch, dann antippen, was der Tisch bekommt, Senden druckt Getränke an der Theke
    und Speisen in der Küche. Jedes Gerät merkt sich, wer damit bedient (localStorage casahub_om = {who,auto}), der Name steht auf den Bons.
    Läuft über dieselben Rechnungen wie die große Kasse (AX.mord), also sieht man alles auch am Laptop. */
-const OM={open:false,who:"",auto:false,n:null,page:"g",note:false,bill:false,menu:false,pay:null,beleg:"",setup:false,edit:null,move:false};
-try{const o=JSON.parse(localStorage.getItem("casahub_om")||"null");if(o){OM.who=o.who||"";OM.auto=!!o.auto}}catch(e){}
-const omStore=()=>{try{localStorage.setItem("casahub_om",JSON.stringify({who:OM.who,auto:OM.auto}))}catch(e){}};
+const OM={last:null,seat:null,ev:"",evd:"",open:false,who:"",auto:false,n:null,page:"g",note:false,bill:false,menu:false,pay:null,beleg:"",setup:false,edit:null,move:false};
+try{const o=JSON.parse(localStorage.getItem("casahub_om")||"null");if(o){OM.who=o.who||"";OM.auto=!!o.auto;OM.ev=o.ev||"";OM.evd=o.evd||""}}catch(e){}
+const omStore=()=>{try{localStorage.setItem("casahub_om",JSON.stringify({who:OM.who,auto:OM.auto,ev:OM.ev||"",evd:OM.evd||""}))}catch(e){}};
 const OM_AB={sprudel07:"Sprudel 0,7",naturell07:"Still 0,7",sprudel:"Sprudel 0,25",naturell:"Still 0,25",schorle:"Apfel­schorle",cola:"Cola",colazero:"Cola Zero",fanta:"Fanta",sprite:"Sprite",bitter:"Bitter Lemon",
   pils025:"Pils 0,25",pils05:"Pils 0,5",radler025:"Radler 0,25",radler05:"Radler 0,5",pils0:"Pils 0,0",radler0:"Radler 0,0",weizen:"Weizen",weizen0:"Weizen 0,0",
   weiss:"Weiß",rot:"Rot",sekt:"Sekt",sekt0:"Sekt 0,0",aperol:"Aperol",lillet:"Lillet",lillet0:"Lillet 0,0",kaffee:"Kaffee",espresso:"Espresso",doppio:"Doppio",cappu:"Cappu",latte:"Latte",
@@ -5920,8 +5929,14 @@ const OM_AB={sprudel07:"Sprudel 0,7",naturell07:"Still 0,7",sprudel:"Sprudel 0,2
 function omAb(p){if(p.ab)return p.ab;if(OM_AB[p.id])return OM_AB[p.id];
   let n=String(p.name||"").replace(/^(Gerolsteiner|Bitburger|Benediktiner)\s+/i,"").replace(/^Coca-Cola\s*/i,"Cola ").replace(/\s+vom Fass/i,"").trim();
   if(n.length>18)n=n.slice(0,17)+".";const sz=String(p.size||"").replace(/\s*l$/,"").trim();return n+(sz&&!n.includes(sz)?" "+sz:"")}
-function omOpen(){if(!mEv()&&!AX.events.mondo.length)AS.ev="__test";OM.open=true;OM.n=null;OM.bill=false;OM.menu=false;OM.setup=!OM.who;document.body.classList.add("om-on");$("om").hidden=false;omRender()}
-function omClose(){OM.open=false;document.body.classList.remove("om-on");$("om").hidden=true;renderArea()}
+/* Veranstaltung im Orderman fest (Wunsch Robin 21.12.2026): kein Wechseln im Orderman. Öffnen aus der großen Ansicht nimmt die dort gewählte, sonst bleibt die letzte, solange sie nicht vorbei ist (Test nur am selben Tag) */
+function omEvPick(manual){const t=isoD();if(manual){const e=mEv();OM.ev=e?e.id:"__test";OM.evd=t;omStore();AS.ev=OM.ev;return}
+  const ok=OM.ev==="__test"?OM.evd===t:(AX.events.mondo||[]).some(e=>e&&e.id===OM.ev&&(e.e||e.d)>=t);
+  if(ok)AS.ev=OM.ev;else{const e=(AX.events.mondo||[]).length?mEv():null;OM.ev=e?e.id:"__test";OM.evd=t;AS.ev=OM.ev;omStore()}}
+/* Tisch im großen Mondo-Plan antippen öffnet dieselbe Ansicht wie im Orderman (Wunsch Robin 21.12.2026), Zurück führt wieder zum Plan */
+function omPlan(n){if(!mEv())AS.ev="__test";OM.open=true;OM.plan=true;OM.n=n;OM.bill=false;OM.menu=false;OM.move=false;OM.edit=null;OM.seat=null;OM.last=null;OM.page="g";OM.setup=!OM.who;document.body.classList.add("om-on","om-plan");$("om").hidden=false;omRender()}
+function omOpen(manual){OM.plan=false;document.body.classList.remove("om-plan");omEvPick(manual);if(!mEv()&&!AX.events.mondo.length)AS.ev="__test";OM.open=true;OM.n=null;OM.bill=false;OM.menu=false;OM.setup=!OM.who;document.body.classList.add("om-on");$("om").hidden=false;omRender()}
+function omClose(){OM.open=false;OM.plan=false;document.body.classList.remove("om-plan");document.body.classList.remove("om-on");$("om").hidden=true;renderArea()}
 /* Beim Start: Handys im Mondo-Netz und Geräte mit „immer Orderman“ gehen direkt rein */
 function omBoot(){if(OM.auto||(LAN.on&&!OM.who&&Math.min(innerWidth,innerHeight)<700))omOpen()}
 const omCols=n=>{const w=innerWidth;const max=w<380?4:w<560?5:w<900?7:9;return Math.max(2,Math.min(max,n))};
@@ -5931,6 +5946,7 @@ function omRender(){const box=$("om");if(!OM.open)return;
   const ev=mEv()||M_TEST;
   if(OM.setup){box.innerHTML=omSetup();return}
   if(OM.menu){box.innerHTML=omMenu(ev);return}
+  if(OM.plan&&OM.n==null&&!OM.move){omClose();return}
   if(OM.n==null||OM.move){box.innerHTML=omTables(ev);return}
   box.innerHTML=OM.bill?omBill(ev):omOrder(ev)}
 function omSetup(){const names=(AX.omw||[]).filter(n=>n!==OM.who);
@@ -5942,7 +5958,7 @@ function omSetup(){const names=(AX.omw||[]).filter(n=>n!==OM.who);
     <p class="om-hint">Der Name steht auf jedem Bon, damit Theke und Küche wissen, wer bestellt hat.</p></form>`}
 function omMenu(ev){const l=evSort(AX.events.mondo);const t=isoD();
   return omHead(`<button class="om-ib" data-om="back" aria-label="Zurück">←</button>`,"Menü")
-  +`<div class="om-menu"><p class="om-lbl">Veranstaltung</p>${[M_TEST].concat(l.filter(e=>(e.e||e.d)>=t).slice(0,6)).map(e=>`<button data-omev="${esc(e.id)}" aria-pressed="${e.id===ev.id}"><b>${esc(e.t)}</b><small>${e.test?"zum Ausprobieren":fdS(e.d)}</small></button>`).join("")}
+  +`<div class="om-menu"><p class="om-lbl">Veranstaltung</p><div class="om-evfix"><b>${esc(ev.t)}</b><small>${ev.test?"zum Ausprobieren":fdS(ev.d)}. Wechseln geht nur in der großen Ansicht.</small></div>
     <p class="om-lbl">Gerät</p><button data-om="who"><b>Bedienung wechseln</b><small>Gerade: ${esc(OM.who||"niemand")}</small></button>
     <button data-om="close"><b>Orderman schließen</b><small>Zurück zur großen Ansicht</small></button></div>`}
 function omTables(ev){const T=mT();const all=[];
@@ -5961,38 +5977,50 @@ function omOrder(ev){const n=OM.n;const b=mBill(ev.id,n);const lines=b?b.lines.f
   const cols=PL.length<=6?2:PL.length<=12?3:omCols(4)>=4?4:3;const rows=Math.max(1,Math.ceil(PL.length/cols));
   const grid=PL.map(p=>{const k="p:"+p.id;const q=pq(k);return `<button class="om-p g-${p.g}${q?" has":""}" data-omp="${esc(k)}"><b>${esc(omAb(p))}</b><small>${+p.price?eur(+p.price).replace(" €",""):"?"}</small>${q?`<span class="om-bdg">${q}</span>`:""}</button>`}).join("")||`<p class="om-empty">Hier ist noch nichts auf der Karte.</p>`;
   const pmap={};mProds(ev.id).forEach(p=>pmap["p:"+p.id]=p);
-  const chips=pend.map(l=>`<button class="om-c${isFood(l)?" f":""}${OM.edit===l.i?" sel":""}" data-omc="${esc(l.i)}" aria-label="${esc(l.name)} ändern"><b>${l.q-(l.s||0)}</b> ${esc(pmap[l.k]?omAb(pmap[l.k]):l.name)}${l.note?" ✎":""}</button>`).join("");
+  const chips=pend.map(l=>`<span class="om-cw"><button class="om-c${isFood(l)?" f":""}${OM.edit===l.i?" sel":""}" data-omc="${esc(l.i)}" aria-label="${esc(l.name)} ändern"><b>${l.q-(l.s||0)}</b> ${esc(pmap[l.k]?omAb(pmap[l.k]):l.name)}${l.pl?" P"+l.pl:""}${l.note?" ✎":""}</button><button class="om-cm" data-omcm="${esc(l.i)}" aria-label="${esc(l.name)} eins weniger">−</button></span>`).join("");
   const el=OM.edit&&pend.find(l=>l.i===OM.edit);if(OM.edit&&!el)OM.edit=null;
   const QI=el&&isFood(el)?["Ohne Zwiebeln","Extra Soße","Kleine Portion","Allergie, bitte fragen"]:["Ohne Eis","Mit Zitrone","Großes Glas","Ohne Strohhalm"];
   const edit=el?`<div class="om-edit"><div class="om-er"><b>${esc(pmap[el.k]?omAb(pmap[el.k]):el.name)}</b><button data-omei="-1" aria-label="eins weniger">−</button><span>${el.q-(el.s||0)}</span><button data-omei="1" aria-label="eins mehr">+</button></div>
      <input id="om-inote" placeholder="Hinweis nur für dieses Getränk oder Essen" autocomplete="off" value="${esc(el.note||"")}" maxlength="60"><div class="om-qn">${QI.map(q=>`<button data-omiq="${esc(q)}">${q}</button>`).join("")}</div>
      <button class="om-send" data-om="editok">Fertig</button></div>`:"";
   const QN=["Ohne Eis","Mit Eis","Zusammen bringen","Eilig","Essen später"];
-  return omHead(`<button class="om-ib" data-om="tables" aria-label="Zurück zu den Tischen">←</button>`,`<b>${tLabel(n)}</b><small>${b&&lines.length?"Zuletzt bedient "+agoTxt(b.t):"Noch nichts bestellt"}</small>`,`<button class="om-sum" data-om="bill">${eur(sum)}<small>Rechnung</small></button>`)
+  return omHead(`<button class="om-ib" data-om="tables" aria-label="Zurück zu den Tischen">←</button>`,`<b>${tLabel(n)}</b><small>${b&&lines.length?"Zuletzt bedient "+agoTxt(b.t)+(b.w?" von "+esc(b.w):""):"Noch nichts bestellt"}</small>`,`<button class="om-sum" data-om="bill">${eur(sum)}<small>Rechnung</small></button>`)
    +`<div class="om-seg"><button data-ompage="g" aria-pressed="${OM.page!=="s"}">Getränke</button><button data-ompage="s" aria-pressed="${OM.page==="s"}">Speisen</button></div>`
    +`<div class="om-grid${rows>=7?" dense":""}" style="--c:${cols};--r:${rows}">${grid}</div>`
    +`<div class="om-foot"><div class="om-chips">${chips||`<span class="om-hint">Antippen, was der Tisch bekommt. Hier unten antippen zum Ändern oder für einen Hinweis.</span>`}</div>
      ${edit?edit+"</div>":""}${edit?"":`${OM.note?`<div class="om-note"><input id="om-note" placeholder="Hinweis für Theke und Küche" autocomplete="off" value="${esc(b&&b.on||"")}" maxlength="80"><div class="om-qn">${QN.map(q=>`<button data-omqn="${esc(q)}">${q}</button>`).join("")}</div></div>`:""}
-     <div class="om-acts"><button class="om-nb${b&&b.on?" on":""}" data-om="note">${b&&b.on?"Hinweis ✓":"Hinweis"}</button><button class="om-send" data-om="send"${pn?"":" disabled"}>Senden${pn?" ("+pn+")":""}</button></div></div>`}`}
+     <div class="om-acts">${OM.last&&pend.some(l=>l.i===OM.last)?`<button class="om-nb om-undo" data-om="undo" aria-label="Letztes wieder weg">↶</button>`:""}<button class="om-nb${b&&b.on?" on":""}" data-om="note">${b&&b.on?"Hinweis ✓":"Hinweis"}</button><button class="om-send" data-om="send"${pn?"":" disabled"}>Senden${pn?" ("+pn+")":""}</button></div></div>`}`}
 function omBill(ev){const n=OM.n;const b=mBill(ev.id,n);const lines=b?b.lines.filter(x=>x.q>0):[];const sum=linesSum(lines);const pn=pendN(lines);
-  const rows=lines.map(l=>`<div class="om-bl${l.q>(l.s||0)?" new":""}"><span>${l.q}×</span><span>${esc(l.name)}${l.note?`<small class="nt">${esc(l.note)}</small>`:""}${l.q>(l.s||0)?`<small>noch nicht gesendet</small>`:""}</span><b>${eur(l.price*l.q)}</b></div>`).join("");
+  const np=Math.max(6,tPers(ev,n,b)||0);
+  const rows=lines.map(l=>{const fd=isFood(l)&&n!=="T";return `<div class="om-bl${l.q>(l.s||0)?" new":""}${fd?" seat":""}${OM.seat===l.i?" sel":""}"${fd?` data-omseat="${esc(l.i)}"`:""}><span>${l.q}×</span><span>${esc(l.name)}${l.note?`<small class="nt">${esc(l.note)}</small>`:""}${l.q>(l.s||0)?`<small>noch nicht gesendet</small>`:""}${fd?`<small class="pl${l.pl?" on":""}">${l.pl?"Platz "+l.pl:"Platz antippen"}</small>`:""}</span><b>${eur(l.price*l.q)}</b></div>`
+    +(OM.seat===l.i?`<div class="om-pls"><small>${l.q>1?"Eins davon für":"Für"} Platz</small>${Array.from({length:np},(_,k)=>`<button data-ompl="${esc(l.i)}|${k+1}" aria-pressed="${l.pl===k+1}">${k+1}</button>`).join("")}${l.pl?`<button data-ompl="${esc(l.i)}|0">Ohne</button>`:""}</div>`:"")}).join("");
+  const seats={};lines.filter(l=>isFood(l)&&l.pl).forEach(l=>(seats[l.pl]=seats[l.pl]||[]).push((l.q>1?l.q+"× ":"")+l.name));
+  const sk=Object.keys(seats).sort((a,c)=>a-c);const seatBox=sk.length?`<div class="om-hist"><b>Essen pro Platz</b>${sk.map(k=>`<p><span>Platz ${k}</span>${esc(seats[k].join(", "))}</p>`).join("")}</div>`:"";
+  const hb={};const t0=b?Math.min(...b.lines.map(l=>+l.t||Infinity),+b.o||Infinity):0;
+  (AX.mbons[ev.id]||[]).filter(x=>String(x.n)===String(n)&&b&&x.at>=(isFinite(t0)?t0:(+b.o||0))).forEach(x=>{const h=hb[x.at]=hb[x.at]||{at:x.at,by:x.by,it:[]};x.items.forEach(i=>h.it.push(i.q+"× "+i.name))});
+  const hl=Object.values(hb).sort((a,c)=>a.at-c.at);
+  const hist=hl.length?`<div class="om-hist"><b>Wer hat was bestellt</b>${hl.map(h=>`<p><span>${hm(h.at)}${h.by?" "+esc(h.by):""}</span>${esc(h.it.join(", "))}</p>`).join("")}</div>`:"";
   const p=OM.pay;
   return omHead(`<button class="om-ib" data-om="order" aria-label="Zurück zur Bestellung">←</button>`,`<b>Rechnung ${tLabel(n)}</b><small>${lines.length?linesN(lines)+" Artikel":"leer"}</small>`)
    +(n!=="T"?`<div class="om-gang"><div class="om-seg">${[1,2,3].map(i=>`<button data-omgang="${i}" aria-pressed="${bG(b)>=i}">${i}. Gang</button>`).join("")}</div><div class="om-pers"><button data-ompers="-1" aria-label="Eine Person weniger">−</button><b>${tPers(ev,n,b)||"?"} P.</b><button data-ompers="1" aria-label="Eine Person mehr">+</button></div></div>`:"")
-   +`<div class="om-bill">${rows||`<p class="om-empty">Noch nichts auf der Rechnung.</p>`}</div>
+   +`<div class="om-bill">${rows||`<p class="om-empty">Noch nichts auf der Rechnung.</p>`}${seatBox}${hist}</div>
    <div class="om-foot"><div class="om-total"><span>Summe</span><b>${eur(sum)}</b></div>
    ${b&&b.even?`<p class="om-hint">Die Rechnung ist geteilt. Bitte an der großen Kasse abrechnen.</p>`:pn?`<p class="om-hint">Erst senden, dann abrechnen.</p>`:lines.length?`
      <div class="om-seg om-bk">${[["","Ohne Beleg"],["beleg","Beleg"],["bew","Bewirtung"]].map(([k,l])=>`<button data-ombk="${k}" aria-pressed="${OM.beleg===k}">${l}</button>`).join("")}</div>
      <div class="om-acts"><button class="om-pay${p==="bar"?" ask":""}" data-ompay="bar">${p==="bar"?"Wirklich bar?":"Bar"}</button><button class="om-pay${p==="karte"?" ask":""}" data-ompay="karte">${p==="karte"?"Wirklich Karte?":"Karte"}</button></div>
-     <div class="om-acts"><button class="om-nb wide" data-om="zw">Zwischenrechnung</button><button class="om-nb wide" data-om="move">Tisch wechseln</button></div>`:""}</div>`}
+     <div class="om-acts"><button class="om-nb wide" data-om="zw">Zwischenrechnung</button><button class="om-nb wide" data-om="move">Tisch wechseln</button></div>`:""}${OM.plan?`<div class="om-acts"><button class="om-nb wide" data-om="pos">Große Kasse</button></div>`:""}</div>`}
 function omAdd(k){const ev=mEv()||M_TEST;const bill=mBill(ev.id,OM.n,true);if(bill.even){toast("Rechnung ist geteilt, bitte an der großen Kasse");return}
   const p=mProds(ev.id).find(x=>"p:"+x.id===k);if(!p)return;const name=p.name+(p.size?" "+p.size:""),price=+p.price||0,f=p.g==="menu"?1:0;
-  const l=bill.lines.find(x=>x.k===k&&!x.note&&x.price===price);if(l)l.q++;else bill.lines.push({i:uid("l"),k,name,price,q:1,s:0,f,...(f&&+p.gang?{g:+p.gang}:{})});
+  let l=bill.lines.find(x=>x.k===k&&!x.note&&!x.pl&&x.price===price);if(l)l.q++;else{l={i:uid("l"),k,name,price,q:1,s:0,f,...(f&&+p.gang?{g:+p.gang}:{})};bill.lines.push(l)}OM.last=l.i;
   bill.t=Date.now();if(OM.who)bill.w=OM.who;axSave();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}omRender()}
+/* Essen einem Platz zuordnen (Wunsch Robin 21.12.2026): bei mehreren wird eins abgespalten, noch nicht gesendete zuerst, dann steht der Platz auch auf dem Küchenbon */
+function omSeat(i,v){const ev=mEv()||M_TEST;const bill=mBill(ev.id,OM.n);if(!bill)return;const l=bill.lines.find(x=>x.i===i);if(!l)return;
+  if(l.q<=1||!v){if(v)l.pl=v;else delete l.pl;OM.seat=null}else{const pen=l.q-(l.s||0)>0;l.q--;if(!pen)l.s=Math.max(0,(l.s||0)-1);const c=Object.assign({},l,{i:uid("l"),q:1,s:pen?0:1,pl:v});bill.lines.splice(bill.lines.indexOf(l)+1,0,c)}
+  axSave();omRender()}
 function omDec(i){const ev=mEv()||M_TEST;const bill=mBill(ev.id,OM.n);if(!bill)return;const l=bill.lines.find(x=>x.i===i);if(!l||l.q<=(l.s||0))return;
   l.q--;bill.lines=bill.lines.filter(x=>x.q>0);closeIfEmpty(ev,OM.n);axSave();omRender()}
 function omSend(){if(OM.edit)omEditLine();const ev=mEv()||M_TEST;const n=OM.n;const bill=mBill(ev.id,n);if(!bill)return;const ni=$("om-note");if(ni)bill.on=ni.value.trim();
-  const items=bill.lines.filter(l=>l.q>(l.s||0)).map(l=>({name:l.name,q:l.q-(l.s||0),note:l.note||"",ub:!!l.ub,food:isFood(l)}));if(!items.length)return;
+  OM.last=null;const items=bill.lines.filter(l=>l.q>(l.s||0)).map(l=>({name:l.name+(l.pl?", Platz "+l.pl:""),q:l.q-(l.s||0),note:l.note||"",ub:!!l.ub,food:isFood(l)}));if(!items.length)return;
   const ts=Date.now(),dr=items.filter(x=>!x.food),fo=items.filter(x=>x.food),note=bill.on||"",who=OM.who||"";
   const jobs=[];if(dr.length)jobs.push({p:"theke",ops:opsOrder("THEKE",n,dr,note,ts,who),html:orderBon("THEKE",n,dr,note,ts,who)});if(fo.length)jobs.push({p:"kueche",ops:opsOrder("KÜCHE",n,fo,note,ts,who),html:orderBon("KÜCHE",n,fo,note,ts,who)});
   printJobs(jobs);
@@ -6015,6 +6043,9 @@ function omZw(){const ev=mEv()||M_TEST;const n=OM.n;const b=mBill(ev.id,n);if(!b
   printJobs([{p:AX.printers.beleg==="dialog"?"theke":AX.printers.beleg,ops:o,html:`<div class="bon"><div class="bon-h">Zwischenrechnung</div><div class="bon-m">${tLabel(n)}</div><table>${lines.map(l=>`<tr><td>${l.q}×</td><td>${esc(l.name)}</td><td class="r">${eur(l.price*l.q)}</td></tr>`).join("")}</table><div class="bon-s"><span>Summe</span><b>${eur(linesSum(lines))}</b></div></div>`}]);toast("Zwischenrechnung geht raus")}
 $("om").addEventListener("click",e=>{const g=a=>e.target.closest&&e.target.closest("["+a+"]");let b;
   if(b=g("data-omp")){omAdd(b.dataset.omp);return}
+  if(b=g("data-omcm")){if(OM.edit===b.dataset.omcm)OM.edit=null;omDec(b.dataset.omcm);return}
+  if(b=g("data-omseat")){OM.seat=OM.seat===b.dataset.omseat?null:b.dataset.omseat;omRender();return}
+  if(b=g("data-ompl")){const [i,v]=b.dataset.ompl.split("|");omSeat(i,+v);return}
   if(b=g("data-omc")){if(OM.edit)omEditLine();OM.edit=OM.edit===b.dataset.omc?null:b.dataset.omc;OM.note=false;omRender();return}
   if(b=g("data-omei")){const ev=mEv()||M_TEST;const bill=mBill(ev.id,OM.n);const l=bill&&bill.lines.find(x=>x.i===OM.edit);if(!l)return;const ni=$("om-inote");if(ni&&ni.value.trim()!==(l.note||""))omEditLine();
     if(+b.dataset.omei>0){l.q++;bill.t=Date.now();axSave();omRender()}else{if(l.q-(l.s||0)<=1)OM.edit=null;omDec(l.i)}return}
@@ -6022,17 +6053,19 @@ $("om").addEventListener("click",e=>{const g=a=>e.target.closest&&e.target.close
   if(b=g("data-ombk")){OM.beleg=b.dataset.ombk;omRender();return}
   if(b=g("data-omgang")){const ev=mEv()||M_TEST;const bill=mBill(ev.id,OM.n,true);gangSet(bill,+b.dataset.omgang);axSave();omRender();return}
   if(b=g("data-ompers")){const ev=mEv()||M_TEST;const bill=mBill(ev.id,OM.n,true);bill.p=Math.max(1,tPers(ev,OM.n,bill)+(+b.dataset.ompers));axSave();omRender();return}
-  if(b=g("data-omt")){const v=b.dataset.omt;if(OM.move){omMove(v==="T"?"T":+v);return}OM.n=v==="T"?"T":+v;OM.page="g";OM.note=false;OM.bill=false;OM.edit=null;omRender();return}
+  if(b=g("data-omt")){const v=b.dataset.omt;if(OM.move){omMove(v==="T"?"T":+v);return}OM.last=null;OM.seat=null;OM.n=v==="T"?"T":+v;OM.page="g";OM.note=false;OM.bill=false;OM.edit=null;omRender();return}
   if(b=g("data-ompage")){OM.page=b.dataset.ompage;omRender();return}
   if(b=g("data-omqn")){const i=$("om-note");if(i){const q=b.dataset.omqn;i.value=i.value?(i.value.includes(q)?i.value:i.value+", "+q):q;const ev=mEv()||M_TEST;const bill=mBill(ev.id,OM.n,true);bill.on=i.value;axSave()}return}
   if(b=g("data-ompay")){omPay(b.dataset.ompay);return}
   if(b=g("data-omname")){const i=$("om-who");if(i)i.value=b.dataset.omname;return}
   if(b=g("data-omev")){AS.ev=b.dataset.omev;OM.menu=false;OM.n=null;omRender();return}
   if(b=g("data-om")){const w=b.dataset.om;
+    if(w==="undo"){if(OM.last){if(OM.edit===OM.last)OM.edit=null;omDec(OM.last)}return}
     if(w==="menu"){OM.menu=true;omRender()}
     else if(w==="back"){OM.menu=false;OM.setup=false;omRender()}
     else if(w==="who"){OM.menu=false;OM.setup=true;omRender();const i=$("om-who");if(i)i.focus()}
     else if(w==="close")omClose();
+    else if(w==="pos"){const n=OM.n;omClose();openPos(n)}
     else if(w==="tables"){if(OM.edit)omEditLine();const i=$("om-note");if(i){const ev=mEv()||M_TEST;const bill=mBill(ev.id,OM.n);if(bill){bill.on=i.value.trim();axSave()}}OM.n=null;OM.note=false;omRender()}
     else if(w==="bill"){OM.bill=true;OM.pay=null;omRender()}
     else if(w==="order"){OM.bill=false;omRender()}

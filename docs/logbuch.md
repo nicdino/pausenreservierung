@@ -3,6 +3,7 @@
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
 ## 21.12.2026, Robin
+- Orderman (V 21.12. S): „−“ an jedem noch nicht gesendeten Produkt und Knopf ↶ für das zuletzt Angetippte. Essen in der Rechnung antippen und einem Platz zuordnen, „Essen pro Platz“ und Platz auf dem Küchenbon. „Wer hat was bestellt“ in der Rechnung (Uhrzeit, Bedienung, Produkte). Veranstaltung im Orderman fest, wechseln nur in der großen Ansicht. Tisch im großen Mondo-Plan antippen öffnet jetzt dieselbe Ansicht wie im Orderman (Getränke und Speisen), Knopf „Große Kasse“ in der Rechnung. Oben Abstand zur Handy-Kamera, kein Zoomen per Doppeltipp mehr. Offen: Beispielbilder voller Mondo-Plan für Robin
 - Inventur: Felder sind jetzt schon mit dem erwarteten Bestand ausgefüllt, nur ändern, was beim Zählen anders ist. „Alles leeren“ für komplett neu zählen, „Leere Felder mit Bestand füllen“ füllt wieder auf. Version „V 21.12. A“
 - Bestand: Was noch nie geliefert oder gezählt wurde (Capri, Haribo, Riegel usw.), zeigt keine Abweichung mehr, die erste Inventur gilt als Startwert. Wein 0,75 l und 1 l wird zusammen in Litern angezeigt, auch was fehlt. Version „V 21.12. B“
 - Pausenreservierung für alle: Rolle „Nur Dienstplan“ abgeschafft, solche Konten werden automatisch zu „Mitarbeiter“, sobald Robin oder Nico die App öffnet
