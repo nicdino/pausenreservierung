@@ -318,8 +318,7 @@ body.stdedit .plan3 .ed-foot [data-ea="done"]::after{content:" & speichern"}
 .dp-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:18px}.dp-day{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:8px;min-height:90px;display:grid;align-content:start;gap:6px}.dp-day.free{background:var(--sunk);opacity:.75}.dp-day.today{outline:2px solid #2f6fd6}
 .dp-dayh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:4px}.dp-dayh span{color:var(--muted);font-size:13px}
 .dp-slot{border-left:4px solid var(--line);padding:4px 6px;border-radius:6px;background:var(--paper)}.dp-slot.prio{border-left-color:var(--hot)}.dp-slot.me{border-left-color:#2e9e5b}.dp-slot>b{display:block;font-size:17px}.dp-slot>span{display:block;font-size:13px;color:var(--muted);line-height:1.25}.dp-slot ul{list-style:none;margin:4px 0 0;padding:0;font-size:14px}.dp-slot li.me{color:#2e7d4f;font-weight:700}
-body.area-dienst #atabs [data-atab="dplan"]{margin-bottom:14px}
-@media (max-width:900px){.dp-grid{grid-template-columns:repeat(7,minmax(140px,1fr));overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px;-webkit-overflow-scrolling:touch}.dp-day{scroll-snap-align:start;min-height:150px}.dp-swipe{display:block!important}}.dp-swipe{display:none;color:var(--muted);font-size:13px;margin:-4px 0 8px}
+@media (max-width:900px){.dp-grid{grid-template-columns:1fr}.dp-day{min-height:0;grid-template-columns:92px 1fr;align-items:start}.dp-day.free{padding:6px 8px}.dp-dayh{border:0;flex-direction:column;padding:0}.dp-day>.dp-slot~.dp-slot{grid-column:2}}
 .dp-my{display:grid;grid-template-columns:110px 110px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-left:5px solid #2e9e5b;border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}.dp-my.prio{border-color:var(--hot)}.dp-myd b,.dp-myt b{display:block;font-size:18px}.dp-myd span,.dp-myt small,.dp-myn small{display:block;color:var(--muted);font-size:14px}.dp-myn b{font-size:17px}
 .dp-cal{display:flex;gap:6px;flex-wrap:wrap}.dp-cal .ghost{padding:8px 12px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
 @media (max-width:640px){.dp-my{grid-template-columns:1fr 1fr}.dp-myn,.dp-cal{grid-column:1/-1}.dp-cal>*{flex:1;justify-content:center}}
@@ -2662,7 +2661,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="21.12. I";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="21.12. J";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -5668,7 +5667,7 @@ function dpIcs(list){const x=s=>String(s||"").replace(/[\\;,]/g,m=>"\\"+m).repla
   const ev=list.map(e=>{const t=dpTimes(e);return ["BEGIN:VEVENT","UID:casa-"+e.id.replace(/[^\w-]/g,"")+"@casahub","DTSTAMP:"+now,t?"DTSTART;TZID=Europe/Berlin:"+t[0]:"DTSTART;VALUE=DATE:"+e.date.replace(/-/g,""),t?"DTEND;TZID=Europe/Berlin:"+t[1]:"DTEND;VALUE=DATE:"+dpAdd(e.date,1).replace(/-/g,""),"SUMMARY:"+x(dpCalTxt(e)),"LOCATION:"+x("Saalbau Witten"+(e.room?", "+e.room:"")),"DESCRIPTION:"+x("Dienstplan CaSa Hub"),"BEGIN:VALARM","TRIGGER:-PT2H","ACTION:DISPLAY","DESCRIPTION:"+x(dpCalTxt(e)),"END:VALARM","END:VEVENT"].join("\r\n")});
   return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//CaSa Hub//Dienstplan//DE","CALSCALE:GREGORIAN","BEGIN:VTIMEZONE","TZID:Europe/Berlin","BEGIN:DAYLIGHT","TZOFFSETFROM:+0100","TZOFFSETTO:+0200","DTSTART:19700329T020000","RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU","END:DAYLIGHT","BEGIN:STANDARD","TZOFFSETFROM:+0200","TZOFFSETTO:+0100","DTSTART:19701025T030000","RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU","END:STANDARD","END:VTIMEZONE"].concat(ev,["END:VCALENDAR"]).join("\r\n")}
 function dpIcsGet(list,name){const blob=new Blob([dpIcs(list)],{type:"text/calendar;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name+".ics";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast("Datei öffnen, dann „Hinzufügen“ tippen.")}
-function dpTabs(){return DP_STAFF||!dpAdmin()?[["dplan","Dienstplan"],["wann","Wann kann ich?"],["meine","Meine Schichten"],["news","Infos"]]:[["dplan","Dienstplan"],["einteilen","Einteilen"],["leute","Mitarbeiter"],["wann","Wann kann ich?"],["meine","Meine Schichten"],["news","Infos"]]}
+function dpTabs(){return DP_STAFF||!dpAdmin()?[["wann","Wann kann ich?"],["meine","Meine Schichten"],["dplan","Dienstplan"],["news","Infos"]]:[["einteilen","Einteilen"],["dplan","Dienstplan"],["leute","Mitarbeiter"],["wann","Wann kann ich?"],["meine","Meine Schichten"],["news","Infos"]]}
 /* Wochen-Fristen (Wunsch Robin 21.12.2026): die Termine einer Woche (Mo bis So) stehen spätestens am Montag davor drin,
    abgestimmt wird bis Freitag vor der Woche 12 Uhr, dann kommt der Dienstplan. Kommentare pro Termin in plan/av_<uid> (c),
    Infos an alle in plan/main (news), fertige Wochen in plan/main (wk). Was schon gesehen wurde, merkt sich das Gerät (casahub_dp_seen) */
@@ -5725,7 +5724,7 @@ function dpView2(tab,L,me){
     return `<div class="inv-top"><div><b>Deine Schichten</b><small>${m.length?(m.length===1?"Eine Schicht":m.length+" Schichten")+" eingeteilt. Nur das, wo du dran bist.":"Du bist gerade für keine Schicht eingeteilt."}</small></div>${m.length>1?`<button type="button" class="btn-solid" data-dpics="all">Alle in den Kalender</button>`:""}</div>`
       +(m.length?dpWeeks(m,e=>`<div class="dp-my${e.prio?" prio":""}"><div class="dp-myd"><b>${esc(dpWdL(e.date))}</b><span>${fdS(e.date)}</span></div><div class="dp-myt"><b>${e.beg?esc(e.beg)+" Uhr":"Zeit kommt noch"}</b>${e.end?`<small>bis ca. ${esc(e.end)}</small>`:""}</div><div class="dp-myn"><b>${esc(e.name)}</b>${e.room?`<small>${esc(e.room)}</small>`:""}<small>Mit dir: ${e.as.filter(x=>x!==me.id).map(x=>esc(dpNm(x))).join(", ")||"noch niemand"}</small></div><div class="dp-cal"><button type="button" class="ghost" data-dpics="${esc(e.id)}">Apple Kalender</button><a class="ghost" target="_blank" rel="noopener" href="${esc(dpGcal(e))}">Google Kalender</a></div></div>`):"")}
   if(tab==="dplan"){const ws=[...new Set(L.map(e=>dpMon(e.date)))];
-    return `<div class="inv-top"><div><b>Dienstplan</b><small>Die ganze Woche auf einen Blick. Beginn ist die Zeit, ab der ihr da seid. Dein Name ist grün.</small></div></div><p class="dp-swipe">Zur Seite wischen für die ganze Woche.</p>`+(ws.length?ws.map(k=>{const pub=obj(DP.wk[k]).pub;
+    return `<div class="inv-top"><div><b>Dienstplan</b><small>Die ganze Woche auf einen Blick. Beginn ist die Zeit, ab der ihr da seid. Dein Name ist grün.</small></div></div>`+(ws.length?ws.map(k=>{const pub=obj(DP.wk[k]).pub;
       return `<h3 class="inv-h dp-wk"><span>${dpWkName(k)}</span>${dpWkInfo(k)}</h3><div class="dp-grid">${[0,1,2,3,4,5,6].map(i=>{const d=dpAdd(k,i);const evs=L.filter(e=>e.date===d||(e.to&&e.date<d&&e.to>=d));
         return `<div class="dp-day${evs.length?"":" free"}${d===isoD()?" today":""}"><div class="dp-dayh"><b>${DP_WD[(i+1)%7]}</b><span>${fdS(d).slice(0,6)}</span></div>${evs.length?evs.map(e=>`<div class="dp-slot${e.prio?" prio":""}${e.as.includes(me.id)?" me":""}"><b>${e.beg?esc(e.beg):`<small class="dp-muted">Zeit offen</small>`}</b><span>${esc(e.name)}</span><ul>${e.as.length?e.as.map(x=>`<li${x===me.id?' class="me"':""}>${esc(dpNm(x))}</li>`).join(""):`<li class="dp-muted">${pub?"Niemand":"Noch offen"}</li>`}</ul></div>`).join(""):`<small class="dp-muted">frei</small>`}</div>`}).join("")}</div>`}).join(""):empty)}
   if(tab==="news"){const N=dpNews();const ad=!DP_STAFF&&dpAdmin();
@@ -6132,9 +6131,11 @@ window.CASA_X={S,AS,AREAS,AREA_TABS,AX:()=>AX,AREA:()=>AREA,P:()=>P,dpTabs,setAr
    "body.side-mini .side .qs-side{justify-content:center;padding-inline:0}body.side-mini .side .qs-side .lbl{display:none}@media (max-width:899px){body.side-mini .side .qs-side{justify-content:flex-start;padding-inline:12px}body.side-mini .side .qs-side .lbl{display:inline}}",
    /* kompakte Startseite */
    ".hs-box{gap:16px}",
-   ".hs-tiles{grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px}",
-   ".hs-tile{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;align-items:center;padding:16px 18px;min-height:0;border-radius:16px}",
-   ".hs-tile svg{grid-row:span 3;width:38px;height:38px;align-self:center}",
+   /* Wunsch Robin 21.12.2026: große Kacheln, immer zwei nebeneinander, Dienstplan oben */
+   ".hs-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}",
+   ".hs-tile[data-area=dienst]{order:-1}",
+   ".hs-tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;padding:18px;min-height:150px;border-radius:18px}",
+   ".hs-tile svg{width:40px;height:40px;margin-bottom:4px}",
    ".hs-tile b{font-size:21px}.hs-tile span{font-size:14px;line-height:1.35}.hs-tile em{margin-top:4px;font-size:12px}",
    ".hs-tile em:empty{display:none}",
    ".hs-next{display:grid;gap:8px}.hs-next h3{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}",
@@ -6142,7 +6143,7 @@ window.CASA_X={S,AS,AREAS,AREA_TABS,AX:()=>AX,AREA:()=>AREA,P:()=>P,dpTabs,setAr
    ".hs-nl button{flex:none;display:grid;gap:2px;text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;max-width:260px}",
    ".hs-nl button b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hs-nl button small{color:var(--muted);font-size:12.5px}",
    ".hs-nl button.today{border-color:var(--accent);border-width:2px}",
-   "@media (max-width:600px){.hs-head h2{font-size:26px}.hs-tile{padding:13px 15px}.hs-tile b{font-size:19px}.hs-tile span{display:none}.hs-tile svg{grid-row:span 2;width:32px;height:32px}}"
+   "@media (max-width:600px){.hs-head h2{font-size:26px}.hs-tiles{gap:10px}.hs-tile{padding:14px;min-height:128px;gap:4px}.hs-tile b{font-size:18px;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}.hs-tile span{display:none}.hs-tile svg{width:34px;height:34px}.hs-tile em{font-size:11.5px;line-height:1.3}}"
   ].join("\n");document.head.appendChild(st)}
   var IC='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
   /* was es alles gibt */
