@@ -3,6 +3,7 @@
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
 ## 21.12.2026, Robin
+- Für Nico (Tagesende): Robin ist zufrieden. Bitte prüfen: Firebase Blaze für Push wirklich kostenlos? Sonst weglassen. Neues App-Symbol auf dem iPhone erst nach Löschen und neu „Zum Home-Bildschirm“
 - V 21.12. V: Tische, die bezahlt haben (höchstens 2 Stunden her, keine offene Rechnung), sind grün mit Uhrzeit, im Plan, bei „Tische groß“ (oben bei den besetzten) und im Orderman (`tPaidAt`)
 - V 21.12. U: Aus Versehen beim Mondo-Jahresauftakt Gebuchtes (ca. 12 €) wandert einmalig nach Test (`axFixJa("ja27c")`), Reservierungen bleiben. Neues App-Symbol: ganz rot mit weißem Dach und CASA, kein Kasten im Kasten mehr (`?v=3`). Orderman beim ersten Mal nur „Wer bist du?“: Namen antippen (aus Orderman und Dienstplan) oder eintippen, fertig
 - Orderman (V 21.12. S): „−“ an jedem noch nicht gesendeten Produkt und Knopf ↶ für das zuletzt Angetippte. Essen in der Rechnung antippen und einem Platz zuordnen, „Essen pro Platz“ und Platz auf dem Küchenbon. „Wer hat was bestellt“ in der Rechnung (Uhrzeit, Bedienung, Produkte). Veranstaltung im Orderman fest, wechseln nur in der großen Ansicht. Tisch im großen Mondo-Plan antippen öffnet jetzt dieselbe Ansicht wie im Orderman (Getränke und Speisen), Knopf „Große Kasse“ in der Rechnung. Oben Abstand zur Handy-Kamera, kein Zoomen per Doppeltipp mehr. Offen: Beispielbilder voller Mondo-Plan für Robin
