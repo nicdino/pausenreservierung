@@ -2655,7 +2655,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="21.12. F";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="21.12. G";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -5584,9 +5584,9 @@ let dragSkipAt=0;
    Firestore: plan/main {o:{evId:{beg,need,as:[pid]}}, ppl:{pid:{n}}, list:[…], names:{pid:name}} schreibt Admin/Team,
    plan/av_<uid> {name, ev:{evId:"ja"|"vl"|"nein"}} schreibt jeder selbst. Lokal casahub_dienst_v1. */
 const DP_LS="casahub_dienst_v1";
-let DP={o:{},ppl:{},list:null,names:{},wk:{},news:[],av:{},team:{},got:false,err:false};let pdb=null,dpT=null,dpAvT=null,DP_STAFF=false;
-try{const l=JSON.parse(localStorage.getItem(DP_LS)||"null");if(l&&typeof l==="object"){DP.o=obj(l.o);DP.ppl=obj(l.ppl);DP.av=obj(l.av);DP.list=Array.isArray(l.list)?l.list:null;DP.names=obj(l.names);DP.wk=obj(l.wk);DP.news=Array.isArray(l.news)?l.news:[]}}catch(e){}
-function dpLocal(){try{localStorage.setItem(DP_LS,JSON.stringify({o:DP.o,ppl:DP.ppl,av:DP.av,list:DP.list,names:DP.names,wk:DP.wk,news:DP.news}))}catch(e){}}
+let DP={o:{},ppl:{},list:null,names:{},wk:{},news:[],fx:{},av:{},team:{},got:false,err:false};let pdb=null,dpT=null,dpAvT=null,DP_STAFF=false;
+try{const l=JSON.parse(localStorage.getItem(DP_LS)||"null");if(l&&typeof l==="object"){DP.o=obj(l.o);DP.ppl=obj(l.ppl);DP.av=obj(l.av);DP.list=Array.isArray(l.list)?l.list:null;DP.names=obj(l.names);DP.wk=obj(l.wk);DP.fx=obj(l.fx);DP.news=Array.isArray(l.news)?l.news:[]}}catch(e){}
+function dpLocal(){try{localStorage.setItem(DP_LS,JSON.stringify({o:DP.o,ppl:DP.ppl,av:DP.av,list:DP.list,names:DP.names,wk:DP.wk,news:DP.news,fx:DP.fx}))}catch(e){}}
 function dpMe(){const u=FB&&FB.user;return u?{id:u.uid,n:u.displayName||(u.email||"").split("@")[0]}:{id:"local",n:"Ich"}}
 function dpAdmin(){return !(FB&&FB.role)||FB.role==="admin"||FB.role==="dev"}
 function dpT2m(t){const m=/^(\d{1,2})[:.](\d{2})/.exec(t||"");return m?+m[1]*60+ +m[2]:null}
@@ -5608,20 +5608,24 @@ function dpPeople(){const P={};const add=(id,n,x)=>{if(!id||!n)return;P[id]=Obje
 function dpName(id){const p=dpPeople().find(x=>x.id===id);return p?p.n:(DP.names[id]||"Unbekannt")}
 function dpAv(pid,evId){return (obj(obj(DP.av[pid]).ev))[evId]||""}
 function dpSaveMain(){if(DP_STAFF)return;const names={};dpPeople().forEach(p=>names[p.id]=p.n);DP.list=dpList();DP.names=names;dpLocal();
-  if(!pdb)return;clearTimeout(dpT);dpT=setTimeout(async()=>{try{await pdb.doc("plan/main").set({o:DP.o,ppl:DP.ppl,list:DP.list,names:DP.names,wk:DP.wk,news:DP.news})}catch(e){if(!DP.err)toast("Dienstplan konnte nicht gespeichert werden.")}dpT=null},700)}
+  if(!pdb)return;clearTimeout(dpT);dpT=setTimeout(async()=>{try{await pdb.doc("plan/main").set({o:DP.o,ppl:DP.ppl,list:DP.list,names:DP.names,wk:DP.wk,news:DP.news,fx:DP.fx})}catch(e){if(!DP.err)toast("Dienstplan konnte nicht gespeichert werden.")}dpT=null},700)}
 function dpSaveAv(){const me=dpMe();dpLocal();if(!pdb)return;const a=obj(DP.av[me.id]);clearTimeout(dpAvT);
   dpAvT=setTimeout(async()=>{try{await pdb.doc("plan/av_"+me.id).set(Object.assign({name:me.n,ev:obj(a.ev),c:obj(a.c),t:Date.now()},a.np?{np:1}:{}))}catch(e){if(!DP.err)toast("Speichern hat nicht geklappt.")}dpAvT=null},400)}
-function dpMain(d){if(dpT||!d)return;DP.o=obj(d.o);DP.ppl=obj(d.ppl);DP.list=Array.isArray(d.list)?d.list:null;DP.names=obj(d.names);DP.wk=obj(d.wk);DP.news=Array.isArray(d.news)?d.news:[];DP.got=true;dpLocal();
+function dpMain(d){if(dpT||!d)return;DP.o=obj(d.o);DP.ppl=obj(d.ppl);DP.list=Array.isArray(d.list)?d.list:null;DP.names=obj(d.names);DP.wk=obj(d.wk);DP.fx=obj(d.fx);DP.news=Array.isArray(d.news)?d.news:[];DP.got=true;dpLocal();dpNames1();
   if(!DP_STAFF&&dpAdmin()&&JSON.stringify(DP.list)!==JSON.stringify(dpList()))dpSaveMain();dpRerender()}
 function dpRerender(){try{dpPickCheck()}catch(e){}if(!$("hubstart").hidden)dpNoteStart();if(AREA!=="dienst")return;const a=document.activeElement;if(a&&a.closest&&a.closest("#view-area")&&/INPUT|SELECT/.test(a.tagName))return;renderArea()}
 function dpAttach(staff){pdb=fbAdapter(FB.fs);DP_STAFF=!!staff;const err=()=>{DP.err=true;dpRerender()};
   pdb.collection("plan").onSnapshot(q=>{DP.err=false;let main=null;q.docs.forEach(d=>{if(!d.exists)return;if(d.id==="main")main=d.data();else if(d.id.startsWith("av_")&&!(dpAvT&&d.id==="av_"+dpMe().id))DP.av[d.id.slice(3)]=d.data()});
     if(main)dpMain(main);else{DP.got=true;if(!DP_STAFF&&dpAdmin())dpSaveMain();dpRerender()}},err);
   if(staff)return;
-  FB.fs.collection("team").get().then(async q=>{const nm=await teamNames();q.docs.forEach(d=>{const v=d.data()||{};DP.team[d.id]={name:v.aname||nm[d.id]||v.name||"",email:v.email||"",role:v.role||"member"}});dpRerender()}).catch(()=>{})}
+  FB.fs.collection("team").get().then(async q=>{const nm=await teamNames();q.docs.forEach(d=>{const v=d.data()||{};DP.team[d.id]={name:v.aname||nm[d.id]||v.name||"",email:v.email||"",role:v.role||"member"}});DP.teamGot=true;dpNames1();dpRerender()}).catch(()=>{})}
 function enterStaff(){setTimeout(nameCheck,0);DP_STAFF=true;document.body.classList.add("staffonly");agShow("none");$("teambtn").hidden=true;setSync(navigator.onLine!==false,"Dienstplan");dpAttach(true);setArea("dienst")}
 /* Namen (Wunsch Robin 21.12.2026): Admins ändern Namen (Team-Dokument aname, config/names), Namen ohne Konto stehen in plan/main ppl.
    Wer sich anmeldet und noch nicht zugeordnet ist, wählt seinen Namen aus den freien aus (ppl[id].uid = Konto, Schichten wandern mit) */
+/* Einmalig: Robins Liste der WhatsApp-Gruppe (21.12.2026). Wer schon mit gleichem Namen drin ist, kommt nicht doppelt */
+const DP_NAMES1=["Claudia Krüger","Emma Lever","Florian Erdmann","Gaetano Covelli","Johanna Gerulat","Juli Lechner","Julian Bursy","Lilly Piotrowicz","Moritz Heitzer","Nicolino Simone","Peter Bracht","Paolina Simone","Thilo Hucklenbroich","Tim Lücking","Luis Wronner","Phil Shamas"];
+function dpNames1(){if(DP_STAFF||!dpAdmin()||!DP.got||!DP.teamGot||obj(DP.fx).names1||dpT)return;DP.fx=obj(DP.fx);const nz=x=>String(x||"").toLowerCase().replace(/\s+/g," ").trim();const have=new Set(dpPeople().map(p=>nz(p.n)));Object.values(DP.ppl).forEach(q=>q&&have.add(nz(q.n)));
+  DP_NAMES1.forEach((n,i)=>{if(have.has(nz(n)))return;DP.ppl["n1_"+i]={n}});DP.fx.names1=1;dpSaveMain()}
 function dpRename(id,v){if(DP.ppl[id]){DP.ppl[id].n=v;dpSaveMain();return}
   if(DP.team[id])DP.team[id].name=v;if(DP.av[id])DP.av[id].name=v;Object.values(DP.ppl).forEach(q=>{if(q&&q.uid===id)q.n=v});DP.names[id]=v;dpSaveMain();
   if(FB&&FB.fs){FB.fs.doc("team/"+id).update({name:v,aname:v}).catch(()=>toast("Name im Team konnte nicht gespeichert werden."));FB.fs.doc("config/names").set({[id]:v},{merge:true}).catch(()=>{})}}
