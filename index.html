@@ -961,6 +961,7 @@ body.area-foyer .offarea,body.area-foyer #view-area,body:not(.area-foyer) .foyer
 .inv-mix{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;font-size:15px}.inv-mix input{width:74px;padding:10px 8px;font:inherit;font-size:18px;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .inv-neg{color:var(--accent)}
 .inv-pm{min-width:52px;min-height:48px;font-size:24px;font-weight:700;padding:4px 10px}
+.inv-wsum{margin:8px 0 4px;padding:10px 14px;border-radius:10px;background:var(--sunk,var(--bg));border:1px dashed var(--line);font-size:15px}.inv-wsum b{font-size:17px}
 .inv-miss-list{display:grid;gap:6px;margin-bottom:14px}.inv-mrow{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:12px;font-size:17px}
 .inv-mrow.neg{background:color-mix(in srgb,var(--accent) 10%,transparent)}.inv-mrow.neg b{color:var(--accent)}.inv-mrow.pos{background:color-mix(in srgb,#2e9e5b 12%,transparent)}.inv-mrow.pos b{color:#2e9e5b}.inv-sum{min-width:130px;text-align:right;font-variant-numeric:tabular-nums}
 .inv-bar{position:sticky;bottom:0;display:flex;gap:10px;justify-content:flex-end;padding:12px 0;margin-top:14px;background:var(--bg);border-top:1px solid var(--line)}.inv-bar .big{padding:16px 22px;font-size:18px}
@@ -2637,7 +2638,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="21.12. A";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="21.12. B";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -5332,24 +5333,32 @@ function invLogSorted(){return INV.log.slice().sort((a,b)=>a.t-b.t)}
 /* Theoretisch (st): Start, Bestellungen, minus Kassenbericht. Tatsächlich = theoretisch + Abweichungen (dif).
    Abweichungen kommen aus Inventuren (gezählt minus erwartet, gespeichert in dq) und Plus/Minus beim tatsächlichen Bestand (Eintrag "dif") (Wunsch Robin 14.12.2026) */
 function invIsCount(e){return e.k==="inv"&&e.note!=="Start bei 0"&&e.note!=="Korrektur"&&(+e.t||0)>(+INV.z||0)}
-function invCalc(noLive){const st={},li={},dif={};invLogSorted().forEach(e=>{const q=obj(e.q);
-    if(invIsCount(e)){const dq=e.dq?obj(e.dq):null;Object.keys(q).forEach(id=>{const d=dq?(+dq[id]||0):(+q[id]||0)-((st[id]||0)+(dif[id]||0));dif[id]=(dif[id]||0)+d});return}
+/* Wunsch Robin 21.12.2026: Wurde ein Produkt nie geliefert, nie gezählt und nie von Hand gesetzt (z. B. Capri, Haribo, Riegel), kann bei der ersten Inventur nichts fehlen oder zu viel sein. Die erste Zählung ist dann der Startwert (src = hat schon einen echten Ausgangswert) */
+function invCalc(noLive){const st={},li={},dif={},src={};invLogSorted().forEach(e=>{const q=obj(e.q);
+    if(invIsCount(e)){const dq=e.dq?obj(e.dq):null;Object.keys(q).forEach(id=>{if(!src[id]){src[id]=1;st[id]=+q[id]||0;dif[id]=0;li[id]=e;return}const d=dq?(+dq[id]||0):(+q[id]||0)-((st[id]||0)+(dif[id]||0));dif[id]=(dif[id]||0)+d});return}
     if(e.k==="dif"){Object.keys(q).forEach(id=>{dif[id]=(dif[id]||0)+(+q[id]||0)});return}
-    Object.keys(q).forEach(id=>{const v=+q[id]||0;if(e.k==="inv"){st[id]=v;li[id]=e;if(e.note==="Start bei 0"||!INV.z||e.t<=INV.z)dif[id]=0}else if(e.k==="verb")st[id]=(st[id]||0)-v;else st[id]=(st[id]||0)+v})});
+    Object.keys(q).forEach(id=>{const v=+q[id]||0;if(e.k==="lief"||(e.k==="inv"&&e.note!=="Start bei 0"&&INV.z&&e.t>INV.z))src[id]=1;if(e.k==="inv"){st[id]=v;li[id]=e;if(e.note==="Start bei 0"||!INV.z||e.t<=INV.z)dif[id]=0}else if(e.k==="verb")st[id]=(st[id]||0)-v;else st[id]=(st[id]||0)+v})});
   const live=noLive?{}:invLive(li);Object.keys(live).forEach(id=>{if(st[id]!=null||INV.z)st[id]=(st[id]||0)-live[id]});
-  const ist={};new Set([...Object.keys(st),...Object.keys(dif)]).forEach(id=>{ist[id]=(st[id]||0)+(dif[id]||0)});return{st,live,dif,ist}}
+  const ist={};new Set([...Object.keys(st),...Object.keys(dif)]).forEach(id=>{ist[id]=(st[id]||0)+(dif[id]||0)});return{st,live,dif,ist,src}}
 function invStock(){return invCalc().st}
 function invIst(){return invCalc().ist}
 function invDifTxt(v,it){v=Math.round(+v||0);return v<0?invQty(-v,it)+" fehlen":v>0?invQty(v,it)+" mehr":"stimmt"}
-function invIstView(){const c=invCalc();const L=invItems();
-  const miss=L.filter(it=>Math.round(c.dif[it.id]||0)!==0).sort((a,b)=>(c.dif[a.id]||0)-(c.dif[b.id]||0));
+/* Wein 0,75 l und 1 l zählen zusammen in Litern (Wunsch Robin 21.12.2026) */
+const WINE_SUM=[["weissfl","weissfl1","Weißwein"],["rotfl","rotfl1","Rotwein"]];
+function wineLtr(a,b,get){const L=invItems();const A=L.find(x=>x.id===a),B=L.find(x=>x.id===b);if(!A||!B)return null;const x=get(a),y=get(b);if(x==null&&y==null)return null;return (+x||0)*invVol(A)+(+y||0)*invVol(B)}
+function wineSumInner(w,get,dif){const v=wineLtr(w[0],w[1],get);if(v==null)return `${w[2]} zusammen: noch nichts eingetragen`;const fl=(Math.round(v/0.75*10)/10).toLocaleString("de-DE");
+  return dif?`${w[2]} zusammen: <b>${v<0?invLtr(-v)+" fehlen":v>0?invLtr(v)+" mehr":"stimmt"}</b>`:`${w[2]} zusammen: <b>${invLtr(v)}</b>, umgerechnet ${fl} Flaschen à 0,75 l`}
+function wineSumHtml(l,get){return WINE_SUM.filter(w=>l.some(x=>x.id===w[0])).map(w=>`<div class="inv-wsum" data-invwine="${w[0]}">${wineSumInner(w,get)}</div>`).join("")}
+function invIstView(){const c=invCalc();const L=invItems();const WID=WINE_SUM.flatMap(w=>w.slice(0,2));
+  const miss=L.filter(it=>!WID.includes(it.id)&&Math.round(c.dif[it.id]||0)!==0).sort((a,b)=>(c.dif[a.id]||0)-(c.dif[b.id]||0));
+  const wmiss=WINE_SUM.map(w=>[w,wineLtr(w[0],w[1],id=>c.dif[id]||0)]).filter(x=>x[1]!=null&&Math.abs(x[1])>=0.05);
   let h=`<div class="inv-top"><div><b>Tatsächlicher Bestand</b><small>So viel ist wirklich da. Das ist der theoretische Bestand plus alles, was bei Inventuren gefehlt hat oder zu viel war. Fehlt was (verschenkt, kaputt), einfach mit Minus abziehen, ist mehr da, mit Plus.</small></div></div>`;
   h+=`<div class="inv-actions"><button class="btn-solid" data-invgo="inventur">Inventur machen</button><button class="ghost" data-invgo="bestand">Theoretischer Bestand</button></div>`;
-  h+=`<h3 class="inv-h">Was fehlt im Vergleich zu den Kassenberichten</h3>`+(miss.length?`<div class="inv-miss-list">${miss.map(it=>{const d=Math.round(c.dif[it.id]);return `<div class="inv-mrow ${d<0?"neg":"pos"}"><span>${invName(it)}</span><b>${invDifTxt(d,it)}</b></div>`}).join("")}</div>`
+  h+=`<h3 class="inv-h">Was fehlt im Vergleich zu den Kassenberichten</h3>`+(miss.length||wmiss.length?`<div class="inv-miss-list">${wmiss.map(([w,v])=>`<div class="inv-mrow ${v<0?"neg":"pos"}"><span>${w[2]} <span class="sz">0,75 l und 1 l zusammen</span></span><b>${v<0?invLtr(-v)+" fehlen":invLtr(v)+" mehr"}</b></div>`).join("")}${miss.map(it=>{const d=Math.round(c.dif[it.id]);return `<div class="inv-mrow ${d<0?"neg":"pos"}"><span>${invName(it)}</span><b>${invDifTxt(d,it)}</b></div>`}).join("")}</div>`
     :`<div class="m-empty inv-hint">Bis jetzt fehlt nichts. Nach der nächsten Inventur oder wenn du hier Plus oder Minus drückst, steht hier, was fehlt.</div>`);
   h+=invGroups().map(([cn,l])=>`<h3 class="inv-h">${esc(cn)}</h3><div class="inv-rows">${l.map(it=>{const v=Math.round(c.ist[it.id]||0);const d=Math.round(c.dif[it.id]||0);
     return `<div class="inv-row"><div class="inv-n">${invName(it)}<small>${d?invDifTxt(d,it)+" gegenüber theoretisch":"wie theoretisch"}</small></div>
-      <div class="inv-in"><b class="inv-sum${v<0?" inv-neg":""}">${invQty(v,it)}</b><button class="ghost inv-pm" data-invdif="${esc(it.id)}|-1" aria-label="${esc(it.n)} eins weniger">−</button><button class="ghost inv-pm" data-invdif="${esc(it.id)}|1" aria-label="${esc(it.n)} eins mehr">+</button></div></div>`}).join("")}</div>`).join("");
+      <div class="inv-in"><b class="inv-sum${v<0?" inv-neg":""}">${invQty(v,it)}</b><button class="ghost inv-pm" data-invdif="${esc(it.id)}|-1" aria-label="${esc(it.n)} eins weniger">−</button><button class="ghost inv-pm" data-invdif="${esc(it.id)}|1" aria-label="${esc(it.n)} eins mehr">+</button></div></div>`}).join("")}</div>${wineSumHtml(l,id=>c.ist[id]||0)}`).join("");
   return h}
 function invAddDif(id,n){const last=INV.log.length?invLogSorted()[INV.log.length-1]:null;
   if(last&&last.k==="dif"&&Date.now()-last.t<15*60000){const e=INV.log.find(x=>x.id===last.id);const q=Object.assign({},obj(e.q));q[id]=(+q[id]||0)+n;if(!q[id])delete q[id];e.q=q;if(!Object.keys(q).length){INV.log=INV.log.filter(x=>x!==e);INV.del=(INV.del||[]).concat([e.id])}}
@@ -5377,7 +5386,7 @@ function invStockView(){const st=invStock();const li=invLastInv();
   return head+invBtns()+invGroups().map(([cn,l])=>`<h3 class="inv-h">${esc(cn)}</h3><div class="inv-rows">${l.map(it=>{const v=Math.round(st[it.id]||0);const per=+it.per||1;const dr=INV_DRINK.includes(it.c);const kist=per>1||dr;
     const kk=v>0&&per>1?Math.floor(v/per):0,ss=v-kk*per;
     return `<div class="inv-row"><div class="inv-n">${invName(it)}<small>${per>1?esc(it.kn||"Kiste")+" = "+per+(dr?" Flaschen":" Stück"):"nur Stück"}</small></div>
-      <div class="inv-in">${kist?`<label><input type="number" min="0" inputmode="numeric" data-invst="${esc(it.id)}|k" value="${kk}"><span>${esc(INV_KN[it.kn||"Kiste"]||it.kn||"Kisten")}</span></label>`:""}<label><input type="number" inputmode="numeric" data-invst="${esc(it.id)}|s" value="${ss}"${v<0?' class="inv-neg"':""}><span>${dr?"Flaschen":"Stück"}</span></label><b class="inv-sum${v<0?" inv-neg":""}" data-invstsum="${esc(it.id)}">${v<0?invQty(v,it):"= "+v}</b></div></div>`}).join("")}</div>`).join("")}
+      <div class="inv-in">${kist?`<label><input type="number" min="0" inputmode="numeric" data-invst="${esc(it.id)}|k" value="${kk}"><span>${esc(INV_KN[it.kn||"Kiste"]||it.kn||"Kisten")}</span></label>`:""}<label><input type="number" inputmode="numeric" data-invst="${esc(it.id)}|s" value="${ss}"${v<0?' class="inv-neg"':""}><span>${dr?"Flaschen":"Stück"}</span></label><b class="inv-sum${v<0?" inv-neg":""}" data-invstsum="${esc(it.id)}">${v<0?invQty(v,it):"= "+v}</b></div></div>`}).join("")}</div>${wineSumHtml(l,id=>st[id]||0)}`).join("")}
 function invSetStock(id,units){const st=invStock();const cur=Math.round(st[id]||0);if(units===cur)return;const u=invUse();const ek=invEvk();
   const last=INV.log.length?invLogSorted()[INV.log.length-1]:null;
   if(last&&last.k==="inv"&&last.note==="Korrektur"&&last.evk===ek&&Date.now()-last.t<15*60000){
@@ -5391,17 +5400,18 @@ function invFlSet(el,x){const [k,id,i]=el.dataset.invfl.split("|");const it=invI
   const p=Math.round(x*100);el.style.setProperty("--l",p+"%");el.setAttribute("aria-valuenow",p);const w=el.closest(".inv-bw");w.querySelector("[data-invflt]").textContent=p+" %";w.querySelector("[data-invfll]").textContent=invLtr(x*invVol(it));
   const sm=document.querySelector(`[data-invsum="${id}"]`);if(sm){const u=invUnits(it,v);sm.textContent=u==null?"":"= "+invQty(u,it)}}
 /* Inventur startet mit dem, was laut Bestand da sein sollte (Wunsch Robin 21.12.2026). Nur ändern, was anders ist */
-function invPrefill(d,st){invItems().forEach(it=>{if(st[it.id]==null||invUnits(it,d.q[it.id])!=null)return;const u=Math.max(0,+st[it.id]||0);const per=+it.per||1;const dr=INV_DRINK.includes(it.c);
+/* Nur Produkte mit echtem Ausgangswert vorausfüllen, noch nie gezählte bleiben leer */
+function invPrefill(d){const c=invCalc(),st=c.ist;invItems().forEach(it=>{if(!c.src[it.id]||st[it.id]==null||invUnits(it,d.q[it.id])!=null)return;const u=Math.max(0,+st[it.id]||0);const per=+it.per||1;const dr=INV_DRINK.includes(it.c);
     if(invFill(it)){const full=Math.floor(u+1e-6);const fr=Math.round((u-full)*20)/20;d.q[it.id]=fr>0?{s:full,f:[fr]}:{s:full};return}
     if(per>1||dr){const kk=Math.floor((u+1e-6)/per);d.q[it.id]={k:kk,s:Math.max(0,Math.round(u-kk*per))}}else d.q[it.id]={s:Math.round(u)}});d.pre=1;invDraftSave()}
-function invFormView(k){const d=invDraft(k);const inv=k==="inventur";const st=inv?invIst():invStock();if(inv&&!d.pre)invPrefill(d,st);
+function invFormView(k){const d=invDraft(k);const inv=k==="inventur";const st=inv?invIst():invStock();if(inv&&!d.pre)invPrefill(d);
   const top=`<div class="inv-form-top"><div class="field"><label for="inv-d">Datum</label><input type="date" id="inv-d" data-invdate="${k}" value="${esc(d.d)}"></div>${inv?"":`<div class="field m-grow"><label for="inv-note">Lieferant oder Notiz</label><input id="inv-note" data-invnote="${k}" value="${esc(d.note||"")}" autocomplete="off" placeholder="z. B. Getränke Brinkhoff"></div>`}</div>
-    ${inv?"":invImpView()}<div class="m-empty inv-hint">${inv?"Hier steht schon, was laut Bestand da sein sollte. Nur ändern, was beim Zählen anders ist. Ganze Kisten links, einzelne Flaschen rechts. Leer lassen heißt nicht gezählt. Was fehlt oder zu viel ist, landet beim tatsächlichen Bestand, der theoretische bleibt wie er ist.":"Trag ein, was geliefert wurde. Ganze Kisten links, einzelne Stück rechts. Das wird zum Bestand dazugerechnet."}</div>${inv?`<div class="inv-actions"><button class="ghost" data-invprint="blank">Zählliste drucken</button><button class="ghost" data-invpre>Leere Felder mit Bestand füllen</button></div>`:""}`;
+    ${inv?"":invImpView()}<div class="m-empty inv-hint">${inv?"Hier steht schon, was laut Bestand da sein sollte. Nur ändern, was beim Zählen anders ist. Was noch nie gezählt oder geliefert wurde, bleibt leer, da zählt die erste Inventur als Startwert. Ganze Kisten links, einzelne Flaschen rechts. Leer lassen heißt nicht gezählt. Was fehlt oder zu viel ist, landet beim tatsächlichen Bestand, der theoretische bleibt wie er ist.":"Trag ein, was geliefert wurde. Ganze Kisten links, einzelne Stück rechts. Das wird zum Bestand dazugerechnet."}</div>${inv?`<div class="inv-actions"><button class="ghost" data-invprint="blank">Zählliste drucken</button><button class="ghost" data-invpre>Leere Felder mit Bestand füllen</button></div>`:""}`;
   const G=INV_GRPS.some(x=>x[0]===AS.invGrp)?AS.invGrp:"flaschen";
   const gtabs=`<div class="inv-grp" role="group" aria-label="Bereich">${INV_GRPS.map(([g,n])=>{const c=invItems().filter(it=>invGrp(it)===g&&invUnits(it,d.q[it.id])!=null).length;return `<button type="button" data-invgrp="${g}" aria-pressed="${g===G}"><b>${n}</b><small>${c?c+" eingetragen":"&nbsp;"}</small></button>`}).join("")}</div>`;
   const rows=gtabs+invGroups().map(([cn,l,c])=>[cn,l.filter(it=>invGrp(it)===G),c]).filter(x=>x[1].length).map(([cn,l,c])=>`<h3 class="inv-h">${esc(cn)}</h3>${invMixCtl(k,c,l)}<div class="inv-rows">${l.map(it=>{const v=obj(d.q[it.id]);const per=+it.per||1;const u=invUnits(it,v);const dr=INV_DRINK.includes(it.c);const fl=inv&&invFill(it);
     return `<div class="inv-row"><div class="inv-n">${invName(it)}<small>${per>1?esc(it.kn||"Kiste")+" = "+per+(dr?" Flaschen":" Stück"):"nur Stück"}${inv&&st[it.id]!=null?", erwartet "+invQty(st[it.id],it):""}</small></div>
-      <div class="inv-in">${per>1||dr?`<label><input type="number" min="0" inputmode="numeric" data-invq="${k}|${esc(it.id)}|k" value="${esc(v.k==null?"":v.k)}" placeholder="0"><span>${esc(INV_KN[it.kn||"Kiste"]||it.kn||"Kisten")}</span></label>`:""}<label><input type="number" min="0" inputmode="numeric" data-invq="${k}|${esc(it.id)}|s" value="${esc(v.s==null?"":v.s)}" placeholder="0"><span>${fl?"volle Flaschen":dr?"Flaschen":"Stück"}</span></label><b class="inv-sum" data-invsum="${esc(it.id)}">${u==null?"":"= "+invQty(u,it)}</b></div>${fl?invOpenView(k,it,v):""}</div>`}).join("")}</div>`).join("");
+      <div class="inv-in">${per>1||dr?`<label><input type="number" min="0" inputmode="numeric" data-invq="${k}|${esc(it.id)}|k" value="${esc(v.k==null?"":v.k)}" placeholder="0"><span>${esc(INV_KN[it.kn||"Kiste"]||it.kn||"Kisten")}</span></label>`:""}<label><input type="number" min="0" inputmode="numeric" data-invq="${k}|${esc(it.id)}|s" value="${esc(v.s==null?"":v.s)}" placeholder="0"><span>${fl?"volle Flaschen":dr?"Flaschen":"Stück"}</span></label><b class="inv-sum" data-invsum="${esc(it.id)}">${u==null?"":"= "+invQty(u,it)}</b></div>${fl?invOpenView(k,it,v):""}</div>`}).join("")}</div>${wineSumHtml(l,id=>{const it=invItems().find(x=>x.id===id);return it?invUnits(it,d.q[id]):null})}`).join("");
   const n=Object.keys(d.q).filter(id=>{const it=invItems().find(x=>x.id===id);return it&&invUnits(it,d.q[id])!=null}).length;
   return top+rows+`<div class="inv-bar"><button class="ghost" data-invclear="${k}">Alles leeren</button><button class="btn-solid big" data-invsave="${k}">${inv?"Inventur speichern":"Lieferung buchen"} <small data-invcount>(${n} Produkte)</small></button></div>`}
 /* Veranstaltung aus dem Verbrauch im Bestand wiederherstellen (Wunsch Robin 18.12.2026, Volksbühne war weg).
@@ -5517,7 +5527,7 @@ function invClick(T,g){let b;
     const ak=invAliasKey(m.t);if(ak){INV.al=Object.assign({},obj(INV.al),{[ak]:id});invSave()}if(n>0)invAddDraft(id,n,bt);I.miss.splice(i,1);I.hits.push({t:m.t,id,n,b:bt});renderArea();toast("Übernommen, wird gemerkt");return true}
   if(b=g("data-invprint")){invPrint(b.dataset.invprint);return true}
   if(b=g("data-invclear")){const k=b.dataset.invclear;AS.invDraft=obj(AS.invDraft);delete AS.invDraft[k];if(k==="inventur")AS.invDraft[k]={pre:1,q:{},d:isoD()};invDraftSave();renderArea();return true}
-  if(g("data-invpre")){invPrefill(invDraft("inventur"),invIst());renderArea();toast("Leere Felder mit dem erwarteten Bestand gefüllt");return true}
+  if(g("data-invpre")){invPrefill(invDraft("inventur"));renderArea();toast("Leere Felder mit dem erwarteten Bestand gefüllt");return true}
   if(b=g("data-invsave")){const k=b.dataset.invsave;const d=invDraft(k);const q={};invItems().forEach(it=>{const u=invUnits(it,d.q[it.id]);if(u!=null)q[it.id]=u});
     if(!Object.keys(q).length){toast("Noch nichts eingetragen.");return true}
     let dq=null;if(k==="inventur"){const ist=invIst();dq={};Object.keys(q).forEach(id=>{const x=Math.round((q[id]-(ist[id]||0))*1000)/1000;if(x)dq[id]=x})}
@@ -5533,6 +5543,7 @@ function invClick(T,g){let b;
   return false}
 function invInput(T){if(T.dataset.invq){const [k,id,f]=T.dataset.invq.split("|");const d=invDraft(k);const v=d.q[id]=obj(d.q[id]);v[f]=T.value;if(v.k===""&&v.s===""&&!(v.f&&v.f.length))delete d.q[id];invDraftSave();
     const it=invItems().find(x=>x.id===id);const s=document.querySelector(`[data-invsum="${id}"]`);if(it&&s){const u=invUnits(it,d.q[id]);s.textContent=u==null?"":"= "+invQty(u,it)}
+    WINE_SUM.forEach(w=>{const el=document.querySelector(`[data-invwine="${w[0]}"]`);if(el)el.innerHTML=wineSumInner(w,x=>{const i=invItems().find(y=>y.id===x);return i?invUnits(i,d.q[x]):null})});
     const c=document.querySelector("[data-invcount]");if(c)c.textContent="("+Object.keys(d.q).filter(x=>{const i=invItems().find(y=>y.id===x);return i&&invUnits(i,d.q[x])!=null}).length+" Produkte)";return}
   if(T.dataset.invdate){invDraft(T.dataset.invdate).d=T.value;invDraftSave();return}
   if(T.dataset.invnote){invDraft(T.dataset.invnote).note=T.value;invDraftSave();return}}

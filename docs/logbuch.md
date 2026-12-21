@@ -4,6 +4,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
 ## 21.12.2026, Robin
 - Inventur: Felder sind jetzt schon mit dem erwarteten Bestand ausgefüllt, nur ändern, was beim Zählen anders ist. „Alles leeren“ für komplett neu zählen, „Leere Felder mit Bestand füllen“ füllt wieder auf. Version „V 21.12. A“
+- Bestand: Was noch nie geliefert oder gezählt wurde (Capri, Haribo, Riegel usw.), zeigt keine Abweichung mehr, die erste Inventur gilt als Startwert. Wein 0,75 l und 1 l wird zusammen in Litern angezeigt, auch was fehlt. Version „V 21.12. B“
 
 ## 20.12.2026, Robin
 - Orderman fürs Mondo: Bestellen mit dem Handy. Erst Tisch antippen, dann Getränke oder Speisen (kurze Kürzel, alle Getränke passen auf einen Bildschirm), „Senden“ druckt Getränke an der Theke (.128) und Speisen in der Küche (.129). Jedes Handy merkt sich, wer damit bedient, der Name steht auf den Bons. Rechnung am Handy mit Bar, Karte, Beleg und Zwischenrechnung. Neuer Reiter „Orderman“ im Mondo
