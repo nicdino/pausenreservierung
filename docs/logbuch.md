@@ -2,6 +2,9 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 21.12.2026, Robin
+- Inventur: Felder sind jetzt schon mit dem erwarteten Bestand ausgefüllt, nur ändern, was beim Zählen anders ist. „Alles leeren“ für komplett neu zählen, „Leere Felder mit Bestand füllen“ füllt wieder auf. Version „V 21.12. A“
+
 ## 20.12.2026, Robin
 - Orderman fürs Mondo: Bestellen mit dem Handy. Erst Tisch antippen, dann Getränke oder Speisen (kurze Kürzel, alle Getränke passen auf einen Bildschirm), „Senden“ druckt Getränke an der Theke (.128) und Speisen in der Küche (.129). Jedes Handy merkt sich, wer damit bedient, der Name steht auf den Bons. Rechnung am Handy mit Bar, Karte, Beleg und Zwischenrechnung. Neuer Reiter „Orderman“ im Mondo
 - Mondo-Server ohne Internet: Die Druck-Brücke liefert jetzt auch den CaSa Hub aus und hält die Daten für alle Handys im Mondo-WLAN (`tools/druckbruecke.js`, Version 3). Handys öffnen `http://192.168.0.10`. Vorher „Daten zum Mondo-Server“, nachher „Rechnungen zurückholen“ (Reiter „Orderman“). Startdateien für Mac, Windows und Raspberry Pi, Anleitung in `docs/orderman.md`. Version „V 20.12. A“

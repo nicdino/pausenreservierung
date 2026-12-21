@@ -2637,7 +2637,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="20.12. D";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="21.12. A";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -5390,9 +5390,13 @@ function invOpenView(k,it,v){const F=Array.isArray(v.f)?v.f:[];return `<div clas
 function invFlSet(el,x){const [k,id,i]=el.dataset.invfl.split("|");const it=invItems().find(y=>y.id===id);if(!it)return;x=Math.max(0,Math.min(1,Math.round(x*20)/20));const d=invDraft(k);const v=d.q[id]=obj(d.q[id]);v.f=Array.isArray(v.f)?v.f:[];v.f[+i]=x;
   const p=Math.round(x*100);el.style.setProperty("--l",p+"%");el.setAttribute("aria-valuenow",p);const w=el.closest(".inv-bw");w.querySelector("[data-invflt]").textContent=p+" %";w.querySelector("[data-invfll]").textContent=invLtr(x*invVol(it));
   const sm=document.querySelector(`[data-invsum="${id}"]`);if(sm){const u=invUnits(it,v);sm.textContent=u==null?"":"= "+invQty(u,it)}}
-function invFormView(k){const d=invDraft(k);const inv=k==="inventur";const st=inv?invIst():invStock();
+/* Inventur startet mit dem, was laut Bestand da sein sollte (Wunsch Robin 21.12.2026). Nur ändern, was anders ist */
+function invPrefill(d,st){invItems().forEach(it=>{if(st[it.id]==null||invUnits(it,d.q[it.id])!=null)return;const u=Math.max(0,+st[it.id]||0);const per=+it.per||1;const dr=INV_DRINK.includes(it.c);
+    if(invFill(it)){const full=Math.floor(u+1e-6);const fr=Math.round((u-full)*20)/20;d.q[it.id]=fr>0?{s:full,f:[fr]}:{s:full};return}
+    if(per>1||dr){const kk=Math.floor((u+1e-6)/per);d.q[it.id]={k:kk,s:Math.max(0,Math.round(u-kk*per))}}else d.q[it.id]={s:Math.round(u)}});d.pre=1;invDraftSave()}
+function invFormView(k){const d=invDraft(k);const inv=k==="inventur";const st=inv?invIst():invStock();if(inv&&!d.pre)invPrefill(d,st);
   const top=`<div class="inv-form-top"><div class="field"><label for="inv-d">Datum</label><input type="date" id="inv-d" data-invdate="${k}" value="${esc(d.d)}"></div>${inv?"":`<div class="field m-grow"><label for="inv-note">Lieferant oder Notiz</label><input id="inv-note" data-invnote="${k}" value="${esc(d.note||"")}" autocomplete="off" placeholder="z. B. Getränke Brinkhoff"></div>`}</div>
-    ${inv?"":invImpView()}<div class="m-empty inv-hint">${inv?"Trag ein, was gerade wirklich da ist. Ganze Kisten links, einzelne Flaschen rechts. Leer lassen heißt nicht gezählt. Was fehlt oder zu viel ist, landet beim tatsächlichen Bestand, der theoretische bleibt wie er ist.":"Trag ein, was geliefert wurde. Ganze Kisten links, einzelne Stück rechts. Das wird zum Bestand dazugerechnet."}</div>${inv?`<div class="inv-actions"><button class="ghost" data-invprint="blank">Zählliste drucken</button></div>`:""}`;
+    ${inv?"":invImpView()}<div class="m-empty inv-hint">${inv?"Hier steht schon, was laut Bestand da sein sollte. Nur ändern, was beim Zählen anders ist. Ganze Kisten links, einzelne Flaschen rechts. Leer lassen heißt nicht gezählt. Was fehlt oder zu viel ist, landet beim tatsächlichen Bestand, der theoretische bleibt wie er ist.":"Trag ein, was geliefert wurde. Ganze Kisten links, einzelne Stück rechts. Das wird zum Bestand dazugerechnet."}</div>${inv?`<div class="inv-actions"><button class="ghost" data-invprint="blank">Zählliste drucken</button><button class="ghost" data-invpre>Leere Felder mit Bestand füllen</button></div>`:""}`;
   const G=INV_GRPS.some(x=>x[0]===AS.invGrp)?AS.invGrp:"flaschen";
   const gtabs=`<div class="inv-grp" role="group" aria-label="Bereich">${INV_GRPS.map(([g,n])=>{const c=invItems().filter(it=>invGrp(it)===g&&invUnits(it,d.q[it.id])!=null).length;return `<button type="button" data-invgrp="${g}" aria-pressed="${g===G}"><b>${n}</b><small>${c?c+" eingetragen":"&nbsp;"}</small></button>`}).join("")}</div>`;
   const rows=gtabs+invGroups().map(([cn,l,c])=>[cn,l.filter(it=>invGrp(it)===G),c]).filter(x=>x[1].length).map(([cn,l,c])=>`<h3 class="inv-h">${esc(cn)}</h3>${invMixCtl(k,c,l)}<div class="inv-rows">${l.map(it=>{const v=obj(d.q[it.id]);const per=+it.per||1;const u=invUnits(it,v);const dr=INV_DRINK.includes(it.c);const fl=inv&&invFill(it);
@@ -5512,7 +5516,8 @@ function invClick(T,g){let b;
     if(!id){toast("Bitte ein Produkt wählen.");return true}const n=parseInt(document.querySelector(`[data-invmissn="${i}"]`).value,10)||0;const bt=document.querySelector(`[data-invmissu="${i}"]`).value==="s";
     const ak=invAliasKey(m.t);if(ak){INV.al=Object.assign({},obj(INV.al),{[ak]:id});invSave()}if(n>0)invAddDraft(id,n,bt);I.miss.splice(i,1);I.hits.push({t:m.t,id,n,b:bt});renderArea();toast("Übernommen, wird gemerkt");return true}
   if(b=g("data-invprint")){invPrint(b.dataset.invprint);return true}
-  if(b=g("data-invclear")){const k=b.dataset.invclear;AS.invDraft=obj(AS.invDraft);delete AS.invDraft[k];invDraftSave();renderArea();return true}
+  if(b=g("data-invclear")){const k=b.dataset.invclear;AS.invDraft=obj(AS.invDraft);delete AS.invDraft[k];if(k==="inventur")AS.invDraft[k]={pre:1,q:{},d:isoD()};invDraftSave();renderArea();return true}
+  if(g("data-invpre")){invPrefill(invDraft("inventur"),invIst());renderArea();toast("Leere Felder mit dem erwarteten Bestand gefüllt");return true}
   if(b=g("data-invsave")){const k=b.dataset.invsave;const d=invDraft(k);const q={};invItems().forEach(it=>{const u=invUnits(it,d.q[it.id]);if(u!=null)q[it.id]=u});
     if(!Object.keys(q).length){toast("Noch nichts eingetragen.");return true}
     let dq=null;if(k==="inventur"){const ist=invIst();dq={};Object.keys(q).forEach(id=>{const x=Math.round((q[id]-(ist[id]||0))*1000)/1000;if(x)dq[id]=x})}
