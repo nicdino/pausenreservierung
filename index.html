@@ -314,6 +314,7 @@ body.stdedit .plan3 .ed-foot [data-ea="done"]::after{content:" & speichern"}
 .es-row.next{border-color:var(--accent)}
 .es-row.past .d,.es-row.past .t{opacity:.75}
 .es-row.past{grid-template-columns:86px minmax(0,1fr) auto auto}
+.dp-ren{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.dp-ren input{min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit;min-width:180px}.dp-renb{padding:4px 10px;font-size:13px;margin-left:6px}.dp-wait{color:#b26a00;font-weight:600}
 .dp-notes{display:grid;gap:8px;margin:0 0 14px}.dp-start{margin:4px 0 12px}.dp-start .dp-notes{margin:0}
 .dp-note{display:flex;align-items:stretch;border-radius:12px;background:var(--sunk);border-left:5px solid var(--line);overflow:hidden}.dp-note.warn{border-left-color:#e0a100;background:color-mix(in srgb,#e0a100 12%,var(--surface))}.dp-note.hot{border-left-color:var(--hot);background:var(--hot-soft)}.dp-note.new,.dp-note.info{border-left-color:#2f6fd6;background:color-mix(in srgb,#2f6fd6 10%,var(--surface))}.dp-note.ok{border-left-color:#2e9e5b;background:color-mix(in srgb,#2e9e5b 10%,var(--surface))}
 .dp-note-go{flex:1;text-align:left;background:none;border:0;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer;display:grid;gap:2px;min-height:56px}.dp-note-go b{font-size:16px}.dp-note-go small{color:var(--muted);font-size:14px}.dp-note.hot .dp-note-go b{color:var(--hot)}
@@ -915,6 +916,7 @@ table.list td .sz{color:var(--muted)}
 .aghead h2{margin:0;font-family:var(--f-ui);font-size:26px}
 .aghead small{color:var(--muted);font-size:14px}
 .agsub{margin:0;color:var(--muted);line-height:1.45}
+#ngform.pick label,#ngform.pick .agmain{display:none}#ngpick{display:grid;gap:8px;max-height:55vh;overflow:auto}.ngp{min-height:52px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;font-size:18px;font-weight:600;text-align:left;padding:10px 16px;cursor:pointer}.ngp:hover,.ngp:focus-visible{border-color:var(--accent,#c0392b)}.ngp-no{background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;padding:10px;cursor:pointer}
 #agform{display:grid;gap:10px}
 #agform label,#ngform label{display:grid;gap:4px;font-weight:600;font-size:14px}
 #agform input,#ngform input{font:inherit;font-size:17px;padding:12px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
@@ -1525,7 +1527,7 @@ body.lan .hs-tile:not([data-area="mondo"]){display:none}
 </head>
 <body>
 
-<div id="namegate" class="gate" hidden role="dialog" aria-modal="true" aria-labelledby="ngtitle"><form class="agbox" id="ngform" novalidate><h2 id="ngtitle" style="margin:0">Wie heißt du?</h2><p class="agsub">Trag einmal deinen Vor- und Nachnamen ein. So sehen die anderen im Dienstplan, wer du bist.</p><label>Vor- und Nachname<input id="ngname" autocomplete="name" placeholder="z. B. Max Mustermann"></label><button class="agmain" type="submit">Speichern</button><p class="agerr" id="ngerr" role="alert"></p></form></div>
+<div id="namegate" class="gate" hidden role="dialog" aria-modal="true" aria-labelledby="ngtitle"><form class="agbox" id="ngform" novalidate><h2 id="ngtitle" style="margin:0">Wie heißt du?</h2><p class="agsub" id="ngsub">Trag einmal deinen Vor- und Nachnamen ein. So sehen die anderen im Dienstplan, wer du bist.</p><div id="ngpick" hidden></div><label>Vor- und Nachname<input id="ngname" autocomplete="name" placeholder="z. B. Max Mustermann"></label><button class="agmain" type="submit">Speichern</button><p class="agerr" id="ngerr" role="alert"></p></form></div>
 <div id="authgate" hidden role="dialog" aria-modal="true" aria-labelledby="agtitle"><div class="agbox">
   <div class="aghead"><img id="aglogo" alt="CaSa"><div><h2 id="agtitle">CaSa Hub</h2><small>Catering Saalbau Witten</small></div></div>
   <div id="agload" class="agwait"><div class="agspin" aria-hidden="true"></div><p class="agsub" style="text-align:center">Verbinde…</p></div>
@@ -2646,7 +2648,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="21.12. C";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="21.12. D";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -4113,7 +4115,7 @@ async function fbStart(){
     if(!u){if(mode==="db"){location.reload();return}agShow("login");return}
     agShow("load");
     teamUnsub=fs.doc("team/"+u.uid).onSnapshot(s=>{
-      if(s.exists){const r=(s.data()||{}).role||"member";
+      if(s.exists){const r=(s.data()||{}).role||"member";{const an=(s.data()||{}).aname;if(an&&u.displayName!==an)u.updateProfile({displayName:an}).then(()=>{nameSync();if(DP.av[u.uid]){DP.av[u.uid].name=an;dpSaveAv()}}).catch(()=>{})}
         if(FB.role&&FB.role!==r){location.reload();return}
         FB.role=r;document.body.classList.toggle("lim",r==="member");if(r==="member"&&!["abr","plan","pack"].includes(S.tab))S.tab="plan";if(r==="member"&&!["foyer","dienst"].includes(AREA))setArea("foyer");if(r==="demo"){enterDemo();return}if(r==="staff"){enterStaff();return}
         fbEnter();nameCheck();
@@ -4161,7 +4163,7 @@ function openTeam(){renderTeam();$("teammodal").hidden=false;$("tmclose").onclic
 async function renderTeam(){
   const fs=FB.fs,box=$("tmbody");let team=[];
   try{const q=await fs.collection("team").get();team=q.docs.map(d=>Object.assign({uid:d.id},d.data()))}catch(e){}
-  {const nm=await teamNames();team.forEach(m=>{const n=nm[m.uid];if(n&&n!==m.name){m.name=n;fs.doc("team/"+m.uid).update({name:n}).catch(()=>{})}})}
+  {const nm=await teamNames();team.forEach(m=>{const n=m.aname||nm[m.uid];if(n&&n!==m.name){m.name=n;fs.doc("team/"+m.uid).update({name:n}).catch(()=>{})}})}
   const req=FB.requests||[];const dt=t=>t?new Date(t).toLocaleDateString("de-DE"):"";
   box.innerHTML=(req.length?`<p class="tmh">Wartet auf Freischaltung</p><div class="tmlist">${req.map(r=>`<div class="tmrow"><div class="who"><b>${esc(r.name||r.email||"")}</b><small>${r.name?esc(r.email||"")+", ":""}seit ${dt(r.ts)}</small></div><button class="ok" data-ok="${esc(r.uid)}">Freischalten</button><button data-ok="${esc(r.uid)}" data-as="demo">Als Demo</button><button data-no="${esc(r.uid)}">Ablehnen</button></div>`).join("")}</div>`:`<p class="agok">Gerade wartet niemand auf Freischaltung.</p>`)
    +`<p class="tmh">Freigeschaltet</p><div class="tmlist">${team.sort((a,b)=>(b.role==="dev")-(a.role==="dev")).map(m=>{const me=m.uid===FB.user.uid,isDev=FB.role==="dev",locked=m.role==="dev"&&!isDev;
@@ -5594,23 +5596,45 @@ function dpEvents(){const t=isoD();return DP_STAFF?(DP.list||[]).filter(e=>e.dat
 function dpPeople(){const P={};const add=(id,n,x)=>{if(!id||!n)return;P[id]=Object.assign(P[id]||{id},{n:(P[id]&&P[id].n)||n},x||{})};
   Object.keys(DP.team).forEach(id=>{const m=DP.team[id];if(m.role!=="demo")add(id,m.name||(m.email||"").split("@")[0])});
   Object.keys(DP.av).forEach(id=>add(id,DP.av[id].name||"Ohne Namen"));
-  Object.keys(DP.ppl).forEach(id=>add(id,DP.ppl[id].n,{x:1}));
+  Object.keys(DP.ppl).forEach(id=>{const q=obj(DP.ppl[id]);if(q.uid)add(q.uid,q.n);else add(id,q.n,{x:1})});
   return Object.values(P).sort((a,b)=>a.n.localeCompare(b.n,"de"))}
 function dpName(id){const p=dpPeople().find(x=>x.id===id);return p?p.n:(DP.names[id]||"Unbekannt")}
 function dpAv(pid,evId){return (obj(obj(DP.av[pid]).ev))[evId]||""}
 function dpSaveMain(){if(DP_STAFF)return;const names={};dpPeople().forEach(p=>names[p.id]=p.n);DP.list=dpList();DP.names=names;dpLocal();
   if(!pdb)return;clearTimeout(dpT);dpT=setTimeout(async()=>{try{await pdb.doc("plan/main").set({o:DP.o,ppl:DP.ppl,list:DP.list,names:DP.names,wk:DP.wk,news:DP.news})}catch(e){if(!DP.err)toast("Dienstplan konnte nicht gespeichert werden.")}dpT=null},700)}
 function dpSaveAv(){const me=dpMe();dpLocal();if(!pdb)return;const a=obj(DP.av[me.id]);clearTimeout(dpAvT);
-  dpAvT=setTimeout(async()=>{try{await pdb.doc("plan/av_"+me.id).set({name:me.n,ev:obj(a.ev),c:obj(a.c),t:Date.now()})}catch(e){if(!DP.err)toast("Speichern hat nicht geklappt.")}dpAvT=null},400)}
+  dpAvT=setTimeout(async()=>{try{await pdb.doc("plan/av_"+me.id).set(Object.assign({name:me.n,ev:obj(a.ev),c:obj(a.c),t:Date.now()},a.np?{np:1}:{}))}catch(e){if(!DP.err)toast("Speichern hat nicht geklappt.")}dpAvT=null},400)}
 function dpMain(d){if(dpT||!d)return;DP.o=obj(d.o);DP.ppl=obj(d.ppl);DP.list=Array.isArray(d.list)?d.list:null;DP.names=obj(d.names);DP.wk=obj(d.wk);DP.news=Array.isArray(d.news)?d.news:[];DP.got=true;dpLocal();
   if(!DP_STAFF&&dpAdmin()&&JSON.stringify(DP.list)!==JSON.stringify(dpList()))dpSaveMain();dpRerender()}
-function dpRerender(){if(!$("hubstart").hidden)dpNoteStart();if(AREA!=="dienst")return;const a=document.activeElement;if(a&&a.closest&&a.closest("#view-area")&&/INPUT|SELECT/.test(a.tagName))return;renderArea()}
+function dpRerender(){try{dpPickCheck()}catch(e){}if(!$("hubstart").hidden)dpNoteStart();if(AREA!=="dienst")return;const a=document.activeElement;if(a&&a.closest&&a.closest("#view-area")&&/INPUT|SELECT/.test(a.tagName))return;renderArea()}
 function dpAttach(staff){pdb=fbAdapter(FB.fs);DP_STAFF=!!staff;const err=()=>{DP.err=true;dpRerender()};
   pdb.collection("plan").onSnapshot(q=>{DP.err=false;let main=null;q.docs.forEach(d=>{if(!d.exists)return;if(d.id==="main")main=d.data();else if(d.id.startsWith("av_")&&!(dpAvT&&d.id==="av_"+dpMe().id))DP.av[d.id.slice(3)]=d.data()});
     if(main)dpMain(main);else{DP.got=true;if(!DP_STAFF&&dpAdmin())dpSaveMain();dpRerender()}},err);
   if(staff)return;
-  FB.fs.collection("team").get().then(async q=>{const nm=await teamNames();q.docs.forEach(d=>{const v=d.data()||{};DP.team[d.id]={name:nm[d.id]||v.name||"",email:v.email||"",role:v.role||"member"}});dpRerender()}).catch(()=>{})}
+  FB.fs.collection("team").get().then(async q=>{const nm=await teamNames();q.docs.forEach(d=>{const v=d.data()||{};DP.team[d.id]={name:v.aname||nm[d.id]||v.name||"",email:v.email||"",role:v.role||"member"}});dpRerender()}).catch(()=>{})}
 function enterStaff(){setTimeout(nameCheck,0);DP_STAFF=true;document.body.classList.add("staffonly");agShow("none");$("teambtn").hidden=true;setSync(navigator.onLine!==false,"Dienstplan");dpAttach(true);setArea("dienst")}
+/* Namen (Wunsch Robin 21.12.2026): Admins ändern Namen (Team-Dokument aname, config/names), Namen ohne Konto stehen in plan/main ppl.
+   Wer sich anmeldet und noch nicht zugeordnet ist, wählt seinen Namen aus den freien aus (ppl[id].uid = Konto, Schichten wandern mit) */
+function dpRename(id,v){if(DP.ppl[id]){DP.ppl[id].n=v;dpSaveMain();return}
+  if(DP.team[id])DP.team[id].name=v;if(DP.av[id])DP.av[id].name=v;Object.values(DP.ppl).forEach(q=>{if(q&&q.uid===id)q.n=v});DP.names[id]=v;dpSaveMain();
+  if(FB&&FB.fs){FB.fs.doc("team/"+id).update({name:v,aname:v}).catch(()=>toast("Name im Team konnte nicht gespeichert werden."));FB.fs.doc("config/names").set({[id]:v},{merge:true}).catch(()=>{})}}
+function dpClaim(k){const u=FB&&FB.user;const p=DP.ppl[k];if(!p||!u)return;p.uid=u.uid;
+  Object.values(DP.o).forEach(o=>{if(Array.isArray(o.as))o.as=o.as.map(x=>x===k?u.uid:x).filter((x,i,a)=>a.indexOf(x)===i)});
+  DP.names[u.uid]=p.n;const done=()=>{nameSync();const a=DP.av[u.uid];if(a){a.name=p.n;dpSaveAv()}};
+  if(u.displayName!==p.n)u.updateProfile({displayName:p.n}).then(done).catch(()=>{});else done();dpSaveMain()}
+function dpPickCheck(){if(!FB||!FB.user||FB.pickDone||!DP.got||DP_STAFF&&!pdb)return;const u=FB.user,P=DP.ppl;
+  if(Object.keys(P).some(k=>obj(P[k]).uid===u.uid)||obj(DP.av[u.uid]).np){FB.pickDone=1;return}
+  const free=Object.keys(P).filter(k=>P[k]&&!P[k].uid&&P[k].n);const norm=x=>String(x||"").toLowerCase().replace(/\s+/g," ").trim();
+  const hit=free.find(k=>norm(P[k].n)===norm(u.displayName));FB.pickDone=1;if(hit){dpClaim(hit);return}
+  if(!free.length||FB.role==="admin"||FB.role==="dev"||FB.role==="demo")return;
+  const g=$("namegate"),f=$("ngform"),box=$("ngpick");$("ngtitle").textContent="Wer bist du?";$("ngsub").textContent="Robin hat schon alle eingetragen. Tipp deinen Namen an, dann siehst du deine Schichten.";
+  f.classList.add("pick");box.hidden=false;
+  box.innerHTML=free.sort((a,b)=>P[a].n.localeCompare(P[b].n,"de")).map(k=>`<button type="button" class="ngp" data-ngp="${esc(k)}">${esc(P[k].n)}</button>`).join("")+`<button type="button" class="ngp-no" data-ngpno>Mein Name ist nicht dabei</button>`;
+  g.hidden=false;
+  box.onclick=e=>{const b=e.target.closest("[data-ngp]");if(b){const k=b.dataset.ngp;const n=P[k]&&P[k].n;dpClaim(k);g.hidden=true;FB.nameDone=1;toast("Hallo "+String(n||"").split(" ")[0]+"!");if(AREA==="dienst")renderArea();return}
+    if(e.target.closest("[data-ngpno]")){const me=dpMe();const a=DP.av[u.uid]=obj(DP.av[u.uid]);a.name=me.n;a.ev=obj(a.ev);a.np=1;dpSaveAv();f.classList.remove("pick");box.hidden=true;
+      $("ngtitle").textContent="Wie heißt du?";$("ngsub").textContent="Trag einmal deinen Vor- und Nachnamen ein. So sehen die anderen im Dienstplan, wer du bist.";
+      if(fullName(u.displayName)){g.hidden=true;toast("Sag Robin kurz Bescheid, dann trägt er dich ein.")}else{FB.nameDone=0;g.hidden=true;nameCheck()}}}}
 function dpTabs(){return DP_STAFF||!dpAdmin()?[["wann","Wann kann ich?"],["meine","Meine Schichten"],["dplan","Dienstplan"],["news","Infos"]]:[["einteilen","Einteilen"],["dplan","Dienstplan"],["leute","Mitarbeiter"],["wann","Wann kann ich?"],["meine","Meine Schichten"],["news","Infos"]]}
 /* Wochen-Fristen (Wunsch Robin 21.12.2026): die Termine einer Woche (Mo bis So) stehen spätestens am Montag davor drin,
    abgestimmt wird bis Freitag vor der Woche 12 Uhr, dann kommt der Dienstplan. Kommentare pro Termin in plan/av_<uid> (c),
@@ -5625,7 +5649,7 @@ function dpWkName(k){const a=new Date(k+"T12:00:00"),b=new Date(dpAdd(k,6)+"T12:
 function dpLeft(ms){const h=Math.floor(ms/36e5);if(h<1)return "weniger als eine Stunde";if(h<24)return h===1?"eine Stunde":h+" Stunden";const d=Math.floor(h/24);return d===1?"ein Tag":d+" Tage"}
 function dpWkInfo(k){const pub=obj(DP.wk[k]).pub;if(pub)return `<small class="dp-wks ok">Dienstplan ist fertig</small>`;return dpFrist(k)>Date.now()?`<small class="dp-wks">Abstimmen bis ${dpFristTxt(k)}</small>`:`<small class="dp-wks late">Abstimmung vorbei, Dienstplan kommt</small>`}
 function dpWeeks(l,fn,extra){let w="",h="";l.forEach(e=>{const k=dpMon(e.date);if(k!==w){w=k;h+=`<h3 class="inv-h dp-wk"><span>${dpWkName(k)}</span>${dpWkInfo(k)}${extra?extra(k):""}</h3>`}h+=fn(e)});return h}
-function dpNm(id){const a=DP.av[id];return (a&&a.name)||(DP_STAFF?(DP.names[id]||"?"):dpName(id))}
+function dpNm(id){const a=DP.av[id];return DP_STAFF?(DP.names[id]||(a&&a.name)||"?"):dpName(id)}
 function dpCm(evId,me,edit,date){const l=Object.keys(DP.av).map(id=>[id,obj(obj(DP.av[id]).c)[evId]]).filter(x=>x[1]&&!(edit&&x[0]===me.id));
   if(!l.length&&!edit)return "";const mine=obj(obj(DP.av[me.id]).c)[evId]||"";
   return `<div class="dp-cm">${l.map(([id,t])=>`<p><b>${esc(id===me.id?"Du":dpNm(id))}</b> ${esc(t)}</p>`).join("")}${edit?`<input data-dpcm="${esc(evId)}" value="${esc(mine)}" maxlength="200" placeholder="Kommentar dazu (z. B. komme erst um 19 Uhr)" aria-label="Kommentar zum ${fdS(date)}">`:""}</div>`}
@@ -5674,9 +5698,9 @@ function dpView2(tab,L,me){
       +(N.length?N.map(x=>`<div class="dp-card dp-newsi"><div class="dp-newsh"><b>${esc(x.by||"Robin")}</b><small>${new Date(x.t).toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"numeric"})}, ${new Date(x.t).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})} Uhr</small>${ad?`<button type="button" class="ghost danger" data-dpndel="${x.t}">${AS.delq==="dpn"+x.t?"Sicher?":"Löschen"}</button>`:""}</div><p>${esc(x.x)}</p></div>`).join(""):`<div class="m-empty">Noch keine Infos.</div>`)}
   const P=dpPeople();const cnt={};L.forEach(e=>e.as.forEach(x=>{const k=x+"|"+e.date.slice(0,7);cnt[k]=(cnt[k]||0)+1;cnt[x]=(cnt[x]||0)+1}));
   if(tab==="leute"){const ms=[...new Set(L.map(e=>e.date.slice(0,7)))].slice(0,3);const mn=k=>new Date(k+"-15T12:00").toLocaleDateString("de-DE",{month:"short"});
-    return `<div class="inv-top"><div><b>Mitarbeiter</b><small>Wie viele Schichten jeder hat, damit es fair bleibt. Wer ein Konto anlegt, wird im Team-Fenster freigeschaltet und kann dann hier eintragen, wann er kann. Leute ohne Konto kannst du unten von Hand eintragen.</small></div></div>`
+    return `<div class="inv-top"><div><b>Mitarbeiter</b><small>Wie viele Schichten jeder hat, damit es fair bleibt. Trag hier alle mit Vor- und Nachnamen ein, auch wer noch kein Konto hat. Wer sich später anmeldet, tippt seinen Namen aus der Liste an, dann gehören die Schichten automatisch zu ihm. Mit „Name ändern“ legst du fest, wie jemand überall heißt.${(()=>{const o=P.filter(p=>p.x).length;return ` ${P.length-o} angemeldet, ${o} noch nicht.`})()}</small></div></div>`
       +(P.length?`<table class="inv-tbl dp-tbl"><thead><tr><th>Name</th>${ms.map(k=>`<th>${mn(k)}</th>`).join("")}<th>Gesamt</th><th>Geantwortet</th><th></th></tr></thead><tbody>${P.map(p=>{const a=obj(obj(DP.av[p.id]).ev);const ans=L.filter(e=>a[e.id]).length;
-        return `<tr><td><b>${esc(p.n)}</b>${p.x?`<small class="dp-muted"> ohne Konto</small>`:""}</td>${ms.map(k=>`<td>${cnt[p.id+"|"+k]||0}</td>`).join("")}<td><b>${cnt[p.id]||0}</b></td><td>${p.x?"":ans+" von "+L.length}</td><td>${p.x?`<button class="ghost danger" data-dpdel="${esc(p.id)}" type="button">${AS.delq==="dp"+p.id?"Sicher?":"Entfernen"}</button>`:""}</td></tr>`}).join("")}</tbody></table>`:`<div class="m-empty">Noch keine Mitarbeiter drin.</div>`)
+        return `<tr><td>${AS.dpren===p.id?`<span class="dp-ren"><input id="dp-ren" value="${esc(p.n)}" aria-label="Neuer Name"><button type="button" class="btn-solid" data-dprenok="${esc(p.id)}">Speichern</button><button type="button" class="ghost" data-dpren="">Abbrechen</button></span>`:`<b>${esc(p.n)}</b>${p.x?`<small class="dp-wait"> noch nicht angemeldet</small>`:""} <button type="button" class="ghost dp-renb" data-dpren="${esc(p.id)}">Name ändern</button>`}</td>${ms.map(k=>`<td>${cnt[p.id+"|"+k]||0}</td>`).join("")}<td><b>${cnt[p.id]||0}</b></td><td>${p.x?"":ans+" von "+L.length}</td><td>${p.x?`<button class="ghost danger" data-dpdel="${esc(p.id)}" type="button">${AS.delq==="dp"+p.id?"Sicher?":"Entfernen"}</button>`:""}</td></tr>`}).join("")}</tbody></table>`:`<div class="m-empty">Noch keine Mitarbeiter drin.</div>`)
       +`<div class="dp-add"><input id="dp-newp" placeholder="Name eintragen" aria-label="Name von Mitarbeiter ohne Konto"><button class="btn-solid" data-dpadd type="button">Hinzufügen</button></div>`}
   /* Einteilen */
   return `<div class="inv-top"><div><b>Schichten einteilen</b><small>Tipp Namen an, um jemanden einzuteilen. Grün kann, gelb vielleicht, rot kann nicht. Die Zahl zeigt, wie viele Schichten die Person in dem Monat schon hat.</small></div></div>`
@@ -5695,6 +5719,8 @@ function dpClick(T,g){let b;if(dpNoteClick(T))return;
   if(b=g("data-dpas")){const [id,p]=b.dataset.dpas.split("|");const o=dpO(id);o.as=Array.isArray(o.as)?o.as:[];const i=o.as.indexOf(p);if(i>=0)o.as.splice(i,1);else o.as.push(p);dpSaveMain();renderArea();return}
   if(b=g("data-dpprio")){const id=b.dataset.dpprio;const e=dpList().find(x=>x.id===id);const o=dpO(id);o.prio=e?!e.prio:!o.prio;dpSaveMain();renderArea();return}
   if(b=g("data-dpneed")){const [id,d]=b.dataset.dpneed.split("|");const o=dpO(id);o.need=Math.max(0,(+o.need||0)+ +d);dpSaveMain();renderArea();return}
+  if(b=g("data-dpren")){AS.dpren=b.dataset.dpren||null;renderArea();setTimeout(()=>{const i=$("dp-ren");if(i){i.focus();i.select()}},30);return}
+  if(b=g("data-dprenok")){const i=$("dp-ren");const v=(i.value||"").trim().replace(/\s+/g," ");if(!v){i.focus();return}AS.dpren=null;dpRename(b.dataset.dprenok,v);renderArea();toast("Heißt jetzt "+v+".");return}
   if(b=g("data-dpadd")){const i=$("dp-newp");const n=(i.value||"").trim();if(!n){i.focus();return}DP.ppl["x_"+Date.now().toString(36)]={n};dpSaveMain();renderArea();toast(n+" ist drin.");return}
   if(b=g("data-dpdel")){const id=b.dataset.dpdel;if(AS.delq!=="dp"+id){AS.delq="dp"+id;renderArea();return}AS.delq=null;delete DP.ppl[id];Object.values(DP.o).forEach(o=>{if(Array.isArray(o.as))o.as=o.as.filter(x=>x!==id)});dpSaveMain();renderArea();return}}
 function dpChange(t){if(t.dataset.dpcm!=null){const id=t.dataset.dpcm;const me=dpMe();const a=DP.av[me.id]=obj(DP.av[me.id]);a.name=me.n;a.ev=obj(a.ev);a.c=obj(a.c);const v=(t.value||"").trim().slice(0,200);if((a.c[id]||"")===v)return;if(v)a.c[id]=v;else delete a.c[id];dpSaveAv();t.blur();renderArea();return}
