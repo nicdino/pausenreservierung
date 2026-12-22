@@ -69,7 +69,7 @@ Nico und Robin arbeiten beide mit Claude Code an diesem Repo, jeder in seinen ei
 
 - Änderungen an `index.html` direkt auf `main` committen und pushen, Nico und Robin wollen nichts manuell hochladen.
 - Die Datei ist riesig: gezielt mit `grep` suchen und mit kleinen Edits arbeiten, nie komplett neu schreiben.
-- Nach jeder Änderung die Skripte auf Syntaxfehler prüfen (z. B. jeden `<script>`-Block mit `node` und `new Function(...)` parsen).
+- Nach jeder Änderung die Skripte auf Syntaxfehler prüfen (z. B. jeden `<script>`-Block mit `node` und `new Function(...)` parsen). Zusätzlich die Seite einmal mit Playwright laden und auf Fehler (`pageerror`) prüfen, weil manche Fehler erst beim Ausführen auffallen (22.12.2026: loses `async` legte die ganze App lahm).
 - Bestehende Daten der Nutzer nicht kaputt machen: neue Felder immer mit Fallback lesen (`a.kb2.date||a.date` usw.).
 - Bedienung muss für Leute ohne Technikerfahrung funktionieren (der Chef ist kein Excel-Profi). Große Knöpfe, wenig Text.
 

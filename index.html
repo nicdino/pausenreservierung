@@ -1931,7 +1931,7 @@ function saveRes(id){if(ARCH()){archSave();return}
     });
   },300);
 }
-async /* Verlauf zusammenführen statt überschreiben (22.12.2026). Vorher schrieb jedes Gerät den ganzen Verlauf,
+/* Verlauf zusammenführen statt überschreiben (22.12.2026). Vorher schrieb jedes Gerät den ganzen Verlauf,
    ein Gerät mit altem Stand hat so gezählte Kassen und ganze Veranstaltungen gelöscht. Jetzt: Eintrag mit Schlüssel,
    geänderte Einträge bekommen mt (Zeitpunkt), Löschungen stehen in del, beim Speichern wird mit dem Stand in der Cloud zusammengeführt */
 const histKey=h=>(h.saved||0)+"|"+(h.date||"")+"|"+(h.name||"");
@@ -2757,7 +2757,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="22.12. O";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="22.12. P";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
