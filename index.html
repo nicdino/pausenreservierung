@@ -2670,7 +2670,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="21.12. W";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="22.12. A";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -6133,7 +6133,7 @@ lsLoad();if(S.abrLoaded){S.abr=Object.assign(newAbr(),S.abrLoaded);delete S.abrL
 {let a="foyer";try{a=localStorage.getItem("casahub_area")||"foyer"}catch(e){}if(!AREAS[a])a="foyer";AREA=a;Object.keys(AREAS).forEach(k=>document.body.classList.toggle("area-"+k,k===a));$("areaname").textContent=AREAS[a];}
 invLoad();invGot=true;invKbFix();if(mode!=="db")invVbFix();renderAll();if(AREA!=="foyer")renderArea();if(!STD_EDITOR)showStart();
 /* Schnittstelle für Zusatzskripte am Ende der Datei (Suche, Startseite) */
-window.CASA_X={S,AS,AREAS,AREA_TABS,AX:()=>AX,AREA:()=>AREA,P:()=>P,dpTabs,setArea,showStart,openEvStart,closeEvStart,enterArchive,renderAll,renderArea,sideOpen,LIM,staff:()=>DP_STAFF,invItems,eur,fdS,isoToday,toast,esc,APP_STAND};
+window.CASA_X={S,AS,AREAS,AREA_TABS,AX:()=>AX,AREA:()=>AREA,P:()=>P,dpTabs,setArea,showStart,openEvStart,closeEvStart,enterArchive,renderAll,renderArea,sideOpen,LIM,staff:()=>DP_STAFF,invItems,eur,fdS,isoToday,toast,esc,APP_STAND,mProds,dpPeople,linesSum,M_TEST};
 (async()=>{
   try{
     if(!window.claude||!window.claude.use){if(await lanProbe()){lanEnter();return}omBoot();if(!STD_EDITOR)fbStart();return}
@@ -6241,12 +6241,21 @@ window.CASA_X={S,AS,AREAS,AREA_TABS,AX:()=>AX,AREA:()=>AREA,P:()=>P,dpTabs,setAr
     if(allowArea("foyer")&&!X.LIM())(S.history||[]).forEach(function(h,i){L.push({d:h.date,g:"Abgeschlossen",t:h.name||"Veranstaltung",s:"Abgeschlossen, "+dLbl(h.date)+(h.abr&&h.abr.sum?", Kasse "+X.eur(h.abr.sum):""),k:"fruher archiv alt",old:1,go:function(){foyer(function(){X.enterArchive(i)})}})});
     if(allowArea("foyer")&&!X.LIM()){var P=X.P();Object.keys(P).forEach(function(id){var p=P[id];L.push({g:"Produkte",t:p.name,s:"Produkt"+(p.size?", "+p.size:"")+(p.ln&&p.ln!==p.name?", "+p.ln:""),r:p.price?X.eur(p.price):"",k:(p.ln||"")+" preis",go:function(){foyer(function(){var b=$("tab-fpos");if(b)b.click()})}})})}
     if(allowArea("inv")&&!X.LIM()){try{X.invItems().forEach(function(it){L.push({g:"Bestand",t:it.n||it.id,s:"Im Bestand"+(it.s?", "+it.s:""),k:"lager inventur",go:function(){areaTab("inv","bestand")}})})}catch(e){}}
+    /* Mondo: Reservierungen, offene Rechnungen und Karte, dazu Mitarbeiter (Wunsch Robin 22.12.2026) */
+    if(allowArea("mondo")&&!X.LIM()){var ME={};((AX.events||{}).mondo||[]).forEach(function(e){if(e&&e.id)ME[e.id]=e});ME.__test={id:"__test",t:"Test",d:t};
+      var goM=function(id,tab){X.AS.ev=id;areaTab("mondo",tab)};
+      Object.keys(AX.mres||{}).forEach(function(id){var e=ME[id];if(!e)return;var R=AX.mres[id]||{};Object.keys(R).forEach(function(n){var r=R[n];if(!r||!r.name)return;
+        L.push({d:e.d,g:"Reservierungen Mondo",t:r.name,s:"Tisch "+n+(r.pers?", "+r.pers+" Pers.":"")+", "+(e.t||"Mondo")+(id==="__test"?"":", "+dLbl(e.d)),k:"reservierung gast tisch "+n+" "+(r.note||"")+" "+(r.tel||r.phone||""),old:(e.e||e.d)<t?1:0,go:function(){goM(id,"res")}})})});
+      Object.keys(AX.mord||{}).forEach(function(id){var e=ME[id];if(!e)return;var O=AX.mord[id]||{};Object.keys(O).forEach(function(n){var b=O[n];if(!b||!(b.lines||[]).some(function(l){return l.q>0}))return;
+        L.push({d:e.d,g:"Offene Rechnungen Mondo",t:n==="T"?"Theke":"Tisch "+n,s:"Offen, "+(e.t||"Mondo")+(b.w?", "+b.w:""),r:X.eur(X.linesSum(b.lines)),k:"rechnung offen tisch "+n,go:function(){goM(id,"plan")}})})});
+      try{X.mProds().forEach(function(p){if(!p||!p.name)return;L.push({g:"Mondo Karte",t:p.name+(p.size?" "+p.size:""),s:"Mondo",r:+p.price?X.eur(+p.price):"",k:"preis speise getrank karte "+(p.ab||""),go:function(){areaTab("mondo","plan")}})})}catch(e){}}
+    try{var PP=X.dpPeople();Object.keys(PP).forEach(function(id){var q=PP[id];if(!q||!q.n)return;L.push({g:"Mitarbeiter",t:q.n,s:"Dienstplan",k:"team mitarbeiter schicht",go:function(){areaTab("dienst",X.LIM()?"dplan":"leute")}})})}catch(e){}
     return L}
   var Q={L:[],hit:[],sel:0};
   function score(x,toks){var T=fold(x.t),A=T+" "+fold(x.s)+" "+fold(x.k);for(var i=0;i<toks.length;i++)if(A.indexOf(toks[i])<0)return -1;
     var q=toks.join(" "),sc=0;if(T===q)sc+=100;else if(T.indexOf(q)===0)sc+=60;else if((" "+T).indexOf(" "+toks[0])>=0)sc+=40;else if(T.indexOf(toks[0])>=0)sc+=20;
     if(x.g==="Bereiche"||x.g==="Foyer")sc+=15;if(x.old)sc-=10;return sc}
-  var ORD=["Bereiche","Foyer","Veranstaltungen","Produkte","Bestand","Abgeschlossen"];
+  var ORD=["Bereiche","Foyer","Veranstaltungen","Reservierungen Mondo","Offene Rechnungen Mondo","Mitarbeiter","Produkte","Mondo Karte","Bestand","Abgeschlossen"];
   function render(){var v=fold($("qs-q").value).trim(),box=$("qs-l");
     if(!v){Q.hit=Q.L.filter(function(x){return x.g==="Bereiche"&&x.s==="Bereich öffnen"||x.g==="Foyer"}).slice(0,14).concat(Q.L.filter(function(x){return x.g==="Veranstaltungen"}).slice(0,5))}
     else{var toks=v.split(/\s+/);Q.hit=Q.L.map(function(x){return [score(x,toks),x]}).filter(function(a){return a[0]>=0}).sort(function(a,b){return b[0]-a[0]}).slice(0,40).map(function(a){return a[1]});

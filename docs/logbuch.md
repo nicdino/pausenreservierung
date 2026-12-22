@@ -2,6 +2,9 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 22.12.2026, Robin
+- V 22.12. A: Suche findet jetzt auch Mondo-Reservierungen (Name, Tisch, Notiz), offene Mondo-Rechnungen („Tisch 24“), die Mondo-Karte mit Preisen und Mitarbeiter aus dem Dienstplan
+
 ## 21.12.2026, Robin
 - V 21.12. W: Dienstplan als PDF im alten Stil (Datum, Veranstaltung mit Einlass, Pause und Ende, Uhrzeit und Team) für Thilos WhatsApp-Gruppe in der Übergangszeit. Knopf „PDF für WhatsApp“ pro Woche in „Einteilen“ und „Dienstplan“ (nur Admins), öffnet am Handy direkt das Teilen-Menü (`dpPdf`, jsPDF von cdnjs). Erklärvideo Anmeldung, Dienstplan und Mondo fertig (4:05 Min., quer, an Robin geschickt, Sprechtext in `docs/erklaervideo-mondo.md`)
 - Für Nico (Tagesende): Robin ist zufrieden. Bitte prüfen: Firebase Blaze für Push wirklich kostenlos? Sonst weglassen. Neues App-Symbol auf dem iPhone erst nach Löschen und neu „Zum Home-Bildschirm“
