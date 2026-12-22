@@ -3,6 +3,8 @@
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
 ## 22.12.2026, Robin
+- Handy-Getränkekarte: Fußzeile in der Mitte weg, dafür roter Block im Mondo-Rot (wie Plakat „Das Mondo lebt“) mit Logo, „Jahresauftakt 16.01. Jetzt Tisch reservieren“ und Knopf „Per WhatsApp reservieren“ (an Thilo). Logo ist nachgebaut, weil Canva den Export des Plakats nicht erlaubt (nur geteilt). Liegt `karte/mondo-logo.png` im Ordner, wird automatisch das echte Logo genommen. Offen: echtes Logo als PNG von Robin. Bei dem Versuch ist in Robins Canva eine Kopie der Plakat-Seite entstanden (ohne Titel, 1 Seite), kann gelöscht werden
+- Plan für morgen (Robin): Gäste sollen über die Handy-Seite online Getränke bestellen können
 - Handy-Seite `karte/session-possible.html` zeigt jetzt die Originalkarte aus Canva („Getränkekarte Session Possible“, Seite 3 und 4 als Bilder `karte/session-possible-1.jpg` und `-2.jpg`). Netzwerk der Sitzung erlaubt jetzt export-download.canva.com
 - V 22.12. L: Gast-Bon ohne QR-Code, nur „16.01. Jahresauftakt im Mondo. Jetzt Tisch reservieren, direkt an der Theke oder online.“ (Wunsch Robin). Felder für WhatsApp-Nummer und Nachricht aus den Bondrucker-Einstellungen raus. Reservierungs-QR (WhatsApp an Thilo) gibt es nur noch als Bild für Flyer und Plakate
 - V 22.12. K: WhatsApp-Nachricht im Reservierungs-QR hat oben fett „Bitte ausfüllen: Name, Personen, Uhrzeit“ (alter Text wird einmal ersetzt, `waFix`). Im Foyer unter Bondrucker gibt es „Gast-Bon ansehen“ (Vorschau mit Werbung und QR-Code, `fyBonPrev`). Bild vom Bon in `docs/img/bon-gast-werbung.png`, QR-Bilder neu erzeugt
