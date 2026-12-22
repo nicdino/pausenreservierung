@@ -2672,7 +2672,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="22.12. C";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="22.12. D";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -6271,7 +6271,9 @@ window.CASA_X={S,AS,AREAS,AREA_TABS,AX:()=>AX,AREA:()=>AREA,P:()=>P,dpTabs,setAr
       h+='<button type="button" class="qs-r" data-qi="'+i+'" aria-selected="'+(i===Q.sel)+'"><span><b>'+E(x.t)+'</b><small>'+E(x.s)+'</small></span>'+(x.r?'<i>'+E(x.r)+'</i>':'')+'</button>'});
     box.innerHTML=h}
   function mark(){var bs=document.querySelectorAll("#qs .qs-r");bs.forEach(function(b,i){b.setAttribute("aria-selected",i===Q.sel)});var c=bs[Q.sel];if(c)c.scrollIntoView({block:"nearest"})}
-  function open(){X=window.CASA_X;if(!X)return;Q.L=build();Q.sel=0;$("qs").hidden=false;try{X.sideOpen(false)}catch(e){}var i=$("qs-q");i.value="";render();setTimeout(function(){i.focus()},20)}
+  function open(ev){X=window.CASA_X;if(!X)return;var i=$("qs-q");i.value="";var qd=$("qs"),an=ev&&ev.currentTarget&&ev.currentTarget.getBoundingClientRect?ev.currentTarget.getBoundingClientRect():null;qd.style.paddingTop=an?Math.max(8,an.top-4)+"px":"";qd.hidden=false;try{i.focus({preventScroll:true})}catch(e){i.focus()}
+    /* Fokus sofort im Antippen, sonst öffnet das iPhone die Tastatur nicht (Wunsch Robin 22.12.2026) */
+    try{X.sideOpen(false)}catch(e){}Q.L=build();Q.sel=0;render();if(document.activeElement!==i)i.focus()}
   function close(){$("qs").hidden=true}
   function pick(i){var x=Q.hit[i];if(!x)return;close();try{x.go()}catch(e){console.error(e)}}
   function next(){var hs=$("hubstart");if(!hs||hs.hidden||!X)return;var box=$("hsnext");if(!box)return;var t=X.isoToday(),S=X.S,AX=X.AX(),L=[];
