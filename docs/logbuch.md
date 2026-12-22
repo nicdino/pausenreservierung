@@ -3,6 +3,7 @@
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
 ## 22.12.2026, Robin
+- V 22.12. E: Getränkekarte pro Veranstaltung. Knopf „Getränkekarte“ bei jedem Termin in Mondo, Großveranstaltungen und Außerhaus, im Foyer-Kalender „Eigene Getränkekarte“. Zwei Seiten A5 nebeneinander auf A4 quer im Design der Karte von Session Possible, mit Vorschau, Drucken oder PDF, Deckblatt wahlweise. Vorlagen Foyer-Karte, Mondo-Karte oder von anderer Veranstaltung. Foyer-Karte fest im Menü Foyer („Getränkekarte“), Preise immer aus den Foyer-Preisen. Session Possible 27.12. hat die Karte schon drin (ohne Deckblatt). Offen: Preise der Karte gehen noch nicht in eine Kasse
 - V 22.12. D: Suchen öffnet das Textfeld sofort mit Tastatur (Fokus direkt beim Antippen, sonst macht das iPhone die Tastatur nicht auf). Auf der Startseite geht das Feld genau dort auf, wo das Suchfeld steht
 - V 22.12. C: Nach dem Neuladen landete der Laptop direkt im Orderman (Jahresauftakt, Tischliste), weil „Wer bist du?“ automatisch „startet immer im Orderman“ setzte. Jetzt starten nur Handys (kleiner Bildschirm unter 600 px) direkt im Orderman (`omSmall`)
 - V 22.12. B: Suche öffnet nur das Textfeld, Vorschläge erst beim Tippen. Alle Knöpfe geben beim Drücken kurz nach und werden dunkler, wie bei Apple

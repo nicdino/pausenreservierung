@@ -1100,6 +1100,22 @@ body.f-pos .toast{z-index:60}
 .m-add{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
 .m-add .m-grow{flex:1 1 220px}.m-add .btn-solid{padding:12px 18px}
 .m-evbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+/* Getränkekarte (22.12.2026) */
+.gkm{place-items:start center;overflow:auto;z-index:70}.gkm .gk-box{width:min(1180px,100%);max-width:1180px;max-height:none;margin:0 auto 40px;display:flex;flex-direction:column;gap:14px}
+.gk-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.gk-top h3{margin:0}.gk-top .sub{margin:2px 0 0;color:var(--muted)}
+.gk-btns{display:flex;gap:8px;flex-wrap:wrap}.gk-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+.gk-lab{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);font-weight:600}.gk-lab input{font:inherit;font-size:16px;color:var(--ink);padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.gk-chk{display:flex;gap:8px;align-items:center;font-weight:600;padding:10px 0}
+.gk-tpl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.gk-tpl span{color:var(--muted);font-size:14px;font-weight:600}.gk-tpl select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.gk-pages{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.gk-box>*,.gk-page,.gk-sec,.gk-head>*{min-width:0}.gk-page{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}.gk-page h4,.gk-ph{margin:0}
+.gk-sec{background:var(--bg);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.gk-sh,.gk-row{display:flex;gap:6px;align-items:center}.gk-sh input,.gk-row input:not([type=checkbox]){font:inherit;font-size:16px;color:var(--ink);padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface);min-width:0;flex:1}
+.gk-sh input:first-child{font-weight:700}.gk-sh .gk-note{flex:.8;color:#C8100D}.gk-row input.gk-pr{flex:0 0 84px;text-align:right}
+.gk-neu{display:flex;align-items:center;gap:3px;font-size:13px;color:var(--muted)}.gk-x{padding:6px 12px;flex:none}.gk-add{align-self:flex-start;padding:6px 12px}
+.gk-pw{position:relative;overflow:hidden;border-radius:12px;background:#e9e4df}.gk-pw iframe{position:absolute;top:0;left:0;width:1123px;border:0;transform-origin:0 0;background:#e9e4df}
+.gk-has{border-color:var(--accent)!important;color:var(--accent)}.ev-gk{margin-top:6px;align-self:flex-start;padding:6px 12px;font-size:14px}
+@media (max-width:760px){.gk-pages,.gk-head{grid-template-columns:minmax(0,1fr)}.gkm{padding:8px}.gkm .gk-box{padding:14px}.gk-row input.gk-pr{flex-basis:64px}.gk-sh{flex-wrap:wrap}.gk-sh input:first-child{flex-basis:100%}.gk-x{padding:6px 9px}}
+
 .mp-t.warn rect{fill:var(--hot-soft);stroke:var(--hot)}.mp-t.warn .ps{fill:var(--hot);font-weight:800}
 .mp-t.res.warn rect{fill:var(--accent);stroke:var(--hot)}.mp-t.res.warn .ps{fill:var(--on-accent)}
 .legend i.w{background:var(--hot-soft);border-color:var(--hot);border-width:3px}
@@ -1603,6 +1619,7 @@ body.lan .hs-tile:not([data-area="mondo"]){display:none}
   <nav class="tabs offarea" id="atabs" role="tablist" aria-orientation="vertical"></nav>
   <div class="side-foot">
     <button class="sideact foyeronly" id="cardsbtn2" title="Tischkarten"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lbl">Tischkarten</span></button>
+    <button class="sideact foyeronly" id="gkbtn" title="Getränkekarte"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="lbl">Getränkekarte</span></button>
     <button class="sideact foyeronly" id="barbtn" title="Cocktailstation"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-7 8zM12 12v7M8 20h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="lbl">Cocktailstation</span></button>
     <button class="sideact foyeronly" id="fprnbtn" title="Bondrucker"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="lbl">Bondrucker</span></button>
     <button class="sideact foyeronly" id="pdfbtn2" title="PDF speichern"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">PDF speichern</span></button>
@@ -2672,7 +2689,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="22.12. D";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="22.12. E";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -3382,9 +3399,9 @@ function renderEvents(){const box=$("evlist");const L=S.events||[];const t=isoTo
   box.innerHTML=L.map(e=>{const m=evMeta(e);const cur=S.event&&S.event.evId===e.id;const past=e.date<t;
     return `<div class="ev-row${past?" past":""}${cur?" cur":""}${e.noCasa?" nocasa":""}"><div class="ev-d"><b>${e.date.slice(8,10)}.${e.date.slice(5,7)}.</b><span>${esc(e.wd)}</span></div>
       <div class="ev-m"><b>${esc(e.name)}</b><span>${esc(m.where)}</span><span>${esc(m.times||"Zeiten noch offen")}</span>
-      <span class="ev-tags">${e.noCasa?'<i class="t-no">ohne CaSa</i>':""}${e.kc?'<i>Künstlercatering</i>':""}${e.sekt?'<i>Sektempfang</i>':""}${cur?'<i class="t-cur">läuft gerade</i>':""}</span></div>
+      <span class="ev-tags">${e.noCasa?'<i class="t-no">ohne CaSa</i>':""}${e.kc?'<i>Künstlercatering</i>':""}${e.sekt?'<i>Sektempfang</i>':""}${cur?'<i class="t-cur">läuft gerade</i>':""}</span>${LIM()||past?"":`<button class="ghost ev-gk${AX.gk[e.id]?" gk-has":""}" data-gkev="${esc(e.id)}">${AX.gk[e.id]?"Eigene Getränkekarte ✓":"Eigene Getränkekarte"}</button>`}</div>
       ${(past||histIdxFor(e)>=0)&&!cur?(()=>{const hi=histIdxFor(e);return hi>=0?`<button class="ghost" data-evview="${hi}">Ansehen</button>`:`<span class="ev-nodata">Keine Daten</span>`})():`<button class="${cur?"ghost":"btn-solid"}" data-evstart="${esc(e.id)}"${cur||e.noCasa?" disabled":""}>${cur?"Aktiv":"Starten"}</button>`}</div>`}).join("")}
-$("evlist").addEventListener("click",e=>{const b=e.target.closest("[data-evview]");if(b)enterArchive(+b.dataset.evview,"plan")});
+$("evlist").addEventListener("click",e=>{const k=e.target.closest("[data-gkev]");if(k){gkOpen(k.dataset.gkev);return}const b=e.target.closest("[data-evview]");if(b)enterArchive(+b.dataset.evview,"plan")});
 $("archback").onclick=exitArchive;
 /* Abgeschlossene Veranstaltung wieder zur laufenden machen, z. B. nach versehentlichem Abschließen (Wunsch Robin 14.12.2026) */
 $("archlive").onclick=()=>{const b=$("archlive");if(!b.dataset.ask){b.dataset.ask="1";b.textContent="Sicher? Nochmal tippen";setTimeout(()=>{b.dataset.ask="";b.textContent="Wieder aktiv machen"},4000);return}
@@ -4216,12 +4233,12 @@ function attachDb(){
   db.doc("config/products").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.custom=clone(d.items);buildProducts(S.custom);brotMigrate();renderAll();if(S.addOpen)renderAddForm()}}},()=>{});
   db.doc("config/abr").onSnapshot(snap=>{if(snap.exists&&!abrT){const d=snap.data();if(d&&typeof d==="object"){const sub=LV().abr.sub;LV().abr=Object.assign(newAbr(),clone(d));LV().abr.sub=sub;if(typeof FP!=="undefined"&&FP.open&&!ARCH())fposRender();if(S.tab==="abr"&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#abr")))renderAbr();if(S.tab==="kh")renderKh()}}},()=>{});
   db.doc("config/history").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.history=clone(d.items);histFix1();histFix2();histFix3();histGot=true;setTimeout(invVbFix,0);if(S.tab==="stat")renderStats()}}},()=>{});
-  db.doc("config/events").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.events=clone(d.items);S.evMonth=d.month||"";if(S.tab==="ev")renderEvents()}}},()=>{});
+  db.doc("config/events").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.events=clone(d.items);S.evMonth=d.month||"";gkGot.ev=true;gkFixSp();if(S.tab==="ev")renderEvents()}}},()=>{});
   db.doc("config/event").onSnapshot(snap=>{if(snap.exists){LV().event=clone(snap.data());renderSummary()}},()=>{});
   db.doc("config/areas").onSnapshot(snap=>{if(!snap.exists)return;const d=snap.data();if(!d||!d.events)return;
     AX=normAX(AXB||axT?merge3(AXB||{},AX,clone(d)):clone(d));AXB=clone(d);try{localStorage.setItem(AX_LS(),JSON.stringify(AX))}catch(e){}
     if(!DEMO&&!AX.fx.mordClr1){AX.mord={};AX.fx=Object.assign({},AX.fx,{mordClr1:Date.now()});axSave()}
-    axFix27();axFixJaR();axFixJa();axFixJa("ja27c");
+    axFix27();axFixJaR();axFixJa();axFixJa("ja27c");gkGot.ax=true;gkFixSp();
     axRerender()},()=>{});
   startPrintHub();barListen();
 }
@@ -4469,7 +4486,7 @@ function normAX(d){d=obj(d);const ev=obj(d.events);
   let dishes=Array.isArray(d.dishes)?d.dishes:clone(DISH0);
   Object.keys(obj(d.menu)).forEach(e=>(d.menu[e]||[]).forEach(x=>{if(x&&!dishes.some(y=>y.id===x.id))dishes.push({id:x.id,name:x.name,price:+x.price||0,ev:e})}));
   return {v:3,events:{mondo:Array.isArray(ev.mondo)?ev.mondo:clone(AREA_EV0.mondo),gross:Array.isArray(ev.gross)?ev.gross:clone(AREA_EV0.gross),aussen:Array.isArray(ev.aussen)?ev.aussen:clone(AREA_EV0.aussen)},
-    mres:obj(d.mres),mord:obj(d.mord),mpaid:obj(d.mpaid),mbons:obj(d.mbons),mlay:obj(d.mlay),mprod:obj(d.mprod),mabr:obj(d.mabr),dishes,firm:Object.assign({},FIRM0,obj(d.firm)),printers:{theke:Object.assign({},PRN0.theke,obj(obj(d.printers).theke)),kueche:Object.assign({},PRN0.kueche,obj(obj(d.printers).kueche)),foyer:Object.assign({},PRN0.foyer,obj(obj(d.printers).foyer)),beleg:obj(d.printers).beleg||PRN0.beleg},rno:+d.rno||0,fx:obj(d.fx),omw:Array.isArray(d.omw)?d.omw.slice(0,30):[]}}
+    mres:obj(d.mres),mord:obj(d.mord),mpaid:obj(d.mpaid),mbons:obj(d.mbons),mlay:obj(d.mlay),mprod:obj(d.mprod),mabr:obj(d.mabr),gk:obj(d.gk),dishes,firm:Object.assign({},FIRM0,obj(d.firm)),printers:{theke:Object.assign({},PRN0.theke,obj(obj(d.printers).theke)),kueche:Object.assign({},PRN0.kueche,obj(obj(d.printers).kueche)),foyer:Object.assign({},PRN0.foyer,obj(obj(d.printers).foyer)),beleg:obj(d.printers).beleg||PRN0.beleg},rno:+d.rno||0,fx:obj(d.fx),omw:Array.isArray(d.omw)?d.omw.slice(0,30):[]}}
 let AX=normAX(null);
 try{AX=normAX(JSON.parse(localStorage.getItem(AX_LS())||"null"))}catch(e){}
 const AS={tab:{mondo:"plan",gross:"ev",aussen:"ev",inv:"bestand"},ev:null,pos:null,grp:"afg",split:null,resEdit:false,menuEdit:false,dedit:null,ub:null,reg:"in",medit:false,esel:null,edit:null,delq:null};
@@ -4896,6 +4913,7 @@ function barListen(){const on=BAR.mode==="station"&&typeof FB!=="undefined"&&FB&
     [...BAR.open.keys()].forEach(k=>{if(!seen.has(k))BAR.open.delete(k)});if(neu)barBeep();barPop();barRender()},()=>{if(BAR.un){BAR.un();BAR.un=null}setTimeout(barListen,5000)})}
 setInterval(barListen,15000);
 $("barbtn").onclick=()=>{barOpen();sideOpen(false)};
+$("gkbtn").onclick=()=>{gkOpen("__foyer");sideOpen(false)};
 $("barov").addEventListener("click",e=>{const T=e.target;let b;
   if(T.closest("[data-barfs]")){barFs();return}
   if(T.closest("[data-barx]")){$("barov").hidden=true;if(barIsFs())barFs();return}
@@ -5125,6 +5143,112 @@ async function printJobs(jobs){let dlg="";
     catch(e){dlg+=j.html;toast(`Drucker ${PNAME[j.p]} nicht erreicht (${e.name==="AbortError"?"keine Antwort":e.message}). Druckfenster geht auf.`)}}
   if(dlg)doPrint(dlg)}
 function closeIfEmpty(ev,n){const b=mBill(ev.id,n);if(b&&!linesN(b.lines)){delete AX.mord[ev.id][n];return true}return false}
+/* ---------- Getränkekarte pro Veranstaltung (Wunsch Robin 22.12.2026) ----------
+   AX.gk[eventId] = {t, st, cover, p:[{s:[{t,n,it:[{n,p,neu}]}],x}, {...}]}
+   Zwei Seiten A5 nebeneinander auf A4 quer, Design wie „Getränkekarte Casa – 2 Seiten“. Foyer-Karte kommt fest aus den Foyer-Preisen. */
+const GK_SP={t:"Session Possible",st:"mit Wolf Codera",cover:false,p:[
+ {s:[{t:"Alkoholfreie Getränke",n:"",it:[{n:"Gerolsteiner Sprudel / Naturell 0,25l",p:2.5},{n:"Apfelschorle 0,25l",p:3},{n:"Coca Cola, Coca Cola Zero 0,2l",p:3},{n:"Fanta, Sprite 0,2l",p:3},{n:"Bitter Lemon 0,2l",p:3}]},
+  {t:"Biere vom Fass",n:"nur an der oberen Theke",it:[{n:"Bitburger Pils 0,25l",p:3},{n:"Alster (mit Fanta) 0,25l",p:3}]},
+  {t:"Flaschenbiere",n:"",it:[{n:"Bitburger Pils 0,33l",p:3.5},{n:"Bitburger Radler 0,33l",p:3.5},{n:"Bitburger alkoholfrei 0,0% 0,33l",p:3.5},{n:"Bitburger Radler alkoholfrei 0,0% 0,33l",p:3.5},{n:"Benediktiner Hell alkoholfrei 0,33l",p:3.5}]}],x:""},
+ {s:[{t:"Sekt & Wein",n:"",it:[{n:"Weißwein Chardonnay 0,2l",p:7},{n:"Rotwein Merlot 0,2l",p:7},{n:"Sekt 0,1l",p:5}]},
+  {t:"Aperitifs",n:"",it:[{n:"Aperol Spritz",p:8},{n:"Lillet Wildberry",p:8},{n:"Wildberry Spritz alkoholfrei",p:7}]},
+  {t:"Longdrinks",n:"",it:[{n:"Gin Tonic",p:5},{n:"Havana Club Cola",p:5}]},
+  {t:"Heißgetränke",n:"nur an der unteren Theke",it:[{n:"Glühwein",p:6},{n:"Glühapfel",p:6},{n:"Heißer Limoncello",p:6,neu:1}]}],x:"Kleiner Hunger? | Speisen gibt es an der unteren Theke"}]};
+const gkNew=()=>({t:"",st:"",cover:false,p:[{s:[{t:"",n:"",it:[{n:"",p:""}]}],x:""},{s:[{t:"",n:"",it:[{n:"",p:""}]}],x:""}]});
+function gkNorm(c){c=isO(c)?c:gkNew();if(!Array.isArray(c.p))c.p=[];while(c.p.length<2)c.p.push({s:[],x:""});
+  c.p.forEach(pg=>{if(!Array.isArray(pg.s))pg.s=[];pg.s.forEach(s=>{if(!Array.isArray(s.it))s.it=[]});if(pg.x==null)pg.x=""});return c}
+function gkEv(id){for(const a of ["mondo","gross","aussen"]){const e=(AX.events[a]||[]).find(x=>x&&x.id===id);if(e)return {a,e}}const f=(S.events||[]).find(x=>x&&x.id===id);return f?{a:"foyer",e:{id:f.id,t:f.name,d:f.date}}:null}
+const gkP=p=>p===""||p==null||isNaN(+p)?"":(+p).toFixed(2).replace(".",",")+"€";
+const gkNum=v=>{v=String(v||"").replace("€","").replace(",",".").trim();return v===""||isNaN(+v)?"":Math.round(+v*100)/100};
+/* Foyer-Karte aus den festen Foyer-Preisen, Seiten nach Zeilen ungefähr halbiert */
+const GK_FY=[[["Alkoholfreie Getränke",[["Gerolsteiner Sprudel / Naturell 0,25l","sprudel"],["Coca Cola, Coca Cola Zero 0,2l","cola"],["Fanta, Sprite 0,2l","fanta"],["Bitter Lemon 0,2l","bitter"],["Apfelschorle 0,25l","schorle"],["Apfelsaft, Orangensaft 0,2l","apfel"],["Durstlöscher, alle Sorten","d_mango"],["Capri-Sonne","capri"]]],
+  ["Flaschenbiere 0,33l",[["Bitburger Pils","pils"],["Bitburger Radler","radler"],["Bitburger alkoholfrei 0,0%","pils0"],["Bitburger Radler alkoholfrei 0,0%","radler0"],["Benediktiner Weißbier","weizen"],["Benediktiner Weißbier alkoholfrei","weizen0"],["Benediktiner Hell alkoholfrei","hell0"]]],
+  ["Snacks",[["Brezel","brezel"],["Brötchen mit Schinken, Käse oder Salami","b_schinken"],["Lachsbrötchen","b_lachs"],["Pringles","p_original"]]],
+  ["Schnaps",[["Pottbrenner Mini 2cl","pott2"]]]],
+ [["Sekt & Wein",[["Weißwein Chardonnay 0,2l","weiss"],["Rotwein Merlot 0,2l","rot"],["Weißweinschorle 0,2l","weinschorle"],["Sekt 0,1l","sekt"],["Sekt alkoholfrei 0,1l","sekt0"],["Flasche Sekt 0,75l","sektfl"],["Flasche Weißwein 0,75l","weissfl"],["Flasche Rotwein 0,75l","rotfl"]]],
+  ["Aperitifs",[["Aperol Spritz","aperol"],["Lillet Wildberry","lillet"],["Wildberry Spritz alkoholfrei","wildberry0"]]],
+  ["Longdrinks",[["Gin Tonic","ginto"],["Havana Club Cola","havana"]]],
+  ["Heißgetränke",[["Kaffee","kaffee"],["Espresso","espresso"],["Doppelter Espresso","espresso2"],["Cappuccino","cappu"],["Latte Macchiato","latte"],["Heiße Schokolade","schoko"],["Tee","tee"],["Glühwein","gluehwein"],["Glühapfel alkoholfrei","gluehapfel0"],["Hot Aperol","hotaperol"]]]]];
+/* Foyer-Karte: feste Aufteilung wie die gedruckte Karte, Preise immer aktuell aus den Foyer-Preisen */
+function gkFoyer(){return {t:"",st:"",cover:false,p:GK_FY.map(pg=>({s:pg.map(([t,L])=>({t,n:"",it:L.filter(([,id])=>P[id]).map(([n,id])=>({n,p:P[id].price}))})).filter(s=>s.it.length),x:""}))}}
+function gkMondo(){const L=mProds().filter(p=>p&&p.g!=="menu");const secs=MG.filter(g=>g.id!=="menu").map(g=>({t:g.id==="afg"?"Alkoholfreie Getränke":g.name,n:"",it:L.filter(p=>p.g===g.id).map(p=>({n:p.name+(p.size?" "+p.size:""),p:+p.price||""}))})).filter(s=>s.it.length);
+  const h=Math.ceil(secs.length/2);return {t:"",st:"",cover:false,p:[{s:secs.slice(0,h),x:""},{s:secs.slice(h),x:""}]}}
+const GK_LOGO=`<svg viewBox="0 0 70 70" width="52" height="52" role="img" aria-label="CaSa"><path d="M35 1 L69 27 V69 H1 V27 Z" fill="#DE1310"/><g fill="#FFFFFF" font-family="Copperplate,'Copperplate Gothic Light',Cinzel,serif" font-size="25" text-anchor="middle"><text x="35" y="40">CA</text><text x="35" y="64">SA</text></g></svg>`;
+function gkHtml(c){c=gkNorm(clone(c));const foot=`<div class="ft">${GK_LOGO}<div>Catering Saalbau Witten</div></div>`;
+  const sec=s=>`<div class="sec"><div class="h"><h2>${esc(s.t||"")}</h2>${s.n?`<span class="red sm">${esc(s.n)}</span>`:""}</div>${s.it.filter(i=>i.n||i.p!=="").map(i=>`<div class="r"><span>${esc(i.n||"")}${i.neu?` <span class="red sm">neu</span>`:""}</span><span>${gkP(i.p)}</span></div>`).join("")}</div>`;
+  const half=(pg,first)=>{const x=String(pg.x||"").split("|");return `<div class="half"><div class="fit">${first&&(c.t||c.st)?`<h1>${esc(c.t||"")}${c.st?` <span class="red">${esc(c.st)}</span>`:""}</h1>`:""}${pg.s.map(sec).join("")}${pg.x?`<div class="x">${esc(x[0])}${x[1]!=null?` <span class="red">${esc(x.slice(1).join("|").trim())}</span>`:""}</div>`:""}</div>${foot}</div>`};
+  const cover=c.cover?`<div class="pg cov"><div></div><div class="cv">${GK_LOGO.replace(/width="52" height="52"/,'width="170" height="170"')}<h1>${esc(c.t||"Getränkekarte")}</h1>${c.st?`<p class="red">${esc(c.st)}</p>`:""}<div class="cvf">Catering Saalbau Witten</div></div></div>`:"";
+  return `<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Getränkekarte ${esc(c.t||"")}</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=League+Spartan:wght@400;700;800&display=swap" rel="stylesheet">
+<style>@page{size:A4 landscape;margin:0}*{box-sizing:border-box}html,body{margin:0;background:#fff}
+body{color:#111;font-family:'League Spartan','Josefin Sans',sans-serif;font-weight:700;text-transform:uppercase;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:297mm;height:210mm;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}
+.half{height:210mm;padding:48px 48px 36px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;--fs:16px}
+.fit{display:flex;flex-direction:column;justify-content:space-around;flex:1;min-height:0;font-size:var(--fs)}
+h1{margin:0 0 .4em;font-size:calc(var(--fs)*1.06);line-height:1.3;text-align:center;letter-spacing:1px}
+.sec{margin:.35em 0}.h{display:flex;justify-content:space-between;align-items:center;min-height:2.35em;gap:12px}h2{margin:0;font-size:1.44em}
+.r{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:1.75em;padding-left:6px}.r span:last-child{white-space:nowrap}
+.red{color:#C8100D}.sm{font-size:.8em}.x{text-align:center;font-size:.9em;line-height:1.4;margin-top:.6em}
+.ft{display:flex;justify-content:center;align-items:center;gap:12px;text-transform:none;margin-top:10px;flex:none}
+.ft div{font-family:Copperplate,'Copperplate Gothic Bold',Cinzel,serif;font-size:18px;font-weight:600;white-space:nowrap}
+.cov .cv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:40px}.cov h1{font-size:40px;margin:16px 0 0}.cov p{margin:0;font-size:22px}
+.cvf{font-family:Copperplate,Cinzel,serif;text-transform:none;font-size:22px;margin-top:30px}
+@media screen{body{background:#e9e4df}.pg{background:#fff;margin:0 auto 16px;box-shadow:0 2px 12px rgba(0,0,0,.15)}}</style></head><body>
+${cover}<div class="pg">${half(c.p[0],true)}${half(c.p[1],false)}</div>
+<${"script"}>function fit(){document.querySelectorAll(".half").forEach(function(h){var f=h.querySelector(".fit"),s=16;h.style.setProperty("--fs",s+"px");
+while(s>8&&(f.scrollHeight>f.clientHeight+1||h.scrollHeight>h.clientHeight+1)){s-=.5;h.style.setProperty("--fs",s+"px")}})}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);window.addEventListener("load",fit);window.addEventListener("beforeprint",fit)<\/script></body></html>`}
+/* Editor */
+const GK={id:null,c:null,ro:false,t:0,delq:false};
+function gkSave(){if(GK.ro||!GK.id)return;clearTimeout(GK.t);GK.t=setTimeout(()=>{AX.gk[GK.id]=clone(GK.c);axSave()},400)}
+function gkPrev(){const f=$("gk-prev");if(f)f.srcdoc=gkHtml(GK.c);gkScale()}
+function gkScale(){const f=$("gk-prev"),w=$("gk-pw");if(!f||!w)return;const n=GK.c&&GK.c.cover?2:1;const sc=Math.min(1,(w.clientWidth||600)/1123);
+  f.style.transform=`scale(${sc})`;f.style.height=(794*n+16*n)+"px";w.style.height=Math.ceil((794*n+16*n)*sc)+"px"}
+function gkOpen(id){let m=$("gkm");if(!m){m=document.createElement("div");m.id="gkm";m.className="modal gkm";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","Getränkekarte");document.body.appendChild(m);
+    m.addEventListener("click",gkClick);m.addEventListener("input",gkInput);m.addEventListener("change",gkInput);window.addEventListener("resize",gkScale)}
+  GK.id=id;GK.delq=false;GK.ro=id==="__foyer";GK.c=GK.ro?gkFoyer():gkNorm(clone(AX.gk[id]||(()=>{const x=gkNew();const v=gkEv(id);if(v)x.t=v.e.t||"";return x})()));
+  m.hidden=false;gkRender()}
+function gkClose(){const m=$("gkm");if(m)m.hidden=true;if(!GK.ro&&GK.id){clearTimeout(GK.t);AX.gk[GK.id]=clone(GK.c);axSave()}GK.id=null;if(typeof renderArea==="function"&&AREA!=="foyer")renderArea()}
+function gkRender(){const m=$("gkm");if(!m)return;const c=GK.c,v=gkEv(GK.id);
+  const others=Object.keys(AX.gk||{}).filter(k=>k!==GK.id&&gkEv(k)).map(k=>{const e=gkEv(k).e;return `<option value="${esc(k)}">${esc(e.t)} ${fdS(e.d)}</option>`}).join("");
+  const sec=(pi,si,s)=>`<div class="gk-sec"><div class="gk-sh"><input data-gkf="t" data-p="${pi}" data-s="${si}" value="${esc(s.t||"")}" placeholder="Bereich, z. B. Biere vom Fass" aria-label="Name vom Bereich"><input class="gk-note" data-gkf="n" data-p="${pi}" data-s="${si}" value="${esc(s.n||"")}" placeholder="Hinweis rot (frei)" aria-label="Hinweis"><button type="button" class="ghost danger gk-x" data-gkdel="s" data-p="${pi}" data-s="${si}" aria-label="Bereich löschen">×</button></div>
+    ${s.it.map((it,ii)=>`<div class="gk-row"><input data-gkf="in" data-p="${pi}" data-s="${si}" data-i="${ii}" value="${esc(it.n||"")}" placeholder="Getränk mit Größe" aria-label="Getränk"><input class="gk-pr" inputmode="decimal" data-gkf="ip" data-p="${pi}" data-s="${si}" data-i="${ii}" value="${it.p===""||it.p==null?"":String(it.p).replace(".",",")}" placeholder="Preis" aria-label="Preis"><label class="gk-neu"><input type="checkbox" data-gkf="neu" data-p="${pi}" data-s="${si}" data-i="${ii}"${it.neu?" checked":""}>neu</label><button type="button" class="ghost gk-x" data-gkdel="i" data-p="${pi}" data-s="${si}" data-i="${ii}" aria-label="Zeile löschen">×</button></div>`).join("")}
+    <button type="button" class="ghost gk-add" data-gkadd="i" data-p="${pi}" data-s="${si}">+ Getränk</button></div>`;
+  const page=(pi)=>`<div class="gk-page"><h4>Seite ${pi+1}${pi?" (rechts)":" (links)"}</h4>${c.p[pi].s.map((s,si)=>sec(pi,si,s)).join("")}<button type="button" class="ghost gk-add" data-gkadd="s" data-p="${pi}">+ Bereich</button>
+    <label class="gk-lab">Text unten auf der Seite (frei, Teil nach | wird rot)<input data-gkf="x" data-p="${pi}" value="${esc(c.p[pi].x||"")}" placeholder="z. B. Kleiner Hunger? | Speisen an der unteren Theke"></label></div>`;
+  m.innerHTML=`<div class="modal-box gk-box"><div class="gk-top"><div><h3>Getränkekarte</h3><p class="sub">${GK.ro?"Foyer, kommt immer aus den Foyer-Preisen":v?esc(v.e.t)+", "+fdS(v.e.d):""}</p></div>
+    <div class="gk-btns"><button type="button" class="btn-solid" data-gkprint>Drucken oder PDF</button><button type="button" class="ghost" data-gkclose>Fertig</button></div></div>
+    ${GK.ro?"":`<div class="gk-head"><label class="gk-lab">Überschrift<input data-gkf="ct" value="${esc(c.t||"")}" placeholder="z. B. Session Possible"></label><label class="gk-lab">Zusatz rot<input data-gkf="cst" value="${esc(c.st||"")}" placeholder="z. B. mit Wolf Codera"></label>
+      <label class="gk-chk"><input type="checkbox" data-gkf="cover"${c.cover?" checked":""}> Mit Deckblatt</label></div>
+      <div class="gk-tpl"><span>Vorlage nehmen</span><button type="button" class="ghost" data-gktpl="foyer">Foyer-Karte</button><button type="button" class="ghost" data-gktpl="mondo">Mondo-Karte</button>${others?`<select data-gktplsel aria-label="Karte einer anderen Veranstaltung"><option value="">Von anderer Veranstaltung …</option>${others}</select>`:""}</div>
+      <div class="gk-pages">${page(0)}${page(1)}</div>`}
+    <h4 class="gk-ph">Vorschau</h4><div class="gk-pw" id="gk-pw"><iframe id="gk-prev" title="Vorschau Getränkekarte"></iframe></div>
+    ${GK.ro?"":`<button type="button" class="ghost danger" data-gkrm>${GK.delq?"Wirklich löschen?":"Karte löschen"}</button>`}</div>`;
+  gkPrev()}
+function gkInput(e){const t=e.target,f=t.dataset&&t.dataset.gkf;if(!f||GK.ro)return;const c=GK.c,pi=+t.dataset.p,si=+t.dataset.s,ii=+t.dataset.i;
+  if(f==="ct")c.t=t.value;else if(f==="cst")c.st=t.value;else if(f==="cover")c.cover=t.checked;else if(f==="x")c.p[pi].x=t.value;
+  else if(f==="t")c.p[pi].s[si].t=t.value;else if(f==="n")c.p[pi].s[si].n=t.value;
+  else if(f==="in")c.p[pi].s[si].it[ii].n=t.value;else if(f==="ip"){c.p[pi].s[si].it[ii].p=gkNum(t.value)}else if(f==="neu")c.p[pi].s[si].it[ii].neu=t.checked?1:0;
+  gkSave();clearTimeout(GK.pt);GK.pt=setTimeout(gkPrev,e.type==="change"?0:350)}
+function gkClick(e){const g=a=>e.target.closest("["+a+"]");let b;const c=GK.c;
+  if(e.target.id==="gkm"||g("data-gkclose")){gkClose();return}
+  if(g("data-gkprint")){const f=$("gk-prev");try{f.contentWindow.focus();f.contentWindow.print()}catch(x){const w=window.open("","_blank");if(w){w.document.write(gkHtml(c));w.document.close();setTimeout(()=>w.print(),800)}}return}
+  if(GK.ro)return;
+  if(b=g("data-gkadd")){const pi=+b.dataset.p;if(b.dataset.gkadd==="s")c.p[pi].s.push({t:"",n:"",it:[{n:"",p:""}]});else c.p[pi].s[+b.dataset.s].it.push({n:"",p:""});gkSave();gkRender();
+    const L=$("gkm").querySelectorAll(b.dataset.gkadd==="s"?`[data-gkf="t"][data-p="${pi}"]`:`[data-gkf="in"][data-p="${pi}"][data-s="${b.dataset.s}"]`);if(L.length)L[L.length-1].focus();return}
+  if(b=g("data-gkdel")){const pi=+b.dataset.p,si=+b.dataset.s;if(b.dataset.gkdel==="s")c.p[pi].s.splice(si,1);else c.p[pi].s[si].it.splice(+b.dataset.i,1);gkSave();gkRender();return}
+  if(b=g("data-gktpl")){const keep={t:c.t,st:c.st,cover:c.cover};const n=b.dataset.gktpl==="foyer"?gkFoyer():gkMondo();GK.c=gkNorm(Object.assign(n,keep));gkSave();gkRender();toast("Vorlage übernommen, jetzt Preise anpassen");return}
+  if(g("data-gkrm")){if(!GK.delq){GK.delq=true;gkRender();return}delete AX.gk[GK.id];axSave();GK.ro=true;const m=$("gkm");if(m)m.hidden=true;GK.id=null;toast("Karte gelöscht");if(AREA!=="foyer")renderArea();return}}
+document.addEventListener("change",e=>{const s=e.target.closest&&e.target.closest("[data-gktplsel]");if(!s||!s.value||GK.ro)return;const o=AX.gk[s.value];if(o){const keep={t:GK.c.t,st:GK.c.st,cover:GK.c.cover};GK.c=gkNorm(Object.assign(clone(o),keep));gkSave();gkRender();toast("Karte übernommen")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("gkm")&&!$("gkm").hidden)gkClose()});
+/* Session Possible am 27.12. bekommt einmal die fertige Karte (ohne Deckblatt) */
+let gkGot={ev:false,ax:false};
+function gkFixSp(){if(DEMO||AX.fx.gksp||!gkGot.ev||!gkGot.ax)return;let hit=null;const ok=(t,d)=>/session\s*possible/i.test(t||"")&&String(d||"").slice(5,10)==="12-27";
+  ["gross","mondo","aussen"].forEach(a=>(AX.events[a]||[]).forEach(e=>{if(e&&ok(e.t,e.d))hit=e}));
+  if(!hit)(S.events||[]).forEach(e=>{if(e&&ok(e.name,e.date))hit={id:e.id}});
+  /* Steht sie nirgends im Kalender, kommt sie als Großveranstaltung dazu */
+  if(!hit){hit={id:uid("g"),t:"Session Possible",d:"2026-12-27"};AX.events.gross=(AX.events.gross||[]).concat([hit])}if(!AX.gk[hit.id])AX.gk[hit.id]=clone(GK_SP);AX.fx=Object.assign({},AX.fx,{gksp:Date.now()});axSave()}
+
 function evView(a){const l=evSort(AX.events[a]);const t=isoD();let lastM="";
   const intro=a==="gross"?`<div class="m-empty">Großveranstaltungen wie Abibälle. Hier ist noch nichts eingebaut, bisher nur die Termine.</div>`:a==="aussen"?`<div class="m-empty">Außerhaus-Catering. Hier ist noch nichts eingebaut, bisher nur die Termine.</div>`:"";
   const rows=l.map(e=>{const m=new Date(e.d+"T12:00:00").toLocaleDateString("de-DE",{month:"long",year:"numeric"});const mh=m!==lastM?`<h4 class="m-month">${m}</h4>`:"";lastM=m;
@@ -5132,7 +5256,7 @@ function evView(a){const l=evSort(AX.events[a]);const t=isoD();let lastM="";
     const nr=a==="mondo"?Object.keys(mRes(e.id)).length:0;
     return mh+`<div class="m-evrow${(e.e||e.d)<t?" past":""}"><span class="d">${fdS(e.d)}${e.e?` bis ${fdS(e.e)}`:""}<small>${fdW(e.d)}</small></span>
       <span class="t">${e.s?`<small>${esc(e.s)}</small>`:""}<b>${esc(e.t)}</b>${e.k?`<span class="m-tag">${esc(e.k)}</span>`:""}${e.q?`<span class="m-tag q">noch unsicher</span>`:""}${a==="mondo"?`<small>${nr?nr+" Tische reserviert":"Noch keine Reservierung"}</small>`:""}</span>
-      <span class="m-evbtns">${a==="mondo"?`<button class="btn-solid" data-mevopen="${esc(e.id)}">Tischplan</button>`:""}<button class="ghost" data-mevedit="${esc(e.id)}">Ändern</button><button class="ghost danger" data-mevdel="${esc(e.id)}">${AS.delq===e.id?"Sicher?":"Löschen"}</button></span></div>`}).join("");
+      <span class="m-evbtns">${a==="mondo"?`<button class="btn-solid" data-mevopen="${esc(e.id)}">Tischplan</button>`:""}<button class="ghost${AX.gk[e.id]?" gk-has":""}" data-gk="${esc(e.id)}">Getränkekarte${AX.gk[e.id]?" ✓":""}</button><button class="ghost" data-mevedit="${esc(e.id)}">Ändern</button><button class="ghost danger" data-mevdel="${esc(e.id)}">${AS.delq===e.id?"Sicher?":"Löschen"}</button></span></div>`}).join("");
   return intro+`<form class="m-add" id="mevadd"><div class="field"><label for="mea-d">Datum</label><input type="date" id="mea-d" required></div><div class="field m-grow"><label for="mea-t">Titel</label><input id="mea-t" autocomplete="off" required placeholder="Name der Veranstaltung"></div><button class="btn-solid" type="submit">Termin eintragen</button></form>`
     +(rows||`<div class="m-empty">Noch keine Termine.</div>`)}
 
@@ -5907,6 +6031,7 @@ $("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closes
       else (x.lines||linesFrom(x.items)).forEach(l=>{const y=bill.lines.find(z=>z.k===l.k&&z.price===l.price&&(z.note||"")===(l.note||""));if(y){y.q+=l.q;y.s=(y.s||0)+l.q}else bill.lines.push({...l,i:uid("l"),s:l.q})});
       bill.t=Date.now();axSave();toast(`${tLabel(x.n)} ist wieder offen`)}
     AS.delq=null;renderArea();return}
+  if(b=g("data-gk")){gkOpen(b.dataset.gk);return}
   if(b=g("data-mevopen")){AS.ev=b.dataset.mevopen;AS.pos=null;AS.tab.mondo="plan";renderArea();window.scrollTo(0,0);return}
   if(b=g("data-mevedit")){AS.edit=b.dataset.mevedit;AS.delq=null;renderArea();return}
   if(g("data-mevcancel")){AS.edit=null;renderArea();return}
