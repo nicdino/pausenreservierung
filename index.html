@@ -86,6 +86,8 @@ body.side-mini .side .sync{justify-content:center;padding-inline:0}
 header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:6px 12px}
 /* Wunsch Robin 21.12.2026: oben Abstand zur Kamera und Uhr am Handy, kein Zoomen per Doppeltipp */
 .wrap{padding-top:calc(12px + env(safe-area-inset-top,0px))}*{touch-action:manipulation}
+/* Knöpfe geben beim Drücken kurz nach, wie bei Apple (Wunsch Robin 22.12.2026) */
+button{transition:transform .12s ease,filter .12s ease,background-color .15s ease}button:not(:disabled):active{transform:scale(.96);filter:brightness(.9)}@media (prefers-reduced-motion:reduce){button:not(:disabled):active{transform:none}}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .logo{width:34px;height:38px;flex:none}
 .brand h1{font-family:var(--f-ui);font-weight:700;font-size:22px;margin:0;line-height:1.1}
@@ -2670,7 +2672,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="22.12. A";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="22.12. B";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -6193,6 +6195,7 @@ window.CASA_X={S,AS,AREAS,AREA_TABS,AX:()=>AX,AREA:()=>AREA,P:()=>P,dpTabs,setAr
    "#qs input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:20px;outline:none;min-width:0}",
    "#qs .qs-x{border:0;background:transparent;color:var(--muted);font:inherit;font-size:15px;padding:8px;cursor:pointer}",
    "#qs .qs-l{overflow:auto;padding:6px 0 10px}",
+   "#qs .qs-l:empty{display:none}#qs .qs-box:has(.qs-l:empty) .qs-in{border-bottom:0}",
    "#qs .qs-h{padding:10px 18px 4px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}",
    "#qs .qs-r{display:flex;width:100%;align-items:center;gap:12px;padding:10px 18px;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}",
    "#qs .qs-r b{display:block;font-size:17px;font-weight:600}#qs .qs-r small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}",
@@ -6257,7 +6260,7 @@ window.CASA_X={S,AS,AREAS,AREA_TABS,AX:()=>AX,AREA:()=>AREA,P:()=>P,dpTabs,setAr
     if(x.g==="Bereiche"||x.g==="Foyer")sc+=15;if(x.old)sc-=10;return sc}
   var ORD=["Bereiche","Foyer","Veranstaltungen","Reservierungen Mondo","Offene Rechnungen Mondo","Mitarbeiter","Produkte","Mondo Karte","Bestand","Abgeschlossen"];
   function render(){var v=fold($("qs-q").value).trim(),box=$("qs-l");
-    if(!v){Q.hit=Q.L.filter(function(x){return x.g==="Bereiche"&&x.s==="Bereich öffnen"||x.g==="Foyer"}).slice(0,14).concat(Q.L.filter(function(x){return x.g==="Veranstaltungen"}).slice(0,5))}
+    if(!v){Q.hit=[];box.innerHTML="";return}
     else{var toks=v.split(/\s+/);Q.hit=Q.L.map(function(x){return [score(x,toks),x]}).filter(function(a){return a[0]>=0}).sort(function(a,b){return b[0]-a[0]}).slice(0,40).map(function(a){return a[1]});
       Q.hit.sort(function(a,b){return ORD.indexOf(a.g)-ORD.indexOf(b.g)})}
     if(Q.sel>=Q.hit.length)Q.sel=0;
