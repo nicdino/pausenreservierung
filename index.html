@@ -2690,7 +2690,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="22.12. K";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="22.12. L";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -4464,7 +4464,7 @@ const obj=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{};
 /* Belegdaten. Noch von Robin zu prüfen: genauer Firmenname, Anschrift, Steuernummer oder USt-IdNr. */
 const FIRM0={name:"CaSa Catering Saalbau Witten",sub:"Restaurant Mondo",addr:"Bergerstraße 25, 58452 Witten",contact:"casa-witten@gmx.de",stnr:"",ust:"",foot:"Vielen Dank für Ihren Besuch!"};
 /* Bondrucker: mode "dialog" = Druckfenster, "epos" = Epson mit ePOS-Print im Netzwerk, "bridge" = Druck-Brücke (tools/druckbruecke.js) an Port 9100 */
-const PRN0={theke:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180"},kueche:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180"},foyer:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180",auto:false,ad:"16.01. Jahresauftakt im Mondo. Jetzt Tisch reservieren!",wa:"+49 1514 4526541",wat:"*Bitte ausfüllen:*\n*Name:* \n*Personen:* \n*Uhrzeit:* \n\nTischreservierung für den Jahresauftakt am 16.01. im Mondo"},beleg:"theke"};
+const PRN0={theke:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180"},kueche:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180"},foyer:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180",auto:false,ad:"16.01. Jahresauftakt im Mondo. Jetzt Tisch reservieren, direkt an der Theke oder online.",wa:"+49 1514 4526541",wat:"*Bitte ausfüllen:*\n*Name:* \n*Personen:* \n*Uhrzeit:* \n\nTischreservierung für den Jahresauftakt am 16.01. im Mondo"},beleg:"theke"};
 /* WhatsApp-Link für den QR-Code auf dem Gast-Bon (Werbung, Wunsch Robin 22.12.2026). 0171… wird zu 49171… */
 function waUrl(n,t){n=String(n||"").replace(/[^0-9+]/g,"");if(!n)return "";n=n.replace(/^\+/,"").replace(/^00/,"").replace(/^0/,"49");return "https://wa.me/"+n+(t?"?text="+encodeURIComponent(t):"")}
 const DISH0=[];
@@ -4723,7 +4723,7 @@ function prevView(){const now=Date.now();
   prevView.sample={dr,fo,rec};prevView.html={theke:orderBon("THEKE",24,dr,"",now),kueche:orderBon("KÜCHE",24,fo,"Essen erst in 30 Minuten servieren",now),beleg:receiptHtml(rec,"beleg"),bew:receiptHtml(rec,"bew")};
   return `<div class="m-tool"><h3 class="m-h">Vorlagen mit Beispieldaten</h3><span class="m-evbtns"><button class="ghost" data-mfirm>Belegdaten ändern</button><button class="btn-solid" data-mprev>Schließen</button></span></div>
     <div class="m-prev">${card("Bon Theke","kommt beim Senden für Getränke",prevView.html.theke,"theke")}${card("Bon Küche","kommt beim Senden für Speisen",prevView.html.kueche,"kueche")}${card("Beleg","Rechnung und Quittung beim Bezahlen",prevView.html.beleg,"beleg")}${card("Bewirtungsbeleg","beim Bezahlen wählbar",prevView.html.bew,"bew")}</div>`}
-function savePrn(f){["theke","kueche","foyer"].forEach(k=>{if(!f.elements[k+"_mode"])return;const c=AX.printers[k];if(f.elements[k+"_auto"])c.auto=f.elements[k+"_auto"].checked;if(f.elements[k+"_ad"]){c.ad=f.elements[k+"_ad"].value.trim();c.wa=f.elements[k+"_wa"].value.trim();c.wat=f.elements[k+"_wat"].value.trim()}c.mode=f.elements[k+"_mode"].value;c.ip=f.elements[k+"_ip"].value.trim();c.usb=f.elements[k+"_usb"].value.trim();c.bridge=f.elements[k+"_bridge"].value.trim()||PRN0[k].bridge});if(f.elements.beleg)AX.printers.beleg=f.elements.beleg.value;axSave()}
+function savePrn(f){["theke","kueche","foyer"].forEach(k=>{if(!f.elements[k+"_mode"])return;const c=AX.printers[k];if(f.elements[k+"_auto"])c.auto=f.elements[k+"_auto"].checked;if(f.elements[k+"_ad"])c.ad=f.elements[k+"_ad"].value.trim();c.mode=f.elements[k+"_mode"].value;c.ip=f.elements[k+"_ip"].value.trim();c.usb=f.elements[k+"_usb"].value.trim();c.bridge=f.elements[k+"_bridge"].value.trim()||PRN0[k].bridge});if(f.elements.beleg)AX.printers.beleg=f.elements.beleg.value;axSave()}
 function prnBox(k){const c=AX.printers[k];return `<fieldset class="m-prn"><legend>Drucker ${PNAME[k]}</legend><p class="sub">${k==="theke"?"Bekommt alle Getränke":k==="kueche"?"Bekommt alle Speisen":"Pausenreservierung im Foyer: Bon für den Gast und Bon für uns"}</p>
     <div class="field"><label for="p-${k}-m">Verbindung</label><select id="p-${k}-m" name="${k}_mode"><option value="dialog"${c.mode==="dialog"?" selected":""}>Druckfenster (wie bisher)</option><option value="epos"${c.mode==="epos"?" selected":""}>Epson im Netzwerk (ePOS-Print)</option><option value="bridge"${c.mode==="bridge"?" selected":""}>Netzwerkdrucker über Druck-Brücke</option><option value="usb"${c.mode==="usb"?" selected":""}>USB-Drucker am Laptop über Druck-Brücke</option></select></div>
     <div class="field"><label for="p-${k}-ip">IP-Adresse vom Drucker</label><input id="p-${k}-ip" name="${k}_ip" value="${esc(c.ip)}" placeholder="z. B. 192.168.178.50" inputmode="decimal" autocomplete="off"></div>
@@ -4733,8 +4733,6 @@ function prnBox(k){const c=AX.printers[k];return `<fieldset class="m-prn"><legen
     <div class="field"><label for="p-${k}-b">Adresse der Druck-Brücke</label><input id="p-${k}-b" name="${k}_bridge" value="${esc(c.bridge)}" autocomplete="off"></div>
     ${k==="foyer"?`<label class="m-chk"><input type="checkbox" name="foyer_auto"${c.auto?" checked":""}> Bei „Fertig“ automatisch beide Bons drucken</label>
     <div class="field"><label for="p-foyer-ad">Werbung unten auf dem Gast-Bon (leer = keine)</label><input id="p-foyer-ad" name="foyer_ad" value="${esc(c.ad||"")}" autocomplete="off"></div>
-    <div class="field"><label for="p-foyer-wa">WhatsApp-Nummer für den QR-Code (leer = kein QR-Code)</label><input id="p-foyer-wa" name="foyer_wa" value="${esc(c.wa||"")}" placeholder="z. B. 0171 2345678" inputmode="tel" autocomplete="off"></div>
-    <div class="field"><label for="p-foyer-wat">Fertige Nachricht, die beim Scannen in WhatsApp steht</label><textarea id="p-foyer-wat" name="foyer_wat" rows="5">${esc(c.wat||"")}</textarea><small class="sub">Zwischen Sternchen wird in WhatsApp fett</small></div>
     <button class="ghost" type="button" data-fybonprev>Gast-Bon ansehen</button><div id="fybonprev" aria-live="polite"></div>`:""}<button class="ghost" type="button" data-mprntest="${k}">Testdruck</button></fieldset>`}
 function prnForm(){const P2=AX.printers;const box=k=>prnBox(k);
   return `<form class="m-firm" id="mprnform"><h3 class="m-h">Bondrucker einrichten</h3><p class="sub">Nach dem Speichern gehen die Bons ohne Druckfenster direkt an den richtigen Drucker. Klappt das nicht, geht das Druckfenster auf.</p>
@@ -4754,7 +4752,8 @@ function fyPlace(k){return placeName(k).toUpperCase()}
 function fyItems(r){return ORDER.filter(x=>r.items&&r.items[x]>0&&P[x]).map(x=>({p:P[x],q:r.items[x]}))}
 function fyGuest(pl,nm,up,big){const g=[{a:"c",s:"CaSa Pausenreservierung"},{a:"c",b:1,z:big||"d",s:pl}];if(nm)g.push({a:"c",b:1,s:nm});
   g.push({a:"c",s:up?"oben auf der Galerie":"unten im Foyer"});
-  const fc=AX.printers.foyer||{};if((fc.ad||"").trim())g.push({line:1},{a:"c",b:1,s:fc.ad.trim()});const wu=waUrl(fc.wa,fc.wat);if(wu)g.push({a:"c",qr:wu},{a:"c",s:"Scannen und per WhatsApp reservieren"});
+  /* Werbung ohne QR-Code (Wunsch Robin 22.12.2026) */
+  const fc=AX.printers.foyer||{};if((fc.ad||"").trim())g.push({line:1},{a:"c",b:1,s:fc.ad.trim()});
   g.push({tear:1});return g}
 /* Vorschau Gast-Bon in den Bondrucker-Einstellungen, QR-Code über qrcode-generator (cdnjs, nur bei Bedarf) */
 let qrL=null;const qrLoad=()=>window.qrcode?Promise.resolve():(qrL||(qrL=loadScript("https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js").catch(()=>{qrL=null})));
@@ -5289,7 +5288,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("gkm")&&!$("gkm")
 /* Session Possible am 27.12. bekommt einmal die fertige Karte (ohne Deckblatt) */
 let gkGot={ev:false,ax:false};
 /* WhatsApp-Text: Name, Personen und Uhrzeit fett ganz oben (Wunsch Robin 22.12.2026), alter Text wird ersetzt */
-function waFix(){if(DEMO||AX.fx.wat2)return;const f=AX.printers.foyer;if(f&&(!f.wat||/^Hallo, ich möchte für den Jahresauftakt/.test(f.wat)))f.wat=PRN0.foyer.wat;AX.fx=Object.assign({},AX.fx,{wat2:Date.now()});axSave()}
+function waFix(){if(DEMO||AX.fx.wat3)return;const f=AX.printers.foyer;if(f){if(!f.wat||/^Hallo, ich möchte für den Jahresauftakt/.test(f.wat))f.wat=PRN0.foyer.wat;if(!f.ad||/^16\.01\. Jahresauftakt im Mondo\. Jetzt Tisch reservieren!$/.test(f.ad))f.ad=PRN0.foyer.ad}AX.fx=Object.assign({},AX.fx,{wat3:Date.now()});axSave()}
 function gkFixSp2(){if(DEMO||AX.fx.gksp3||!AX.fx.gksp)return;const f=AX.printers.foyer;if(f&&!f.wa)f.wa=PRN0.foyer.wa;
   /* QR-Code auf der Karte doch nicht gewollt (Robin 22.12.2026): Felder wieder weg */
   Object.keys(AX.gk||{}).forEach(k=>{const c=AX.gk[k];if(c){delete c.qr;delete c.qrt}});AX.fx=Object.assign({},AX.fx,{gksp3:Date.now()});axSave()}
