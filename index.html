@@ -1930,8 +1930,27 @@ function saveRes(id){if(ARCH()){archSave();return}
     });
   },300);
 }
+async /* Verlauf zusammenführen statt überschreiben (22.12.2026). Vorher schrieb jedes Gerät den ganzen Verlauf,
+   ein Gerät mit altem Stand hat so gezählte Kassen und ganze Veranstaltungen gelöscht. Jetzt: Eintrag mit Schlüssel,
+   geänderte Einträge bekommen mt (Zeitpunkt), Löschungen stehen in del, beim Speichern wird mit dem Stand in der Cloud zusammengeführt */
+const histKey=h=>(h.saved||0)+"|"+(h.date||"")+"|"+(h.name||"");
+let HB=new Map(),HDEL=new Set();
+const histJ=h=>{const c=Object.assign({},h);delete c.mt;return JSON.stringify(c)};
+function histBaseSet(items,del){HB=new Map();(items||[]).forEach(h=>HB.set(histKey(h),histJ(h)));HDEL=new Set(del||[])}
+async function histSaveMerge(items){const now=Date.now();const loc=new Map();
+  items.forEach(h=>{const k=histKey(h);if(HB.get(k)!==histJ(h))h.mt=now;loc.set(k,h)});
+  HB.forEach((j,k)=>{if(!loc.has(k))HDEL.add(k)});
+  const ref=db.doc("config/history");
+  try{await db.runTransaction(async tx=>{const sn=await tx.get(ref);const d=sn.exists?sn.data():{};const R=Array.isArray(d.items)?d.items:[];
+      const del=new Set([...(d.del||[]),...HDEL]);const M=new Map();
+      R.forEach(r=>{const k=histKey(r);if(!del.has(k))M.set(k,r)});
+      loc.forEach((h,k)=>{if(del.has(k)&&h.mt!==now)return;if(del.has(k))del.delete(k);const e=M.get(k);if(!e||(h.mt||0)>=(e.mt||0))M.set(k,clone(h))});
+      const out=[...M.values()].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+      tx.set(ref,{items:out,del:[...del].slice(-500)})})}
+  catch(e){console.error(e);try{await ref.set({items:clone(items),del:[...HDEL].slice(-500)})}catch(e2){toast("Speichern hat nicht geklappt.")}}}
 async function saveDoc(path,data){if(ARCH()&&!/^config\/(history|events|products|stdlayout)$/.test(path)){archBlock();return}
   if(mode!=="db"){lsSave();return}
+  if(path==="config/history"&&data&&Array.isArray(data.items))return histSaveMerge(data.items);
   try{await db.doc(path).set(clone(data))}catch(e){toast("Speichern hat nicht geklappt.")}
 }
 
@@ -2690,7 +2709,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="22.12. M";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="22.12. N";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -4233,7 +4252,7 @@ function attachDb(){
   db.doc("config/inv").onSnapshot(snap=>{if(invT)return;if(snap.exists)invRemote(snap.data());if(!INV.z&&!DEMO)invStartZero()},()=>{});
   db.doc("config/products").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.custom=clone(d.items);buildProducts(S.custom);brotMigrate();renderAll();if(S.addOpen)renderAddForm()}}},()=>{});
   db.doc("config/abr").onSnapshot(snap=>{if(snap.exists&&!abrT){const d=snap.data();if(d&&typeof d==="object"){const sub=LV().abr.sub;LV().abr=Object.assign(newAbr(),clone(d));LV().abr.sub=sub;if(typeof FP!=="undefined"&&FP.open&&!ARCH())fposRender();if(S.tab==="abr"&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#abr")))renderAbr();if(S.tab==="kh")renderKh()}}},()=>{});
-  db.doc("config/history").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.history=clone(d.items);histFix1();histFix2();histFix3();histGot=true;setTimeout(invVbFix,0);setTimeout(ktFix,50);if(S.tab==="stat")renderStats()}}},()=>{});
+  db.doc("config/history").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){const before=histGot?null:(S.history||[]).slice();histBaseSet(d.items,d.del);S.history=clone(d.items).filter(h=>!HDEL.has(histKey(h)));if(before)histRescue(before);histFix1();histFix2();histFix3();histGot=true;setTimeout(invVbFix,0);setTimeout(ktFix,50);if(S.tab==="stat")renderStats()}}},()=>{});
   db.doc("config/events").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.events=clone(d.items);S.evMonth=d.month||"";gkGot.ev=true;gkFixSp();if(S.tab==="ev")renderEvents()}}},()=>{});
   db.doc("config/event").onSnapshot(snap=>{if(snap.exists){LV().event=clone(snap.data());renderSummary();setTimeout(ktFix,50)}},()=>{});
   db.doc("config/areas").onSnapshot(snap=>{if(!snap.exists)return;const d=snap.data();if(!d||!d.events)return;
@@ -5655,6 +5674,18 @@ function invRestoreInfo(e){const ek=e.evk||"";let name="",date=e.d||"",evId="";
   const there=(S.history||[]).some(h=>(evId&&h.evId===evId)||(h.name===name&&h.date===date));return {ek,name,date,evId,there,note:e.note||""}}
 /* Volksbühne 15.12.2026 einmalig automatisch aus dem Verbrauch wiederherstellen (Robin fand sie auch mit Knopf nicht) */
 let histGot=false;
+/* Einträge, die ein Gerät mit altem Stand in der Cloud gelöscht hat, aus dem Speicher dieses Geräts zurückholen (22.12.2026).
+   Nur seit Beginn des Bestands, nicht für Gelöschtes (del), nicht für die laufende Veranstaltung. Ein wiederhergestellter
+   Eintrag (nur aus dem Verbrauch) wird durch den echten ersetzt */
+function histRescue(old){try{if(DEMO||!Array.isArray(old)||!old.length||!(LIM&&!LIM()))return;const today=isoToday();let ch=false;const e=S.event||{};
+  old.forEach(h=>{if(!h||h.restored||!h.date||h.date<"2026-12-13"||h.date>today)return;const k=histKey(h);if(HDEL.has(k))return;
+    if(S.history.some(x=>histKey(x)===k))return;
+    if(e.name&&e.name.replace(/\s*\(\d+\)$/,"")===String(h.name||"").replace(/\s*\(\d+\)$/,"")&&(e.date===h.date))return;
+    const base=n=>String(n||"").replace(/\s*\(\d+\)$/,"").toLowerCase();
+    const same=S.history.filter(x=>x.date===h.date&&base(x.name)===base(h.name));
+    if(same.some(x=>!x.restored))return;
+    S.history=S.history.filter(x=>!same.includes(x));same.forEach(x=>HDEL.add(histKey(x)));S.history.push(Object.assign(clone(h),{mt:Date.now()}));ch=true;console.log("histRescue:",h.name,h.date)});
+  if(ch){S.history.sort((a,b)=>a.date<b.date?-1:1);saveDoc("config/history",{items:S.history});toast("Verlorene Veranstaltungen aus dem Speicher dieses Geräts zurückgeholt")}}catch(err){console.error(err)}}
 /* Einmalig 22.12.2026: Thilo hat das alte Kindertheater wieder aktiv gemacht, danach stand es auf dem 22.12.
    Der echte Tag steht noch im Bestand (Verbrauch vom ersten Abschließen). Kindertheater zurück auf diesen Tag legen */
 function ktFix(){try{if(DEMO||!invGot||(mode==="db"&&!histGot)||ARCH()||!Array.isArray(S.history))return;const BAD="2026-12-22",isK=n=>/kindertheater/i.test(n||"");
