@@ -2689,7 +2689,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="22.12. E";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="22.12. F";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -6073,8 +6073,8 @@ $("view-area").addEventListener("submit",e=>{e.preventDefault();const f=e.target
    und Speisen in der Küche. Jedes Gerät merkt sich, wer damit bedient (localStorage casahub_om = {who,auto}), der Name steht auf den Bons.
    Läuft über dieselben Rechnungen wie die große Kasse (AX.mord), also sieht man alles auch am Laptop. */
 const OM={last:null,seat:null,ev:"",evd:"",open:false,who:"",auto:false,n:null,page:"g",note:false,bill:false,menu:false,pay:null,beleg:"",setup:false,edit:null,move:false};
-try{const o=JSON.parse(localStorage.getItem("casahub_om")||"null");if(o){OM.who=o.who||"";OM.auto=!!o.auto;OM.ev=o.ev||"";OM.evd=o.evd||""}}catch(e){}
-const omStore=()=>{try{localStorage.setItem("casahub_om",JSON.stringify({who:OM.who,auto:OM.auto,ev:OM.ev||"",evd:OM.evd||""}))}catch(e){}};
+try{const o=JSON.parse(localStorage.getItem("casahub_om")||"null");if(o){OM.who=o.who||"";OM.auto=!!(o.auto&&o.a2);OM.ev=o.ev||"";OM.evd=o.evd||""}}catch(e){}
+const omStore=()=>{try{localStorage.setItem("casahub_om",JSON.stringify({who:OM.who,auto:OM.auto,a2:1,ev:OM.ev||"",evd:OM.evd||""}))}catch(e){}};
 const OM_AB={sprudel07:"Sprudel 0,7",naturell07:"Still 0,7",sprudel:"Sprudel 0,25",naturell:"Still 0,25",schorle:"Apfel­schorle",cola:"Cola",colazero:"Cola Zero",fanta:"Fanta",sprite:"Sprite",bitter:"Bitter Lemon",
   pils025:"Pils 0,25",pils05:"Pils 0,5",radler025:"Radler 0,25",radler05:"Radler 0,5",pils0:"Pils 0,0",radler0:"Radler 0,0",weizen:"Weizen",weizen0:"Weizen 0,0",
   weiss:"Weiß",rot:"Rot",sekt:"Sekt",sekt0:"Sekt 0,0",aperol:"Aperol",lillet:"Lillet",lillet0:"Lillet 0,0",kaffee:"Kaffee",espresso:"Espresso",doppio:"Doppio",cappu:"Cappu",latte:"Latte",
@@ -6091,9 +6091,9 @@ function omPlan(n){if(!mEv())AS.ev="__test";OM.open=true;OM.plan=true;OM.n=n;OM.
 function omOpen(manual){OM.plan=false;document.body.classList.remove("om-plan");omEvPick(manual);if(!mEv()&&!AX.events.mondo.length)AS.ev="__test";OM.open=true;OM.n=null;OM.bill=false;OM.menu=false;OM.setup=!OM.who;document.body.classList.add("om-on");$("om").hidden=false;omRender()}
 function omClose(){OM.open=false;OM.plan=false;document.body.classList.remove("om-plan");document.body.classList.remove("om-on");$("om").hidden=true;renderArea()}
 /* Beim Start: Handys im Mondo-Netz und Geräte mit „immer Orderman“ gehen direkt rein */
-/* Nur Handys starten direkt im Orderman, Laptop und iPad nie (Wunsch Robin 22.12.2026) */
+/* Beim Öffnen kommt immer zuerst das Menü (Wunsch Robin 22.12.2026). Direkt im Orderman nur, wenn auf dem Handy ausdrücklich angehakt. Alte Merker von vorher (ohne a2) zählen nicht */
 const omSmall=()=>Math.min(innerWidth,innerHeight)<600;
-function omBoot(){if(omSmall()&&(OM.auto||(LAN.on&&!OM.who)))omOpen()}
+function omBoot(){if(omSmall()&&OM.auto)omOpen()}
 const omCols=n=>{const w=innerWidth;const max=w<380?4:w<560?5:w<900?7:9;return Math.max(2,Math.min(max,n))};
 function omHead(left,title,right){return `<header class="om-h">${left}<div class="om-ht">${title}</div>${right||""}</header>`}
 function omRender(){const box=$("om");if(!OM.open)return;
@@ -6108,7 +6108,7 @@ function omRender(){const box=$("om");if(!OM.open)return;
 function omNames(){const L=[];const add=n=>{n=String(n||"").trim().split(/\s+/)[0];if(n&&n!==OM.who&&!L.includes(n))L.push(n)};(AX.omw||[]).forEach(add);
   try{Object.values(dpPeople()).map(p=>p.n).sort((x,y)=>String(x).localeCompare(String(y),"de")).forEach(add)}catch(e){}return L}
 function omSetWho(n){n=String(n||"").trim().replace(/\s+/g," ");if(!n){toast("Bitte einen Namen antippen oder eintragen");return}
-  if(!OM.who)OM.auto=omSmall();else{const c=$("om-auto");if(c)OM.auto=c.checked}
+  if(!OM.who)OM.auto=false;else{const c=$("om-auto");if(c)OM.auto=c.checked}
   OM.who=n;omStore();AX.omw=[n].concat((AX.omw||[]).filter(x=>x!==n)).slice(0,30);axSave();OM.setup=false;const i=$("om-who");if(i)i.blur();omRender()}
 function omSetup(){const names=omNames();
   return omHead(OM.who?`<button class="om-ib" data-om="back" aria-label="Zurück">←</button>`:`<span class="om-ib"></span>`,"Wer bist du?")
