@@ -2690,7 +2690,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="22.12. L";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="22.12. M";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -3345,7 +3345,7 @@ $("order").addEventListener("input",e=>{
   clearTimeout(typeT);typeT=setTimeout(()=>{putKey(k,getKey(k));renderSummary();renderPlan()},400);
 });
 let evT=null;
-$("evname").addEventListener("input",e=>{S.event={name:e.target.value};$("evv").textContent=e.target.value||"Veranstaltung auswählen";clearTimeout(evT);evT=setTimeout(()=>saveDoc("config/event",S.event),500)});
+$("evname").addEventListener("input",e=>{/* Datum und Termin behalten, sonst landet die Veranstaltung beim Abschließen auf heute (22.12.2026) */S.event=Object.assign({},S.event||{},{name:e.target.value});$("evv").textContent=e.target.value||"Veranstaltung auswählen";clearTimeout(evT);evT=setTimeout(()=>saveDoc("config/event",S.event),500)});
 $("kasse").addEventListener("click",async e=>{
   const t=e.target;
   if(t.closest("#resetask")){openReset();return}
@@ -4233,9 +4233,9 @@ function attachDb(){
   db.doc("config/inv").onSnapshot(snap=>{if(invT)return;if(snap.exists)invRemote(snap.data());if(!INV.z&&!DEMO)invStartZero()},()=>{});
   db.doc("config/products").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.custom=clone(d.items);buildProducts(S.custom);brotMigrate();renderAll();if(S.addOpen)renderAddForm()}}},()=>{});
   db.doc("config/abr").onSnapshot(snap=>{if(snap.exists&&!abrT){const d=snap.data();if(d&&typeof d==="object"){const sub=LV().abr.sub;LV().abr=Object.assign(newAbr(),clone(d));LV().abr.sub=sub;if(typeof FP!=="undefined"&&FP.open&&!ARCH())fposRender();if(S.tab==="abr"&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#abr")))renderAbr();if(S.tab==="kh")renderKh()}}},()=>{});
-  db.doc("config/history").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.history=clone(d.items);histFix1();histFix2();histFix3();histGot=true;setTimeout(invVbFix,0);if(S.tab==="stat")renderStats()}}},()=>{});
+  db.doc("config/history").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.history=clone(d.items);histFix1();histFix2();histFix3();histGot=true;setTimeout(invVbFix,0);setTimeout(ktFix,50);if(S.tab==="stat")renderStats()}}},()=>{});
   db.doc("config/events").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.events=clone(d.items);S.evMonth=d.month||"";gkGot.ev=true;gkFixSp();if(S.tab==="ev")renderEvents()}}},()=>{});
-  db.doc("config/event").onSnapshot(snap=>{if(snap.exists){LV().event=clone(snap.data());renderSummary()}},()=>{});
+  db.doc("config/event").onSnapshot(snap=>{if(snap.exists){LV().event=clone(snap.data());renderSummary();setTimeout(ktFix,50)}},()=>{});
   db.doc("config/areas").onSnapshot(snap=>{if(!snap.exists)return;const d=snap.data();if(!d||!d.events)return;
     AX=normAX(AXB||axT?merge3(AXB||{},AX,clone(d)):clone(d));AXB=clone(d);try{localStorage.setItem(AX_LS(),JSON.stringify(AX))}catch(e){}
     if(!DEMO&&!AX.fx.mordClr1){AX.mord={};AX.fx=Object.assign({},AX.fx,{mordClr1:Date.now()});axSave()}
@@ -5515,7 +5515,10 @@ function invStartZero(){if(INV.z)return;const old=["d_mango","d_pfirsich","d_ora
 function invLive(lastInv){const u=invUse(),ek=invEvk(),out={};const verbs=INV.log.filter(e=>e.k==="verb"&&e.evk===ek);
   Object.keys(u).forEach(id=>{let x=u[id];const li=lastInv[id];if(li&&li.evk===ek)x-=+obj(li.base)[id]||0;verbs.forEach(v=>{if(!li||v.t>li.t)x-=+obj(v.q)[id]||0});if(Math.abs(x)>1e-6)out[id]=x});return out}
 function invBookEvent(name,date){try{if(!INV.z)return;const q=invCalc().live;if(!Object.keys(q).length)return;
-  INV.log=INV.log.concat([{id:"i"+Date.now().toString(36)+"v",t:Date.now(),k:"verb",d:date||isoD(),q,note:"Verbrauch "+(name||""),evk:invEvk()}]);invSave()}catch(e){}}
+  /* wieder aktiv gemacht und erneut abgeschlossen: alten Verbrauch ersetzen statt doppelt abziehen (22.12.2026) */
+  const ek=invEvk(),old=INV.log.find(x=>x.k==="verb"&&!x.fix&&!x.kb&&x.evk===ek);
+  if(old){old.q=q;old.d=date||old.d;old.note="Verbrauch "+(name||"");invSave();return}
+  INV.log=INV.log.concat([{id:"i"+Date.now().toString(36)+"v",t:Date.now(),k:"verb",d:date||isoD(),q,note:"Verbrauch "+(name||""),evk:ek}]);invSave()}catch(e){}}
 /* Korrektur im Kassenbericht einer abgeschlossenen Veranstaltung landet direkt im Bestand (Wunsch Robin 14.12.2026).
    Ein Eintrag pro Veranstaltung (fix:1), wird bei jeder Änderung neu gerechnet. Veranstaltungen vor „Start bei 0“ zählen nicht */
 const INV_START_D="2026-12-13";/* ab dieser Veranstaltung wird der Warenbestand notiert (Wunsch Robin 14.12.2026) */
@@ -5546,7 +5549,7 @@ function invSave(){try{localStorage.setItem(INV_LS(),JSON.stringify(INV))}catch(
     try{const s=await ref.get();if(s.exists)INV=invMerge(INV,invNorm(s.data()))}catch(e){}
     try{await ref.set(clone(INV))}catch(e){toast("Speichern hat nicht geklappt.")}
     invT=null;try{localStorage.setItem(INV_LS(),JSON.stringify(INV))}catch(e){}invRerender()},300)}}
-function invRemote(d){INV=invMerge(INV,invNorm(d));invGot=true;setTimeout(invVbFix,0);setTimeout(()=>{if(typeof invKbFix==="function")invKbFix()},0);try{localStorage.setItem(INV_LS(),JSON.stringify(INV))}catch(e){}invRerender()}
+function invRemote(d){INV=invMerge(INV,invNorm(d));invGot=true;setTimeout(invVbFix,0);setTimeout(ktFix,50);setTimeout(()=>{if(typeof invKbFix==="function")invKbFix()},0);try{localStorage.setItem(INV_LS(),JSON.stringify(INV))}catch(e){}invRerender()}
 function invRerender(){if(AREA!=="inv")return;const a=document.activeElement;if(a&&a.closest&&a.closest("#view-area")&&a.matches("input,select,textarea"))return;renderArea()}
 function invItems(){if(INV.items){const L=INV.items.slice();[["weissfl","weissfl1"],["rotfl","rotfl1"],["i_havana","i_wodka"]].forEach(([a,b])=>{if(L.some(x=>x.id===b))return;const d=INV_DEF.find(x=>x[0]===b);const i=L.findIndex(x=>x.id===a);const it={id:b,n:d[1],s:d[2],c:d[3],per:d[4],kn:d[5]};if(i>=0)L.splice(i+1,0,it);else L.push(it)});return L.map(x=>x.id==="i_lillet"&&x.s==="0,75 l"?Object.assign({},x,{s:"0,7 l"}):x)}return INV.items||INV_DEF.map(([id,n,s,c,per,kn])=>({id,n,s,c,per,kn}))}
 function invLogSorted(){return INV.log.slice().sort((a,b)=>a.t-b.t)}
@@ -5652,6 +5655,22 @@ function invRestoreInfo(e){const ek=e.evk||"";let name="",date=e.d||"",evId="";
   const there=(S.history||[]).some(h=>(evId&&h.evId===evId)||(h.name===name&&h.date===date));return {ek,name,date,evId,there,note:e.note||""}}
 /* Volksbühne 15.12.2026 einmalig automatisch aus dem Verbrauch wiederherstellen (Robin fand sie auch mit Knopf nicht) */
 let histGot=false;
+/* Einmalig 22.12.2026: Thilo hat das alte Kindertheater wieder aktiv gemacht, danach stand es auf dem 22.12.
+   Der echte Tag steht noch im Bestand (Verbrauch vom ersten Abschließen). Kindertheater zurück auf diesen Tag legen */
+function ktFix(){try{if(DEMO||!invGot||(mode==="db"&&!histGot)||ARCH()||!Array.isArray(S.history))return;const BAD="2026-12-22",isK=n=>/kindertheater/i.test(n||"");
+  const V=INV.log.filter(x=>x.k==="verb"&&!x.fix&&!x.kb&&isK(x.note)&&x.d&&x.d<BAD).sort((a,b)=>b.t-a.t);if(!V.length)return;
+  const lost=V.filter(x=>!invRestoreInfo(x).there&&!S.history.some(h=>isK(h.name)&&h.date===x.d));if(!lost.length)return;
+  let ch=false;const e=S.event||{};let used=null;
+  /* laufendes Kindertheater mit falschem Datum: zurück auf den Tag des neuesten fehlenden Kindertheaters */
+  if(isK(e.name)&&e.date===BAD){const v=lost[0];used=v;e.date=v.d;e.evId=/\|/.test(v.evk||"")?"":(v.evk||"");if(mode==="db")saveDoc("config/event",e);else lsSave();ch=true;console.log("ktFix: laufendes Kindertheater auf",v.d)}
+  else{const h=S.history.find(x=>isK(x.name)&&x.date===BAD);if(h){const v=lost[0];used=v;h.date=v.d;h.name=h.name.replace(/\s*\(\d+\)\s*$/,"");if(!/\|/.test(v.evk||""))h.evId=v.evk;S.history.sort((a,b)=>a.date<b.date?-1:1);
+    if(mode==="db")saveDoc("config/history",{items:S.history});else lsSave();
+    const W=INV.log.filter(x=>x.k==="verb"&&!x.fix&&!x.kb&&isK(x.note)&&(x.d===BAD||x.d===v.d)).sort((a,b)=>b.t-a.t);
+    if(W.length>1){const keep=W[0],rm=W.slice(1).map(x=>x.id);keep.d=v.d;keep.evk=v.evk;INV.log=INV.log.filter(x=>!rm.includes(x.id));INV.del=INV.del.concat(rm)}else if(W[0])W[0].d=v.d;
+    invSave();ch=true;console.log("ktFix: abgeschlossenes Kindertheater auf",v.d)}}
+  /* alle anderen verschwundenen Kindertheater aus dem Verbrauch als abgeschlossen wiederherstellen */
+  const seen=new Set();lost.forEach(x=>{if(x===used||(used&&x.d===used.d)||seen.has(x.d))return;seen.add(x.d);invRestoreEvent(x.id,true);ch=true;console.log("ktFix: wiederhergestellt",x.d)});
+  if(ch){renderStats.sig=null;renderAll()}}catch(err){console.error(err)}}
 function invVbFix(){try{if(DEMO||!invGot||(mode==="db"&&!histGot)||ARCH()||!Array.isArray(S.history))return;
   /* Volksbühne nur einmal im Bestand abziehen: von doppelten Verbrauchseinträgen bleibt der neueste (der von „Volksbühne (2)“) */
   {const V=INV.log.filter(x=>x.k==="verb"&&!x.fix&&!x.kb&&x.d==="2026-12-15"&&/volksb/i.test(x.note||"")).sort((a,b)=>b.t-a.t);
