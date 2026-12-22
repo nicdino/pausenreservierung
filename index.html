@@ -2757,7 +2757,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="22.12. P";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="22.12. Q";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -4302,7 +4302,7 @@ function attachDb(){
   db.doc("config/inv").onSnapshot(snap=>{if(invT)return;if(snap.exists)invRemote(snap.data());if(!INV.z&&!DEMO)invStartZero()},()=>{});
   db.doc("config/products").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.custom=clone(d.items);buildProducts(S.custom);brotMigrate();renderAll();if(S.addOpen)renderAddForm()}}},()=>{});
   db.doc("config/abr").onSnapshot(snap=>{if(snap.exists&&!abrT){const d=snap.data();if(d&&typeof d==="object"){const sub=LV().abr.sub;LV().abr=Object.assign(newAbr(),clone(d));LV().abr.sub=sub;if(typeof FP!=="undefined"&&FP.open&&!ARCH())fposRender();if(S.tab==="abr"&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#abr")))renderAbr();if(S.tab==="kh")renderKh()}}},()=>{});
-  db.doc("config/history").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){const before=histGot?null:(S.history||[]).slice();histBaseSet(d.items,d.del);S.history=clone(d.items).filter(h=>!HDEL.has(histKey(h)));if(before){setTimeout(()=>bakInitial(before),4000);histRescue(before)}histFix1();histFix2();histFix3();histGot=true;setTimeout(invVbFix,0);setTimeout(ktFix,50);if(S.tab==="stat")renderStats()}}},()=>{});
+  db.doc("config/history").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){const before=histGot?null:(S.history||[]).slice();histBaseSet(d.items,d.del);S.history=clone(d.items).filter(h=>!HDEL.has(histKey(h)));if(before){setTimeout(()=>bakInitial(before),4000);histRescue(before)}histFix1();histFix2();histFix3();kt2Fix();histGot=true;setTimeout(invVbFix,0);setTimeout(ktFix,50);if(S.tab==="stat")renderStats()}}},()=>{});
   db.doc("config/events").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.events=clone(d.items);S.evMonth=d.month||"";gkGot.ev=true;gkFixSp();if(S.tab==="ev")renderEvents()}}},()=>{});
   db.doc("config/event").onSnapshot(snap=>{if(snap.exists){LV().event=clone(snap.data());renderSummary();setTimeout(ktFix,50)}},()=>{});
   db.doc("config/areas").onSnapshot(snap=>{if(!snap.exists)return;const d=snap.data();if(!d||!d.events)return;
@@ -5724,6 +5724,14 @@ function invRestoreInfo(e){const ek=e.evk||"";let name="",date=e.d||"",evId="";
   const there=(S.history||[]).some(h=>(evId&&h.evId===evId)||(h.name===name&&h.date===date));return {ek,name,date,evId,there,note:e.note||""}}
 /* Volksbühne 15.12.2026 einmalig automatisch aus dem Verbrauch wiederherstellen (Robin fand sie auch mit Knopf nicht) */
 let histGot=false;
+/* Einmalig 22.12.2026 (Robin): „Kindertheater 17.12.“ mit 102 € löschen (gesichert bleibt es unter „Alte Stände und Gelöschtes“),
+   „Kindertheater 18.12. (2)“ war am 17.12. und heißt dann „Kindertheater 17.12.“. Sonst nichts ändern */
+function kt2Fix(){try{if(DEMO||ARCH()||LIM()||!Array.isArray(S.history))return;
+  const two=S.history.find(h=>h.date==="2026-12-18"&&/^Kindertheater 18\.12\.\s*\(2\)$/.test(String(h.name||"").trim()));if(!two)return;
+  const old=S.history.find(h=>h!==two&&h.date==="2026-12-17"&&/^Kindertheater 17\.12\.$/.test(String(h.name||"").trim())&&Math.abs(((h.abr&&h.abr.sum)||0)-102)<.01);
+  if(old)S.history=S.history.filter(h=>h!==old);
+  two.date="2026-12-17";two.wd="Do";two.name="Kindertheater 17.12.";S.history.sort((a,b)=>a.date<b.date?-1:1);
+  saveDoc("config/history",{items:S.history});renderStats.sig=null;renderAll();if(!$("evstart").hidden)renderEvStart();console.log("kt2Fix erledigt")}catch(e){console.error(e)}}
 /* Einträge, die ein Gerät mit altem Stand in der Cloud gelöscht hat, aus dem Speicher dieses Geräts zurückholen (22.12.2026).
    Nur seit Beginn des Bestands, nicht für Gelöschtes (del), nicht für die laufende Veranstaltung. Ein wiederhergestellter
    Eintrag (nur aus dem Verbrauch) wird durch den echten ersetzt */
@@ -5738,7 +5746,7 @@ function histRescue(old){try{if(DEMO||!Array.isArray(old)||!old.length||!(LIM&&!
   if(ch){S.history.sort((a,b)=>a.date<b.date?-1:1);saveDoc("config/history",{items:S.history});toast("Verlorene Veranstaltungen aus dem Speicher dieses Geräts zurückgeholt")}}catch(err){console.error(err)}}
 /* Einmalig 22.12.2026: Thilo hat das alte Kindertheater wieder aktiv gemacht, danach stand es auf dem 22.12.
    Der echte Tag steht noch im Bestand (Verbrauch vom ersten Abschließen). Kindertheater zurück auf diesen Tag legen */
-function ktFix(){try{if(DEMO||!invGot||(mode==="db"&&!histGot)||ARCH()||!Array.isArray(S.history))return;const BAD="2026-12-22",isK=n=>/kindertheater/i.test(n||"");
+function ktFix(){try{if(true||DEMO||!invGot||(mode==="db"&&!histGot)||ARCH()||!Array.isArray(S.history))return;const BAD="2026-12-22",isK=n=>/kindertheater/i.test(n||"");
   const V=INV.log.filter(x=>x.k==="verb"&&!x.fix&&!x.kb&&isK(x.note)&&x.d&&x.d<BAD).sort((a,b)=>b.t-a.t);if(!V.length)return;
   const lost=V.filter(x=>!invRestoreInfo(x).there&&!S.history.some(h=>isK(h.name)&&h.date===x.d));if(!lost.length)return;
   let ch=false;const e=S.event||{};let used=null;
