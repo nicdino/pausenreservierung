@@ -643,6 +643,7 @@ table.list td .sz{color:var(--muted)}
 .modal-box{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;max-width:460px;width:100%;padding:20px;display:grid;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .modal-box h2{margin:0;font-family:var(--f-ui);font-size:24px}
 .modal-box p{margin:0;line-height:1.45}
+.bak-box{max-width:560px;max-height:88vh;overflow:auto}.bak-list{display:grid;gap:10px}.bak-g{border:1px solid var(--line);border-radius:10px;padding:10px}.bak-r{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.bak-r button{flex:none}.bak-open{margin-top:14px;width:100%}
 .rm-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #updbar{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:10050;display:flex;gap:14px;align-items:center;padding:10px 12px 10px 18px;border-radius:14px;background:#2e9e5b;color:#fff;font-size:17px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 #updbar button{min-height:48px;padding:8px 18px;border:0;border-radius:10px;background:#fff;color:#1f7a44;font:inherit;font-weight:800;cursor:pointer}
@@ -1938,16 +1939,63 @@ let HB=new Map(),HDEL=new Set();
 const histJ=h=>{const c=Object.assign({},h);delete c.mt;return JSON.stringify(c)};
 function histBaseSet(items,del){HB=new Map();(items||[]).forEach(h=>HB.set(histKey(h),histJ(h)));HDEL=new Set(del||[])}
 async function histSaveMerge(items){const now=Date.now();const loc=new Map();
-  items.forEach(h=>{const k=histKey(h);if(HB.get(k)!==histJ(h))h.mt=now;loc.set(k,h)});
+  items.forEach(h=>{const k=histKey(h);if(HB.get(k)!==histJ(h)){h.mt=now;bakPut(h,"Geändert")}loc.set(k,h)});
   HB.forEach((j,k)=>{if(!loc.has(k))HDEL.add(k)});
-  const ref=db.doc("config/history");
-  try{await db.runTransaction(async tx=>{const sn=await tx.get(ref);const d=sn.exists?sn.data():{};const R=Array.isArray(d.items)?d.items:[];
-      const del=new Set([...(d.del||[]),...HDEL]);const M=new Map();
-      R.forEach(r=>{const k=histKey(r);if(!del.has(k))M.set(k,r)});
-      loc.forEach((h,k)=>{if(del.has(k)&&h.mt!==now)return;if(del.has(k))del.delete(k);const e=M.get(k);if(!e||(h.mt||0)>=(e.mt||0))M.set(k,clone(h))});
-      const out=[...M.values()].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
-      tx.set(ref,{items:out,del:[...del].slice(-500)})})}
-  catch(e){console.error(e);try{await ref.set({items:clone(items),del:[...HDEL].slice(-500)})}catch(e2){toast("Speichern hat nicht geklappt.")}}}
+  const ref=db.doc("config/history");let R=[],rdel=[];
+  try{const sn=await ref.get();const d=sn.exists?sn.data():null;if(d){R=Array.isArray(d.items)?d.items:[];rdel=d.del||[]}}catch(e){console.error(e)}
+  const del=new Set([...rdel,...HDEL]);const M=new Map();
+  R.forEach(r=>{const k=histKey(r);if(del.has(k)){bakPut(r,"Gelöscht");return}M.set(k,r)});
+  loc.forEach((h,k)=>{if(del.has(k)&&h.mt!==now)return;if(del.has(k))del.delete(k);const e=M.get(k);
+    if(!e||(h.mt||0)>=(e.mt||0)){if(e&&histJ(e)!==histJ(h))bakPut(e,"Überschrieben");M.set(k,clone(h))}});
+  const out=[...M.values()].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  try{await ref.set({items:out,del:[...del].slice(-500)})}catch(e2){toast("Speichern hat nicht geklappt.")}}
+/* ---------- Sicherung: jeder Stand jeder Veranstaltung wird extra abgelegt und nie gelöscht (Wunsch Robin 22.12.2026) ----------
+   config/bk_<prüfsumme> = {h:Eintrag, why, t, by}, Liste in config/bakidx {list}. Gleicher Inhalt = gleiche Sicherung */
+const BK={list:[],got:false,q:[],T:null};
+const hHash=s=>{let a=5381,b=52711;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=(a*33^c)>>>0;b=(b*31+c)>>>0}return a.toString(36)+b.toString(36)+s.length.toString(36)};
+const bakBy=()=>(FB&&FB.user&&(FB.user.displayName||FB.user.email||""))||"";
+function bakPut(h,why){try{if(mode!=="db"||DEMO||!h||!db)return;const c=clone(h);delete c.mt;const j=JSON.stringify(c);const hs=hHash(j);const id="bk_"+hs;
+  if(BK.list.some(x=>x.id===id)||BK.q.some(x=>x.id===id))return;const t=Date.now();
+  db.doc("config/"+id).set({h:c,why,t,by:bakBy()}).catch(e=>console.error(e));
+  const a=obj(c.abr);BK.q.push({id,n:c.name||"",d:c.date||"",why,t,by:bakBy(),ks:+a.sum||0,res:c.res||Object.keys(obj(c.data)).filter(k=>!isEmpty(c.data[k])).length,live:c.live?1:0});
+  clearTimeout(BK.T);BK.T=setTimeout(bakFlush,1500)}catch(e){console.error(e)}}
+async function bakFlush(){if(!BK.q.length)return;const add=BK.q.splice(0);const ref=db.doc("config/bakidx");
+  try{const sn=await ref.get();const L=(sn.exists&&sn.data()&&sn.data().list)||[];const ids=new Set(L.map(x=>x.id));
+    const out=L.concat(add.filter(x=>!ids.has(x.id)));BK.list=out;await ref.set({list:out})}catch(e){console.error(e);BK.q=add.concat(BK.q)}}
+function bakLiveEntry(){const e=S.event||{};if(!e.name)return null;const keys=Object.keys(S.res||{}).filter(k=>!isEmpty(S.res[k]));
+  let sn=null;try{sn=abrSnap()}catch(x){}if(!keys.length&&!sn)return null;
+  return {name:e.name,date:e.date||isoToday(),saved:0,live:1,res:keys.length,data:clone(S.res),abr:sn,abrRaw:clone(S.abr),layout:clone(S.layout),evId:e.evId||"",pax:e.pax||0,room:e.room||""}}
+function bakLive(why){if(ARCH())return;const h=bakLiveEntry();if(h)bakPut(h,why||"Zwischenstand")}
+setInterval(()=>{if(typeof ARCH==="function"&&!ARCH())bakLive("Zwischenstand")},5*60e3);
+/* beim Start: alles, was in der Cloud und im Speicher dieses Geräts steht, einmal sichern (gleiche Stände werden nicht doppelt abgelegt) */
+function bakInitial(local){try{if(mode!=="db"||DEMO)return;(S.history||[]).forEach(h=>bakPut(h,"Stand in der Cloud"));
+  (local||[]).forEach(h=>bakPut(h,"Gespeichert auf einem Gerät"));
+  try{const d=JSON.parse(localStorage.getItem(LSK)||"null");if(d&&d.event&&d.event.name){const keys=Object.keys(d.res||{}).filter(k=>!isEmpty(d.res[k]));
+    if(keys.length||Object.values(obj(d.abr&&d.abr.cnt)).some(v=>+v))bakPut({name:d.event.name,date:d.event.date||"",saved:0,live:1,res:keys.length,data:d.res||{},abr:null,abrRaw:d.abr||{},layout:d.layout||null,evId:d.event.evId||""},"Gespeichert auf einem Gerät")}}catch(x){}
+  bakLive("Beim Öffnen")}catch(e){console.error(e)}}
+function bakOpen(){if(LIM())return;let m=$("bakmodal");if(!m){m=document.createElement("div");m.className="modal";m.id="bakmodal";m.setAttribute("role","dialog");m.innerHTML='<div class="modal-box bak-box" id="bakbox"></div>';document.body.appendChild(m);
+    m.addEventListener("click",bakClick)}
+  m.hidden=false;$("bakbox").innerHTML=`<h2>Alte Stände und Gelöschtes</h2><p>Lade…</p>`;
+  db.doc("config/bakidx").get().then(sn=>{BK.list=(sn.exists&&sn.data()&&sn.data().list)||[];BK.got=true;bakRender()}).catch(()=>{$("bakbox").innerHTML=`<h2>Alte Stände und Gelöschtes</h2><p>Gerade nicht erreichbar. Ohne Internet geht das nicht.</p><button class="ghost" data-bak="x">Schließen</button>`})}
+function bakRender(){const L=BK.list.concat(BK.q).slice();const G=new Map();
+  L.forEach(x=>{const k=String(x.n).replace(/\s*\(\d+\)$/,"")+"|"+x.d;if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
+  const gs=[...G.values()].sort((a,b)=>(b[0].d||"").localeCompare(a[0].d||""));
+  const tm=t=>{const d=new Date(t);return d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})+", "+d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+" Uhr"};
+  $("bakbox").innerHTML=`<h2>Alte Stände und Gelöschtes</h2><p>Hier steht jeder Stand jeder Veranstaltung, auch Gelöschtes. „Zurückholen“ legt den Stand wieder unter Abgeschlossen. Was dort gerade steht, bleibt hier gesichert.</p>
+    <div class="bak-list">${gs.length?gs.map(g=>{g.sort((a,b)=>b.t-a.t);return `<div class="bak-g"><b>${esc(g[0].n)}</b> <small>${g[0].d?esc(deDate(g[0].d)):""}</small>${g.map(x=>`<div class="bak-r"><span><small>${tm(x.t)}, ${esc(x.why||"")}${x.live?" (lief gerade)":""}${x.by?", "+esc(String(x.by).split(" ")[0].split("@")[0]):""}</small><br>${x.ks?"Kasse "+eur(x.ks):"Kassenbericht leer"}${x.res?", "+x.res+" Reservierung"+(x.res===1?"":"en"):""}</span><button class="ghost" data-bak="r" data-id="${esc(x.id)}">Zurückholen</button></div>`).join("")}</div>`}).join(""):`<p>Noch nichts gesichert. Ab jetzt wird jeder Stand hier abgelegt.</p>`}</div>
+    <button class="ghost" data-bak="x">Schließen</button>`}
+async function bakClick(e){const t=e.target;if(t.id==="bakmodal"||t.closest('[data-bak="x"]')){$("bakmodal").hidden=true;return}
+  const b=t.closest('[data-bak="r"]');if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Sicher? Nochmal tippen";return}
+  b.disabled=true;b.textContent="Hole zurück…";
+  try{const sn=await db.doc("config/"+b.dataset.id).get();const d=sn.exists?sn.data():null;if(!d||!d.h)throw 0;const h=clone(d.h);
+    if(h.live){delete h.live;h.saved=Date.now()}if(!h.saved)h.saved=Date.now();
+    const base=n=>String(n||"").replace(/\s*\(\d+\)$/,"").toLowerCase();const k=histKey(h);
+    S.history=(S.history||[]).filter(x=>histKey(x)!==k&&!(x.date===h.date&&base(x.name)===base(h.name)));
+    HB.delete(k);HDEL.delete(k);S.history.push(h);S.history.sort((a,b)=>a.date<b.date?-1:1);
+    saveDoc("config/history",{items:S.history});renderStats.sig=null;renderAll();if(!$("evstart").hidden)renderEvStart();
+    $("bakmodal").hidden=true;toast("„"+h.name+"“ vom "+deDate(h.date)+" steht wieder unter Abgeschlossen")}
+  catch(err){console.error(err);b.disabled=false;b.textContent="Hat nicht geklappt";}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-bakopen]");if(b){e.preventDefault();e.stopPropagation();closeEvMenu&&closeEvMenu();bakOpen()}},true);
 async function saveDoc(path,data){if(ARCH()&&!/^config\/(history|events|products|stdlayout)$/.test(path)){archBlock();return}
   if(mode!=="db"){lsSave();return}
   if(path==="config/history"&&data&&Array.isArray(data.items))return histSaveMerge(data.items);
@@ -2709,7 +2757,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="22.12. N";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="22.12. O";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -3426,7 +3474,7 @@ $("archback").onclick=exitArchive;
 /* Abgeschlossene Veranstaltung wieder zur laufenden machen, z. B. nach versehentlichem Abschließen (Wunsch Robin 14.12.2026) */
 $("archlive").onclick=()=>{const b=$("archlive");if(!b.dataset.ask){b.dataset.ask="1";b.textContent="Sicher? Nochmal tippen";setTimeout(()=>{b.dataset.ask="";b.textContent="Wieder aktiv machen"},4000);return}
   b.dataset.ask="";b.textContent="Wieder aktiv machen";reactivateHist(S.viewHist)};
-function reactivateHist(i){const h=(S.history||[])[i];if(!h||!ARCH())return;const L=S.live||{};
+function reactivateHist(i){const h=(S.history||[])[i];if(!h||!ARCH())return;bakPut(h,"Vor „Wieder aktiv machen“");const L=S.live||{};
   const busy=Object.keys(L.res||{}).some(k=>!isEmpty(L.res[k]))||Object.values(obj(L.abr&&L.abr.cnt)).some(v=>+v)||((L.abr&&L.abr.sales)||[]).length;
   if(busy){toast("Gerade läuft „"+((L.event&&L.event.name)||"eine Veranstaltung")+"“ mit Daten. Die erst abschließen, dann geht das.");return}
   exitArchive();const old=Object.keys(S.res);
@@ -3496,6 +3544,7 @@ function openEvMenu(){const ups=upcoming().filter(e=>!e.noCasa);const cur=S.even
   if(H.length){const n=S.evPast?200:12;h+=`<div class="sep"></div><div class="mh">Abgeschlossen, zum Ansehen und Bearbeiten</div>`;
     {const LL=H.map((x,i)=>[x,i]).reverse().slice(0,n);const MK=histMark(LL,`<div class="invmark">↑ Ab hier wird der Warenbestand notiert ↑</div>`);h+=LL.map(([x,i],j)=>{const ks=x.abr&&x.abr.sum;return MK[j]+`<button class="past" data-hist="${i}"><span class="d">${esc(deDate(x.date).slice(0,6))}</span><span><b>${esc(x.name)}</b><small>${ks?"Kasse "+eur(ks)+(x.abr.bar?", davon bar "+eur(x.abr.bar):""):"Kassenbericht leer"}${x.res?", "+x.res+" Reservierung"+(x.res===1?"":"en")+" "+eur(x.rev||0):""}</small></span>${histTodoHtml(x)}</button>`}).join("")}
     if(H.length>12)h+=`<button data-evp="__past" aria-expanded="${!!S.evPast}"><span class="d">${S.evPast?"▴":"▾"}</span><span><b>${S.evPast?"Weniger anzeigen":"Alle "+H.length+" anzeigen"}</b></span></button>`}
+  if(mode==="db"&&!LIM())h+=`<button data-bakopen="1"><span class="d">↺</span><span><b>Alte Stände und Gelöschtes</b><small>Jeder Stand wird gesichert, hier zurückholen</small></span></button>`;
   $("evmenu").innerHTML=h;$("evmenu").hidden=false;$("evpick").setAttribute("aria-expanded","true");const f=$("evmenu").querySelector('[aria-selected="true"]')||$("evmenu").querySelector("button");if(f)f.focus()}
 function closeEvMenu(){$("evmenu").hidden=true;$("evpick").setAttribute("aria-expanded","false")}
 $("lbmenu").onclick=e=>{e.stopPropagation();openEvStart()};
@@ -3540,6 +3589,7 @@ function renderEvStart(){const e=S.event||{};const on=!!e.name;let sum=0;try{sum
   if(H.length){h+=`<p class="es-h">Abgeschlossen, zum Ansehen und Bearbeiten</p><div class="es-list">${(LL=>{const MK=histMark(LL,`<div class="invmark">↑ Ab hier wird der Warenbestand notiert ↑</div>`);return LL.map(([x,i],j)=>{const ks=x.abr&&x.abr.sum;
       return MK[j]+`<div class="es-row past">${dBox(x.date)}<span class="t"><b>${esc(x.name)}</b><small>${ks?"Kasse "+eur(ks):"Kassenbericht leer"}${x.res?", "+x.res+" Reservierung"+(x.res===1?"":"en"):""}</small></span>${histTodoHtml(x)}<button class="ghost" data-es-hist="${i}" type="button">Ansehen</button></div>`}).join("")})(H.map((x,i)=>[x,i]).reverse().slice(0,8))}</div>`;
     if(H.length>8)h+=`<p class="rm-hint">Ältere findest du unter „Statistiken“.</p>`}
+  if(mode==="db"&&!LIM())h+=`<button class="ghost bak-open" data-bakopen="1" type="button">Alte Stände und Gelöschtes</button>`;
   $("esbox").innerHTML=h}
 $("evstart").addEventListener("click",e=>{const t=e.target;
   const hb=t.closest("[data-es-hist]");if(hb){closeEvStart();enterArchive(+hb.dataset.esHist);return}
@@ -3983,7 +4033,7 @@ $("zonemodal").addEventListener("click",e=>{const t=e.target;if(t===$("zonemodal
   const b=t.closest("[data-spot]");if(!b)return;$("zonemodal").hidden=true;
   S.grouping=false;S.sel=b.dataset.spot;S.confirmClear=false;renderAll();renderOrder(true);
   if(window.matchMedia("(max-width:979px)").matches)$("order").scrollIntoView({behavior:"smooth",block:"start"});});
-async function doReset(){const prevName=(S.event&&S.event.name)||"";
+async function doReset(){const prevName=(S.event&&S.event.name)||"";bakLive("Beim Abschließen");
   const noHist=!!($("rm-test")&&$("rm-test").checked);if(!noHist)saveHistory();
   const ids=Object.keys(S.res);S.res={};S.sel=null;S.draft=null;saveDraft();S.event={name:""};$("evname").value="";
   S.layout=stdLayout();S.editing=false;S.editSel=null;S.lmSel=null;if(mode==="db")saveDoc("config/layout",S.layout);
@@ -4252,7 +4302,7 @@ function attachDb(){
   db.doc("config/inv").onSnapshot(snap=>{if(invT)return;if(snap.exists)invRemote(snap.data());if(!INV.z&&!DEMO)invStartZero()},()=>{});
   db.doc("config/products").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.custom=clone(d.items);buildProducts(S.custom);brotMigrate();renderAll();if(S.addOpen)renderAddForm()}}},()=>{});
   db.doc("config/abr").onSnapshot(snap=>{if(snap.exists&&!abrT){const d=snap.data();if(d&&typeof d==="object"){const sub=LV().abr.sub;LV().abr=Object.assign(newAbr(),clone(d));LV().abr.sub=sub;if(typeof FP!=="undefined"&&FP.open&&!ARCH())fposRender();if(S.tab==="abr"&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#abr")))renderAbr();if(S.tab==="kh")renderKh()}}},()=>{});
-  db.doc("config/history").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){const before=histGot?null:(S.history||[]).slice();histBaseSet(d.items,d.del);S.history=clone(d.items).filter(h=>!HDEL.has(histKey(h)));if(before)histRescue(before);histFix1();histFix2();histFix3();histGot=true;setTimeout(invVbFix,0);setTimeout(ktFix,50);if(S.tab==="stat")renderStats()}}},()=>{});
+  db.doc("config/history").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){const before=histGot?null:(S.history||[]).slice();histBaseSet(d.items,d.del);S.history=clone(d.items).filter(h=>!HDEL.has(histKey(h)));if(before){setTimeout(()=>bakInitial(before),4000);histRescue(before)}histFix1();histFix2();histFix3();histGot=true;setTimeout(invVbFix,0);setTimeout(ktFix,50);if(S.tab==="stat")renderStats()}}},()=>{});
   db.doc("config/events").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.events=clone(d.items);S.evMonth=d.month||"";gkGot.ev=true;gkFixSp();if(S.tab==="ev")renderEvents()}}},()=>{});
   db.doc("config/event").onSnapshot(snap=>{if(snap.exists){LV().event=clone(snap.data());renderSummary();setTimeout(ktFix,50)}},()=>{});
   db.doc("config/areas").onSnapshot(snap=>{if(!snap.exists)return;const d=snap.data();if(!d||!d.events)return;
