@@ -3,6 +3,7 @@
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
 ## 22.12.2026, Robin
+- V 22.12. C: Nach dem Neuladen landete der Laptop direkt im Orderman (Jahresauftakt, Tischliste), weil „Wer bist du?“ automatisch „startet immer im Orderman“ setzte. Jetzt starten nur Handys (kleiner Bildschirm unter 600 px) direkt im Orderman (`omSmall`)
 - V 22.12. B: Suche öffnet nur das Textfeld, Vorschläge erst beim Tippen. Alle Knöpfe geben beim Drücken kurz nach und werden dunkler, wie bei Apple
 - V 22.12. A: Suche findet jetzt auch Mondo-Reservierungen (Name, Tisch, Notiz), offene Mondo-Rechnungen („Tisch 24“), die Mondo-Karte mit Preisen und Mitarbeiter aus dem Dienstplan
 
