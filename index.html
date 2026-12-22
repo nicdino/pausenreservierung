@@ -2689,7 +2689,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="22.12. F";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="22.12. H";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -4463,7 +4463,9 @@ const obj=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{};
 /* Belegdaten. Noch von Robin zu prüfen: genauer Firmenname, Anschrift, Steuernummer oder USt-IdNr. */
 const FIRM0={name:"CaSa Catering Saalbau Witten",sub:"Restaurant Mondo",addr:"Bergerstraße 25, 58452 Witten",contact:"casa-witten@gmx.de",stnr:"",ust:"",foot:"Vielen Dank für Ihren Besuch!"};
 /* Bondrucker: mode "dialog" = Druckfenster, "epos" = Epson mit ePOS-Print im Netzwerk, "bridge" = Druck-Brücke (tools/druckbruecke.js) an Port 9100 */
-const PRN0={theke:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180"},kueche:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180"},foyer:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180",auto:false},beleg:"theke"};
+const PRN0={theke:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180"},kueche:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180"},foyer:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180",auto:false,ad:"16.01. Jahresauftakt im Mondo. Jetzt Tisch reservieren!",wa:"",wat:"Hallo, ich möchte für den Jahresauftakt am 16.01. im Mondo einen Tisch reservieren. Name: , Personen: "},beleg:"theke"};
+/* WhatsApp-Link für den QR-Code auf dem Gast-Bon (Werbung, Wunsch Robin 22.12.2026). 0171… wird zu 49171… */
+function waUrl(n,t){n=String(n||"").replace(/[^0-9+]/g,"");if(!n)return "";n=n.replace(/^\+/,"").replace(/^00/,"").replace(/^0/,"49");return "https://wa.me/"+n+(t?"?text="+encodeURIComponent(t):"")}
 const DISH0=[];
 /* Mondo-Karte (Getränkekarte „Das Mondo lebt“, Stand 03.12.2026). Eigene Preise, unabhängig von Foyer, Großveranstaltungen und Außerhaus.
    Gilt für alle Mondo-Abende gleich, unabhängig von Foyer und den anderen Bereichen. Änderungen in der Kasse landen in AX.mprod.all. g = Gruppe, d = Beschreibung */
@@ -4720,7 +4722,7 @@ function prevView(){const now=Date.now();
   prevView.sample={dr,fo,rec};prevView.html={theke:orderBon("THEKE",24,dr,"",now),kueche:orderBon("KÜCHE",24,fo,"Essen erst in 30 Minuten servieren",now),beleg:receiptHtml(rec,"beleg"),bew:receiptHtml(rec,"bew")};
   return `<div class="m-tool"><h3 class="m-h">Vorlagen mit Beispieldaten</h3><span class="m-evbtns"><button class="ghost" data-mfirm>Belegdaten ändern</button><button class="btn-solid" data-mprev>Schließen</button></span></div>
     <div class="m-prev">${card("Bon Theke","kommt beim Senden für Getränke",prevView.html.theke,"theke")}${card("Bon Küche","kommt beim Senden für Speisen",prevView.html.kueche,"kueche")}${card("Beleg","Rechnung und Quittung beim Bezahlen",prevView.html.beleg,"beleg")}${card("Bewirtungsbeleg","beim Bezahlen wählbar",prevView.html.bew,"bew")}</div>`}
-function savePrn(f){["theke","kueche","foyer"].forEach(k=>{if(!f.elements[k+"_mode"])return;const c=AX.printers[k];if(f.elements[k+"_auto"])c.auto=f.elements[k+"_auto"].checked;c.mode=f.elements[k+"_mode"].value;c.ip=f.elements[k+"_ip"].value.trim();c.usb=f.elements[k+"_usb"].value.trim();c.bridge=f.elements[k+"_bridge"].value.trim()||PRN0[k].bridge});if(f.elements.beleg)AX.printers.beleg=f.elements.beleg.value;axSave()}
+function savePrn(f){["theke","kueche","foyer"].forEach(k=>{if(!f.elements[k+"_mode"])return;const c=AX.printers[k];if(f.elements[k+"_auto"])c.auto=f.elements[k+"_auto"].checked;if(f.elements[k+"_ad"]){c.ad=f.elements[k+"_ad"].value.trim();c.wa=f.elements[k+"_wa"].value.trim();c.wat=f.elements[k+"_wat"].value.trim()}c.mode=f.elements[k+"_mode"].value;c.ip=f.elements[k+"_ip"].value.trim();c.usb=f.elements[k+"_usb"].value.trim();c.bridge=f.elements[k+"_bridge"].value.trim()||PRN0[k].bridge});if(f.elements.beleg)AX.printers.beleg=f.elements.beleg.value;axSave()}
 function prnBox(k){const c=AX.printers[k];return `<fieldset class="m-prn"><legend>Drucker ${PNAME[k]}</legend><p class="sub">${k==="theke"?"Bekommt alle Getränke":k==="kueche"?"Bekommt alle Speisen":"Pausenreservierung im Foyer: Bon für den Gast und Bon für uns"}</p>
     <div class="field"><label for="p-${k}-m">Verbindung</label><select id="p-${k}-m" name="${k}_mode"><option value="dialog"${c.mode==="dialog"?" selected":""}>Druckfenster (wie bisher)</option><option value="epos"${c.mode==="epos"?" selected":""}>Epson im Netzwerk (ePOS-Print)</option><option value="bridge"${c.mode==="bridge"?" selected":""}>Netzwerkdrucker über Druck-Brücke</option><option value="usb"${c.mode==="usb"?" selected":""}>USB-Drucker am Laptop über Druck-Brücke</option></select></div>
     <div class="field"><label for="p-${k}-ip">IP-Adresse vom Drucker</label><input id="p-${k}-ip" name="${k}_ip" value="${esc(c.ip)}" placeholder="z. B. 192.168.178.50" inputmode="decimal" autocomplete="off"></div>
@@ -4728,7 +4730,10 @@ function prnBox(k){const c=AX.printers[k];return `<fieldset class="m-prn"><legen
     <div class="field"><label for="p-${k}-usb">Name vom USB-Drucker (nur bei USB)</label><input id="p-${k}-usb" name="${k}_usb" value="${esc(c.usb||"")}" placeholder="Freigabename in Windows, z. B. THEKE" autocomplete="off"></div>
     <button class="ghost" type="button" data-mprnusb="${k}">Drucker an diesem Laptop anzeigen</button>
     <div class="field"><label for="p-${k}-b">Adresse der Druck-Brücke</label><input id="p-${k}-b" name="${k}_bridge" value="${esc(c.bridge)}" autocomplete="off"></div>
-    ${k==="foyer"?`<label class="m-chk"><input type="checkbox" name="foyer_auto"${c.auto?" checked":""}> Bei „Fertig“ automatisch beide Bons drucken</label>`:""}<button class="ghost" type="button" data-mprntest="${k}">Testdruck</button></fieldset>`}
+    ${k==="foyer"?`<label class="m-chk"><input type="checkbox" name="foyer_auto"${c.auto?" checked":""}> Bei „Fertig“ automatisch beide Bons drucken</label>
+    <div class="field"><label for="p-foyer-ad">Werbung unten auf dem Gast-Bon (leer = keine)</label><input id="p-foyer-ad" name="foyer_ad" value="${esc(c.ad||"")}" autocomplete="off"></div>
+    <div class="field"><label for="p-foyer-wa">WhatsApp-Nummer für den QR-Code (leer = kein QR-Code)</label><input id="p-foyer-wa" name="foyer_wa" value="${esc(c.wa||"")}" placeholder="z. B. 0171 2345678" inputmode="tel" autocomplete="off"></div>
+    <div class="field"><label for="p-foyer-wat">Fertige Nachricht, die beim Scannen in WhatsApp steht</label><input id="p-foyer-wat" name="foyer_wat" value="${esc(c.wat||"")}" autocomplete="off"></div>`:""}<button class="ghost" type="button" data-mprntest="${k}">Testdruck</button></fieldset>`}
 function prnForm(){const P2=AX.printers;const box=k=>prnBox(k);
   return `<form class="m-firm" id="mprnform"><h3 class="m-h">Bondrucker einrichten</h3><p class="sub">Nach dem Speichern gehen die Bons ohne Druckfenster direkt an den richtigen Drucker. Klappt das nicht, geht das Druckfenster auf.</p>
     <div class="m-firmgrid">${box("theke")}${box("kueche")}</div>
@@ -4748,13 +4753,15 @@ function fyItems(r){return ORDER.filter(x=>r.items&&r.items[x]>0&&P[x]).map(x=>(
 function fyOps(k,r,again){const pl=fyPlace(k),it=fyItems(r),up=floorOf(k.slice(1))==="oben";const nm=(r.name||"").trim();const big=pl.length<=10?"d":"h";
   /* Gast-Bon: kurzer Infozettel, kein Beleg, darum ohne Preise und ohne Bestellung */
   const g=[{a:"c",s:"CaSa Pausenreservierung"},{a:"c",b:1,z:big,s:pl}];if(nm)g.push({a:"c",b:1,s:nm});
-  g.push({a:"c",s:up?"oben auf der Galerie":"unten im Foyer"},{tear:1});
+  g.push({a:"c",s:up?"oben auf der Galerie":"unten im Foyer"});
+  const fc=AX.printers.foyer||{};if((fc.ad||"").trim())g.push({line:1},{a:"c",b:1,s:fc.ad.trim()});const wu=waUrl(fc.wa,fc.wat);if(wu)g.push({a:"c",qr:wu},{a:"c",s:"Scannen und per WhatsApp reservieren"});
+  g.push({tear:1});
   /* Tisch-Bon: kommt auf den Tisch, ersetzt die Tischkarte. Platz, Name, Bestellung, Gläser, Hinweis. So kurz wie möglich, Bonrollen sind teuer */
   const w=[{a:"c",b:1,z:big,s:pl},{a:"c",b:1,s:(nm?nm+", ":"")+(up?"oben":"unten")+(again?" (Nachdruck)":"")},{line:1}];
   if(it.length)it.forEach(x=>w.push({b:1,s:x.q+"x "+nmSz(x.p)}));else w.push({b:1,s:"Nur reserviert, ohne Bestellung"});
   const gl=glassText(r);if(gl.length)w.push({s:"Gläser: "+gl.join(", ")});
   if((r.note||"").trim())w.push({b:1,s:"Hinweis: "+r.note.trim()});w.push({tear:1});return [g,w]}
-function fyHtml(ops){return `<div class="bon">${ops.filter(o=>!o.tear).map(o=>o.line?`<hr>`:`<div style="text-align:${o.a==="c"?"center":"left"};font-weight:${o.b?700:400};font-size:${o.z==="t"?"22pt":o.z==="d"?"15pt":o.z==="h"?"12pt":"10.5pt"}">${esc(o.s||"")||"&nbsp;"}</div>`).join("")}</div>`}
+function fyHtml(ops){return `<div class="bon">${ops.filter(o=>!o.tear&&!o.qr).map(o=>o.line?`<hr>`:`<div style="text-align:${o.a==="c"?"center":"left"};font-weight:${o.b?700:400};font-size:${o.z==="t"?"22pt":o.z==="d"?"15pt":o.z==="h"?"12pt":"10.5pt"}">${esc(o.s||"")||"&nbsp;"}</div>`).join("")}</div>`}
 function fyPrint(k,manual){const c=AX.printers.foyer;if(!manual&&!(c&&c.auto))return;const r=S.res[k];if(!r)return;
   const [g,w]=fyOps(k,r,!!r.pr);printJobs([{p:"foyer",ops:g,html:fyHtml(g)},{p:"foyer",ops:w,html:fyHtml(w)}]);
   r.pr=Date.now();saveRes(k)}
@@ -4775,15 +4782,23 @@ try{BAR.mode=localStorage.getItem("casahub_bar")||null;BAR.pos=localStorage.getI
 function barSetPos(p){BAR.pos=p;try{p?localStorage.setItem("casahub_bar_pos",p):localStorage.removeItem("casahub_bar_pos")}catch(e){}}
 function barSetMode(m){BAR.mode=m;try{m?localStorage.setItem("casahub_bar",m):localStorage.removeItem("casahub_bar")}catch(e){}barListen()}
 /* Karte der Cocktailstation, gilt für alle Geräte (Cloud config/barmenu). std = Cocktails, broet = nur Aperol und Lillet, dazu Brötchen (Wunsch Robin 13.12.2026) */
-const BAR_EXTRA={b_schinken:"Schinkenbrötchen",b_kaese:"Käsebrötchen",b_salami:"Salamibrötchen",b_lachs:"Lachsbrötchen",b_kaffee:"Filterkaffee",b_gluehwein0:"Glühwein alkoholfrei"};
-const BAR_MENUS={std:{n:"Cocktails",ids:BAR_IDS},broet:{n:"Aperol, Lillet und Brötchen",ids:["aperol","lillet","gluehwein","b_gluehwein0","b_kaffee","b_schinken","b_kaese","b_salami","b_lachs"]}};
-BAR.menu="std";BAR.mun=null;
+const BAR_EXTRA={sp_wrap_h:"Wrap Hähnchen",sp_wrap_v:"Wrap vegetarisch",sp_gulasch:"Gulaschsuppe",sp_kuerbis:"Kürbissuppe",sp_apfel:"Apfelpunsch",sp_limo:"Heißer Limoncello",sp_pils:"Pils vom Fass",sp_alster:"Alster",b_schinken:"Schinkenbrötchen",b_kaese:"Käsebrötchen",b_salami:"Salamibrötchen",b_lachs:"Lachsbrötchen",b_kaffee:"Filterkaffee",b_gluehwein0:"Glühwein alkoholfrei"};
+const BAR_MENUS={std:{n:"Cocktails",ids:BAR_IDS},broet:{n:"Aperol, Lillet und Brötchen",ids:["aperol","lillet","gluehwein","b_gluehwein0","b_kaffee","b_schinken","b_kaese","b_salami","b_lachs"]},
+  /* Zwei Theken mit je eigenem Laptop (Session Possible 27.12.2026, Wunsch Robin). Jedes Gerät wählt seine Theke (localStorage casahub_bar_st) */
+  sp:{n:"Zwei Theken (Session Possible)",st:{u:{n:"Untere Theke",ids:["ginto","havana","aperol","lillet","wildberry0","sp_wrap_h","sp_wrap_v","sp_gulasch","sp_kuerbis","sp_apfel","gluehwein","sp_limo"]},
+    o:{n:"Obere Theke",ids:["gluehwein","sp_pils","sp_alster","aperol","lillet","wildberry0","ginto","havana"]}}}};
+BAR.menu="std";BAR.mun=null;try{BAR.st=localStorage.getItem("casahub_bar_st")||null}catch(e){}
+const barM=()=>BAR_MENUS[BAR.menu]||BAR_MENUS.std;
+const barTwo=()=>!!barM().st;
+const barStOk=()=>!barTwo()||!!barM().st[BAR.st];
+function barIds(){const m=barM();return m.st?(m.st[BAR.st]||Object.values(m.st)[0]).ids:m.ids}
+function barSetSt(v){BAR.st=v;try{v?localStorage.setItem("casahub_bar_st",v):localStorage.removeItem("casahub_bar_st")}catch(e){}for(const k in BAR.cart)if(!barIds().includes(k))delete BAR.cart[k]}
 function barMenuListen(){if(BAR.mun||typeof FB==="undefined"||!FB||!FB.fs||!FB.user)return;
-  BAR.mun=FB.fs.doc("config/barmenu").onSnapshot(d=>{const m=d.exists&&d.data().m;const nm=BAR_MENUS[m]?m:"std";if(nm!==BAR.menu){BAR.menu=nm;barRender()}},()=>{BAR.mun=null})}
-function barSetMenu(m){if(!BAR_MENUS[m])return;BAR.menu=m;const ok=BAR_MENUS[m].ids;for(const k in BAR.cart)if(!ok.includes(k))delete BAR.cart[k];barRender();
+  BAR.mun=FB.fs.doc("config/barmenu").onSnapshot(d=>{const m=d.exists&&d.data().m;const nm=BAR_MENUS[m]?m:"std";if(nm!==BAR.menu){BAR.menu=nm;if(BAR.un){BAR.un();BAR.un=null;BAR.open.clear();barPop()}barListen();barRender()}},()=>{BAR.mun=null})}
+function barSetMenu(m){if(!BAR_MENUS[m])return;BAR.menu=m;const ok=barIds();for(const k in BAR.cart)if(!ok.includes(k))delete BAR.cart[k];barRender();
   if(typeof FB!=="undefined"&&FB&&FB.fs)FB.fs.doc("config/barmenu").set({m,t:Date.now()}).then(()=>toast("Karte für alle umgestellt: "+BAR_MENUS[m].n),()=>toast("Umstellen hat nicht geklappt, keine Verbindung."))}
 function barName(id){const p=P[id];return p?p.name:(BAR_EXTRA[id]||id)}
-const BAR_LOOK={aperol:["#ff8a2a","#d9440a"],lillet:["#ef5a8c","#9c1450"],gluehwein:["#a3233a","#4a0912"],gluehapfel0:["#f0b43c","#a8620f"],ginto:["#4cc3d6","#17657f"],havana:["#7a4a2c","#24120a"],b_schinken:["#f28aa0","#b33a57"],b_kaese:["#ffd34d","#c98a00"],b_salami:["#e0453a","#7a1410"],b_lachs:["#ff9a6b","#d0532a"],b_kaffee:["#8a5a3a","#2e1a0e"],b_gluehwein0:["#e0607a","#8a1f38"]};
+const BAR_LOOK={aperol:["#ff8a2a","#d9440a"],lillet:["#ef5a8c","#9c1450"],gluehwein:["#a3233a","#4a0912"],gluehapfel0:["#f0b43c","#a8620f"],ginto:["#4cc3d6","#17657f"],havana:["#7a4a2c","#24120a"],b_schinken:["#f28aa0","#b33a57"],b_kaese:["#ffd34d","#c98a00"],b_salami:["#e0453a","#7a1410"],b_lachs:["#ff9a6b","#d0532a"],b_kaffee:["#8a5a3a","#2e1a0e"],b_gluehwein0:["#e0607a","#8a1f38"],wildberry0:["#f07aa8","#a8306a"],sp_wrap_h:["#e8c27a","#a8742a"],sp_wrap_v:["#9ad06a","#3f8a2a"],sp_gulasch:["#c0502a","#5a1a0a"],sp_kuerbis:["#ff9a2a","#c05a0a"],sp_apfel:["#f0b43c","#a8620f"],sp_limo:["#ffe04a","#c9a000"],sp_pils:["#ffcc3a","#c98a00"],sp_alster:["#ffe680","#e0a800"]};
 function barIcon(id){const u="bi"+id,L=(a,b,c)=>`<linearGradient id="${u}${a}" x1="0" y1="0" x2="${c||0}" y2="1"><stop offset="0" stop-color="${b[0]}"/><stop offset="1" stop-color="${b[1]}"/></linearGradient>`;
   const ice=(x,y,r)=>`<g transform="rotate(${r} ${x} ${y})"><rect x="${x-7}" y="${y-7}" width="14" height="14" rx="3" fill="#fff" fill-opacity=".35" stroke="#fff" stroke-opacity=".75" stroke-width="1"/><path d="M${x-4} ${y-4}h5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/></g>`;
   const bub=(n,x0,x1,y0,y1)=>{let s="",k=7;for(let i=0;i<n;i++){k=(k*37+11)%101;const x=x0+(k%100)/100*(x1-x0);k=(k*53+29)%101;const y=y0+(k%100)/100*(y1-y0);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.8+(k%3)*0.45).toFixed(2)}" fill="#fff" opacity=".75"/>`}return s};
@@ -4809,6 +4824,8 @@ function barIcon(id){const u="bi"+id,L=(a,b,c)=>`<linearGradient id="${u}${a}" x
     <path d="M14 62Q14 30 50 30Q86 30 86 62Z" fill="url(#${u}b)" stroke="#8a5420" stroke-width="1.2"/>
     <path d="M24 50Q28 38 44 35" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>
     ${top||'<g fill="#fff6dc"><ellipse cx="40" cy="42" rx="2.2" ry="1.2" transform="rotate(-20 40 42)"/><ellipse cx="52" cy="38" rx="2.2" ry="1.2" transform="rotate(15 52 38)"/><ellipse cx="62" cy="45" rx="2.2" ry="1.2" transform="rotate(-10 62 45)"/><ellipse cx="47" cy="49" rx="2.2" ry="1.2" transform="rotate(25 47 49)"/></g>'}`;
+  const bowl=(liq,extra)=>`${shadow}<defs>${L("l",liq)}</defs><path d="M14 56Q16 100 50 100Q84 100 86 56Z" fill="#f4efe8" stroke="#fff" stroke-width="1.5"/><ellipse cx="50" cy="56" rx="34" ry="9" fill="url(#${u}l)"/>${extra}<path d="M22 64Q26 86 44 94" stroke="#fff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>${steam.replace(/M(\d+) (\d+)/g,(m,a,b)=>"M"+a+" "+(+b+14))}`;
+  const wrap=(fill)=>`${shadow}<defs>${L("w",["#f6deb0","#d6a866"])}</defs><path d="M22 102L36 40H64L78 102Z" fill="url(#${u}w)" stroke="#b07a3a" stroke-width="1.4"/>${fill}<path d="M30 44Q50 30 70 44L64 40H36Z" fill="#f6deb0"/><path d="M40 60L32 96" stroke="#fff" stroke-width="3" opacity=".45" stroke-linecap="round"/>`;
   const d={
     b_gluehwein0:()=>mug(["#e86a84","#9c2440"],`<rect x="58" y="16" width="6" height="38" rx="3" transform="rotate(18 61 35)" fill="#8a4b22"/><rect x="59.2" y="16" width="1.6" height="38" transform="rotate(18 61 35)" fill="#c27a3e"/><text x="30" y="80" font-family="Arial" font-weight="700" font-size="16" fill="#fff">0%</text>`),
     b_kaffee:()=>mug(["#6b3e1e","#22110a"],`<ellipse cx="50" cy="44" rx="22" ry="2.6" fill="#c89a6a" opacity=".7"/>`),
@@ -4817,6 +4834,15 @@ function barIcon(id){const u="bi"+id,L=(a,b,c)=>`<linearGradient id="${u}${a}" x
     b_salami:()=>bun(`<ellipse cx="30" cy="70" rx="17" ry="7" fill="#c8322b" stroke="#7a1410"/><ellipse cx="68" cy="70" rx="17" ry="7" fill="#c8322b" stroke="#7a1410"/><g fill="#f6d3c8"><circle cx="24" cy="69" r="1.6"/><circle cx="34" cy="72" r="1.3"/><circle cx="64" cy="68" r="1.5"/><circle cx="74" cy="71" r="1.3"/><circle cx="30" cy="67" r="1"/><circle cx="70" cy="73" r="1"/></g>`),
     b_lachs:()=>bun(`<path d="M12 66Q30 58 50 66T88 66L86 78Q66 70 50 78T14 78Z" fill="#ff9a6b" stroke="#d0532a"/><g stroke="#fff" stroke-opacity=".7" stroke-width="1.4" fill="none"><path d="M24 64l4 10M38 64l4 10M54 66l4 10M70 64l4 10"/></g><path d="M60 60q4-6 10-4" stroke="#3c8a3c" stroke-width="2" fill="none" stroke-linecap="round"/>`),
     aperol:()=>wine(["#ffa040","#e8480c"],wheel(73,20,12,"#f07a10","#ffb347",-15)),
+    wildberry0:()=>wine(["#ffa0c8","#c2306a"],`<circle cx="70" cy="18" r="6" fill="#b0124a"/><text x="38" y="52" font-family="Arial" font-weight="700" font-size="15" fill="#fff">0%</text>`),
+    sp_apfel:()=>d.gluehapfel0(),
+    sp_limo:()=>mug(["#ffe86a","#d0a400"],`<path d="M20 40a11 11 0 0 1 22 0z" fill="#ffd400"/><path d="M22.5 40a8.5 8.5 0 0 1 17 0z" fill="#fff8c0"/>`),
+    sp_pils:()=>tall(["#ffd45a","#d08a00"],`<path d="M28 18Q34 8 44 13Q50 6 58 12Q68 8 72 18Q70 26 50 26Q30 26 28 18Z" fill="#fffaf0"/>`,1),
+    sp_alster:()=>tall(["#fff0a0","#f0b400"],`<path d="M28 18Q34 8 44 13Q50 6 58 12Q68 8 72 18Q70 26 50 26Q30 26 28 18Z" fill="#fffaf0"/>${wheel(70,30,9,"#f07a10","#ffb347",10)}`,1),
+    sp_gulasch:()=>bowl(["#c8502a","#6a1a0a"],`<rect x="34" y="52" width="9" height="7" rx="2" fill="#f6c48a"/><rect x="55" y="54" width="8" height="6" rx="2" fill="#7a2a12"/><circle cx="48" cy="56" r="2.6" fill="#3c8a3c"/>`),
+    sp_kuerbis:()=>bowl(["#ffa030","#c85a08"],`<path d="M36 56q14 6 28 0" stroke="#fff" stroke-width="2.4" fill="none" opacity=".8"/><g fill="#3a5a1a"><circle cx="44" cy="52" r="1.6"/><circle cx="54" cy="51" r="1.4"/><circle cx="60" cy="55" r="1.3"/></g>`),
+    sp_wrap_h:()=>wrap(`<path d="M30 46q10-8 20 0t20 0" stroke="#d89a5a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M34 40l6-6M48 38l5-7M60 40l6-6" stroke="#6cbf3c" stroke-width="4" stroke-linecap="round"/>`),
+    sp_wrap_v:()=>wrap(`<path d="M32 40l6-7M44 38l5-8M56 39l5-7M66 41l5-6" stroke="#6cbf3c" stroke-width="5" stroke-linecap="round"/><circle cx="42" cy="46" r="4" fill="#e0453a"/><circle cx="58" cy="46" r="4" fill="#ffd34d"/>`),
     lillet:()=>wine(["#ff8fb3","#c2185b"],`<circle cx="70" cy="18" r="6" fill="#b0124a"/><circle cx="68" cy="16" r="1.6" fill="#fff" opacity=".6"/><circle cx="62" cy="22" r="4.2" fill="#3a2a7a"/><circle cx="61" cy="21" r="1.1" fill="#fff" opacity=".6"/><path d="M70 12c3-5 8-6 11-4" stroke="#3c8a3c" stroke-width="2.4" fill="none" stroke-linecap="round"/>`),
     gluehwein:()=>mug(["#b3203a","#4d0510"],`<rect x="58" y="16" width="6" height="38" rx="3" transform="rotate(18 61 35)" fill="#8a4b22"/><rect x="59.2" y="16" width="1.6" height="38" transform="rotate(18 61 35)" fill="#c27a3e"/>${wheel(30,38,10,"#f07a10","#ffb347",20)}`),
     gluehapfel0:()=>mug(["#f4b740","#a8580a"],`<rect x="58" y="16" width="6" height="38" rx="3" transform="rotate(18 61 35)" fill="#8a4b22"/><rect x="59.2" y="16" width="1.6" height="38" transform="rotate(18 61 35)" fill="#c27a3e"/><path d="M20 40a11 11 0 0 1 22 0z" fill="#d62f2f"/><path d="M22.5 40a8.5 8.5 0 0 1 17 0z" fill="#fff3d0"/><ellipse cx="28" cy="36.5" rx="1" ry="1.8" fill="#5a3a1a"/><ellipse cx="34" cy="36.5" rx="1" ry="1.8" fill="#5a3a1a"/>`),
@@ -4837,12 +4863,15 @@ function barRender(){const o=$("barov");if(o.hidden)return;if(BAR.mode!=="statio
   if(!BAR.mode){o.innerHTML=top("Was machst du?")+`<div class="bar-choice">
     <button class="bar-cb" data-barmode="order"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 18.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9 9.5l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Bestellen</b><small>an der Theke</small></button>
     <button class="bar-cb" data-barmode="station"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l-8 9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 13v7M8 20.5h8M15.5 4l2.5-2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17.5" cy="6.5" r="1.4" fill="currentColor"/></svg><b>Mixen</b><small>hier kommen die Bestellungen an</small></button></div>`;return}
+  const stPick=t=>{o.innerHTML=top(t)+`<div class="bar-mode"><div class="bar-posgrid">${Object.entries(barM().st).map(([k,v])=>`<button class="btn-solid" data-barst="${k}">${esc(v.n)}</button>`).join("")}</div></div>`};
+  if(BAR.mode==="station"&&!barStOk()){delete o.dataset.k;o.classList.remove("bar-idle");stPick("Welche Theke ist dieser Laptop?");return}
+  if(BAR.mode==="order"&&!barStOk()){stPick("Für welche Theke bestellst du?");return}
   if(BAR.mode==="order"&&!BAR_POS[BAR.pos]){o.innerHTML=top("Wo stehst du?")+`<div class="bar-mode">
     <div class="bar-posgrid">${Object.entries(BAR_POS).map(([k,v])=>`<button class="btn-solid" data-barpos="${k}">${v}</button>`).join("")}</div></div>`;return}
   if(BAR.mode==="station"){const k="st"+barIsFs();if(o.dataset.k===k&&o.querySelector(".bar-ss"))return;o.dataset.k=k;o.classList.add("bar-idle");
     o.innerHTML=`<div class="bar-bg"></div>${barSaver()}`+top("")+`<button class="bar-corner br ghost bar-ic" data-bartest title="Ton testen" aria-label="Ton testen"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="bar-corner bl">Neue Bestellungen springen hier automatisch auf. Tab einfach offen lassen.</div>`;barTick();return}
   const n=Object.values(BAR.cart).reduce((a,b)=>a+b,0);
-  o.innerHTML=top(BAR_POS[BAR.pos])+`<div class="bar-menu" role="group" aria-label="Karte">${Object.entries(BAR_MENUS).map(([k,v])=>`<button data-barmenu="${k}" aria-pressed="${BAR.menu===k}">${esc(v.n)}</button>`).join("")}</div><div class="bar-grid">${(BAR_MENUS[BAR.menu]||BAR_MENUS.std).ids.filter(id=>P[id]||BAR_EXTRA[id]).map(id=>{const q=BAR.cart[id]||0;const lk=BAR_LOOK[id]||["#888","#444"];return `<button class="bar-tile${q?" on":""}" data-barp="${id}" style="--c1:${lk[0]};--c2:${lk[1]}">${barIcon(id)}<span class="bar-nm">${esc(barName(id))}</span>${q?`<span class="q">${q}</span>`:""}</button>`}).join("")}</div>
+  o.innerHTML=top(BAR_POS[BAR.pos]+(barTwo()?", "+barM().st[BAR.st].n:""))+`<div class="bar-menu" role="group" aria-label="Karte">${Object.entries(BAR_MENUS).map(([k,v])=>`<button data-barmenu="${k}" aria-pressed="${BAR.menu===k}">${esc(v.n)}</button>`).join("")}</div><div class="bar-grid">${barIds().filter(id=>P[id]||BAR_EXTRA[id]).map(id=>{const q=BAR.cart[id]||0;const lk=BAR_LOOK[id]||["#888","#444"];return `<button class="bar-tile${q?" on":""}" data-barp="${id}" style="--c1:${lk[0]};--c2:${lk[1]}">${barIcon(id)}<span class="bar-nm">${esc(barName(id))}</span>${q?`<span class="q">${q}</span>`:""}</button>`}).join("")}</div>
     <div class="bar-send"><button class="ghost" data-barclr${n?"":" disabled"} title="Löschen" aria-label="Alles löschen"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn-solid" data-barsend${n?"":" disabled"} title="Nach hinten schicken" aria-label="Nach hinten schicken"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M3 11.5 21 3l-8.5 18-2.2-7.3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10.3 13.7 21 3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>${n?`<span class="bar-n">${n}</span>`:""}</button></div>`}
 function barIsFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
 function barFs(){const d=document,el=d.documentElement;
@@ -4854,7 +4883,7 @@ function barFs(){const d=document,el=d.documentElement;
 function barOpen(){$("barov").hidden=false;barMenuListen();barRender()}
 async function barSend(){const items={...BAR.cart};if(!Object.keys(items).length)return;BAR.cart={};barRender();
   const ref=FB.fs.doc("config/bq_"+Date.now()+"_"+Math.random().toString(36).slice(2,7));
-  try{await Promise.race([ref.set({bq:1,t:Date.now(),j:JSON.stringify(items),pos:BAR.pos||"",from:(FB.user&&FB.user.email)||""}),waitMs(8000).then(()=>{throw 0})])}
+  try{await Promise.race([ref.set({bq:1,t:Date.now(),j:JSON.stringify(items),pos:BAR.pos||"",st:barTwo()?BAR.st||"":"",from:(FB.user&&FB.user.email)||""}),waitMs(8000).then(()=>{throw 0})])}
   catch(e){BAR.cart=items;barRender();toast("Nicht geschickt, keine Verbindung. Bitte nochmal tippen oder hinten Bescheid sagen.");return}
   toast("Geschickt");let un=null;const tm=setTimeout(()=>{if(un)un();toast("Die Cocktailstation hat noch nicht reagiert. Läuft der Laptop hinten? Sonst kurz Bescheid sagen.")},12000);
   un=ref.onSnapshot(s=>{if(!s.exists||s.data().bq===2){clearTimeout(tm);un();toast("Ist hinten angekommen")}},()=>{})}
@@ -4896,7 +4925,7 @@ function barTick(){const ic=$("barov").querySelector(".ss-clock");if(ic)ic.textC
 setInterval(barTick,10000);
 function barPop(){const p=$("barpop");const l=[...BAR.open.entries()].sort((a,b)=>a[1].t-b[1].t);
   let list=p.querySelector(".bar-list");
-  if(!list){p.innerHTML=`<div class="bar-bg"></div><div class="bar-flash"></div><div class="bar-head"><b>Cocktailstation</b><span class="bar-keys"><kbd>←</kbd><kbd>→</kbd> wählen <kbd>Enter</kbd> fertig</span><span class="bar-cnt"></span><span class="bar-clock"></span></div><div class="bar-list"></div>`;list=p.querySelector(".bar-list")}
+  if(!list){p.innerHTML=`<div class="bar-bg"></div><div class="bar-flash"></div><div class="bar-head"><b>${barTwo()&&barM().st[BAR.st]?esc(barM().st[BAR.st].n):"Cocktailstation"}</b><span class="bar-keys"><kbd>←</kbd><kbd>→</kbd> wählen <kbd>Enter</kbd> fertig</span><span class="bar-cnt"></span><span class="bar-clock"></span></div><div class="bar-list"></div>`;list=p.querySelector(".bar-list")}
   const want=new Set(l.map(x=>x[0]));list.querySelectorAll(".bar-card:not(.out)").forEach(c=>{if(!want.has(c.dataset.bid))barOut(c)});
   const have=new Set([...list.querySelectorAll(".bar-card")].map(c=>c.dataset.bid));let neu=0;
   l.forEach(([id,d])=>{if(have.has(id))return;const w=document.createElement("div");w.innerHTML=barCardHtml(id,d);const c=w.firstElementChild;c.classList.add("fresh");list.appendChild(c);neu++;
@@ -4908,7 +4937,9 @@ function barPop(){const p=$("barpop");const l=[...BAR.open.entries()].sort((a,b)
 function barListen(){const on=BAR.mode==="station"&&typeof FB!=="undefined"&&FB&&FB.fs&&FB.user;
   if(!on){if(BAR.un){BAR.un();BAR.un=null}BAR.open.clear();barPop();return}if(BAR.un)return;
   BAR.un=FB.fs.collection("config").where("bq",">=",1).onSnapshot(qs=>{let neu=false;const seen=new Set();
-    qs.docs.forEach(d=>{const x=d.data();seen.add(d.id);if(Date.now()-(+x.t||0)>3*3600000){d.ref.delete().catch(()=>{});return}
+    qs.docs.forEach(d=>{const x=d.data();if(Date.now()-(+x.t||0)>3*3600000){d.ref.delete().catch(()=>{});return}
+      /* Bei zwei Theken nur die Bestellungen für diese Theke */
+      if(barTwo()&&x.st&&x.st!==BAR.st)return;seen.add(d.id);
       if(!BAR.open.has(d.id)){BAR.open.set(d.id,x);neu=true}if(x.bq===1)d.ref.update({bq:2}).catch(()=>{})});
     [...BAR.open.keys()].forEach(k=>{if(!seen.has(k))BAR.open.delete(k)});if(neu)barBeep();barPop();barRender()},()=>{if(BAR.un){BAR.un();BAR.un=null}setTimeout(barListen,5000)})}
 setInterval(barListen,15000);
@@ -4918,8 +4949,9 @@ $("barov").addEventListener("click",e=>{const T=e.target;let b;
   if(T.closest("[data-barfs]")){barFs();return}
   if(T.closest("[data-barx]")){$("barov").hidden=true;if(barIsFs())barFs();return}
   if(b=T.closest("[data-barpos]")){barSetPos(b.dataset.barpos);barRender();return}
+  if(b=T.closest("[data-barst]")){barSetSt(b.dataset.barst);barRender();BAR.open.clear();barPop();if(BAR.un){BAR.un();BAR.un=null}barListen();return}
   if(b=T.closest("[data-barmenu]")){barSetMenu(b.dataset.barmenu);return}
-  if(b=T.closest("[data-barmode]")){barSetMode(b.dataset.barmode||null);if(!BAR.mode)barSetPos(null);if(BAR.mode==="station")barBeep();barRender();return}
+  if(b=T.closest("[data-barmode]")){barSetMode(b.dataset.barmode||null);if(!BAR.mode)barSetPos(null);if(BAR.mode==="station")barBeep();if(!BAR.mode)barSetSt(null);barRender();return}
   if(b=T.closest("[data-barp]")){const id=b.dataset.barp;BAR.cart[id]=(BAR.cart[id]||0)+1;barRender();return}
   if(T.closest("[data-barclr]")){BAR.cart={};barRender();return}
   if(T.closest("[data-barsend]")){barSend();return}
@@ -5053,11 +5085,13 @@ function wrapOps(ops){const out=[];ops.forEach(op=>{if(op.line||!op.s){out.push(
     const lim=w-(first?0:ind);if(!cur)cur=(first&&/^\s/.test(s)?s.match(/^\s*/)[0]:"")+wd;else if((cur+" "+wd).length<=lim)cur+=" "+wd;else{push(cur);cur=wd}});
   if(cur)push(cur)});return out}
 function escpos(ops){const tear=ops.some(o=>o.tear);ops=wrapOps(ops.filter(o=>!o.tear));const b=[0x1B,0x40,0x1B,0x74,19];const SZ={0:0,h:0x01,d:0x11,t:0x22};
-  ops.forEach(op=>{const s=op.line?"-".repeat(PW):String(op.s||"");b.push(0x1B,0x61,op.a==="c"?1:op.a==="r"?2:0,0x1B,0x45,op.b?1:0,0x1D,0x21,SZ[op.z||0]);
+  ops.forEach(op=>{if(op.qr){const d=[...new TextEncoder().encode(op.qr)],L=d.length+3;
+      b.push(0x1B,0x61,1,0x1D,0x28,0x6B,4,0,0x31,0x41,0x32,0,0x1D,0x28,0x6B,3,0,0x31,0x43,6,0x1D,0x28,0x6B,3,0,0x31,0x45,0x31,0x1D,0x28,0x6B,L&255,L>>8,0x31,0x50,0x30,...d,0x1D,0x28,0x6B,3,0,0x31,0x51,0x30,0x0A);return}
+    const s=op.line?"-".repeat(PW):String(op.s||"");b.push(0x1B,0x61,op.a==="c"?1:op.a==="r"?2:0,0x1B,0x45,op.b?1:0,0x1D,0x21,SZ[op.z||0]);
     for(const ch of s){const c=ch.charCodeAt(0);b.push(c<128?c:(CP858[ch]!=null?CP858[ch]:0x3F))}b.push(0x0A)});
   b.push(0x1D,0x21,0,0x1B,0x45,0,0x1B,0x61,0,...(tear?[0x1D,0x56,66,0]:[0x1B,0x64,4,0x1D,0x56,66,0]));return b}
 function eposXml(ops){const tear=ops.some(o=>o.tear);ops=wrapOps(ops.filter(o=>!o.tear));const x=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));const SZ={0:[1,1],h:[1,2],d:[2,2],t:[3,3]};
-  const body=ops.map(op=>{const [w,hh]=SZ[op.z||0];return `<text lang="de" align="${op.a==="c"?"center":op.a==="r"?"right":"left"}" width="${w}" height="${hh}" em="${op.b?"true":"false"}">${x(op.line?"-".repeat(PW):op.s||"")}&#10;</text>`}).join("");
+  const body=ops.map(op=>{if(op.qr)return `<text align="center"/><symbol type="qrcode_model_2" level="level_m" width="6">${x(op.qr)}</symbol><feed line="1"/>`;const [w,hh]=SZ[op.z||0];return `<text lang="de" align="${op.a==="c"?"center":op.a==="r"?"right":"left"}" width="${w}" height="${hh}" em="${op.b?"true":"false"}">${x(op.line?"-".repeat(PW):op.s||"")}&#10;</text>`}).join("");
   return `<?xml version="1.0" encoding="utf-8"?><s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><epos-print xmlns="http://www.epson-pos.com/schemas/2011/03/epos-print">${body}${tear?`<cut type="feed"/>`:`<feed line="3"/><cut type="feed"/>`}</epos-print></s:Body></s:Envelope>`}
 async function sendPrinter(k,ops){let c=AX.printers[k];if(LAN.on&&LAN_PRN[k]&&(!c||c.mode==="dialog"||c.mode==="epos"||(c.mode==="bridge"&&!c.ip)))c={mode:"bridge",ip:LAN_PRN[k]};if(!c||c.mode==="dialog")return "dialog";if(c.mode==="usb"?!c.usb:!c.ip)throw new Error(c.mode==="usb"?"kein Druckername":"keine IP");
   const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),9000);
