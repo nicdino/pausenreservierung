@@ -3,6 +3,7 @@
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
 ## 22.12.2026, Robin
+- Handy-Seite `karte/session-possible.html` zeigt jetzt die Originalkarte aus Canva („Getränkekarte Session Possible“, Seite 3 und 4 als Bilder `karte/session-possible-1.jpg` und `-2.jpg`). Netzwerk der Sitzung erlaubt jetzt export-download.canva.com
 - V 22.12. L: Gast-Bon ohne QR-Code, nur „16.01. Jahresauftakt im Mondo. Jetzt Tisch reservieren, direkt an der Theke oder online.“ (Wunsch Robin). Felder für WhatsApp-Nummer und Nachricht aus den Bondrucker-Einstellungen raus. Reservierungs-QR (WhatsApp an Thilo) gibt es nur noch als Bild für Flyer und Plakate
 - V 22.12. K: WhatsApp-Nachricht im Reservierungs-QR hat oben fett „Bitte ausfüllen: Name, Personen, Uhrzeit“ (alter Text wird einmal ersetzt, `waFix`). Im Foyer unter Bondrucker gibt es „Gast-Bon ansehen“ (Vorschau mit Werbung und QR-Code, `fyBonPrev`). Bild vom Bon in `docs/img/bon-gast-werbung.png`, QR-Bilder neu erzeugt
 - V 22.12. J: QR-Code auf der Getränkekarte wieder raus (Robin wollte das nicht so), Session-Possible-Karte bleibt wie im Design. Neu: Handy-Seite mit der Karte `karte/session-possible.html` (GitHub Pages, ohne Login) und QR-Code dafür zum Auslegen auf den Tischen (`docs/img/qr-getraenkekarte-session-possible*.png`, geprüft). Reservierungs-QR (WhatsApp an Thilo) bleibt auf dem Gast-Bon und als Bild
