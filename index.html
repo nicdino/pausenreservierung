@@ -2689,7 +2689,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="22.12. I";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="22.12. J";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -5180,7 +5180,7 @@ function closeIfEmpty(ev,n){const b=mBill(ev.id,n);if(b&&!linesN(b.lines)){delet
 /* ---------- Getränkekarte pro Veranstaltung (Wunsch Robin 22.12.2026) ----------
    AX.gk[eventId] = {t, st, cover, p:[{s:[{t,n,it:[{n,p,neu}]}],x}, {...}]}
    Zwei Seiten A5 nebeneinander auf A4 quer, Design wie „Getränkekarte Casa – 2 Seiten“. Foyer-Karte kommt fest aus den Foyer-Preisen. */
-const GK_SP={t:"Session Possible",st:"mit Wolf Codera",cover:false,qr:true,qrt:"16.01. Jahresauftakt im Mondo | Scannen und per WhatsApp einen Tisch reservieren",p:[
+const GK_SP={t:"Session Possible",st:"mit Wolf Codera",cover:false,p:[
  {s:[{t:"Alkoholfreie Getränke",n:"",it:[{n:"Gerolsteiner Sprudel / Naturell 0,25l",p:2.5},{n:"Apfelschorle 0,25l",p:3},{n:"Coca Cola, Coca Cola Zero 0,2l",p:3},{n:"Fanta, Sprite 0,2l",p:3},{n:"Bitter Lemon 0,2l",p:3}]},
   {t:"Biere vom Fass",n:"nur an der oberen Theke",it:[{n:"Bitburger Pils 0,25l",p:3},{n:"Alster (mit Fanta) 0,25l",p:3}]},
   {t:"Flaschenbiere",n:"",it:[{n:"Bitburger Pils 0,33l",p:3.5},{n:"Bitburger Radler 0,33l",p:3.5},{n:"Bitburger alkoholfrei 0,0% 0,33l",p:3.5},{n:"Bitburger Radler alkoholfrei 0,0% 0,33l",p:3.5},{n:"Benediktiner Hell alkoholfrei 0,33l",p:3.5}]}],x:""},
@@ -5207,16 +5207,10 @@ const GK_FY=[[["Alkoholfreie Getränke",[["Gerolsteiner Sprudel / Naturell 0,25l
 function gkFoyer(){return {t:"",st:"",cover:false,p:GK_FY.map(pg=>({s:pg.map(([t,L])=>({t,n:"",it:L.filter(([,id])=>P[id]).map(([n,id])=>({n,p:P[id].price}))})).filter(s=>s.it.length),x:""}))}}
 function gkMondo(){const L=mProds().filter(p=>p&&p.g!=="menu");const secs=MG.filter(g=>g.id!=="menu").map(g=>({t:g.id==="afg"?"Alkoholfreie Getränke":g.name,n:"",it:L.filter(p=>p.g===g.id).map(p=>({n:p.name+(p.size?" "+p.size:""),p:+p.price||""}))})).filter(s=>s.it.length);
   const h=Math.ceil(secs.length/2);return {t:"",st:"",cover:false,p:[{s:secs.slice(0,h),x:""},{s:secs.slice(h),x:""}]}}
-/* QR-Code zum Reservieren per WhatsApp (Nummer und Text wie beim Foyer-Bon), Bibliothek wird nur bei Bedarf geladen */
-function gkQrUrl(){const f=AX.printers.foyer||{};return waUrl(f.wa||PRN0.foyer.wa,f.wat||PRN0.foyer.wat)}
-function gkQrSvg(c){if(!c.qr||!window.qrcode)return "";const u=gkQrUrl();if(!u)return "";try{const q=window.qrcode(0,"M");q.addData(u);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return ""}}
-let gkQrL=null;function gkQrLoad(){if(window.qrcode)return Promise.resolve();return gkQrL||(gkQrL=loadScript("https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js").catch(e=>{gkQrL=null}))}
 const GK_LOGO=`<svg viewBox="0 0 70 70" width="52" height="52" role="img" aria-label="CaSa"><path d="M35 1 L69 27 V69 H1 V27 Z" fill="#DE1310"/><g fill="#FFFFFF" font-family="Copperplate,'Copperplate Gothic Light',Cinzel,serif" font-size="25" text-anchor="middle"><text x="35" y="40">CA</text><text x="35" y="64">SA</text></g></svg>`;
 function gkHtml(c){c=gkNorm(clone(c));const foot=`<div class="ft">${GK_LOGO}<div>Catering Saalbau Witten</div></div>`;
   const sec=s=>`<div class="sec"><div class="h"><h2>${esc(s.t||"")}</h2>${s.n?`<span class="red sm">${esc(s.n)}</span>`:""}</div>${s.it.filter(i=>i.n||i.p!=="").map(i=>`<div class="r"><span>${esc(i.n||"")}${i.neu?` <span class="red sm">neu</span>`:""}</span><span>${gkP(i.p)}</span></div>`).join("")}</div>`;
-  const qs=gkQrSvg(c);const qt=String(c.qrt||"").split("|");
-  const qrb=qs?`<div class="qrb">${qs}<div><b>${esc(qt[0])}</b>${qt[1]!=null?`<span class="red">${esc(qt.slice(1).join("|").trim())}</span>`:""}</div></div>`:"";
-  const half=(pg,first)=>{const x=String(pg.x||"").split("|");return `<div class="half"><div class="fit">${first&&(c.t||c.st)?`<h1>${esc(c.t||"")}${c.st?` <span class="red">${esc(c.st)}</span>`:""}</h1>`:""}${pg.s.map(sec).join("")}${pg.x?`<div class="x">${esc(x[0])}${x[1]!=null?` <span class="red">${esc(x.slice(1).join("|").trim())}</span>`:""}</div>`:""}${first?"":qrb}</div>${foot}</div>`};
+  const half=(pg,first)=>{const x=String(pg.x||"").split("|");return `<div class="half"><div class="fit">${first&&(c.t||c.st)?`<h1>${esc(c.t||"")}${c.st?` <span class="red">${esc(c.st)}</span>`:""}</h1>`:""}${pg.s.map(sec).join("")}${pg.x?`<div class="x">${esc(x[0])}${x[1]!=null?` <span class="red">${esc(x.slice(1).join("|").trim())}</span>`:""}</div>`:""}</div>${foot}</div>`};
   const cover=c.cover?`<div class="pg cov"><div></div><div class="cv">${GK_LOGO.replace(/width="52" height="52"/,'width="170" height="170"')}<h1>${esc(c.t||"Getränkekarte")}</h1>${c.st?`<p class="red">${esc(c.st)}</p>`:""}<div class="cvf">Catering Saalbau Witten</div></div></div>`:"";
   return `<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Getränkekarte ${esc(c.t||"")}</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=League+Spartan:wght@400;700;800&display=swap" rel="stylesheet">
@@ -5228,7 +5222,7 @@ body{color:#111;font-family:'League Spartan','Josefin Sans',sans-serif;font-weig
 h1{margin:0 0 .4em;font-size:calc(var(--fs)*1.06);line-height:1.3;text-align:center;letter-spacing:1px}
 .sec{margin:.35em 0}.h{display:flex;justify-content:space-between;align-items:center;min-height:2.35em;gap:12px}h2{margin:0;font-size:1.44em}
 .r{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:1.75em;padding-left:6px}.r span:last-child{white-space:nowrap}
-.red{color:#C8100D}.sm{font-size:.8em}.qrb{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:.6em}.qrb svg{width:88px;height:88px;flex:none}.qrb div{display:flex;flex-direction:column;gap:2px;font-size:.85em;line-height:1.3;max-width:260px}.x{text-align:center;font-size:.9em;line-height:1.4;margin-top:.6em}
+.red{color:#C8100D}.sm{font-size:.8em}.x{text-align:center;font-size:.9em;line-height:1.4;margin-top:.6em}
 .ft{display:flex;justify-content:center;align-items:center;gap:12px;text-transform:none;margin-top:10px;flex:none}
 .ft div{font-family:Copperplate,'Copperplate Gothic Bold',Cinzel,serif;font-size:18px;font-weight:600;white-space:nowrap}
 .cov .cv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:40px}.cov h1{font-size:40px;margin:16px 0 0}.cov p{margin:0;font-size:22px}
@@ -5241,7 +5235,7 @@ fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);win
 /* Editor */
 const GK={id:null,c:null,ro:false,t:0,delq:false};
 function gkSave(){if(GK.ro||!GK.id)return;clearTimeout(GK.t);GK.t=setTimeout(()=>{AX.gk[GK.id]=clone(GK.c);axSave()},400)}
-function gkPrev(){const f=$("gk-prev");if(f)f.srcdoc=gkHtml(GK.c);gkScale();if(GK.c&&GK.c.qr&&!window.qrcode)gkQrLoad().then(()=>{if(window.qrcode&&$("gk-prev"))$("gk-prev").srcdoc=gkHtml(GK.c)})}
+function gkPrev(){const f=$("gk-prev");if(f)f.srcdoc=gkHtml(GK.c);gkScale()}
 function gkScale(){const f=$("gk-prev"),w=$("gk-pw");if(!f||!w)return;const n=GK.c&&GK.c.cover?2:1;const sc=Math.min(1,(w.clientWidth||600)/1123);
   f.style.transform=`scale(${sc})`;f.style.height=(794*n+16*n)+"px";w.style.height=Math.ceil((794*n+16*n)*sc)+"px"}
 function gkOpen(id){let m=$("gkm");if(!m){m=document.createElement("div");m.id="gkm";m.className="modal gkm";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","Getränkekarte");document.body.appendChild(m);
@@ -5260,14 +5254,14 @@ function gkRender(){const m=$("gkm");if(!m)return;const c=GK.c,v=gkEv(GK.id);
     <div class="gk-btns"><button type="button" class="btn-solid" data-gkprint>Drucken oder PDF</button><button type="button" class="ghost" data-gkclose>Fertig</button></div></div>
     ${GK.ro?"":`<div class="gk-head"><label class="gk-lab">Überschrift<input data-gkf="ct" value="${esc(c.t||"")}" placeholder="z. B. Session Possible"></label><label class="gk-lab">Zusatz rot<input data-gkf="cst" value="${esc(c.st||"")}" placeholder="z. B. mit Wolf Codera"></label>
       <label class="gk-chk"><input type="checkbox" data-gkf="cover"${c.cover?" checked":""}> Mit Deckblatt</label></div>
-      <div class="gk-head"><label class="gk-chk"><input type="checkbox" data-gkf="qr"${c.qr?" checked":""}> QR-Code zum Reservieren per WhatsApp (Seite 2 unten)</label><label class="gk-lab">Text neben dem QR-Code (Teil nach | wird rot)<input data-gkf="qrt" value="${esc(c.qrt||"")}" placeholder="z. B. 16.01. Jahresauftakt im Mondo | Scannen und Tisch reservieren"></label></div>
+
       <div class="gk-tpl"><span>Vorlage nehmen</span><button type="button" class="ghost" data-gktpl="foyer">Foyer-Karte</button><button type="button" class="ghost" data-gktpl="mondo">Mondo-Karte</button>${others?`<select data-gktplsel aria-label="Karte einer anderen Veranstaltung"><option value="">Von anderer Veranstaltung …</option>${others}</select>`:""}</div>
       <div class="gk-pages">${page(0)}${page(1)}</div>`}
     <h4 class="gk-ph">Vorschau</h4><div class="gk-pw" id="gk-pw"><iframe id="gk-prev" title="Vorschau Getränkekarte"></iframe></div>
     ${GK.ro?"":`<button type="button" class="ghost danger" data-gkrm>${GK.delq?"Wirklich löschen?":"Karte löschen"}</button>`}</div>`;
   gkPrev()}
 function gkInput(e){const t=e.target,f=t.dataset&&t.dataset.gkf;if(!f||GK.ro)return;const c=GK.c,pi=+t.dataset.p,si=+t.dataset.s,ii=+t.dataset.i;
-  if(f==="ct")c.t=t.value;else if(f==="cst")c.st=t.value;else if(f==="cover")c.cover=t.checked;else if(f==="qr"){c.qr=t.checked;if(c.qr&&!c.qrt)c.qrt="16.01. Jahresauftakt im Mondo | Scannen und per WhatsApp einen Tisch reservieren"}else if(f==="qrt")c.qrt=t.value;else if(f==="x")c.p[pi].x=t.value;
+  if(f==="ct")c.t=t.value;else if(f==="cst")c.st=t.value;else if(f==="cover")c.cover=t.checked;else if(f==="x")c.p[pi].x=t.value;
   else if(f==="t")c.p[pi].s[si].t=t.value;else if(f==="n")c.p[pi].s[si].n=t.value;
   else if(f==="in")c.p[pi].s[si].it[ii].n=t.value;else if(f==="ip"){c.p[pi].s[si].it[ii].p=gkNum(t.value)}else if(f==="neu")c.p[pi].s[si].it[ii].neu=t.checked?1:0;
   gkSave();clearTimeout(GK.pt);GK.pt=setTimeout(gkPrev,e.type==="change"?0:350)}
@@ -5284,13 +5278,14 @@ document.addEventListener("change",e=>{const s=e.target.closest&&e.target.closes
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("gkm")&&!$("gkm").hidden)gkClose()});
 /* Session Possible am 27.12. bekommt einmal die fertige Karte (ohne Deckblatt) */
 let gkGot={ev:false,ax:false};
-function gkFixSp2(){if(DEMO||AX.fx.gksp2||!AX.fx.gksp)return;const f=AX.printers.foyer;if(f&&!f.wa)f.wa=PRN0.foyer.wa;
-  Object.keys(AX.gk||{}).forEach(k=>{const c=AX.gk[k];if(c&&/session\s*possible/i.test(c.t||"")&&c.qr==null){c.qr=true;c.qrt=GK_SP.qrt}});AX.fx=Object.assign({},AX.fx,{gksp2:Date.now()});axSave()}
+function gkFixSp2(){if(DEMO||AX.fx.gksp3||!AX.fx.gksp)return;const f=AX.printers.foyer;if(f&&!f.wa)f.wa=PRN0.foyer.wa;
+  /* QR-Code auf der Karte doch nicht gewollt (Robin 22.12.2026): Felder wieder weg */
+  Object.keys(AX.gk||{}).forEach(k=>{const c=AX.gk[k];if(c){delete c.qr;delete c.qrt}});AX.fx=Object.assign({},AX.fx,{gksp3:Date.now()});axSave()}
 function gkFixSp(){if(DEMO||!gkGot.ev||!gkGot.ax)return;if(AX.fx.gksp){gkFixSp2();return}let hit=null;const ok=(t,d)=>/session\s*possible/i.test(t||"")&&String(d||"").slice(5,10)==="12-27";
   ["gross","mondo","aussen"].forEach(a=>(AX.events[a]||[]).forEach(e=>{if(e&&ok(e.t,e.d))hit=e}));
   if(!hit)(S.events||[]).forEach(e=>{if(e&&ok(e.name,e.date))hit={id:e.id}});
   /* Steht sie nirgends im Kalender, kommt sie als Großveranstaltung dazu */
-  if(!hit){hit={id:uid("g"),t:"Session Possible",d:"2026-12-27"};AX.events.gross=(AX.events.gross||[]).concat([hit])}if(!AX.gk[hit.id])AX.gk[hit.id]=clone(GK_SP);AX.fx=Object.assign({},AX.fx,{gksp:Date.now(),gksp2:Date.now()});axSave()}
+  if(!hit){hit={id:uid("g"),t:"Session Possible",d:"2026-12-27"};AX.events.gross=(AX.events.gross||[]).concat([hit])}if(!AX.gk[hit.id])AX.gk[hit.id]=clone(GK_SP);AX.fx=Object.assign({},AX.fx,{gksp:Date.now(),gksp3:Date.now()});axSave()}
 
 function evView(a){const l=evSort(AX.events[a]);const t=isoD();let lastM="";
   const intro=a==="gross"?`<div class="m-empty">Großveranstaltungen wie Abibälle. Hier ist noch nichts eingebaut, bisher nur die Termine.</div>`:a==="aussen"?`<div class="m-empty">Außerhaus-Catering. Hier ist noch nichts eingebaut, bisher nur die Termine.</div>`:"";
