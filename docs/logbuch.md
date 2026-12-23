@@ -3,6 +3,7 @@
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
 ## 23.12.2026, Robin
+- Aufsteller neu in Canva zum Selbstbearbeiten (Design „Aufsteller Foyer (A4 mit 2 × A5)“, https://www.canva.com/d/-atjgWLNbvuDXXn) mit dem echten CaSa-Logo und „Catering Saalbau Witten“ wie auf der Getränkekarte: Seite 1 große A4-Seite mit QR zur Getränkekarte für die Theke, Seite 2 Pils vom Fass (obere Theke), Seite 3 heiße Getränke (Glühwein-Theke), Seite 4 Mondo mit QR nur zur Reservierung per WhatsApp. Die HTML/PDF-Version in `docs/aufsteller/` ist überholt
 - Aufsteller für Plastikständer (A4 quer mit 2 × A5 zum Durchschneiden, CaSa-Logo unten): Bitburger Pils vom Fass 0,25 l 3,00 €, heiße Getränke (Glühhörnchen, Glühapfel alkoholfrei, Heißer Limoncello je 6,00 €), roter Mondo-Aufsteller mit QR zur Getränkekarte und Reservierung. `docs/aufsteller/aufsteller-foyer.pdf`, Vorlage `aufsteller.html`
 - V 23.12. B: Weißbier (mit und ohne Alkohol) in die Biergruppe „Pils, Radler, Weizen“
 - V 23.12. A: Bestand-Reiter „Rechnung“ heißt jetzt „Gemischt“ (Wunsch Robin): auch fürs Leergut-Zählen beim Abiball. Feste Gruppen wie gezählt wird: „Pils und Radler“ (Pils, Pils alkoholfrei, Radler, Radler alkoholfrei), „Cola, Fanta, Sprite“ (mit Cola Zero), „Wasser mit und ohne“, „Alles für 3 €“. Verteilung gleichmäßig, mehrere Gruppen nacheinander buchen, „Wofür“ bleibt stehen
