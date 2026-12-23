@@ -1,0 +1,44 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Aufsteller Foyer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=League+Spartan:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+@page{size:A4 landscape;margin:0}*{box-sizing:border-box}html,body{margin:0;background:#fff}
+body{color:#111;font-family:'League Spartan',sans-serif;font-weight:700;text-transform:uppercase;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:297mm;height:210mm;display:grid;grid-template-columns:1fr 1fr;page-break-after:always;break-after:page;position:relative}
+.pg:last-child{page-break-after:auto;break-after:auto}
+.pg::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:0.3mm dashed #bbb}
+.half{height:210mm;padding:22mm 16mm 14mm;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%}
+.ft{display:flex;justify-content:center;align-items:center;gap:12px;text-transform:none}
+.ft div{font-family:Copperplate,'Copperplate Gothic Bold',Cinzel,serif;font-size:18px;font-weight:600}
+.red{color:#C8100D}
+/* Bier */
+.bier .k{font-size:15px;letter-spacing:4px;color:#C8100D;margin-bottom:10mm}
+.bier h1{font-size:54px;line-height:1.02;margin:0;letter-spacing:1px}
+.bier .s{font-size:26px;margin:8mm 0 0;font-weight:400}
+.bier .p{font-size:76px;margin-top:14mm;font-weight:800}
+/* Heiß */
+.heiss .k{font-size:15px;letter-spacing:4px;color:#C8100D;margin-bottom:12mm}
+.heiss .r{display:flex;justify-content:space-between;align-items:baseline;width:100%;font-size:30px;padding:6mm 0;border-bottom:0.4mm solid #e5dfd9}
+.heiss .r:last-child{border-bottom:0}.heiss .r small{display:block;font-size:15px;font-weight:400;margin-top:4px;text-align:left}
+.heiss .r span:first-child{text-align:left}
+/* QR */
+.qr{background:radial-gradient(circle at 50% 30%,#fc0005,#7e0102);color:#fff;padding:14mm 14mm 12mm}
+.qr .lg{width:78%;max-width:320px}
+.qr h2{font-size:30px;margin:4mm 0 0;letter-spacing:1px}
+.qr .box{background:#fff;border-radius:16px;padding:12px;margin:7mm 0 5mm;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.qr .box img{width:62mm;height:62mm;display:block}
+.qr .a{font-size:22px;line-height:1.25}.qr .b{font-size:15px;font-weight:400;margin-top:3mm;letter-spacing:1px}
+.qr .ft div{color:#fff}
+@media screen{body{background:#e9e4df}.pg{background:#fff;margin:0 auto 16px;box-shadow:0 2px 12px rgba(0,0,0,.15)}}
+</style></head><body>
+<script>
+const LOGO=(w)=>`<svg viewBox="0 0 70 70" width="${w}" height="${w}"><path d="M35 1 L69 27 V69 H1 V27 Z" fill="#DE1310"/><g fill="#FFFFFF" font-family="Copperplate,'Copperplate Gothic Light',Cinzel,serif" font-size="25" text-anchor="middle"><text x="35" y="40">CA</text><text x="35" y="64">SA</text></g></svg>`;
+const ft=`<div class="ft">${LOGO(52)}<div>Catering Saalbau Witten</div></div>`;
+const bier=`<div class="half bier"><div class="mid"><div class="k">Frisch gezapft</div><h1>Bitburger Pils</h1><h1 class="red">vom Fass</h1><div class="s">0,25 l</div><div class="p">3,00 €</div></div>${ft}</div>`;
+const heiss=`<div class="half heiss"><div class="mid"><div class="k">Heiße Getränke</div>
+<div class="r"><span>Glühhörnchen</span><span>6,00 €</span></div>
+<div class="r"><span>Glühapfel<small>alkoholfrei</small></span><span>6,00 €</span></div>
+<div class="r"><span>Heißer Limoncello</span><span>6,00 €</span></div></div>${ft}</div>`;
+const qr=`<div class="half qr"><img class="lg" src="mondo-logo.png" alt="Mondo"><h2>Jahresauftakt 16.01.</h2><div class="box"><img src="qr.png" alt="QR-Code"></div><div class="a">Getränkekarte ansehen<br>und Tisch reservieren</div><div class="b">Einfach mit der Handykamera scannen</div>${ft.replace(LOGO(52),'<span style="background:#fff;border-radius:10px;padding:4px 4px 0;display:inline-flex">'+LOGO(44)+'</span>')}</div>`;
+document.write(`<div class="pg">${bier}${bier}</div><div class="pg">${heiss}${heiss}</div><div class="pg">${qr}${qr}</div>`);
+</script></body></html>
