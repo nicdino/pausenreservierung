@@ -2759,7 +2759,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="23.12. B";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="23.12. C";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -4536,7 +4536,7 @@ const obj=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{};
 /* Belegdaten. Noch von Robin zu prüfen: genauer Firmenname, Anschrift, Steuernummer oder USt-IdNr. */
 const FIRM0={name:"CaSa Catering Saalbau Witten",sub:"Restaurant Mondo",addr:"Bergerstraße 25, 58452 Witten",contact:"casa-witten@gmx.de",stnr:"",ust:"",foot:"Vielen Dank für Ihren Besuch!"};
 /* Bondrucker: mode "dialog" = Druckfenster, "epos" = Epson mit ePOS-Print im Netzwerk, "bridge" = Druck-Brücke (tools/druckbruecke.js) an Port 9100 */
-const PRN0={theke:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180"},kueche:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180"},foyer:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180",auto:false,ad:"16.01. Jahresauftakt im Mondo. Jetzt Tisch reservieren, direkt an der Theke oder online.",wa:"+49 1514 4526541",wat:"*Bitte ausfüllen:*\n*Name:* \n*Personen:* \n*Uhrzeit:* \n\nTischreservierung für den Jahresauftakt am 16.01. im Mondo"},beleg:"theke"};
+const PRN0={theke:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180"},kueche:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180"},foyer:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180",auto:false,ad:"16.01. Jahresauftakt im Mondo. Jetzt Tisch reservieren, direkt an der Theke oder online.",wa:"+49 1514 4526541",wat:"Wir freuen uns, dass Sie einen Tisch reservieren möchten.\n\n*Bitte ausfüllen:*\n*Name:* \n*Personen:* \n*Uhrzeit:* \n\nTischreservierung für den Jahresauftakt am 16.01. im Mondo"},beleg:"theke"};
 /* WhatsApp-Link für den QR-Code auf dem Gast-Bon (Werbung, Wunsch Robin 22.12.2026). 0171… wird zu 49171… */
 function waUrl(n,t){n=String(n||"").replace(/[^0-9+]/g,"");if(!n)return "";n=n.replace(/^\+/,"").replace(/^00/,"").replace(/^0/,"49");return "https://wa.me/"+n+(t?"?text="+encodeURIComponent(t):"")}
 const DISH0=[];
@@ -5360,7 +5360,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("gkm")&&!$("gkm")
 /* Session Possible am 27.12. bekommt einmal die fertige Karte (ohne Deckblatt) */
 let gkGot={ev:false,ax:false};
 /* WhatsApp-Text: Name, Personen und Uhrzeit fett ganz oben (Wunsch Robin 22.12.2026), alter Text wird ersetzt */
-function waFix(){if(DEMO||AX.fx.wat3)return;const f=AX.printers.foyer;if(f){if(!f.wat||/^Hallo, ich möchte für den Jahresauftakt/.test(f.wat))f.wat=PRN0.foyer.wat;if(!f.ad||/^16\.01\. Jahresauftakt im Mondo\. Jetzt Tisch reservieren!$/.test(f.ad))f.ad=PRN0.foyer.ad}AX.fx=Object.assign({},AX.fx,{wat3:Date.now()});axSave()}
+function waFix(){if(DEMO||AX.fx.wat4)return;const f=AX.printers.foyer;if(f){if(!f.wat||/^Hallo, ich möchte für den Jahresauftakt/.test(f.wat)||/^\*Bitte ausfüllen:\*/.test(f.wat))f.wat=PRN0.foyer.wat;if(!f.ad||/^16\.01\. Jahresauftakt im Mondo\. Jetzt Tisch reservieren!$/.test(f.ad))f.ad=PRN0.foyer.ad}AX.fx=Object.assign({},AX.fx,{wat3:Date.now(),wat4:Date.now()});axSave()}
 function gkFixSp2(){if(DEMO||AX.fx.gksp3||!AX.fx.gksp)return;const f=AX.printers.foyer;if(f&&!f.wa)f.wa=PRN0.foyer.wa;
   /* QR-Code auf der Karte doch nicht gewollt (Robin 22.12.2026): Felder wieder weg */
   Object.keys(AX.gk||{}).forEach(k=>{const c=AX.gk[k];if(c){delete c.qr;delete c.qrt}});AX.fx=Object.assign({},AX.fx,{gksp3:Date.now()});axSave()}
