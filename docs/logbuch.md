@@ -2,6 +2,9 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 23.12.2026, Robin
+- V 23.12. A: Bestand-Reiter „Rechnung“ heißt jetzt „Gemischt“ (Wunsch Robin): auch fürs Leergut-Zählen beim Abiball. Feste Gruppen wie gezählt wird: „Pils und Radler“ (Pils, Pils alkoholfrei, Radler, Radler alkoholfrei), „Cola, Fanta, Sprite“ (mit Cola Zero), „Wasser mit und ohne“, „Alles für 3 €“. Verteilung gleichmäßig, mehrere Gruppen nacheinander buchen, „Wofür“ bleibt stehen
+
 ## 22.12.2026, Robin
 - V 22.12. R: Blauer Archiv-Balken (Bearbeiten, Wieder aktiv machen, Zurück zur aktuellen) weg (Wunsch Robin). Jede Veranstaltung ist einfach offen und änderbar, oben steht im normalen Balken „Abgeschlossen“ mit Name und „Wechseln“. Status (Kasse stimmt, fehlt usw.) nur in der Übersicht. Änderungen gehen wie bisher per `archSave`/`invArchFix` in den Bestand. Bestand: neuer Reiter „Rechnung“ für gemischte Kisten (`invRechView`): Sorten antippen (Knöpfe „Alles für 3 €“, „Wasser mit und ohne“), Kisten und Flaschen, Rechnung an, Flaschen werden gleichmäßig verteilt und als Verbrauch abgezogen (`verb` mit `rech:1`)
 - V 22.12. Q: Robin hat die Kindertheater selbst wiederhergestellt. Einmalig (`kt2Fix`): „Kindertheater 17.12.“ mit 102 € gelöscht (bleibt in der Sicherung), „Kindertheater 18.12. (2)“ (147,50 €) auf den 17.12. gelegt und in „Kindertheater 17.12.“ umbenannt. `ktFix` abgeschaltet, Bestand nicht angefasst
