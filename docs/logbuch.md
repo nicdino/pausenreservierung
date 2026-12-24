@@ -4,7 +4,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
 ## 24.12.2026, Robin
 - Weihnachtsgruß als Instagram-Story (9:16, 1080 × 1920) in Canva „CaSa Weihnachtsgruß Story“ (https://www.canva.com/d/djQYaH0XhSf3dOL), Bild in `docs/insta/weihnachten-story.png`
-- Lustige Version mit Teamfotos als Seite 2 im selben Design („Wir haben schon mal vorgeglüht.“), Bild in `docs/insta/weihnachten-story-team.png`
+- Lustige Version mit Teamfotos als Seite 2 im selben Design, Bild in `docs/insta/weihnachten-story-team.png`
 
 ## 23.12.2026, Robin
 - V 23.12. C: WhatsApp-Nachricht zur Reservierung beginnt freundlicher mit „Wir freuen uns, dass Sie einen Tisch reservieren möchten.“, dann „Bitte ausfüllen“. Gilt für die App (Gast-Bon, alter Text wird einmal ersetzt), die Handy-Karte und die QR-Bilder in `docs/img/qr-whatsapp-jahresauftakt*.png` (neu erzeugt und geprüft). Canva-Aufsteller hat den neuen QR
