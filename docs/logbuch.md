@@ -2,6 +2,9 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 24.12.2026, Robin
+- Weihnachtsgruß als Instagram-Story (9:16, 1080 × 1920) in Canva „CaSa Weihnachtsgruß Story“ (https://www.canva.com/d/djQYaH0XhSf3dOL), Bild in `docs/insta/weihnachten-story.png`
+
 ## 23.12.2026, Robin
 - V 23.12. C: WhatsApp-Nachricht zur Reservierung beginnt freundlicher mit „Wir freuen uns, dass Sie einen Tisch reservieren möchten.“, dann „Bitte ausfüllen“. Gilt für die App (Gast-Bon, alter Text wird einmal ersetzt), die Handy-Karte und die QR-Bilder in `docs/img/qr-whatsapp-jahresauftakt*.png` (neu erzeugt und geprüft). Canva-Aufsteller hat den neuen QR
 - Aufsteller neu in Canva zum Selbstbearbeiten (Design „Aufsteller Foyer (A4 mit 2 × A5)“, https://www.canva.com/d/-atjgWLNbvuDXXn) mit dem echten CaSa-Logo und „Catering Saalbau Witten“ wie auf der Getränkekarte: Seite 1 große A4-Seite mit QR zur Getränkekarte für die Theke, Seite 2 Pils vom Fass (obere Theke), Seite 3 heiße Getränke (Glühwein-Theke), Seite 4 Mondo mit QR nur zur Reservierung per WhatsApp. Die HTML/PDF-Version in `docs/aufsteller/` ist überholt
