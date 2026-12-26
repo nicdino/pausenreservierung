@@ -5,6 +5,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 ## 26.12.2026, Nico
 - Push-Nachrichten für den Dienstplan, kostenlos ohne Blaze (so wie in der KTG-App): Knopf „Benachrichtigungen einschalten“ im Dienstplan und auf der Startseite, Versand alle 15 Minuten per GitHub Action. Kommt bei neuen Terminen, neuen Infos, wenn man eingeteilt ist, als Erinnerung zum Abstimmen (Do ab 18 Uhr bis Fr 12 Uhr) und für Admins (jetzt einteilen, Termine eintragen). Version „V 26.12. A“. Offen: Nico trägt Web-Push-Schlüssel, GitHub-Secret und Firebase-Regel ein, vorher ist der Knopf unsichtbar. Blaze ist nicht nötig. Schlüssel, GitHub-Secret und Regel sind drin (erster Testlauf ok)
 - Neuer Reiter „Push“ im Dienstplan nur für Admins: dort stellt ihr ein, welche Nachrichten wann kommen (an/aus, Erinnerung zum Abstimmen mit Tag und Uhrzeit, Erinnerung vor der Schicht, Ruhezeit, Testnachricht). Version „V 26.12. C“
+- Android zeigte oben in der Statusleiste nur ein weißes Quadrat: jetzt eigenes kleines Symbol `icons/badge-96.png` (weißes Dach und CASA auf durchsichtig)
 
 ## 24.12.2026, Robin
 - Weihnachtsgruß als Instagram-Story (9:16, 1080 × 1920) in Canva „CaSa Weihnachtsgruß Story“ (https://www.canva.com/d/djQYaH0XhSf3dOL), Bild in `docs/insta/weihnachten-story.png`

@@ -15,6 +15,7 @@ const fcm = getMessaging();
 const DRY = process.argv.includes('--dry');
 const LINK = 'https://nicdino.github.io/pausenreservierung/';
 const ICON = LINK + 'icons/icon-192.png';
+const BADGE = LINK + 'icons/badge-96.png'; // Android-Statusleiste: weißes Logo auf durchsichtig, sonst zeigt Android nur ein weißes Quadrat
 
 // Berliner Ortszeit
 const P = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', weekday: 'short', hour12: false }).formatToParts(new Date()).map(p => [p.type, p.value]));
@@ -70,7 +71,7 @@ async function send(uids, title, body, tag) {
   for (let i = 0; i < list.length; i += 500) {
     const part = list.slice(i, i + 500);
     const res = await fcm.sendEachForMulticast({ tokens: part.map(x => x[1]), notification: { title, body },
-      webpush: { fcmOptions: { link: LINK }, notification: { icon: ICON, badge: ICON, tag: tag || undefined } } });
+      webpush: { fcmOptions: { link: LINK }, notification: { icon: ICON, badge: BADGE, tag: tag || undefined } } });
     // abgemeldete Geräte aufräumen
     await Promise.all(res.responses.map((r, j) => !r.success && /registration-token-not-registered|invalid-argument|invalid-registration-token/.test(r.error?.code || '')
       ? db.doc(`push/${part[j][0]}`).update({ tokens: FieldValue.arrayRemove(part[j][1]) }).catch(() => {}) : null));
