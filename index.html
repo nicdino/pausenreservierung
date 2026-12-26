@@ -2865,7 +2865,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="26.12. Z10";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="26.12. Z11";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -6407,25 +6407,37 @@ function chatClick(T,g){let b;
   if(b=g("data-chf")){chatOpenFile(b.dataset.chf);return}
   if(b=g("data-chdel")){const k=b.dataset.chdel;if(AS.delq!=="ch"+k){AS.delq="ch"+k;chatPaint();return}AS.delq=null;const om=obj(DP.ch)[k];if(om&&om.f&&om.f.id&&pdb){const n=om.f.np||0;pdb.doc("config/chf_"+om.f.id).delete().catch(()=>{});for(let i=0;i<n;i++)pdb.doc("config/chf_"+om.f.id+"__p"+i).delete().catch(()=>{})}delete DP.ch[k];chatPaint();if(pdb)pdb.doc("plan/"+k).delete().catch(()=>toast("Löschen hat nicht geklappt."));return}}
 /* Fotos und Dateien im Chat (Wunsch Robin 26.12.2026): Datei liegt in config/chf_<id> (ohne Blaze, kein Firebase Storage, große Dateien teilt fbAdapter in Stücke),
-   die Nachricht hat f:{id,n,ty,sz,th,w,h,np}. Fotos werden verkleinert (max. 1600 px), th ist ein kleines Vorschaubild direkt in der Nachricht. Dateien bis 3 MB */
+   die Nachricht hat f:{id,n,ty,sz,th,w,h,np}. Fotos werden verkleinert (max. 1600 px), th ist ein kleines Vorschaubild direkt in der Nachricht. Dateien bis 8 MB, größere PDF werden verkleinert */
 const CHF={};
 function chatAtt(m){const f=m.f;if(!f||!f.id)return "";const th=typeof f.th==="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(f.th)?f.th:"";
   if(th)return `<button type="button" class="ch-img" data-chf="${esc(m.k)}" aria-label="Foto öffnen"><img src="${th}" alt="Foto"${f.w&&f.h?` width="${+f.w}" height="${+f.h}"`:""}></button>`;
   const kb=f.sz?(f.sz>1048576?(f.sz/1048576).toFixed(1).replace(".",",")+" MB":Math.max(1,Math.round(f.sz/1024))+" KB"):"";
   return `<button type="button" class="ch-file" data-chf="${esc(m.k)}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/></svg><span><b>${esc(f.n||"Datei")}</b><small>${kb}${kb?", ":""}antippen zum Öffnen</small></span></button>`}
-function chatImg(file,max,q){return new Promise((ok,no)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const r=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));const w=Math.max(1,Math.round(im.naturalWidth*r)),h=Math.max(1,Math.round(im.naturalHeight*r));const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);ok({d:c.toDataURL("image/jpeg",q),w,h})};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error("bild"))};im.src=u})}
+function chatDecode(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{ok({src:im,W:im.naturalWidth,H:im.naturalHeight,u})};im.onerror=async()=>{URL.revokeObjectURL(u);try{const bm=await createImageBitmap(file);ok({src:bm,W:bm.width,H:bm.height})}catch(e){no(e)}};im.src=u})}
+function chatDraw(b,max,q){const r=Math.min(1,max/Math.max(b.W,b.H));const w=Math.max(1,Math.round(b.W*r)),h=Math.max(1,Math.round(b.H*r));const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(b.src,0,0,w,h);return {d:c.toDataURL("image/jpeg",q),w,h}}
+/* Foto wird so lange kleiner gerechnet, bis es passt (Robin 26.12.2026: zu große Bilder trotzdem teilen) */
+async function chatImg(file,max,q){const b=await chatDecode(file);try{if(max<600)return chatDraw(b,max,q);let o;for(const [m,qq] of [[1600,.8],[1400,.72],[1200,.66],[1000,.6],[800,.55],[640,.5]]){o=chatDraw(b,m,qq);if(o.d.length<650000)break}return o}finally{if(b.u)URL.revokeObjectURL(b.u)}}
+/* große PDF werden verkleinert: jede Seite als Bild in eine neue PDF (pdf.js und jsPDF wie beim Lieferschein und Dienstplan) */
+async function chatPdfShrink(file,lim){const lib=await pdfLib();if(!window.jspdf)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");const {jsPDF}=window.jspdf;
+  const pdf=await lib.getDocument({data:await file.arrayBuffer()}).promise;const n=Math.min(pdf.numPages,40);
+  for(const [W,q] of [[1400,.7],[1100,.6],[850,.5]]){let out=null;for(let i=1;i<=n;i++){const pg=await pdf.getPage(i);const v0=pg.getViewport({scale:1});const v=pg.getViewport({scale:W/Math.max(v0.width,v0.height)});const c=document.createElement("canvas");c.width=Math.round(v.width);c.height=Math.round(v.height);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:v}).promise;
+      const o=v0.width>v0.height?"l":"p";if(!out)out=new jsPDF({unit:"pt",format:[v0.width,v0.height],orientation:o});else out.addPage([v0.width,v0.height],o);out.addImage(c.toDataURL("image/jpeg",q),"JPEG",0,0,v0.width,v0.height)}
+    const d=out.output("datauristring").replace(/^data:application\/pdf;[^,]*,/,"data:application/pdf;base64,");if(d.length*.75<=lim||W===850)return d}}
 function chatRead(file){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(file)})}
 async function chatFile(file){if(!file)return;if(!pdb){toast("Der Chat geht nur mit Anmeldung.");return}
-  const isImg=/^image\//.test(file.type)&&!/svg/.test(file.type);if(!isImg&&file.size>3*1048576){toast("Die Datei ist zu groß, höchstens 3 MB.");return}
-  toast(isImg?"Foto wird geschickt …":"Datei wird geschickt …");
-  let d,f;try{if(isImg){const big=await chatImg(file,1600,.8),sm=await chatImg(file,360,.6);d=big.d;f={th:sm.d,w:sm.w,h:sm.h,ty:"image/jpeg",n:(file.name||"Foto").replace(/\.[^.]+$/,"")+".jpg"}}else{d=await chatRead(file);f={ty:file.type||"application/octet-stream",n:file.name||"Datei"}}}
-  catch(e){toast(isImg?"Das Foto konnte nicht gelesen werden. Versuch es als Datei oder mach ein Bildschirmfoto.":"Die Datei konnte nicht gelesen werden.");return}
+  const LIM=8*1048576;let isImg=/^image\//.test(file.type)&&!/svg/.test(file.type);const isPdf=/pdf/i.test(file.type)||/\.pdf$/i.test(file.name||"");
+  if(!isImg&&!isPdf&&file.size>LIM){toast("Die Datei ist zu groß, höchstens 8 MB. Mach ein Foto oder Bildschirmfoto davon, das wird automatisch verkleinert.");return}
+  toast(isImg?"Foto wird geschickt …":file.size>LIM?"Die PDF ist groß, sie wird verkleinert …":"Datei wird geschickt …");
+  let d,f;try{if(isImg){try{const big=await chatImg(file,1600,.8),sm=await chatImg(file,360,.6);d=big.d;f={th:sm.d,w:sm.w,h:sm.h,ty:"image/jpeg",n:(file.name||"Foto").replace(/\.[^.]+$/,"")+".jpg"}}catch(e){if(file.size>LIM)throw e;isImg=false}}
+    if(!isImg){if(isPdf&&file.size>LIM){d=await chatPdfShrink(file,LIM);f={ty:"application/pdf",n:file.name||"Datei.pdf"}}else{d=await chatRead(file);f={ty:file.type||"application/octet-stream",n:file.name||"Datei"}}}}
+  catch(e){toast(isImg?"Das Foto konnte nicht gelesen werden. Mach am besten ein Bildschirmfoto davon und schick das.":isPdf?"Die PDF konnte nicht verkleinert werden. Kein Internet?":"Die Datei konnte nicht gelesen werden.");return}
+  if(d.length*.75>LIM*1.15){toast("Auch verkleinert ist es noch zu groß. Schick es in mehreren Teilen.");return}
   const me=dpMe(),t=Date.now(),id=t.toString(36)+Math.random().toString(36).slice(2,6),k="ch_"+t.toString(36)+"_"+me.id;const doc={d,n:f.n,ty:f.ty};
   const j=JSON.stringify(doc).length;f.id=id;f.sz=Math.round(d.length*.75);f.np=j>300000?Math.ceil(j/300000):0;CHF[id]=doc;
   const i=$("chx");const x=i?(i.value||"").trim().slice(0,2000):"";const m=Object.assign({u:me.id,n:me.n,x,t,f},CH_HL?{hl:1}:{});
   DP.ch=obj(DP.ch);DP.ch[k]=m;if(i)i.value="";const hl=CH_HL;CH_HL=false;renderArea();
   try{await pdb.doc("config/chf_"+id).set(doc);await pdb.doc("plan/"+k).set(m);toast(hl?"Wichtige Nachricht ist raus, alle bekommen sie aufs Handy.":isImg?"Foto ist raus.":"Datei ist raus.")}
-  catch(e){delete DP.ch[k];chatPaint();toast("Hat nicht geklappt. Zu groß oder kein Internet?")}}
+  catch(e){delete DP.ch[k];chatPaint();toast("Hat nicht geklappt. Kein Internet? Versuch es gleich nochmal.")}}
 async function chatOpenFile(k){const m=obj(DP.ch)[k];if(!m||!m.f)return;const f=m.f;const img=/^image\//.test(f.ty||"");
   let w=null;if(!img){try{w=window.open("","_blank")}catch(e){}}
   let doc=CHF[f.id];if(!doc){toast("Wird geladen …");try{const s=await pdb.doc("config/chf_"+f.id).get();doc=s.exists?s.data():null;if(doc)CHF[f.id]=doc}catch(e){doc=null}}

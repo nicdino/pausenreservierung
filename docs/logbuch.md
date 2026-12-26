@@ -7,6 +7,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - V 26.12. E: Startseite hat oben links drei Striche mit Cocktailstation, Bondrucker, Hell/Dunkel, Team und Abmelden
 - V 26.12. F: Kreuz-Bestellungen zwischen den Theken. Oben auch Speisen, unten auch Pils und Radler vom Fass. Gast bekommt Bon mit Nummer am Drucker seiner Theke und holt an der anderen ab, dort ist die Bestellung gelb gestrichelt mit „! Bon von oben/unten, Gast kommt mit Zettel“. Neuer zweiter Bondrucker „obere Theke“ im Foyer unter „Bondrucker“. Offen: Drucker oben einrichten
 - V 26.12. G: Glühwein wird unten gemacht. Unten normal auf der Karte, oben unter „Von unten (Bon mitgeben)“
+- V 26.12. Z11: Chat verkleinert zu große Fotos automatisch so weit, bis sie passen, PDF über 8 MB werden verkleinert (Seiten als Bilder), andere Dateien bis 8 MB
 - V 26.12. Z10: Chat mit Fotos und Dateien (Büroklammer, Fotos verkleinert, Dateien bis 3 MB, liegen in `config/chf_<id>`, Foto antippen zeigt es groß), Senden-Knopf als Pfeil
 - V 26.12. Z9: Kalender, Chat und Team am Handy mit fester Kopfzeile (nur innen wischen, Chat-Eingabe bleibt unten, `fitArea`), Suche als ganze Seite mit Vorschlägen sofort beim Öffnen
 - V 26.12. Z8: Nochmal auf den aktiven Punkt in der Leiste tippen ändert nichts mehr (vorher ging z. B. Team zu und man landete im Chat)
