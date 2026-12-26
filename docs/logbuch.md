@@ -7,6 +7,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - V 26.12. E: Startseite hat oben links drei Striche mit Cocktailstation, Bondrucker, Hell/Dunkel, Team und Abmelden
 - V 26.12. F: Kreuz-Bestellungen zwischen den Theken. Oben auch Speisen, unten auch Pils und Radler vom Fass. Gast bekommt Bon mit Nummer am Drucker seiner Theke und holt an der anderen ab, dort ist die Bestellung gelb gestrichelt mit „! Bon von oben/unten, Gast kommt mit Zettel“. Neuer zweiter Bondrucker „obere Theke“ im Foyer unter „Bondrucker“. Offen: Drucker oben einrichten
 - V 26.12. G: Glühwein wird unten gemacht. Unten normal auf der Karte, oben unter „Von unten (Bon mitgeben)“
+- V 26.12. I: Feste Leiste unten, die immer da ist: Start (Haus), Kalender, Drucker, Hell/Dunkel, Team, Konto. In Cocktailstation und Orderman ausgeblendet
 - V 26.12. H: Neue Kachel „Kalender“ oben auf der Startseite mit allen Terminen. Alle tragen da ein, ob sie können. Admins laden die Termin-PDF dort hoch und können Termine löschen. Foyer-Menü ohne Kalender. Dienstplan: Arbeitsbeginn ist jetzt der Einlass, eigener Platz „Aufbau“ eine Stunde vorher. Beginn und Ende ca. nur noch in Viertelstunden als Auswahl, mit „keine“ zum Wegmachen (das Zeitfeld sprang beim Tippen zurück). Doppelter Mondo-Jahresauftakt wird beim nächsten Öffnen durch einen Admin entfernt, der mit Flos Eintrag bleibt
 
 ## 26.12.2026, Nico

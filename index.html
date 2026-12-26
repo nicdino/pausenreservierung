@@ -1016,6 +1016,17 @@ body.area-foyer .offarea,body.area-foyer #view-area,body:not(.area-foyer) .foyer
 .hs-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 .hs-tile.hs-kal{grid-column:1/-1}
 #tab-ev,#tab-cal{display:none!important}
+/* feste Leiste unten (Robin 26.12.2026) */
+#tbar{position:fixed;left:0;right:0;bottom:0;z-index:190;display:flex;justify-content:space-around;align-items:stretch;background:var(--surface);border-top:1px solid var(--line);padding:4px max(6px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));box-shadow:0 -4px 18px rgba(0,0,0,.08)}
+#tbar button{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:var(--ink);font:inherit;font-size:11.5px;font-weight:600;padding:6px 2px;border-radius:12px;cursor:pointer}
+#tbar button svg{width:24px;height:24px}#tbar button[data-tb="home"]{color:var(--red,#c40003)}#tbar button:active{background:var(--line)}
+#tbar button[hidden]{display:none}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+#hubstart,#evstart{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
+.toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+body.om-on #tbar,body.modal-open #tbar,body:has(#barov:not([hidden])) #tbar,body:has(#authgate:not([hidden])) #tbar,body:has(#namegate:not([hidden])) #tbar,body.print-list #tbar,body.print-bons #tbar{display:none}
+body.om-on,body:has(#barov:not([hidden])){padding-bottom:0}
+@media print{#tbar{display:none!important}}
 .kal-t{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 10px;font-size:15px}.kal-t span b{font-weight:800}.kal-t .ab{color:var(--red,#c40003)}
 .kal-adm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 0;font-size:14px}.kal-adm .sp{flex:1}
 .kal-add{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
@@ -1623,6 +1634,14 @@ body.lan .hs-tile:not([data-area="mondo"]){display:none}
   <div class="rm-btns"><button class="btn-solid" id="tmclose">Schließen</button></div>
 </div></div>
 <div id="hubstart" hidden><div class="hs-box"><div class="hs-head"><button class="hs-mb" id="hsmb" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hsdd"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><div class="hs-dd" id="hsdd" hidden></div><img id="hslogo" alt="CaSa"><div><h2>CaSa Hub</h2></div></div><div id="dpnote" class="dp-start" hidden></div><div class="hs-tiles"><button class="hs-tile" data-area="foyer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4Z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg><b>Foyer-Veranstaltungen</b><span>Pausenreservierung, Packliste, Abrechnung und alles wie bisher.</span><em id="hs-n-foyer"></em></button><button class="hs-tile" data-area="gross"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg><b>Großveranstaltungen</b><span>Abibälle, Tagungen, Festivals und Versammlungen.</span><em id="hs-n-gross"></em></button><button class="hs-tile" data-area="aussen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="13" height="10" rx="1.5"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6.5" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><b>Außerhaus</b><span>Catering außer Haus, zum Beispiel Schmaus &amp; Braus.</span><em id="hs-n-aussen"></em></button><button class="hs-tile" data-area="mondo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a3 3 0 0 0 6 0V3M10 3v18"/><path d="M17 3c-2 2-2 7 0 9v9"/></svg><b>Mondo</b><span>Tischplan, Reservierungen und Kasse fürs Restaurant.</span><em id="hs-n-mondo"></em></button><button class="hs-tile" data-area="inv"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5Z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><b>Bestand</b><span>Inventur, Bestellungen eintragen und sehen, was noch da ist.</span><em id="hs-n-inv"></em></button><button class="hs-tile hs-kal" data-area="kal"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg><b>Kalender</b><span>Alle Termine von Foyer, Großveranstaltungen, Außerhaus und Mondo. Eintragen, wann man kann.</span><em id="hs-n-kal"></em></button><button class="hs-tile" data-area="dienst"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 11l2 2 4-4"/></svg><b>Dienstplan</b><span>Personalplanung. Sagen, wann man kann, und Schichten einteilen.</span><em id="hs-n-dienst"></em></button></div><p class="hs-ver" id="hsver"></p></div></div>
+<nav id="tbar" aria-label="Schnellmenü">
+<button type="button" data-tb="home" title="Startseite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Start</span></button>
+<button type="button" data-tb="kal" title="Kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Kalender</span></button>
+<button type="button" data-tb="fprnbtn" title="Bondrucker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Drucker</span></button>
+<button type="button" data-tb="themebtn" title="Hell oder Dunkel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span id="tbtheme">Dunkel</span></button>
+<button type="button" data-tb="teambtn" title="Team"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20c.7-3.3 3-5 6-5s5.3 1.7 6 5M16 5.5a3 3 0 0 1 0 5.6M18 15c1.6.6 2.6 2.2 3 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Team</span></button>
+<button type="button" data-tb="loginbtn" title="Mein Konto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Konto</span></button>
+</nav>
 <div id="evstart" hidden role="dialog" aria-modal="true" aria-label="Veranstaltung wählen"><div class="es-box" id="esbox"></div></div>
 <div class="hub" id="hub">
 <aside class="side" id="side" aria-label="Menü">
@@ -2781,7 +2800,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="26.12. H";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="26.12. I";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -3255,6 +3274,12 @@ function hsDd(o){const d=$("hsdd"),B=document.body.classList;
   if(o)d.innerHTML=HS_DD.filter(([id])=>{const b=$(id);if(!b||b.hidden)return false;if(B.contains("lim")&&(id==="fprnbtn"||id==="teambtn"))return false;if(B.contains("staffonly")&&(id==="barbtn"||id==="fprnbtn"))return false;return true})
     .map(([id,t])=>{const b=$(id),ic=b.querySelector("svg.ic"),l=b.querySelector(".lbl");return `<button type="button" data-hsdd="${id}">${ic?ic.outerHTML:""}<span>${esc(t||(l?l.textContent:"").trim())}</span></button>`}).join("");
   d.hidden=!o;$("hsmb").setAttribute("aria-expanded",o)}
+function tbarSync(){const B=document.body.classList;document.querySelectorAll("#tbar [data-tb]").forEach(b=>{const id=b.dataset.tb;let h=false;
+    if(id==="kal")h=false;else if(id!=="home"){const s=$(id);h=!s||s.hidden||(B.contains("lim")&&(id==="fprnbtn"||id==="teambtn"))||(B.contains("staffonly")&&id==="fprnbtn")}b.hidden=h});
+  $("tbtheme").textContent=isDark()?"Hell":"Dunkel";const lb=$("loginbtn"),l=lb&&lb.querySelector(".lbl");$("tbar").querySelector('[data-tb="loginbtn"] span').textContent=l&&/anmelden/i.test(l.textContent)?"Anmelden":"Konto"}
+$("tbar").onclick=e=>{const b=e.target.closest("[data-tb]");if(!b)return;const id=b.dataset.tb;
+  if(id==="home"){showStart();return}if(id==="kal"){setArea("kal");return}const s=$(id);if(s)s.click();setTimeout(tbarSync,50)};
+setInterval(tbarSync,1500);setTimeout(tbarSync,300);
 $("hsmb").onclick=e=>{e.stopPropagation();hsDd($("hsdd").hidden)};
 $("hsdd").onclick=e=>{const b=e.target.closest("[data-hsdd]");if(!b)return;const id=b.dataset.hsdd;$(id).click();hsDd(id==="themebtn")};
 document.addEventListener("click",e=>{if(!$("hsdd").hidden&&e.target.isConnected&&!e.target.closest("#hsdd,#hsmb"))hsDd(false)});$("scrim").onclick=()=>sideOpen(false);
