@@ -1223,7 +1223,9 @@ body.f-pos .toast{z-index:60}
 .bar-card li{display:flex;align-items:center}.bar-mini{flex:none;display:inline-flex;vertical-align:middle;width:58px;height:58px;border-radius:12px;margin-right:12px;padding:3px;background:linear-gradient(160deg,var(--c1),var(--c2))}.bar-mini svg{width:100%;height:100%}
 @media (max-width:700px){.bar-nm{font-size:17px}.bar-tile{gap:2px;padding:6px}.bar-mini{width:44px;height:44px}}
 .bar-send{display:flex;gap:12px}
-.bar-sh{margin:2px 0 -4px;font-size:18px;font-weight:800;flex:0 0 auto}.bar-send button{flex:1;font-size:26px;font-weight:800;padding:22px;border-radius:16px}
+.bar-sh{margin:2px 0 -4px;font-size:18px;font-weight:800;flex:0 0 auto}
+.bar-card.bar-xc{outline:5px dashed #ffd34d;outline-offset:3px}
+.bar-xb{background:#ffd34d;color:#1a1400;font-weight:900;font-size:20px;padding:6px 12px;border-radius:10px;margin-bottom:8px;text-align:center}.bar-send button{flex:1;font-size:26px;font-weight:800;padding:22px;border-radius:16px}
 .bar-send .btn-solid{flex:3}
 .bar-choice{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0;max-height:460px;width:100%;max-width:760px;margin:auto}
 .bar-cb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);padding:16px;cursor:pointer}
@@ -2772,7 +2774,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="26.12. E";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="26.12. F";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -4558,7 +4560,7 @@ const obj=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{};
 /* Belegdaten. Noch von Robin zu prüfen: genauer Firmenname, Anschrift, Steuernummer oder USt-IdNr. */
 const FIRM0={name:"CaSa Catering Saalbau Witten",sub:"Restaurant Mondo",addr:"Bergerstraße 25, 58452 Witten",contact:"casa-witten@gmx.de",stnr:"",ust:"",foot:"Vielen Dank für Ihren Besuch!"};
 /* Bondrucker: mode "dialog" = Druckfenster, "epos" = Epson mit ePOS-Print im Netzwerk, "bridge" = Druck-Brücke (tools/druckbruecke.js) an Port 9100 */
-const PRN0={theke:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180"},kueche:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180"},foyer:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180",auto:false,ad:"16.01. Jahresauftakt im Mondo. Jetzt Tisch reservieren, direkt an der Theke oder online.",wa:"+49 1514 4526541",wat:"Wir freuen uns, dass Sie einen Tisch reservieren möchten.\n\n*Bitte ausfüllen:*\n*Name:* \n*Personen:* \n*Uhrzeit:* \n\nTischreservierung für den Jahresauftakt am 16.01. im Mondo"},beleg:"theke"};
+const PRN0={theke:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180"},kueche:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180"},foyer:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180",auto:false,ad:"16.01. Jahresauftakt im Mondo. Jetzt Tisch reservieren, direkt an der Theke oder online.",wa:"+49 1514 4526541",wat:"Wir freuen uns, dass Sie einen Tisch reservieren möchten.\n\n*Bitte ausfüllen:*\n*Name:* \n*Personen:* \n*Uhrzeit:* \n\nTischreservierung für den Jahresauftakt am 16.01. im Mondo"},fyo:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180"},beleg:"theke"};
 /* WhatsApp-Link für den QR-Code auf dem Gast-Bon (Werbung, Wunsch Robin 22.12.2026). 0171… wird zu 49171… */
 function waUrl(n,t){n=String(n||"").replace(/[^0-9+]/g,"");if(!n)return "";n=n.replace(/^\+/,"").replace(/^00/,"").replace(/^0/,"49");return "https://wa.me/"+n+(t?"?text="+encodeURIComponent(t):"")}
 const DISH0=[];
@@ -4583,7 +4585,7 @@ function normAX(d){d=obj(d);const ev=obj(d.events);
   let dishes=Array.isArray(d.dishes)?d.dishes:clone(DISH0);
   Object.keys(obj(d.menu)).forEach(e=>(d.menu[e]||[]).forEach(x=>{if(x&&!dishes.some(y=>y.id===x.id))dishes.push({id:x.id,name:x.name,price:+x.price||0,ev:e})}));
   return {v:3,events:{mondo:Array.isArray(ev.mondo)?ev.mondo:clone(AREA_EV0.mondo),gross:Array.isArray(ev.gross)?ev.gross:clone(AREA_EV0.gross),aussen:Array.isArray(ev.aussen)?ev.aussen:clone(AREA_EV0.aussen)},
-    mres:obj(d.mres),mord:obj(d.mord),mpaid:obj(d.mpaid),mbons:obj(d.mbons),mlay:obj(d.mlay),mprod:obj(d.mprod),mabr:obj(d.mabr),gk:obj(d.gk),dishes,firm:Object.assign({},FIRM0,obj(d.firm)),printers:{theke:Object.assign({},PRN0.theke,obj(obj(d.printers).theke)),kueche:Object.assign({},PRN0.kueche,obj(obj(d.printers).kueche)),foyer:Object.assign({},PRN0.foyer,obj(obj(d.printers).foyer)),beleg:obj(d.printers).beleg||PRN0.beleg},rno:+d.rno||0,fx:obj(d.fx),omw:Array.isArray(d.omw)?d.omw.slice(0,30):[]}}
+    mres:obj(d.mres),mord:obj(d.mord),mpaid:obj(d.mpaid),mbons:obj(d.mbons),mlay:obj(d.mlay),mprod:obj(d.mprod),mabr:obj(d.mabr),gk:obj(d.gk),dishes,firm:Object.assign({},FIRM0,obj(d.firm)),printers:{theke:Object.assign({},PRN0.theke,obj(obj(d.printers).theke)),kueche:Object.assign({},PRN0.kueche,obj(obj(d.printers).kueche)),fyo:Object.assign({},PRN0.fyo,obj(obj(d.printers).fyo)),foyer:Object.assign({},PRN0.foyer,obj(obj(d.printers).foyer)),beleg:obj(d.printers).beleg||PRN0.beleg},rno:+d.rno||0,fx:obj(d.fx),omw:Array.isArray(d.omw)?d.omw.slice(0,30):[]}}
 let AX=normAX(null);
 try{AX=normAX(JSON.parse(localStorage.getItem(AX_LS())||"null"))}catch(e){}
 const AS={tab:{mondo:"plan",gross:"ev",aussen:"ev",inv:"bestand"},ev:null,pos:null,grp:"afg",split:null,resEdit:false,menuEdit:false,dedit:null,ub:null,reg:"in",medit:false,esel:null,edit:null,delq:null};
@@ -4817,8 +4819,8 @@ function prevView(){const now=Date.now();
   prevView.sample={dr,fo,rec};prevView.html={theke:orderBon("THEKE",24,dr,"",now),kueche:orderBon("KÜCHE",24,fo,"Essen erst in 30 Minuten servieren",now),beleg:receiptHtml(rec,"beleg"),bew:receiptHtml(rec,"bew")};
   return `<div class="m-tool"><h3 class="m-h">Vorlagen mit Beispieldaten</h3><span class="m-evbtns"><button class="ghost" data-mfirm>Belegdaten ändern</button><button class="btn-solid" data-mprev>Schließen</button></span></div>
     <div class="m-prev">${card("Bon Theke","kommt beim Senden für Getränke",prevView.html.theke,"theke")}${card("Bon Küche","kommt beim Senden für Speisen",prevView.html.kueche,"kueche")}${card("Beleg","Rechnung und Quittung beim Bezahlen",prevView.html.beleg,"beleg")}${card("Bewirtungsbeleg","beim Bezahlen wählbar",prevView.html.bew,"bew")}</div>`}
-function savePrn(f){["theke","kueche","foyer"].forEach(k=>{if(!f.elements[k+"_mode"])return;const c=AX.printers[k];if(f.elements[k+"_auto"])c.auto=f.elements[k+"_auto"].checked;if(f.elements[k+"_ad"])c.ad=f.elements[k+"_ad"].value.trim();c.mode=f.elements[k+"_mode"].value;c.ip=f.elements[k+"_ip"].value.trim();c.usb=f.elements[k+"_usb"].value.trim();c.bridge=f.elements[k+"_bridge"].value.trim()||PRN0[k].bridge});if(f.elements.beleg)AX.printers.beleg=f.elements.beleg.value;axSave()}
-function prnBox(k){const c=AX.printers[k];return `<fieldset class="m-prn"><legend>Drucker ${PNAME[k]}</legend><p class="sub">${k==="theke"?"Bekommt alle Getränke":k==="kueche"?"Bekommt alle Speisen":"Pausenreservierung im Foyer: Bon für den Gast und Bon für uns"}</p>
+function savePrn(f){["theke","kueche","foyer","fyo"].forEach(k=>{if(!f.elements[k+"_mode"])return;const c=AX.printers[k];if(f.elements[k+"_auto"])c.auto=f.elements[k+"_auto"].checked;if(f.elements[k+"_ad"])c.ad=f.elements[k+"_ad"].value.trim();c.mode=f.elements[k+"_mode"].value;c.ip=f.elements[k+"_ip"].value.trim();c.usb=f.elements[k+"_usb"].value.trim();c.bridge=f.elements[k+"_bridge"].value.trim()||PRN0[k].bridge});if(f.elements.beleg)AX.printers.beleg=f.elements.beleg.value;axSave()}
+function prnBox(k){const c=AX.printers[k];return `<fieldset class="m-prn"><legend>Drucker ${PNAME[k]}</legend><p class="sub">${k==="theke"?"Bekommt alle Getränke":k==="kueche"?"Bekommt alle Speisen":k==="fyo"?"Obere Theke im Foyer: Bons mit Nummer aus der Cocktailstation":"Pausenreservierung im Foyer und Bons mit Nummer von der unteren Theke"}</p>
     <div class="field"><label for="p-${k}-m">Verbindung</label><select id="p-${k}-m" name="${k}_mode"><option value="dialog"${c.mode==="dialog"?" selected":""}>Druckfenster (wie bisher)</option><option value="epos"${c.mode==="epos"?" selected":""}>Epson im Netzwerk (ePOS-Print)</option><option value="bridge"${c.mode==="bridge"?" selected":""}>Netzwerkdrucker über Druck-Brücke</option><option value="usb"${c.mode==="usb"?" selected":""}>USB-Drucker am Laptop über Druck-Brücke</option></select></div>
     <div class="field"><label for="p-${k}-ip">IP-Adresse vom Drucker</label><input id="p-${k}-ip" name="${k}_ip" value="${esc(c.ip)}" placeholder="z. B. 192.168.178.50" inputmode="decimal" autocomplete="off"></div>
     <button class="ghost" type="button" data-mprnscan="${k}">Drucker im Netz suchen</button><div class="m-prnfound" id="p-${k}-found" aria-live="polite"></div>
@@ -4868,7 +4870,7 @@ function fyHtml(ops){return `<div class="bon">${ops.filter(o=>!o.tear&&!o.qr).ma
 function fyPrint(k,manual){const c=AX.printers.foyer;if(!manual&&!(c&&c.auto))return;const r=S.res[k];if(!r)return;
   const [g,w]=fyOps(k,r,!!r.pr);printJobs([{p:"foyer",ops:g,html:fyHtml(g)},{p:"foyer",ops:w,html:fyHtml(w)}]);
   r.pr=Date.now();saveRes(k)}
-function fyPrnOpen(){$("fprnbox").innerHTML=`<form class="m-firm" id="fprnform"><h3 class="m-h">Bondrucker Foyer</h3><p class="sub">Drucker eintragen, Testdruck machen, Häkchen setzen und speichern. Danach kommen bei jeder fertigen Pausenreservierung zwei Bons raus.</p>${prnBox("foyer")}<div class="m-pay"><button class="btn-solid" type="submit">Speichern</button><button class="ghost" type="button" id="fprnx">Schließen</button></div></form>`;$("fprnmodal").hidden=false}
+function fyPrnOpen(){$("fprnbox").innerHTML=`<form class="m-firm" id="fprnform"><h3 class="m-h">Bondrucker Foyer</h3><p class="sub">Drucker eintragen, Testdruck machen, Häkchen setzen und speichern. Danach kommen bei jeder fertigen Pausenreservierung zwei Bons raus.</p>${prnBox("foyer")}${prnBox("fyo")}<div class="m-pay"><button class="btn-solid" type="submit">Speichern</button><button class="ghost" type="button" id="fprnx">Schließen</button></div></form>`;$("fprnmodal").hidden=false}
 $("fprnmodal").addEventListener("click",e=>{const T=e.target;const g=s=>T.closest("["+s+"]");if(T===$("fprnmodal")||T.closest("#fprnx")){$("fprnmodal").hidden=true;return}prnClick(g)});
 $("fprnmodal").addEventListener("submit",e=>{e.preventDefault();savePrn(e.target);$("fprnmodal").hidden=true;toast(AX.printers.foyer.auto?"Gespeichert. Bei „Fertig“ kommen jetzt zwei Bons.":"Gespeichert. Automatisch drucken ist noch aus.")});
 $("fprnbtn").onclick=()=>{fyPrnOpen();sideOpen(false)};
@@ -4889,15 +4891,18 @@ const BAR_EXTRA={sp_wrap_h:"Wrap Hähnchen",sp_wrap_v:"Wrap vegetarisch",sp_gula
 const BAR_MENUS={std:{n:"Cocktails",ids:BAR_IDS},broet:{n:"Aperol, Lillet und Brötchen",ids:["aperol","lillet","gluehwein","b_gluehwein0","b_kaffee","b_schinken","b_kaese","b_salami","b_lachs"]},
   /* Zwei Theken mit je eigenem Laptop (Session Possible 27.12.2026, Wunsch Robin). Jedes Gerät wählt seine Theke (localStorage casahub_bar_st) */
   /* 26.12.2026 (Robin): unten Getränke plus Speisen (eigene Auswahl), Speisen gehen mit Nummer an die Speisenausgabe (k, nur als Station, so:1) und als Bon an den Foyer-Drucker. Oben dieselben Getränke plus Pils und Radler vom Fass */
-  sp:{n:"Zwei Theken (Session Possible)",st:{u:{n:"Untere Theke",ids:["aperol","lillet","ginto","havana"],food:["sp_kuerbis","sp_gulasch","sp_wrap_h","sp_wrap_v"]},
-    o:{n:"Obere Theke",ids:["aperol","lillet","ginto","havana","sp_pils","sp_radler"]},k:{n:"Speisenausgabe",so:1,ids:[]}}}};
+  /* Kreuz-Bestellungen (Robin 26.12.): oben Essen bestellen, unten Pils und Radler. Gast bekommt Bon mit Nummer am Drucker seiner Theke (prn), holt an der anderen Theke ab, dort ist die Bestellung markiert (x) */
+  sp:{n:"Zwei Theken (Session Possible)",st:{u:{n:"Untere Theke",prn:"foyer",ids:["aperol","lillet","ginto","havana"],food:["sp_kuerbis","sp_gulasch","sp_wrap_h","sp_wrap_v"],x:{o:["sp_pils","sp_radler"]}},
+    o:{n:"Obere Theke",prn:"fyo",ids:["aperol","lillet","ginto","havana","sp_pils","sp_radler"],food:["sp_kuerbis","sp_gulasch","sp_wrap_h","sp_wrap_v"]},k:{n:"Speisenausgabe",so:1,ids:[]}}}};
 BAR.menu="std";BAR.mun=null;try{BAR.st=localStorage.getItem("casahub_bar_st")||null}catch(e){}
 const barM=()=>BAR_MENUS[BAR.menu]||BAR_MENUS.std;
 const barTwo=()=>!!barM().st;
 const barStOk=()=>!barTwo()||(!!barM().st[BAR.st]&&!(BAR.mode==="order"&&barM().st[BAR.st].so));
 function barDrinks(){const m=barM();return m.st?(m.st[BAR.st]||Object.values(m.st)[0]).ids:m.ids}
 function barFood(){const m=barM();const x=m.st&&m.st[BAR.st];return x&&x.food||[]}
-function barIds(){return barDrinks().concat(barFood())}
+function barX(){const m=barM();const x=m.st&&m.st[BAR.st];return x&&x.x||{}}
+function barIds(){return barDrinks().concat(barFood(),...Object.values(barX()))}
+const BAR_WO={u:"untere Theke",o:"obere Theke",k:"Speisenausgabe unten"};
 function barSetSt(v){BAR.st=v;try{v?localStorage.setItem("casahub_bar_st",v):localStorage.removeItem("casahub_bar_st")}catch(e){}for(const k in BAR.cart)if(!barIds().includes(k))delete BAR.cart[k]}
 function barMenuListen(){if(BAR.mun||typeof FB==="undefined"||!FB||!FB.fs||!FB.user)return;
   BAR.mun=FB.fs.doc("config/barmenu").onSnapshot(d=>{const m=d.exists&&d.data().m;const nm=BAR_MENUS[m]?m:"std";if(nm!==BAR.menu){BAR.menu=nm;if(BAR.un){BAR.un();BAR.un=null;BAR.open.clear();barPop()}barListen();barRender()}},()=>{BAR.mun=null})}
@@ -4978,7 +4983,7 @@ function barRender(){const o=$("barov");if(o.hidden)return;if(BAR.mode!=="statio
   if(BAR.mode==="station"){const k="st"+barIsFs();if(o.dataset.k===k&&o.querySelector(".bar-ss"))return;o.dataset.k=k;o.classList.add("bar-idle");
     o.innerHTML=`<div class="bar-bg"></div>${barSaver()}`+top("")+`<button class="bar-corner br ghost bar-ic" data-bartest title="Ton testen" aria-label="Ton testen"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="bar-corner bl">Neue Bestellungen springen hier automatisch auf. Tab einfach offen lassen.</div>`;barTick();return}
   const n=Object.values(BAR.cart).reduce((a,b)=>a+b,0);
-  o.innerHTML=top(BAR_POS[BAR.pos]+(barTwo()?", "+barM().st[BAR.st].n:""))+`<div class="bar-menu" role="group" aria-label="Karte">${Object.entries(BAR_MENUS).map(([k,v])=>`<button data-barmenu="${k}" aria-pressed="${BAR.menu===k}">${esc(v.n)}</button>`).join("")}</div>${barGrid(barDrinks())}${barFood().length?`<h3 class="bar-sh">Speisen</h3>${barGrid(barFood(),"food")}`:""}
+  o.innerHTML=top(BAR_POS[BAR.pos]+(barTwo()?", "+barM().st[BAR.st].n:""))+`<div class="bar-menu" role="group" aria-label="Karte">${Object.entries(BAR_MENUS).map(([k,v])=>`<button data-barmenu="${k}" aria-pressed="${BAR.menu===k}">${esc(v.n)}</button>`).join("")}</div>${barGrid(barDrinks())}${barFood().length?`<h3 class="bar-sh">Speisen${BAR.st==="o"?" (Bon mitgeben, unten abholen)":""}</h3>${barGrid(barFood(),"food")}`:""}${Object.entries(barX()).map(([k,ids])=>`<h3 class="bar-sh">${k==="o"?"Von oben":"Von unten"} (Bon mitgeben)</h3>${barGrid(ids,"food")}`).join("")}
     <div class="bar-send"><button class="ghost" data-barclr${n?"":" disabled"} title="Löschen" aria-label="Alles löschen"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn-solid" data-barsend${n?"":" disabled"} title="Nach hinten schicken" aria-label="Nach hinten schicken"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M3 11.5 21 3l-8.5 18-2.2-7.3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10.3 13.7 21 3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>${n?`<span class="bar-n">${n}</span>`:""}</button></div>`}
 function barGrid(ids,c){return `<div class="bar-grid${c?" "+c:""}">${ids.filter(id=>P[id]||BAR_EXTRA[id]).map(id=>{const q=BAR.cart[id]||0;const lk=BAR_LOOK[id]||["#888","#444"];return `<button class="bar-tile${q?" on":""}" data-barp="${id}" style="--c1:${lk[0]};--c2:${lk[1]}">${barIcon(id)}<span class="bar-nm">${esc(barName(id))}</span>${q?`<span class="q">${q}</span>`:""}</button>`}).join("")}</div>`}
 function barIsFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
@@ -4993,18 +4998,22 @@ function barOpen(){$("barov").hidden=false;barMenuListen();barRender()}
 async function barNr(){const ref=FB.fs.doc("config/barnr"),day=new Date().toDateString();
   try{return await Promise.race([FB.fs.runTransaction(async tx=>{const s=await tx.get(ref);const d=s.exists?s.data():{};const n=(d.d===day?(+d.n||0):0)+1;tx.set(ref,{n,d:day,t:Date.now()});return n}),waitMs(8000).then(()=>{throw 0})])}
   catch(e){return 500+Math.floor(Date.now()/1000)%500}}
-/* Einfacher Bon für die Speisen: Nummer groß und was bestellt wurde, am Foyer-Bondrucker (untere Theke) */
-function barFoodBon(nr,it){const c=AX.printers&&AX.printers.foyer;if(!c||!c.mode||c.mode==="dialog"){toast("Nummer "+nr+". Kein Bondrucker eingestellt, bitte Nummer sagen.");return}
-  const o=[{a:"c",b:1,s:"Speisen"},{a:"c",b:1,z:"t",s:"Nr. "+nr},{a:"c",s:hm(Date.now())+" Uhr"},{line:1}];Object.entries(it).forEach(([k,q])=>o.push({b:1,z:"d",s:q+"x "+barName(k)}));o.push({tear:1});
-  printJobs([{p:"foyer",ops:o,html:fyHtml(o)}])}
+/* Bon mit Nummer für alles, was woanders abgeholt wird (Speisenausgabe, andere Theke), am Drucker der eigenen Theke */
+function barNrBon(nr,groups){const m=barM(),me=m.st&&m.st[BAR.st],pk=(me&&me.prn)||"foyer",c=AX.printers&&AX.printers[pk];
+  if(!c||!c.mode||c.mode==="dialog"){toast("Nummer "+nr+". Kein Bondrucker eingestellt, bitte Nummer sagen.");return}
+  const o=[{a:"c",b:1,z:"t",s:"Nr. "+nr},{a:"c",s:hm(Date.now())+" Uhr"}];
+  groups.forEach(([t,it])=>{o.push({line:1},{a:"c",b:1,s:"Abholen: "+BAR_WO[t]});Object.entries(it).forEach(([k,q])=>o.push({b:1,z:"d",s:q+"x "+barName(k)}))});o.push({tear:1});
+  printJobs([{p:pk,ops:o,html:fyHtml(o)}])}
 async function barSend(){const items={...BAR.cart};if(!Object.keys(items).length)return;BAR.cart={};barRender();
-  const fd=barFood(),dr={},fo={};for(const k in items)(fd.includes(k)?fo:dr)[k]=items[k];
-  const put=async(it,st,nr)=>{const ref=FB.fs.doc("config/bq_"+Date.now()+"_"+Math.random().toString(36).slice(2,7));
-    await Promise.race([ref.set(Object.assign({bq:1,t:Date.now(),j:JSON.stringify(it),pos:BAR.pos||"",st,from:(FB.user&&FB.user.email)||""},nr?{nr}:{})),waitMs(8000).then(()=>{throw 0})]);return ref};
-  let ref=null;
-  if(Object.keys(fo).length){const nr=await barNr();
-    try{await put(fo,"k",nr);barFoodBon(nr,fo);toast("Speisen Nummer "+nr+" geschickt")}
-    catch(e){Object.assign(BAR.cart,fo);barRender();toast("Speisen nicht geschickt, keine Verbindung. Bitte nochmal tippen.")}}
+  const fd=barFood(),X=barX(),dr={},G={};
+  for(const k in items){const t=fd.includes(k)?"k":Object.keys(X).find(x=>X[x].includes(k));if(t)(G[t]=G[t]||{})[k]=items[k];else dr[k]=items[k]}
+  const put=async(it,st,nr,x)=>{const ref=FB.fs.doc("config/bq_"+Date.now()+"_"+Math.random().toString(36).slice(2,7));
+    await Promise.race([ref.set(Object.assign({bq:1,t:Date.now(),j:JSON.stringify(it),pos:BAR.pos||"",st,from:(FB.user&&FB.user.email)||""},nr?{nr}:{},x?{x}:{})),waitMs(8000).then(()=>{throw 0})]);return ref};
+  let ref=null;const gs=Object.entries(G);
+  if(gs.length){const nr=await barNr(),ok=[];
+    for(const [t,it] of gs){try{await put(it,t,nr,(t==="k"?BAR.st!=="u":t!==BAR.st)?BAR.st:"");ok.push([t,it])}catch(e){Object.assign(BAR.cart,it)}}
+    if(ok.length){barNrBon(nr,ok);toast("Nummer "+nr+" geschickt, Bon kommt")}
+    if(ok.length<gs.length){barRender();toast("Ein Teil ist nicht angekommen, keine Verbindung. Bitte nochmal tippen.")}}
   if(!Object.keys(dr).length)return;
   try{ref=await put(dr,barTwo()?BAR.st||"":"")}
   catch(e){Object.assign(BAR.cart,dr);barRender();toast("Nicht geschickt, keine Verbindung. Bitte nochmal tippen oder hinten Bescheid sagen.");return}
@@ -5024,7 +5033,7 @@ function barBeep(){try{const A=BAR.beep||(BAR.beep=new (window.AudioContext||win
 BAR.rem=new Set();setInterval(()=>{if(BAR.mode!=="station")return;let r=false;BAR.open.forEach((d,id)=>{if(!BAR.rem.has(id)&&Date.now()-(+d.t||0)>240000){BAR.rem.add(id);r=true}});if(r)barBeep()},15000);
 function barCardHtml(id,d){let it={};try{it=JSON.parse(d.j||"{}")}catch(e){}const ks=Object.keys(it),cs=ks.map(k=>(BAR_LOOK[k]||["#c0202d"])[0]);
   const g=cs.length>1?`linear-gradient(90deg,${cs.join(",")})`:(cs[0]||"#c0202d");
-  return `<div class="bar-card" data-bid="${esc(id)}" style="--g:${g};--c:${cs[0]||"#c0202d"}"><div class="bar-hd"><span class="bar-pos">${d.nr?"NR. "+(+d.nr):esc((BAR_POS[d.pos]||(d.pos==="vorne"?"Vorne":"Theke")).toUpperCase())}</span><span class="t" data-bt="${+d.t||0}">${hm(d.t)} Uhr</span><button class="bar-ok" data-bardone="${esc(id)}" title="Fertig${BAR_TO[d.pos]?", bring ich "+BAR_TO[d.pos]:""}" aria-label="Fertig"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><kbd>Enter</kbd></button></div><ul>${ks.map((k,n)=>`<li style="--i:${n}"><span class="bar-mini" style="--c1:${(BAR_LOOK[k]||["#888"])[0]};--c2:${(BAR_LOOK[k]||["#888","#444"])[1]}">${barIcon(k)}</span>${it[k]}x ${esc(barName(k))}</li>`).join("")}</ul></div>`}
+  return `<div class="bar-card${d.x?" bar-xc":""}" data-bid="${esc(id)}" style="--g:${g};--c:${cs[0]||"#c0202d"}">${d.x?`<div class="bar-xb">! Bon von ${d.x==="o"?"oben":"unten"}, Gast kommt mit Zettel</div>`:""}<div class="bar-hd"><span class="bar-pos">${d.nr?"NR. "+(+d.nr):esc((BAR_POS[d.pos]||(d.pos==="vorne"?"Vorne":"Theke")).toUpperCase())}</span><span class="t" data-bt="${+d.t||0}">${hm(d.t)} Uhr</span><button class="bar-ok" data-bardone="${esc(id)}" title="Fertig${BAR_TO[d.pos]?", bring ich "+BAR_TO[d.pos]:""}" aria-label="Fertig"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><kbd>Enter</kbd></button></div><ul>${ks.map((k,n)=>`<li style="--i:${n}"><span class="bar-mini" style="--c1:${(BAR_LOOK[k]||["#888"])[0]};--c2:${(BAR_LOOK[k]||["#888","#444"])[1]}">${barIcon(k)}</span>${it[k]}x ${esc(barName(k))}</li>`).join("")}</ul></div>`}
 function barFlip(list,fn){const r=new Map([...list.children].map(c=>[c,c.getBoundingClientRect()]));fn();
   [...list.children].forEach(c=>{const a=r.get(c);if(!a||!c.animate||c.classList.contains("out"))return;const b=c.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;
     if(dx||dy)c.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:500,easing:"cubic-bezier(.2,.9,.2,1)"})})}
@@ -5277,7 +5286,7 @@ async function pqRun(){if(PQ.busy)return;PQ.busy=true;
       await ref.delete().catch(()=>{})}
     catch(e){await ref.update({pq:3,err:e.message}).catch(()=>{})}}
   PQ.busy=false}
-const PNAME={theke:"Theke",kueche:"Küche",foyer:"Foyer"};
+const PNAME={theke:"Theke",kueche:"Küche",foyer:"Foyer (untere Theke)",fyo:"obere Theke"};
 /* Knöpfe im Druckerformular (Mondo „Drucker“ und Foyer „Bondrucker“) */
 function prnClick(g){let b;
   if(b=g("data-mprnscan")){const k=b.dataset.mprnscan;const out=$("p-"+k+"-found");const br=($("p-"+k+"-b").value.trim()||PRN0[k].bridge).replace(/\/+$/,"");
