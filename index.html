@@ -1054,6 +1054,11 @@ body.om-on,body:has(#barov:not([hidden])){padding-bottom:0}
 @media print{#tbar{display:none!important}}
 .kal-t{display:flex;flex-wrap:wrap;gap:2px 12px;margin:4px 0 6px;font-size:14px}
 @media (max-width:900px){body.area-chat .menubtn{display:none!important}}.ch-m.hl .ch-b{padding-bottom:9px}
+html.fitv,html.fitv body{overflow:hidden;overscroll-behavior:none}
+html.fitv #view-area{display:flex;flex-direction:column;overflow:hidden;min-height:0}html.fitv #view-area>*{flex:none}
+html.fitv .ch-wrap{flex:1 1 auto!important;height:auto!important;min-height:0!important}html.fitv .kc-rest{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html.fitv .ch-list{overscroll-behavior:contain}
+#teammodal>.modal-box{display:flex!important;flex-direction:column;overflow:hidden!important}#teammodal>.modal-box>*{flex:none}#teammodal #tmbody{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .ch-wrap{display:flex;flex-direction:column;height:calc(100dvh - 170px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:300px}
 .ch-list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:4px 2px 10px}
 .ch-day{align-self:center;font-size:12px;font-weight:700;color:var(--muted);margin:8px 0 2px}
@@ -2856,7 +2861,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="26.12. Z8";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="26.12. Z9";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -3348,7 +3353,11 @@ function navBack(){NAV.pop();const k=NAV[NAV.length-1];document.querySelectorAll
   if(k==="evstart"){$("hubstart").hidden=true;if(AREA!=="foyer")setArea("foyer");else openEvStart();return}
   const [a,t]=k.split("|");if(AREA!==a||!$("hubstart").hidden)setArea(a);if(a==="foyer"){closeEvStart();if(t&&S.tab!==t){S.tab=t;renderAll()}}else if(t&&AS.tab[a]!==t)goTab(t);window.scrollTo(0,0)}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-back]")){e.preventDefault();e.stopPropagation();navBack()}},true);
-function tbarSync(){try{navRec()}catch(e){}const B=document.body.classList;document.querySelectorAll("#tbar [data-tb]").forEach(b=>{const id=b.dataset.tb;let h=false;
+/* Kalender und Chat am Handy ohne Wischen der ganzen Seite: oben bleibt stehen, nur innen wird gescrollt (Robin 26.12.2026) */
+function fitArea(){const box=$("view-area");if(!box)return;const hs=$("hubstart");const on=(AREA==="chat"||AREA==="kal")&&!box.hidden&&!(hs&&!hs.hidden)&&matchMedia("(max-width:900px)").matches;document.documentElement.classList.toggle("fitv",on);if(!on){box.style.height="";return}
+  if(window.scrollY)window.scrollTo(0,0);const vv=window.visualViewport;const H=vv?vv.height:innerHeight;const kb=innerHeight-H>120;const tb=$("tbar");const tbh=!kb&&tb&&getComputedStyle(tb).display!=="none"?tb.getBoundingClientRect().height:0;box.style.height=Math.max(220,Math.round(H-box.getBoundingClientRect().top-tbh-6))+"px"}
+addEventListener("resize",()=>{try{fitArea()}catch(e){}});if(window.visualViewport)visualViewport.addEventListener("resize",()=>{try{fitArea()}catch(e){}});
+function tbarSync(){setTimeout(()=>{try{fitArea()}catch(e){}},0);try{navRec()}catch(e){}const B=document.body.classList;document.querySelectorAll("#tbar [data-tb]").forEach(b=>{const id=b.dataset.tb;let h=false;
     if(id==="teambtn"){const s=$(id);h=!s||s.hidden||B.contains("lim")||B.contains("staffonly")}b.hidden=h});
   const op=id=>{const m=$(id);return !!(m&&!m.hidden)};const md=op("teammodal")?"teambtn":op("fprnmodal")?"fprnbtn":"";
   const cur=md||(!$("hubstart").hidden?"home":AREA==="kal"?"kal":AREA==="chat"?"chat":"");document.querySelectorAll("#tbar [data-tb]").forEach(b=>b.classList.toggle("on",b.dataset.tb===cur));
@@ -4812,7 +4821,7 @@ function renderArea(){if(AREA==="foyer")return;
   const keep=[...box.querySelectorAll("[data-keepscroll]")].map(el=>[el.dataset.keepscroll,el.scrollTop]);
   const pos=AREA==="mondo"&&AS.pos!=null&&ev;posMode(pos);
   box.innerHTML=AREA==="todo"?todoView():AREA==="chat"?chatView():AREA==="kal"?kalView():AREA==="dienst"?dpView(tab):AREA==="inv"?invView(tab):pos?posView():AREA!=="mondo"||tab==="ev"?evView(AREA):tab==="plan"?mPlanView():tab==="om"?omInfo():tab==="res"?resView():tab==="abr"?mAbrView():tab==="open"?openView():paidView();
-  keep.forEach(([k,v])=>{const el=box.querySelector(`[data-keepscroll="${k}"]`);if(el)el.scrollTop=v})}
+  keep.forEach(([k,v])=>{const el=box.querySelector(`[data-keepscroll="${k}"]`);if(el)el.scrollTop=v});try{fitArea()}catch(e){}}
 
 function evBar(){const cur=mEv()||M_TEST;const l=evSort(AX.events.mondo);
   const tn=Object.keys(mRes("__test")).length+Object.keys(obj(AX.mord.__test)).length;
@@ -6366,8 +6375,8 @@ function kalView(){const ad=!DP_STAFF&&dpAdmin();if(ad&&DP.got&&!dpT&&JSON.strin
       <button type="button" class="ghost kc-x" data-kalsel="">Schließen</button></div>`}
   return w+`<div class="kc-top"><button type="button" class="ghost" data-kaloff="-1" aria-label="Zwei Wochen zurück">‹</button><b>${fdS(st).slice(0,6)} bis ${fdS(dpAdd(st,13)).slice(0,6)}</b><button type="button" class="ghost" data-kaloff="1" aria-label="Zwei Wochen weiter">›</button>${off?`<button type="button" class="ghost" data-kaloff="0">Heute</button>`:""}<span class="sp"></span>${ad?`<label class="ghost evup kc-up">PDF hochladen<input type="file" accept="application/pdf,.pdf" data-kalpdf hidden></label>`:""}</div>
     <div class="kc-g"><div class="kc-h">${["Mo","Di","Mi","Do","Fr","Sa","So"].map(x=>`<span>${x}</span>`).join("")}</div><div class="kc-w">${days.slice(0,7).map(cell).join("")}</div><div class="kc-w">${days.slice(7).map(cell).join("")}</div></div>
-    ${det||`<p class="dp-muted kc-hint">Tipp auf einen Termin für mehr Infos und zum Abstimmen.</p>`}
-    ${ad?`<div class="kal-add"><span class="dp-muted" id="kalst">Andere Termine anlegen:</span><button type="button" class="ghost" data-kalgo="gross">Großveranstaltung</button><button type="button" class="ghost" data-kalgo="aussen">Außerhaus</button><button type="button" class="ghost" data-kalgo="mondo">Mondo</button></div>`:""}`}
+    <div class="kc-rest">${det||`<p class="dp-muted kc-hint">Tipp auf einen Termin für mehr Infos und zum Abstimmen.</p>`}
+    ${ad?`<div class="kal-add"><span class="dp-muted" id="kalst">Andere Termine anlegen:</span><button type="button" class="ghost" data-kalgo="gross">Großveranstaltung</button><button type="button" class="ghost" data-kalgo="aussen">Außerhaus</button><button type="button" class="ghost" data-kalgo="mondo">Mondo</button></div>`:""}</div>`}
 /* Gruppenchat (Wunsch Robin 26.12.2026): ersetzt die WhatsApp-Gruppe. Nachricht, von wem, wann. Admins können eine Nachricht hervorheben, nur dann kommt eine Push-Nachricht.
    Firestore plan/ch_<zeit>_<uid> {u,n,x,t,hl}, kommt über denselben Listener wie der Dienstplan. Gelesen merkt sich das Gerät (casahub_chat_seen) */
 const CH_LS="casahub_chat_seen";let CH_HL=false;
@@ -6835,7 +6844,7 @@ window.CASA_X={S,AS,AREAS,AREA_TABS,AX:()=>AX,AREA:()=>AREA,P:()=>P,dpTabs,setAr
   var WD=["So","Mo","Di","Mi","Do","Fr","Sa"];
   function dLbl(d){var x=new Date(d+"T12:00:00");return isNaN(x)?d:WD[x.getDay()]+" "+X.fdS(d)}
   function css(){var st=document.createElement("style");st.textContent=[
-   "#qs{position:fixed;inset:0;z-index:400;background:rgba(20,12,10,.45);display:flex;justify-content:center;align-items:flex-start;padding:8vh max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px))}",
+   "#qs{position:fixed;inset:0;z-index:400;background:var(--bg);display:flex;justify-content:center;align-items:stretch;padding:max(10px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))!important}#qs .qs-box{max-height:none!important;height:100%;box-shadow:none!important;border:1px solid var(--line)}#qs .qs-l{flex:1;min-height:0;overscroll-behavior:contain}#qs .qs-ex{display:flex;flex-wrap:wrap;gap:6px;padding:4px 16px 8px}#qs .qs-ex button{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;border-radius:16px;padding:6px 12px;cursor:pointer;text-align:left}",
    "#qs[hidden]{display:none}",
    "#qs .qs-box{width:100%;max-width:640px;max-height:80vh;display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}",
    "#qs .qs-in{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}",
@@ -6966,7 +6975,11 @@ window.CASA_X={S,AS,AREAS,AREA_TABS,AX:()=>AX,AREA:()=>AREA,P:()=>P,dpTabs,setAr
     if(x.g==="Bereiche"||x.g==="Foyer")sc+=15;if(x.old)sc-=10;return sc}
   var ORD=["Bereiche","Foyer","Veranstaltungen","Reservierungen Mondo","Offene Rechnungen Mondo","Mitarbeiter","Produkte","Mondo Karte","Bestand","Abgeschlossen"];
   function render(){var v=fold($("qs-q").value).trim(),box=$("qs-l");
-    if(!v){Q.hit=[];Q.ans=[];box.innerHTML='<div class="qs-e">Such nach Namen, Produkten oder Terminen. Oder stell eine Frage, z. B. „Wo schalte ich einen Mitarbeiter frei?“</div>';return}
+    if(!v){Q.ans=[];/* sofort Vorschläge statt leerer Seite (Robin 26.12.2026) */var ex=["Wo schalte ich einen Mitarbeiter frei?","Wie trage ich ein, wann ich kann?","Wo finde ich den Umsatz?"].filter(function(q){return help(fold(q).replace(/[?!.,]/g," ")).length});
+      Q.hit=Q.L.filter(function(x){return x.g==="Bereiche"&&x.s==="Bereich öffnen"}).concat(Q.L.filter(function(x){return x.g==="Veranstaltungen"}).slice(0,5));Q.sel=-1;
+      var hh=ex.length?'<div class="qs-h">Fragen</div><div class="qs-ex">'+ex.map(function(q){return '<button type="button" data-qex="'+E(q)+'">'+E(q)+'</button>'}).join("")+'</div>':"",g2="";
+      Q.hit.forEach(function(x,i){var gg=x.g==="Bereiche"?"Vorschläge":"Nächste Termine";if(gg!==g2){g2=gg;hh+='<div class="qs-h">'+gg+'</div>'}hh+='<button type="button" class="qs-r" data-qi="'+i+'" aria-selected="false"><span><b>'+E(x.t)+'</b><small>'+E(x.s)+'</small></span>'+(x.r?'<i>'+E(x.r)+'</i>':'')+'</button>'});
+      box.innerHTML=hh||'<div class="qs-e">Such nach Namen, Produkten oder Terminen. Oder stell eine Frage.</div>';return}
     Q.ans=help(v.replace(/[?!.,]/g," "));var ah=Q.ans.length?'<div class="qs-ans">'+Q.ans.map(function(h,i){return '<button type="button" class="qs-a" data-qa="'+i+'"><small>Antwort</small><p>'+E(h.a)+'</p><b class="go">'+E(h.l)+' ›</b></button>'}).join("")+'</div>':"";
     {var toks=v.split(/\s+/);Q.hit=Q.L.map(function(x){return [score(x,toks),x]}).filter(function(a){return a[0]>=0}).sort(function(a,b){return b[0]-a[0]}).slice(0,40).map(function(a){return a[1]});
       Q.hit.sort(function(a,b){return ORD.indexOf(a.g)-ORD.indexOf(b.g)})}
@@ -6976,7 +6989,7 @@ window.CASA_X={S,AS,AREAS,AREA_TABS,AX:()=>AX,AREA:()=>AREA,P:()=>P,dpTabs,setAr
       h+='<button type="button" class="qs-r" data-qi="'+i+'" aria-selected="'+(i===Q.sel)+'"><span><b>'+E(x.t)+'</b><small>'+E(x.s)+'</small></span>'+(x.r?'<i>'+E(x.r)+'</i>':'')+'</button>'});
     box.innerHTML=ah+h}
   function mark(){var bs=document.querySelectorAll("#qs .qs-r");bs.forEach(function(b,i){b.setAttribute("aria-selected",i===Q.sel)});var c=bs[Q.sel];if(c)c.scrollIntoView({block:"nearest"})}
-  function open(ev){X=window.CASA_X;if(!X)return;var i=$("qs-q");i.value="";var qd=$("qs"),an=ev&&ev.currentTarget&&ev.currentTarget.getBoundingClientRect?ev.currentTarget.getBoundingClientRect():null;qd.style.paddingTop=an?Math.max(8,an.top-4)+"px":"";qd.hidden=false;try{i.focus({preventScroll:true})}catch(e){i.focus()}
+  function open(ev){X=window.CASA_X;if(!X)return;var i=$("qs-q");i.value="";var qd=$("qs"),an=ev&&ev.currentTarget&&ev.currentTarget.getBoundingClientRect?ev.currentTarget.getBoundingClientRect():null;qd.style.paddingTop="";qd.hidden=false;try{i.focus({preventScroll:true})}catch(e){i.focus()}
     /* Fokus sofort im Antippen, sonst öffnet das iPhone die Tastatur nicht (Wunsch Robin 22.12.2026) */
     try{X.sideOpen(false)}catch(e){}Q.L=build();Q.sel=0;render();if(document.activeElement!==i)i.focus()}
   function close(){$("qs").hidden=true}
@@ -6991,7 +7004,7 @@ window.CASA_X={S,AS,AREAS,AREA_TABS,AX:()=>AX,AREA:()=>AREA,P:()=>P,dpTabs,setAr
     var d=document.createElement("div");d.id="qs";d.hidden=true;d.setAttribute("role","dialog");d.setAttribute("aria-label","Suchen");
     d.innerHTML='<div class="qs-box"><div class="qs-in">'+IC+'<input id="qs-q" type="search" placeholder="Suchen oder Frage stellen" autocomplete="off" enterkeyhint="go"><button type="button" class="qs-x" id="qs-x">Schließen</button></div><div class="qs-l" id="qs-l"></div></div>';
     document.body.appendChild(d);
-    d.addEventListener("click",function(e){if(e.target===d||e.target.closest("#qs-x")){close();return}var a=e.target.closest("[data-qa]");if(a){var hh=Q.ans[+a.dataset.qa];close();try{hh.go()}catch(x){console.error(x)}return}var r=e.target.closest("[data-qi]");if(r)pick(+r.dataset.qi)});window.CASA_QS=open;
+    d.addEventListener("click",function(e){if(e.target===d||e.target.closest("#qs-x")){close();return}var a=e.target.closest("[data-qa]");if(a){var hh=Q.ans[+a.dataset.qa];close();try{hh.go()}catch(x){console.error(x)}return}var q=e.target.closest("[data-qex]");if(q){var ii=$("qs-q");ii.value=q.dataset.qex;Q.sel=0;render();return}var r=e.target.closest("[data-qi]");if(r)pick(+r.dataset.qi)});window.CASA_QS=open;
     $("qs-q").addEventListener("input",function(){Q.sel=0;render()});
     $("qs-q").addEventListener("keydown",function(e){if(e.key==="ArrowDown"){e.preventDefault();Q.sel=Math.min(Q.hit.length-1,Q.sel+1);mark()}else if(e.key==="ArrowUp"){e.preventDefault();Q.sel=Math.max(0,Q.sel-1);mark()}else if(e.key==="Enter"){e.preventDefault();pick(Q.sel)}else if(e.key==="Escape"){e.preventDefault();close()}});
     document.addEventListener("keydown",function(e){var tg=e.target,inp=tg&&(tg.tagName==="INPUT"||tg.tagName==="TEXTAREA"||tg.isContentEditable);
