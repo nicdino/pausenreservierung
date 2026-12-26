@@ -130,7 +130,7 @@ if (quiet && !first) {
 
   // 5. Für Admins: Abstimmung vorbei, jetzt einteilen
   for (const k of [...new Set(events.map(e => mon(e.date)))]) {
-    if ((wk[k] && wk[k].pub) || !fristOver(k) || st.adm['pub_' + k]) continue;
+    if ((wk[k] && wk[k].pub) || !fristOver(k) || k <= today || st.adm['pub_' + k]) continue; // nur Wochen, die noch nicht angefangen haben
     if (C.adm) await send(admins, 'Abstimmung vorbei', `Jetzt die ${wkName(k)} einteilen und auf „Dienstplan fertig“ tippen.`, 'adm' + k);
     st.adm['pub_' + k] = Date.now();
   }
