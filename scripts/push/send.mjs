@@ -19,7 +19,9 @@ const ICON = LINK + 'icons/icon-192.png';
 // Berliner Ortszeit
 const P = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', weekday: 'short', hour12: false }).formatToParts(new Date()).map(p => [p.type, p.value]));
 const today = `${P.year}-${P.month}-${P.day}`;
-const hour = +P.hour % 24;
+const hour = +P.hour % 24, minute = +P.minute;
+const nowMin = Date.UTC(+P.year, +P.month - 1, +P.day, hour, minute) / 60000;
+const atMin = (iso, hhmm) => { const m = /^(\d{1,2})[:.](\d{2})/.exec(hhmm || ''); if (!m) return null; const [y, mo, d] = iso.split('-').map(Number); return Date.UTC(y, mo - 1, d, +m[1], +m[2]) / 60000; };
 const wday = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(P.weekday); // 0 = Sonntag
 const add = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const mon = iso => { const d = new Date(`${iso}T12:00:00Z`); return add(iso, -((d.getUTCDay() + 6) % 7)); };
@@ -48,10 +50,14 @@ for (const d of (await db.collection('push').get()).docs) if (d.id !== '_state')
 const stRef = db.doc('push/_state');
 const st = (await stRef.get()).data() || {};
 const first = !st.init;
-st.ev = Array.isArray(st.ev) ? st.ev : []; st.pub = st.pub || {}; st.fr = st.fr || {}; st.adm = st.adm || {};
+st.ev = Array.isArray(st.ev) ? st.ev : []; st.pub = st.pub || {}; st.fr = st.fr || {}; st.adm = st.adm || {}; st.shf = st.shf || {};
+// Regeln aus dem Reiter „Push“ im Dienstplan (plan/main Feld push), gleiche Vorgaben wie PUSH_DEF in index.html
+const PUSH_DEF = { ev: 1, news: 1, sh: 1, fr: 1, fr1d: 4, fr1h: 18, fr2: 0, fr2d: 5, fr2h: 9, shift: 0, shiftH: 3, adm: 1, admEv: 1, admEvD: 5, admEvH: 10, quiet: 1, qFrom: 22, qTo: 8 };
+const C = { ...PUSH_DEF, ...(main.push || {}) };
+const quiet = !!C.quiet && (C.qFrom > C.qTo ? (hour >= C.qFrom || hour < C.qTo) : (hour >= C.qFrom && hour < C.qTo));
 
 const events = (Array.isArray(main.list) ? main.list : []).filter(e => e && e.id && e.date && (e.to || e.date) >= today);
-const news = (Array.isArray(main.news) ? main.news : []).filter(x => x && x.t && x.x);
+const news = (Array.isArray(main.news) ? main.news : []).filter(x => x && x.t && x.x && !x.wk); // Infos zu „Dienstplan fertig“ laufen über „Du bist eingeteilt“
 const wk = main.wk || {};
 const allUids = Object.keys(tokens);
 const admins = allUids.filter(u => ['admin', 'dev'].includes((team[u] || {}).role));
@@ -71,7 +77,9 @@ async function send(uids, title, body, tag) {
   }
 }
 
-if (first) {
+if (quiet && !first) {
+  console.log('Ruhezeit, nichts verschickt.');
+} else if (first) {
   // Beim allerersten Lauf nur merken, was schon da ist, damit keine alten Sachen verschickt werden
   st.ev = events.map(e => e.id); st.n = Math.max(0, ...news.map(x => x.t));
   Object.keys(wk).forEach(k => { if (wk[k] && wk[k].pub) st.pub[k] = wk[k].pub; });
@@ -81,7 +89,7 @@ if (first) {
   // 1. Neue Termine im Dienstplan
   const nw = events.filter(e => !st.ev.includes(e.id));
   if (nw.length) {
-    await send(allUids, nw.length === 1 ? 'Neuer Termin im Dienstplan' : `${nw.length} neue Termine im Dienstplan`,
+    if (C.ev) await send(allUids, nw.length === 1 ? 'Neuer Termin im Dienstplan' : `${nw.length} neue Termine im Dienstplan`,
       nw.slice(0, 3).map(e => `${e.name || 'Termin'} am ${wd(e.date)} ${dm(e.date)}`).join(', ') + (nw.length > 3 ? ' und mehr' : '') + '. Trag ein, wann du kannst.', 'ev');
     st.ev = [...new Set([...st.ev, ...nw.map(e => e.id)])];
   }
@@ -89,7 +97,7 @@ if (first) {
 
   // 2. Neue Infos von Robin und Co.
   const nn = news.filter(x => x.t > (st.n || 0)).sort((a, b) => a.t - b.t);
-  for (const x of nn) await send(allUids.filter(u => u !== x.uid), `Info${x.by ? ' von ' + first1(x.by) : ''}`, x.x.length > 180 ? x.x.slice(0, 180) + ' …' : x.x, 'news');
+  if (C.news) for (const x of nn) await send(allUids.filter(u => u !== x.uid), `Info${x.by ? ' von ' + first1(x.by) : ''}`, x.x.length > 180 ? x.x.slice(0, 180) + ' …' : x.x, 'news');
   if (nn.length) st.n = Math.max(...nn.map(x => x.t));
 
   // 3. Dienstplan fertig: jeder Eingeteilte bekommt seine Schichten
@@ -98,36 +106,37 @@ if (first) {
     const inWk = events.filter(e => mon(e.date) === k);
     for (const u of allUids) {
       const mine = inWk.filter(e => Array.isArray(e.as) && e.as.includes(u));
-      if (mine.length) await send([u], 'Du bist eingeteilt', mine.map(e => `${wd(e.date)} ${dm(e.date)}${e.beg ? ' ab ' + e.beg : ''}, ${e.name || 'Termin'}`).join('. '), 'sh' + k);
+      if (mine.length && C.sh) await send([u], 'Du bist eingeteilt', mine.map(e => `${wd(e.date)} ${dm(e.date)}${e.beg ? ' ab ' + e.beg : ''}, ${e.name || 'Termin'}`).join('. '), 'sh' + k);
     }
     st.pub[k] = pub;
   }
 
-  // 4. Erinnerung zum Abstimmen: Donnerstag ab 18 Uhr bis Freitag 12 Uhr, nur wer noch nicht alles beantwortet hat
+  // 4. Erinnerung zum Abstimmen (bis zu zwei Zeitpunkte in der Woche davor), nur wer noch nicht alles beantwortet hat
   const weeks = [...new Set(events.map(e => mon(e.date)))].filter(k => !(wk[k] && wk[k].pub) && !fristOver(k));
-  for (const k of weeks) {
-    const fr = add(k, -3), th = add(k, -4);
-    if (!((today === th && hour >= 18) || (today === fr && hour < 12))) continue;
+  const rem = C.fr ? [[1, C.fr1d, C.fr1h], ...(C.fr2 ? [[2, C.fr2d, C.fr2h]] : [])] : [];
+  for (const k of weeks) for (const [n, d, h] of rem) {
+    const at = atMin(add(k, -8 + (+d || 4)), `${+h || 0}:00`); // d: 1 = Montag der Woche davor … 5 = Freitag
+    if (at == null || nowMin < at) continue;
+    const key = `${k}_${n}`; st.fr[key] = st.fr[key] || [];
     const inWk = events.filter(e => mon(e.date) === k);
-    st.fr[k] = st.fr[k] || [];
     for (const u of allUids) {
-      if (st.fr[k].includes(u)) continue;
+      if (st.fr[key].includes(u)) continue;
       const ans = (av[u] || {}).ev || {};
       const open = inWk.filter(e => !ans[e.id]).length;
       if (open) await send([u], 'Noch bis Freitag 12 Uhr abstimmen', `${open === 1 ? 'Ein Termin ist' : open + ' Termine sind'} in der ${wkName(k)} noch offen. Tipp an, wann du kannst.`, 'fr' + k);
-      st.fr[k].push(u);
+      st.fr[key].push(u);
     }
   }
 
   // 5. Für Admins: Abstimmung vorbei, jetzt einteilen
   for (const k of [...new Set(events.map(e => mon(e.date)))]) {
     if ((wk[k] && wk[k].pub) || !fristOver(k) || st.adm['pub_' + k]) continue;
-    await send(admins, 'Abstimmung vorbei', `Jetzt die ${wkName(k)} einteilen und auf „Dienstplan fertig“ tippen.`, 'adm' + k);
+    if (C.adm) await send(admins, 'Abstimmung vorbei', `Jetzt die ${wkName(k)} einteilen und auf „Dienstplan fertig“ tippen.`, 'adm' + k);
     st.adm['pub_' + k] = Date.now();
   }
 
   // 6. Für Admins: Freitag ab 10 Uhr, Termine für die übernächste Woche bis Montag eintragen
-  if (wday === 5 && hour >= 10) {
+  if (C.admEv && (wday || 7) === (+C.admEvD || 5) && hour >= (+C.admEvH || 0)) {
     const k = add(mon(today), 14);
     if (!st.adm['ev_' + k]) {
       const n = events.filter(e => mon(e.date) === k).length;
@@ -135,11 +144,27 @@ if (first) {
       st.adm['ev_' + k] = Date.now();
     }
   }
+
+  // 7. Erinnerung vor der Schicht
+  if (C.shift) for (const e of events) {
+    const start = atMin(e.date, e.beg); if (start == null) continue;
+    const from = start - (+C.shiftH || 3) * 60; if (nowMin < from || nowMin >= start) continue;
+    for (const u of allUids) {
+      if (!(Array.isArray(e.as) && e.as.includes(u)) || st.shf[e.id + '|' + u]) continue;
+      await send([u], `Gleich ist deine Schicht: ${e.beg} Uhr`, `${e.name || 'Termin'}${e.room ? ', ' + e.room : ''}.`, 'shift' + e.id);
+      st.shf[e.id + '|' + u] = e.date;
+    }
+  }
 }
+
+// Testnachricht aus dem Reiter „Push“ (kommt auch in der Ruhezeit)
+const T = main.push && main.push.test;
+if (T && T.uid && T.t > (st.test || 0)) { await send([T.uid], 'Testnachricht vom CaSa Hub', 'Klappt! So kommen ab jetzt die Nachrichten zum Dienstplan.', 'test'); st.test = T.t; }
 
 // Alte Merker wegräumen
 const old = add(today, -21);
 for (const o of [st.pub, st.fr]) for (const k of Object.keys(o)) if (k < old) delete o[k];
 for (const k of Object.keys(st.adm)) if (k.slice(-10) < old) delete st.adm[k];
+for (const k of Object.keys(st.shf)) if (st.shf[k] < old) delete st.shf[k];
 if (!DRY) await stRef.set(st);
 console.log('fertig', today, `${hour} Uhr`, `${allUids.length} Personen mit Push`);

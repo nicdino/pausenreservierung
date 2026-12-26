@@ -2,7 +2,7 @@ name: Push-Nachrichten Dienstplan
 # Kostenlos: öffentliches Repo, GitHub Actions + Firebase Cloud Messaging, kein Blaze-Tarif nötig.
 on:
   schedule:
-    - cron: "*/15 5-21 * * *"   # alle 15 Minuten, 6 bis 23 Uhr (UTC-Zeiten)
+    - cron: "*/15 * * * *"   # alle 15 Minuten, Ruhezeit regelt send.mjs (Einstellung im Reiter „Push“)
   workflow_dispatch: {}
 concurrency: { group: push, cancel-in-progress: false }
 jobs:
