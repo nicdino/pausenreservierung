@@ -7,6 +7,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - V 26.12. E: Startseite hat oben links drei Striche mit Cocktailstation, Bondrucker, Hell/Dunkel, Team und Abmelden
 - V 26.12. F: Kreuz-Bestellungen zwischen den Theken. Oben auch Speisen, unten auch Pils und Radler vom Fass. Gast bekommt Bon mit Nummer am Drucker seiner Theke und holt an der anderen ab, dort ist die Bestellung gelb gestrichelt mit „! Bon von oben/unten, Gast kommt mit Zettel“. Neuer zweiter Bondrucker „obere Theke“ im Foyer unter „Bondrucker“. Offen: Drucker oben einrichten
 - V 26.12. G: Glühwein wird unten gemacht. Unten normal auf der Karte, oben unter „Von unten (Bon mitgeben)“
+- V 26.12. L: Aufbau eine Stunde vorher wieder komplett raus, Start ist einfach der Einlass
 - V 26.12. K: Fenster (z. B. Drucker) scrollen jetzt selbst, nicht mehr die Seite dahinter
 - V 26.12. J: Startseite vorne Dienstplan, Foyer, Cocktailstation, Menü oben links weg. Leiste unten: nur aktueller Punkt rot, Konto zeigt Name und E-Mail statt sofort abzumelden. Foyer: läuft schon eine Veranstaltung, sind alle direkt drin. „Wann kann ich?“ kompakt, Kommentar erst nach Antwort. Kalender als Wochenübersicht. Abstimmung beendet Robin selbst pro Woche (keine feste Freitag-Frist mehr, auch in den Push-Nachrichten)
 - V 26.12. I: Feste Leiste unten, die immer da ist: Start (Haus), Kalender, Drucker, Hell/Dunkel, Team, Konto. In Cocktailstation und Orderman ausgeblendet
