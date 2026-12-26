@@ -53,8 +53,10 @@ const st = (await stRef.get()).data() || {};
 const first = !st.init;
 st.ev = Array.isArray(st.ev) ? st.ev : []; st.pub = st.pub || {}; st.fr = st.fr || {}; st.adm = st.adm || {}; st.shf = st.shf || {};
 // Regeln aus dem Reiter „Push“ im Dienstplan (plan/main Feld push), gleiche Vorgaben wie PUSH_DEF in index.html
-const PUSH_DEF = { ev: 1, news: 1, sh: 1, fr: 1, fr1d: 4, fr1h: 18, fr2: 0, fr2d: 5, fr2h: 9, shift: 0, shiftH: 3, adm: 1, admEv: 1, admEvD: 5, admEvH: 10, quiet: 1, qFrom: 22, qTo: 8 };
+const PUSH_DEF = { ev: 0, news: 1, sh: 1, fr: 1, fr1d: 4, fr1h: 18, fr2: 0, fr2d: 5, fr2h: 9, shift: 0, shiftH: 3, adm: 0, admEv: 0, admEvD: 5, admEvH: 10, quiet: 1, qFrom: 22, qTo: 8 };
 const C = { ...PUSH_DEF, ...(main.push || {}) };
+// Nur noch drei Nachrichten (Wunsch Robin 26.12.2026): Jetzt abstimmen (einmal pro Woche), Dienstplan ist draußen, wichtige Infos
+Object.assign(C, { ev: 0, fr2: 0, shift: 0, adm: 0, admEv: 0 });
 const quiet = !!C.quiet && (C.qFrom > C.qTo ? (hour >= C.qFrom || hour < C.qTo) : (hour >= C.qFrom && hour < C.qTo));
 
 const events = (Array.isArray(main.list) ? main.list : []).filter(e => e && e.id && e.date && (e.to || e.date) >= today);
@@ -124,7 +126,7 @@ if (quiet && !first) {
       if (st.fr[key].includes(u)) continue;
       const ans = (av[u] || {}).ev || {};
       const open = inWk.filter(e => !ans[e.id]).length;
-      if (open) await send([u], 'Bitte abstimmen', `${open === 1 ? 'Ein Termin ist' : open + ' Termine sind'} in der ${wkName(k)} noch offen. Tipp an, wann du kannst.`, 'fr' + k);
+      if (open) await send([u], 'Jetzt abstimmen', `In der ${wkName(k)} ${open === 1 ? 'ist ein Termin' : 'sind ' + open + ' Termine'} noch offen. Tipp an, wann du kannst.`, 'fr' + k);
       st.fr[key].push(u);
     }
   }

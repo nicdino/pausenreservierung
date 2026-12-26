@@ -2836,7 +2836,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="26.12. Z2";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="26.12. Z3";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -6255,7 +6255,7 @@ async function pushEnable(){if(pushIOSInstall()){toast("Auf dem iPhone gehen Ben
 /* beim Start Token auffrischen, falls schon erlaubt */
 function pushRefresh(){if(pushLs()!=="on")return;setTimeout(()=>{pushToken(false).catch(()=>{})},4000)}
 /* Regeln für Push-Nachrichten (Admins, Reiter „Push“ im Dienstplan). Liegen in plan/main Feld push, das Versand-Skript liest sie. Gleiche Vorgaben wie PUSH_DEF in scripts/push/send.mjs */
-const PUSH_DEF={ev:1,news:1,sh:1,fr:1,fr1d:4,fr1h:18,fr2:0,fr2d:5,fr2h:9,shift:0,shiftH:3,adm:1,admEv:1,admEvD:5,admEvH:10,quiet:1,qFrom:22,qTo:8};
+const PUSH_DEF={ev:0,news:1,sh:1,fr:1,fr1d:4,fr1h:18,fr2:0,fr2d:5,fr2h:9,shift:0,shiftH:3,adm:0,admEv:0,admEvD:5,admEvH:10,quiet:1,qFrom:22,qTo:8};
 function pushCfg(){return Object.assign({},PUSH_DEF,obj(DP.push))}
 const PUSH_WD=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"];
 function dpPushView(){const c=pushCfg();
@@ -6264,20 +6264,11 @@ function dpPushView(){const c=pushCfg();
   const hr=(k,max)=>`<select data-pp="${k}">${Array.from({length:24},(_,h)=>h).filter(h=>max==null||h<=max).map(h=>`<option value="${h}"${+c[k]===h?" selected":""}>${h} Uhr</option>`).join("")}</select>`;
   const when=(on,inner)=>`<div class="pp-when${on?"":" off"}">${inner}</div>`;
   return `<div class="inv-top"><div><b>Push-Nachrichten</b><small>Hier legt ihr fest, wann welche Nachricht aufs Handy kommt. Gilt für alle, die Benachrichtigungen eingeschaltet haben. Verschickt wird alle 15 Minuten, Änderungen gelten ab dem nächsten Durchlauf.</small></div></div>
-  <div class="dp-card pp"><h4>Für alle</h4>
-    ${sw("ev","Neue Termine","sobald neue Termine im Dienstplan stehen")}
-    ${sw("news","Neue Infos","wenn jemand unter „Infos“ etwas an alle schickt")}
-    ${sw("sh","Du bist eingeteilt","wenn eine Woche mit „Dienstplan fertig“ freigegeben wird, jeder bekommt seine Schichten")}
-    ${sw("fr","Erinnerung zum Abstimmen","nur an die, die für die Woche noch nicht alles beantwortet haben. Abstimmen geht bis Freitag 12 Uhr")}
-    ${when(c.fr,`<div class="pp-line"><span>1. Erinnerung in der Woche davor</span>${day("fr1d",5)}${hr("fr1h")}</div>
-      <label class="pp-line"><input type="checkbox" data-pp="fr2"${c.fr2?" checked":""}><span>2. Erinnerung</span>${day("fr2d",5)}${hr("fr2h")}</label>`)}
-    ${sw("shift","Erinnerung vor der Schicht","an jeden, der eingeteilt ist")}
-    ${when(c.shift,`<div class="pp-line"><span>So lange vorher</span><select data-pp="shiftH">${[1,2,3,4,6,12,24].map(h=>`<option value="${h}"${+c.shiftH===h?" selected":""}>${h===24?"1 Tag":h===1?"1 Stunde":h+" Stunden"}</option>`).join("")}</select></div>`)}
-  </div>
-  <div class="dp-card pp"><h4>Nur für Admins</h4>
-    ${sw("adm","Abstimmung vorbei","Freitag nach 12 Uhr: jetzt einteilen und „Dienstplan fertig“ tippen")}
-    ${sw("admEv","Termine eintragen","Erinnerung, die Termine für die übernächste Woche bis Montag einzutragen")}
-    ${when(c.admEv,`<div class="pp-line"><span>Wann</span>${day("admEvD")}${hr("admEvH")}</div>`)}
+  <div class="dp-card pp"><h4>Nur das Wichtigste</h4><p class="dp-muted">Damit keiner genervt ist, gibt es nur drei Nachrichten (Wunsch Robin).</p>
+    ${sw("fr","Jetzt abstimmen","einmal pro Woche für die kommende Woche, nur an die, die noch nicht alles beantwortet haben")}
+    ${when(c.fr,`<div class="pp-line"><span>Wann</span>${day("fr1d",5)}${hr("fr1h")}</div>`)}
+    ${sw("sh","Dienstplan ist draußen","wenn eine Woche mit „Dienstplan fertig“ freigegeben wird, jeder Eingeteilte bekommt seine Schichten")}
+    ${sw("news","Wichtige Infos","wenn ein Admin unter „Infos“ etwas an alle schickt")}
   </div>
   <div class="dp-card pp"><h4>Ruhezeit</h4>
     ${sw("quiet","Nachts nichts verschicken","was in der Ruhezeit anfällt, kommt danach")}
