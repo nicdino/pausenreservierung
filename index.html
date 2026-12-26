@@ -1215,7 +1215,8 @@ body.f-pos .toast{z-index:60}
 .bar-tile .q{z-index:1;background:#fff;color:#111;text-shadow:none;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .bar-card li{display:flex;align-items:center}.bar-mini{flex:none;display:inline-flex;vertical-align:middle;width:58px;height:58px;border-radius:12px;margin-right:12px;padding:3px;background:linear-gradient(160deg,var(--c1),var(--c2))}.bar-mini svg{width:100%;height:100%}
 @media (max-width:700px){.bar-nm{font-size:17px}.bar-tile{gap:2px;padding:6px}.bar-mini{width:44px;height:44px}}
-.bar-send{display:flex;gap:12px}.bar-send button{flex:1;font-size:26px;font-weight:800;padding:22px;border-radius:16px}
+.bar-send{display:flex;gap:12px}
+.bar-sh{margin:2px 0 -4px;font-size:18px;font-weight:800;flex:0 0 auto}.bar-send button{flex:1;font-size:26px;font-weight:800;padding:22px;border-radius:16px}
 .bar-send .btn-solid{flex:3}
 .bar-choice{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0;max-height:460px;width:100%;max-width:760px;margin:auto}
 .bar-cb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);padding:16px;cursor:pointer}
@@ -2764,7 +2765,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="26.12. C";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="26.12. D";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -4868,23 +4869,26 @@ try{BAR.mode=localStorage.getItem("casahub_bar")||null;BAR.pos=localStorage.getI
 function barSetPos(p){BAR.pos=p;try{p?localStorage.setItem("casahub_bar_pos",p):localStorage.removeItem("casahub_bar_pos")}catch(e){}}
 function barSetMode(m){BAR.mode=m;try{m?localStorage.setItem("casahub_bar",m):localStorage.removeItem("casahub_bar")}catch(e){}barListen()}
 /* Karte der Cocktailstation, gilt für alle Geräte (Cloud config/barmenu). std = Cocktails, broet = nur Aperol und Lillet, dazu Brötchen (Wunsch Robin 13.12.2026) */
-const BAR_EXTRA={sp_wrap_h:"Wrap Hähnchen",sp_wrap_v:"Wrap vegetarisch",sp_gulasch:"Gulaschsuppe",sp_kuerbis:"Kürbissuppe",sp_apfel:"Apfelpunsch",sp_limo:"Heißer Limoncello",sp_pils:"Pils vom Fass",sp_alster:"Alster",b_schinken:"Schinkenbrötchen",b_kaese:"Käsebrötchen",b_salami:"Salamibrötchen",b_lachs:"Lachsbrötchen",b_kaffee:"Filterkaffee",b_gluehwein0:"Glühwein alkoholfrei"};
+const BAR_EXTRA={sp_wrap_h:"Wrap Hähnchen",sp_wrap_v:"Wrap vegetarisch",sp_gulasch:"Gulaschsuppe",sp_kuerbis:"Kürbissuppe",sp_apfel:"Apfelpunsch",sp_limo:"Heißer Limoncello",sp_pils:"Pils vom Fass",sp_alster:"Alster",sp_radler:"Radler vom Fass",b_schinken:"Schinkenbrötchen",b_kaese:"Käsebrötchen",b_salami:"Salamibrötchen",b_lachs:"Lachsbrötchen",b_kaffee:"Filterkaffee",b_gluehwein0:"Glühwein alkoholfrei"};
 const BAR_MENUS={std:{n:"Cocktails",ids:BAR_IDS},broet:{n:"Aperol, Lillet und Brötchen",ids:["aperol","lillet","gluehwein","b_gluehwein0","b_kaffee","b_schinken","b_kaese","b_salami","b_lachs"]},
   /* Zwei Theken mit je eigenem Laptop (Session Possible 27.12.2026, Wunsch Robin). Jedes Gerät wählt seine Theke (localStorage casahub_bar_st) */
-  sp:{n:"Zwei Theken (Session Possible)",st:{u:{n:"Untere Theke",ids:["ginto","havana","aperol","lillet","wildberry0","sp_wrap_h","sp_wrap_v","sp_gulasch","sp_kuerbis","sp_apfel","gluehwein","sp_limo"]},
-    o:{n:"Obere Theke",ids:["gluehwein","sp_pils","sp_alster","aperol","lillet","wildberry0","ginto","havana"]}}}};
+  /* 26.12.2026 (Robin): unten Getränke plus Speisen (eigene Auswahl), Speisen gehen mit Nummer an die Speisenausgabe (k, nur als Station, so:1) und als Bon an den Foyer-Drucker. Oben dieselben Getränke plus Pils und Radler vom Fass */
+  sp:{n:"Zwei Theken (Session Possible)",st:{u:{n:"Untere Theke",ids:["aperol","lillet","ginto","havana"],food:["sp_kuerbis","sp_gulasch","sp_wrap_h","sp_wrap_v"]},
+    o:{n:"Obere Theke",ids:["aperol","lillet","ginto","havana","sp_pils","sp_radler"]},k:{n:"Speisenausgabe",so:1,ids:[]}}}};
 BAR.menu="std";BAR.mun=null;try{BAR.st=localStorage.getItem("casahub_bar_st")||null}catch(e){}
 const barM=()=>BAR_MENUS[BAR.menu]||BAR_MENUS.std;
 const barTwo=()=>!!barM().st;
-const barStOk=()=>!barTwo()||!!barM().st[BAR.st];
-function barIds(){const m=barM();return m.st?(m.st[BAR.st]||Object.values(m.st)[0]).ids:m.ids}
+const barStOk=()=>!barTwo()||(!!barM().st[BAR.st]&&!(BAR.mode==="order"&&barM().st[BAR.st].so));
+function barDrinks(){const m=barM();return m.st?(m.st[BAR.st]||Object.values(m.st)[0]).ids:m.ids}
+function barFood(){const m=barM();const x=m.st&&m.st[BAR.st];return x&&x.food||[]}
+function barIds(){return barDrinks().concat(barFood())}
 function barSetSt(v){BAR.st=v;try{v?localStorage.setItem("casahub_bar_st",v):localStorage.removeItem("casahub_bar_st")}catch(e){}for(const k in BAR.cart)if(!barIds().includes(k))delete BAR.cart[k]}
 function barMenuListen(){if(BAR.mun||typeof FB==="undefined"||!FB||!FB.fs||!FB.user)return;
   BAR.mun=FB.fs.doc("config/barmenu").onSnapshot(d=>{const m=d.exists&&d.data().m;const nm=BAR_MENUS[m]?m:"std";if(nm!==BAR.menu){BAR.menu=nm;if(BAR.un){BAR.un();BAR.un=null;BAR.open.clear();barPop()}barListen();barRender()}},()=>{BAR.mun=null})}
 function barSetMenu(m){if(!BAR_MENUS[m])return;BAR.menu=m;const ok=barIds();for(const k in BAR.cart)if(!ok.includes(k))delete BAR.cart[k];barRender();
   if(typeof FB!=="undefined"&&FB&&FB.fs)FB.fs.doc("config/barmenu").set({m,t:Date.now()}).then(()=>toast("Karte für alle umgestellt: "+BAR_MENUS[m].n),()=>toast("Umstellen hat nicht geklappt, keine Verbindung."))}
 function barName(id){const p=P[id];return p?p.name:(BAR_EXTRA[id]||id)}
-const BAR_LOOK={aperol:["#ff8a2a","#d9440a"],lillet:["#ef5a8c","#9c1450"],gluehwein:["#a3233a","#4a0912"],gluehapfel0:["#f0b43c","#a8620f"],ginto:["#4cc3d6","#17657f"],havana:["#7a4a2c","#24120a"],b_schinken:["#f28aa0","#b33a57"],b_kaese:["#ffd34d","#c98a00"],b_salami:["#e0453a","#7a1410"],b_lachs:["#ff9a6b","#d0532a"],b_kaffee:["#8a5a3a","#2e1a0e"],b_gluehwein0:["#e0607a","#8a1f38"],wildberry0:["#f07aa8","#a8306a"],sp_wrap_h:["#e8c27a","#a8742a"],sp_wrap_v:["#9ad06a","#3f8a2a"],sp_gulasch:["#c0502a","#5a1a0a"],sp_kuerbis:["#ff9a2a","#c05a0a"],sp_apfel:["#f0b43c","#a8620f"],sp_limo:["#ffe04a","#c9a000"],sp_pils:["#ffcc3a","#c98a00"],sp_alster:["#ffe680","#e0a800"]};
+const BAR_LOOK={aperol:["#ff8a2a","#d9440a"],lillet:["#ef5a8c","#9c1450"],gluehwein:["#a3233a","#4a0912"],gluehapfel0:["#f0b43c","#a8620f"],ginto:["#4cc3d6","#17657f"],havana:["#7a4a2c","#24120a"],b_schinken:["#f28aa0","#b33a57"],b_kaese:["#ffd34d","#c98a00"],b_salami:["#e0453a","#7a1410"],b_lachs:["#ff9a6b","#d0532a"],b_kaffee:["#8a5a3a","#2e1a0e"],b_gluehwein0:["#e0607a","#8a1f38"],wildberry0:["#f07aa8","#a8306a"],sp_wrap_h:["#e8c27a","#a8742a"],sp_wrap_v:["#9ad06a","#3f8a2a"],sp_gulasch:["#c0502a","#5a1a0a"],sp_kuerbis:["#ff9a2a","#c05a0a"],sp_apfel:["#f0b43c","#a8620f"],sp_limo:["#ffe04a","#c9a000"],sp_pils:["#ffcc3a","#c98a00"],sp_alster:["#ffe680","#e0a800"],sp_radler:["#ffe680","#e0a800"]};
 function barIcon(id){const u="bi"+id,L=(a,b,c)=>`<linearGradient id="${u}${a}" x1="0" y1="0" x2="${c||0}" y2="1"><stop offset="0" stop-color="${b[0]}"/><stop offset="1" stop-color="${b[1]}"/></linearGradient>`;
   const ice=(x,y,r)=>`<g transform="rotate(${r} ${x} ${y})"><rect x="${x-7}" y="${y-7}" width="14" height="14" rx="3" fill="#fff" fill-opacity=".35" stroke="#fff" stroke-opacity=".75" stroke-width="1"/><path d="M${x-4} ${y-4}h5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/></g>`;
   const bub=(n,x0,x1,y0,y1)=>{let s="",k=7;for(let i=0;i<n;i++){k=(k*37+11)%101;const x=x0+(k%100)/100*(x1-x0);k=(k*53+29)%101;const y=y0+(k%100)/100*(y1-y0);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.8+(k%3)*0.45).toFixed(2)}" fill="#fff" opacity=".75"/>`}return s};
@@ -4925,6 +4929,7 @@ function barIcon(id){const u="bi"+id,L=(a,b,c)=>`<linearGradient id="${u}${a}" x
     sp_limo:()=>mug(["#ffe86a","#d0a400"],`<path d="M20 40a11 11 0 0 1 22 0z" fill="#ffd400"/><path d="M22.5 40a8.5 8.5 0 0 1 17 0z" fill="#fff8c0"/>`),
     sp_pils:()=>tall(["#ffd45a","#d08a00"],`<path d="M28 18Q34 8 44 13Q50 6 58 12Q68 8 72 18Q70 26 50 26Q30 26 28 18Z" fill="#fffaf0"/>`,1),
     sp_alster:()=>tall(["#fff0a0","#f0b400"],`<path d="M28 18Q34 8 44 13Q50 6 58 12Q68 8 72 18Q70 26 50 26Q30 26 28 18Z" fill="#fffaf0"/>${wheel(70,30,9,"#f07a10","#ffb347",10)}`,1),
+    sp_radler:()=>tall(["#fff0a0","#f0b400"],`<path d="M28 18Q34 8 44 13Q50 6 58 12Q68 8 72 18Q70 26 50 26Q30 26 28 18Z" fill="#fffaf0"/>${wheel(70,30,9,"#f07a10","#ffb347",10)}`,1),
     sp_gulasch:()=>bowl(["#c8502a","#6a1a0a"],`<rect x="34" y="52" width="9" height="7" rx="2" fill="#f6c48a"/><rect x="55" y="54" width="8" height="6" rx="2" fill="#7a2a12"/><circle cx="48" cy="56" r="2.6" fill="#3c8a3c"/>`),
     sp_kuerbis:()=>bowl(["#ffa030","#c85a08"],`<path d="M36 56q14 6 28 0" stroke="#fff" stroke-width="2.4" fill="none" opacity=".8"/><g fill="#3a5a1a"><circle cx="44" cy="52" r="1.6"/><circle cx="54" cy="51" r="1.4"/><circle cx="60" cy="55" r="1.3"/></g>`),
     sp_wrap_h:()=>wrap(`<path d="M30 46q10-8 20 0t20 0" stroke="#d89a5a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M34 40l6-6M48 38l5-7M60 40l6-6" stroke="#6cbf3c" stroke-width="4" stroke-linecap="round"/>`),
@@ -4949,16 +4954,17 @@ function barRender(){const o=$("barov");if(o.hidden)return;if(BAR.mode!=="statio
   if(!BAR.mode){o.innerHTML=top("Was machst du?")+`<div class="bar-choice">
     <button class="bar-cb" data-barmode="order"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 18.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9 9.5l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Bestellen</b><small>an der Theke</small></button>
     <button class="bar-cb" data-barmode="station"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l-8 9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 13v7M8 20.5h8M15.5 4l2.5-2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17.5" cy="6.5" r="1.4" fill="currentColor"/></svg><b>Mixen</b><small>hier kommen die Bestellungen an</small></button></div>`;return}
-  const stPick=t=>{o.innerHTML=top(t)+`<div class="bar-mode"><div class="bar-posgrid">${Object.entries(barM().st).map(([k,v])=>`<button class="btn-solid" data-barst="${k}">${esc(v.n)}</button>`).join("")}</div></div>`};
-  if(BAR.mode==="station"&&!barStOk()){delete o.dataset.k;o.classList.remove("bar-idle");stPick("Welche Theke ist dieser Laptop?");return}
+  const stPick=t=>{o.innerHTML=top(t)+`<div class="bar-mode"><div class="bar-posgrid">${Object.entries(barM().st).filter(([k,v])=>BAR.mode==="station"||!v.so).map(([k,v])=>`<button class="btn-solid" data-barst="${k}">${esc(v.n)}</button>`).join("")}</div></div>`};
+  if(BAR.mode==="station"&&!barStOk()){delete o.dataset.k;o.classList.remove("bar-idle");stPick("Was ist dieses Gerät?");return}
   if(BAR.mode==="order"&&!barStOk()){stPick("Für welche Theke bestellst du?");return}
   if(BAR.mode==="order"&&!BAR_POS[BAR.pos]){o.innerHTML=top("Wo stehst du?")+`<div class="bar-mode">
     <div class="bar-posgrid">${Object.entries(BAR_POS).map(([k,v])=>`<button class="btn-solid" data-barpos="${k}">${v}</button>`).join("")}</div></div>`;return}
   if(BAR.mode==="station"){const k="st"+barIsFs();if(o.dataset.k===k&&o.querySelector(".bar-ss"))return;o.dataset.k=k;o.classList.add("bar-idle");
     o.innerHTML=`<div class="bar-bg"></div>${barSaver()}`+top("")+`<button class="bar-corner br ghost bar-ic" data-bartest title="Ton testen" aria-label="Ton testen"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="bar-corner bl">Neue Bestellungen springen hier automatisch auf. Tab einfach offen lassen.</div>`;barTick();return}
   const n=Object.values(BAR.cart).reduce((a,b)=>a+b,0);
-  o.innerHTML=top(BAR_POS[BAR.pos]+(barTwo()?", "+barM().st[BAR.st].n:""))+`<div class="bar-menu" role="group" aria-label="Karte">${Object.entries(BAR_MENUS).map(([k,v])=>`<button data-barmenu="${k}" aria-pressed="${BAR.menu===k}">${esc(v.n)}</button>`).join("")}</div><div class="bar-grid">${barIds().filter(id=>P[id]||BAR_EXTRA[id]).map(id=>{const q=BAR.cart[id]||0;const lk=BAR_LOOK[id]||["#888","#444"];return `<button class="bar-tile${q?" on":""}" data-barp="${id}" style="--c1:${lk[0]};--c2:${lk[1]}">${barIcon(id)}<span class="bar-nm">${esc(barName(id))}</span>${q?`<span class="q">${q}</span>`:""}</button>`}).join("")}</div>
+  o.innerHTML=top(BAR_POS[BAR.pos]+(barTwo()?", "+barM().st[BAR.st].n:""))+`<div class="bar-menu" role="group" aria-label="Karte">${Object.entries(BAR_MENUS).map(([k,v])=>`<button data-barmenu="${k}" aria-pressed="${BAR.menu===k}">${esc(v.n)}</button>`).join("")}</div>${barGrid(barDrinks())}${barFood().length?`<h3 class="bar-sh">Speisen</h3>${barGrid(barFood(),"food")}`:""}
     <div class="bar-send"><button class="ghost" data-barclr${n?"":" disabled"} title="Löschen" aria-label="Alles löschen"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn-solid" data-barsend${n?"":" disabled"} title="Nach hinten schicken" aria-label="Nach hinten schicken"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M3 11.5 21 3l-8.5 18-2.2-7.3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10.3 13.7 21 3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>${n?`<span class="bar-n">${n}</span>`:""}</button></div>`}
+function barGrid(ids,c){return `<div class="bar-grid${c?" "+c:""}">${ids.filter(id=>P[id]||BAR_EXTRA[id]).map(id=>{const q=BAR.cart[id]||0;const lk=BAR_LOOK[id]||["#888","#444"];return `<button class="bar-tile${q?" on":""}" data-barp="${id}" style="--c1:${lk[0]};--c2:${lk[1]}">${barIcon(id)}<span class="bar-nm">${esc(barName(id))}</span>${q?`<span class="q">${q}</span>`:""}</button>`}).join("")}</div>`}
 function barIsFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
 function barFs(){const d=document,el=d.documentElement;
   if(barIsFs()){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}
@@ -4967,10 +4973,25 @@ function barFs(){const d=document,el=d.documentElement;
   else toast("Auf dem iPhone geht Vollbild nur als App: unten auf Teilen, dann „Zum Home-Bildschirm“ und den CaSa Hub von dort öffnen.")}
 ["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev,()=>{if(!$("barov").hidden)barRender()}));
 function barOpen(){$("barov").hidden=false;barMenuListen();barRender()}
+/* Speisen-Nummer: zählt pro Tag hoch (config/barnr), ohne Verbindung eine Ersatznummer */
+async function barNr(){const ref=FB.fs.doc("config/barnr"),day=new Date().toDateString();
+  try{return await Promise.race([FB.fs.runTransaction(async tx=>{const s=await tx.get(ref);const d=s.exists?s.data():{};const n=(d.d===day?(+d.n||0):0)+1;tx.set(ref,{n,d:day,t:Date.now()});return n}),waitMs(8000).then(()=>{throw 0})])}
+  catch(e){return 500+Math.floor(Date.now()/1000)%500}}
+/* Einfacher Bon für die Speisen: Nummer groß und was bestellt wurde, am Foyer-Bondrucker (untere Theke) */
+function barFoodBon(nr,it){const c=AX.printers&&AX.printers.foyer;if(!c||!c.mode||c.mode==="dialog"){toast("Nummer "+nr+". Kein Bondrucker eingestellt, bitte Nummer sagen.");return}
+  const o=[{a:"c",b:1,s:"Speisen"},{a:"c",b:1,z:"t",s:"Nr. "+nr},{a:"c",s:hm(Date.now())+" Uhr"},{line:1}];Object.entries(it).forEach(([k,q])=>o.push({b:1,z:"d",s:q+"x "+barName(k)}));o.push({tear:1});
+  printJobs([{p:"foyer",ops:o,html:fyHtml(o)}])}
 async function barSend(){const items={...BAR.cart};if(!Object.keys(items).length)return;BAR.cart={};barRender();
-  const ref=FB.fs.doc("config/bq_"+Date.now()+"_"+Math.random().toString(36).slice(2,7));
-  try{await Promise.race([ref.set({bq:1,t:Date.now(),j:JSON.stringify(items),pos:BAR.pos||"",st:barTwo()?BAR.st||"":"",from:(FB.user&&FB.user.email)||""}),waitMs(8000).then(()=>{throw 0})])}
-  catch(e){BAR.cart=items;barRender();toast("Nicht geschickt, keine Verbindung. Bitte nochmal tippen oder hinten Bescheid sagen.");return}
+  const fd=barFood(),dr={},fo={};for(const k in items)(fd.includes(k)?fo:dr)[k]=items[k];
+  const put=async(it,st,nr)=>{const ref=FB.fs.doc("config/bq_"+Date.now()+"_"+Math.random().toString(36).slice(2,7));
+    await Promise.race([ref.set(Object.assign({bq:1,t:Date.now(),j:JSON.stringify(it),pos:BAR.pos||"",st,from:(FB.user&&FB.user.email)||""},nr?{nr}:{})),waitMs(8000).then(()=>{throw 0})]);return ref};
+  let ref=null;
+  if(Object.keys(fo).length){const nr=await barNr();
+    try{await put(fo,"k",nr);barFoodBon(nr,fo);toast("Speisen Nummer "+nr+" geschickt")}
+    catch(e){Object.assign(BAR.cart,fo);barRender();toast("Speisen nicht geschickt, keine Verbindung. Bitte nochmal tippen.")}}
+  if(!Object.keys(dr).length)return;
+  try{ref=await put(dr,barTwo()?BAR.st||"":"")}
+  catch(e){Object.assign(BAR.cart,dr);barRender();toast("Nicht geschickt, keine Verbindung. Bitte nochmal tippen oder hinten Bescheid sagen.");return}
   toast("Geschickt");let un=null;const tm=setTimeout(()=>{if(un)un();toast("Die Cocktailstation hat noch nicht reagiert. Läuft der Laptop hinten? Sonst kurz Bescheid sagen.")},12000);
   un=ref.onSnapshot(s=>{if(!s.exists||s.data().bq===2){clearTimeout(tm);un();toast("Ist hinten angekommen")}},()=>{})}
 /* Lauter Alarm: Rechteckwelle (klingt schärfer und kommt im lauten Saal besser durch), zwei Töne im Wechsel, über einen Kompressor voll ausgesteuert.
@@ -4987,7 +5008,7 @@ function barBeep(){try{const A=BAR.beep||(BAR.beep=new (window.AudioContext||win
 BAR.rem=new Set();setInterval(()=>{if(BAR.mode!=="station")return;let r=false;BAR.open.forEach((d,id)=>{if(!BAR.rem.has(id)&&Date.now()-(+d.t||0)>240000){BAR.rem.add(id);r=true}});if(r)barBeep()},15000);
 function barCardHtml(id,d){let it={};try{it=JSON.parse(d.j||"{}")}catch(e){}const ks=Object.keys(it),cs=ks.map(k=>(BAR_LOOK[k]||["#c0202d"])[0]);
   const g=cs.length>1?`linear-gradient(90deg,${cs.join(",")})`:(cs[0]||"#c0202d");
-  return `<div class="bar-card" data-bid="${esc(id)}" style="--g:${g};--c:${cs[0]||"#c0202d"}"><div class="bar-hd"><span class="bar-pos">${esc((BAR_POS[d.pos]||(d.pos==="vorne"?"Vorne":"Theke")).toUpperCase())}</span><span class="t" data-bt="${+d.t||0}">${hm(d.t)} Uhr</span><button class="bar-ok" data-bardone="${esc(id)}" title="Fertig${BAR_TO[d.pos]?", bring ich "+BAR_TO[d.pos]:""}" aria-label="Fertig"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><kbd>Enter</kbd></button></div><ul>${ks.map((k,n)=>`<li style="--i:${n}"><span class="bar-mini" style="--c1:${(BAR_LOOK[k]||["#888"])[0]};--c2:${(BAR_LOOK[k]||["#888","#444"])[1]}">${barIcon(k)}</span>${it[k]}x ${esc(barName(k))}</li>`).join("")}</ul></div>`}
+  return `<div class="bar-card" data-bid="${esc(id)}" style="--g:${g};--c:${cs[0]||"#c0202d"}"><div class="bar-hd"><span class="bar-pos">${d.nr?"NR. "+(+d.nr):esc((BAR_POS[d.pos]||(d.pos==="vorne"?"Vorne":"Theke")).toUpperCase())}</span><span class="t" data-bt="${+d.t||0}">${hm(d.t)} Uhr</span><button class="bar-ok" data-bardone="${esc(id)}" title="Fertig${BAR_TO[d.pos]?", bring ich "+BAR_TO[d.pos]:""}" aria-label="Fertig"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><kbd>Enter</kbd></button></div><ul>${ks.map((k,n)=>`<li style="--i:${n}"><span class="bar-mini" style="--c1:${(BAR_LOOK[k]||["#888"])[0]};--c2:${(BAR_LOOK[k]||["#888","#444"])[1]}">${barIcon(k)}</span>${it[k]}x ${esc(barName(k))}</li>`).join("")}</ul></div>`}
 function barFlip(list,fn){const r=new Map([...list.children].map(c=>[c,c.getBoundingClientRect()]));fn();
   [...list.children].forEach(c=>{const a=r.get(c);if(!a||!c.animate||c.classList.contains("out"))return;const b=c.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;
     if(dx||dy)c.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:500,easing:"cubic-bezier(.2,.9,.2,1)"})})}
