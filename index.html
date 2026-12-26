@@ -1051,6 +1051,15 @@ body.om-on #tbar,body:has(#barov:not([hidden])) #tbar,body:has(#authgate:not([hi
 body.om-on,body:has(#barov:not([hidden])){padding-bottom:0}
 @media print{#tbar{display:none!important}}
 .kal-t{display:flex;flex-wrap:wrap;gap:2px 12px;margin:4px 0 6px;font-size:14px}
+.kc-top{display:flex;align-items:center;gap:8px;margin:0 0 8px}.kc-top .ghost{padding:6px 12px;font-size:18px;min-height:38px}.kc-top b{font-size:16px}.kc-top .sp{flex:1}.kc-top .kc-up{font-size:14px!important}
+.kc-g{display:grid;gap:4px}.kc-h,.kc-w{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.kc-h span{font-size:11px;font-weight:700;color:var(--muted);text-align:center}
+.kc-d{min-height:64px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:3px;display:flex;flex-direction:column;gap:3px;min-width:0}.kc-d.free{background:transparent}.kc-d.past{opacity:.45}.kc-d.today{outline:2px solid #2f6fd6}
+.kc-n{font-size:11px;font-weight:700;color:var(--muted);padding-left:2px}
+.kc-e{display:grid;text-align:left;font:inherit;padding:3px 4px;border:0;border-left:3px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink);cursor:pointer;min-width:0;line-height:1.15}
+.kc-e b{font-size:11px}.kc-e span{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kc-e small{font-size:9.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kc-e.prio{border-left-color:var(--hot)}.kc-e.me{border-left-color:#2e9e5b;background:#e3f5ea;color:#1d3a28}.kc-e.v-ja{box-shadow:inset 0 -3px 0 #2e9e5b}.kc-e.v-vl{box-shadow:inset 0 -3px 0 #e0a21b}.kc-e.v-nein{box-shadow:inset 0 -3px 0 var(--accent)}.kc-e.on{outline:2px solid var(--ink)}
+.kc-det{margin-top:12px}.kc-x{margin-top:8px}.kc-hint{margin:10px 0;font-size:14px}
+@media (min-width:700px){.kc-d{min-height:96px;padding:5px}.kc-e b,.kc-e span{font-size:13px}.kc-e small{font-size:11px}}
 .kal-g .dp-slot.kal-s{padding:8px 10px;display:grid;gap:4px}.kal-n{font-size:17px;font-weight:800;line-height:1.2}.kal-r{color:var(--muted);font-size:12.5px}.kal-r:empty{display:none}
 .kal-b .dp-b{flex:1}.kal-adm{margin:4px 0 0!important;font-size:13px!important;justify-content:space-between}.kal-adm .ghost{padding:4px 10px;font-size:13px}
 @media (min-width:901px){.kal-g{grid-template-columns:repeat(7,minmax(0,1fr))}.kal-g .kal-b{flex-direction:column}}
@@ -1663,6 +1672,7 @@ body.lan .hs-tile:not([data-area="mondo"]){display:none}
 <nav id="tbar" aria-label="Schnellmenü">
 <button type="button" data-tb="home" title="Startseite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Start</span></button>
 <button type="button" data-tb="kal" title="Kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Kalender</span></button>
+<button type="button" data-tb="search" title="Suchen oder Frage stellen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Suchen</span></button>
 <button type="button" data-tb="teambtn" title="Team"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20c.7-3.3 3-5 6-5s5.3 1.7 6 5M16 5.5a3 3 0 0 1 0 5.6M18 15c1.6.6 2.6 2.2 3 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Team</span></button>
 <button type="button" data-tb="fprnbtn" title="Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Einstellungen</span></button>
 </nav>
@@ -2825,7 +2835,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="26.12. U";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="26.12. W";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -3326,7 +3336,7 @@ $("tbar").onclick=e=>{const b=e.target.closest("[data-tb]");if(!b)return;const i
   /* offene Fenster erst schließen, sonst liegen sie über dem Neuen (Robin 26.12.2026). Nochmal auf dasselbe tippen macht es nur zu */
   const was=b.classList.contains("on");let closed=false;document.querySelectorAll(".modal").forEach(m=>{if(!m.hidden){m.hidden=true;closed=true}});document.body.classList.remove("modal-open");if(typeof sideOpen==="function")sideOpen(false);
   if(closed&&was&&id!=="home"&&id!=="kal"){setTimeout(tbarSync,30);return}
-  if(id==="home"){showStart();return}if(id==="kal"){setArea("kal");return}if(id==="fprnbtn"){fyPrnOpen();setTimeout(tbarSync,30);return}const s=$(id);if(s)s.click();setTimeout(tbarSync,50)};
+  if(id==="home"){showStart();return}if(id==="kal"){setArea("kal");return}if(id==="fprnbtn"){fyPrnOpen();setTimeout(tbarSync,30);return}if(id==="search"){if(window.CASA_QS)window.CASA_QS();return}const s=$(id);if(s)s.click();setTimeout(tbarSync,50)};
 setInterval(tbarSync,700);document.addEventListener("click",()=>setTimeout(tbarSync,60));setTimeout(tbarSync,300);
 $("hsmb").onclick=e=>{e.stopPropagation();hsDd($("hsdd").hidden)};
 $("hsdd").onclick=e=>{const b=e.target.closest("[data-hsdd]");if(!b)return;const id=b.dataset.hsdd;$(id).click();hsDd(id==="themebtn")};
@@ -6319,17 +6329,23 @@ function dpView2(tab,L,me){
 function dpO(id){return DP.o[id]=obj(DP.o[id])}
 /* ---------- Kalender (Robin 26.12.2026): alle Termine an einer Stelle, alle tragen ein, wann sie können, Admins laden die Termin-PDF hoch und löschen Termine ---------- */
 function kalView(){const ad=!DP_STAFF&&dpAdmin();if(ad&&DP.got&&!dpT&&JSON.stringify(DP.list)!==JSON.stringify(dpList()))dpSaveMain();if(ad)try{kalDupFix()}catch(e){}
-  const w=dpWait();const L=dpEvents();const me=dpMe();const a=obj(obj(DP.av[me.id]).ev);const P=ad?dpPeople():[];
-  const T=(k,v,c)=>v&&v!=="keine"?`<span${c?` class="${c}"`:""}>${k} <b>${esc(v)}</b></span>`:"";
-  return w+`<div class="inv-top"><div><b>Kalender</b><small>Alle Termine an einer Stelle. Tipp bei jedem Termin an, ob du kannst. Zum Einlass geht die Arbeit los.</small></div>${ad?`<label class="btn-solid evup">Termine-PDF hochladen<input type="file" accept="application/pdf,.pdf" data-kalpdf hidden></label>`:""}</div>`
-    +(ad?`<div class="kal-add"><span class="dp-muted" id="kalst">Foyer-Termine kommen per PDF. Andere Termine von Hand:</span><button type="button" class="ghost" data-kalgo="gross">Großveranstaltung</button><button type="button" class="ghost" data-kalgo="aussen">Außerhaus</button><button type="button" class="ghost" data-kalgo="mondo">Mondo</button></div>`:"")
-    +(L.length?[...new Set(L.map(e=>dpMon(e.date)))].map(k=>`<h3 class="inv-h dp-wk"><span>${dpWkName(k)}</span>${dpWkInfo(k)}${dpClBtn(k)}</h3><div class="dp-grid kal-g">${[0,1,2,3,4,5,6].map(i=>{const d=dpAdd(k,i);const evs=L.filter(e=>e.date===d||(e.to&&e.date<d&&e.to>=d));
-      return `<div class="dp-day${evs.length?"":" free"}${d===isoD()?" today":""}"><div class="dp-dayh"><b>${DP_WD[(i+1)%7]}</b><span>${fdS(d).slice(0,6)}</span></div>${evs.map(e=>{const v=a[e.id]||"";const ein=e.as.includes(me.id);const zu=dpClosed(k)&&!ad;
-        const nj=ad?P.filter(p=>dpAv(p.id,e.id)==="ja").length:0,nv=ad?P.filter(p=>dpAv(p.id,e.id)==="vl").length:0;
-        return `<div class="dp-slot kal-s${e.prio?" prio":""}${ein?" me":""}"><span class="kal-n">${esc(e.name)}</span><small class="kal-r">${esc(e.room||"")}</small><div class="kal-t">${T("Einlass",e.ein||(e.src!=="foyer"?e.beg:""))}${T("Beginn",e.vb)}${T("Pause",e.pau)}${T("Ende",e.ende||e.end)}</div>${ein?`<span class="dp-tag ok">Du bist eingeteilt</span>`:""}
-        <div class="dpw-b kal-b">${Object.keys(DP_AV).map(x=>`<button type="button" class="dp-b ${DP_AV[x][1]}" data-dpav="${esc(e.id)}|${x}" aria-pressed="${v===x}"${zu?" disabled":""}>${x==="nein"?"Nein":DP_AV[x][0]}</button>`).join("")}</div>
-        ${ad?`<div class="kal-adm"><span>${nj} können, ${nv} vielleicht${e.as.length?", eingeteilt: "+e.as.map(x=>esc(dpNm(x))).join(", "):""}</span>${e.src?`<button type="button" class="ghost danger" data-kaldel="${esc(e.id)}">${AS.delq==="kal"+e.id?"Wirklich löschen?":"Löschen"}</button>`:""}</div>`:""}</div>`}).join("")}</div>`}).join("")}</div>`).join("")
-      :`<div class="m-empty">Gerade stehen keine Termine an.${ad?" Lade oben die Termin-PDF hoch.":""}</div>`)}
+  /* Kalender klein (Robin 26.12.2026): zwei Wochen auf einen Blick, antippen zeigt Infos und Abstimmung */
+  const w=dpWait();const L=dpEvents();const me=dpMe();const a=obj(obj(DP.av[me.id]).ev);const P=ad?dpPeople():[];const td=isoD();
+  const off=AS.kalOff||0;const st=dpAdd(dpMon(td),off*14);const days=[...Array(14)].map((_,i)=>dpAdd(st,i));
+  const evOn=d=>L.filter(e=>e.date===d||(e.to&&e.date<d&&e.to>=d));
+  const T=(k,v)=>v?`<span>${k} <b>${esc(v)}</b></span>`:"";
+  const sel=AS.kalSel&&L.find(e=>e.id===AS.kalSel);
+  const cell=d=>{const ev=evOn(d);return `<div class="kc-d${d===td?" today":""}${d<td?" past":""}${ev.length?"":" free"}"><span class="kc-n">${+d.slice(8,10)}${d.slice(8,10)==="01"||d===st?"."+d.slice(5,7)+".":""}</span>${ev.map(e=>{const v=a[e.id]||"";const ja=ad?P.filter(p=>dpAv(p.id,e.id)==="ja").length:0;const cnt=e.as.length?e.as.length+(e.need?"/"+e.need:"")+" Leute":ad?ja+" ja":"";
+      return `<button type="button" class="kc-e${e.prio?" prio":""}${e.as.includes(me.id)?" me":""}${v?" v-"+v:""}${sel&&sel.id===e.id?" on":""}" data-kalsel="${esc(e.id)}"><b>${esc(e.beg||e.ein||"")}</b><span>${esc(e.name)}</span>${cnt?`<small>${cnt}</small>`:""}</button>`}).join("")}</div>`};
+  let det="";if(sel){const e=sel,v=a[e.id]||"",ein=e.as.includes(me.id),zu=dpClosed(dpMon(e.date))&&!ad;const nj=ad?P.filter(p=>dpAv(p.id,e.id)==="ja").length:0,nv=ad?P.filter(p=>dpAv(p.id,e.id)==="vl").length:0;
+    det=`<div class="kc-det dp-card${e.prio?" prio":""}">${dpHead(e,ein?`<span class="dp-tag ok">Du bist eingeteilt</span>`:"")}<div class="kal-t">${T("Einlass",e.ein||(e.src!=="foyer"?e.beg:""))}${T("Beginn",e.vb)}${T("Pause",e.pau)}${T("Ende",e.ende||e.end)}</div>
+      <div class="dp-avb">${Object.keys(DP_AV).map(x=>`<button type="button" class="dp-b ${DP_AV[x][1]}" data-dpav="${esc(e.id)}|${x}" aria-pressed="${v===x}"${zu?" disabled":""}>${DP_AV[x][0]}</button>`).join("")}</div>${v?dpCm(e.id,me,!zu,e.date):""}
+      ${ad?`<div class="kal-adm"><span>${nj} können, ${nv} vielleicht${e.as.length?", eingeteilt: "+e.as.map(x=>esc(dpNm(x))).join(", "):""}</span></div><div class="kal-adm">${dpClBtn(dpMon(e.date))}<button type="button" class="ghost" data-kalgo2="einteilen">Einteilen</button>${e.src?`<button type="button" class="ghost danger" data-kaldel="${esc(e.id)}">${AS.delq==="kal"+e.id?"Wirklich löschen?":"Löschen"}</button>`:""}</div>`:""}
+      <button type="button" class="ghost kc-x" data-kalsel="">Schließen</button></div>`}
+  return w+`<div class="kc-top"><button type="button" class="ghost" data-kaloff="-1" aria-label="Zwei Wochen zurück">‹</button><b>${fdS(st).slice(0,6)} bis ${fdS(dpAdd(st,13)).slice(0,6)}</b><button type="button" class="ghost" data-kaloff="1" aria-label="Zwei Wochen weiter">›</button>${off?`<button type="button" class="ghost" data-kaloff="0">Heute</button>`:""}<span class="sp"></span>${ad?`<label class="ghost evup kc-up">PDF hochladen<input type="file" accept="application/pdf,.pdf" data-kalpdf hidden></label>`:""}</div>
+    <div class="kc-g"><div class="kc-h">${["Mo","Di","Mi","Do","Fr","Sa","So"].map(x=>`<span>${x}</span>`).join("")}</div><div class="kc-w">${days.slice(0,7).map(cell).join("")}</div><div class="kc-w">${days.slice(7).map(cell).join("")}</div></div>
+    ${det||`<p class="dp-muted kc-hint">Tipp auf einen Termin für mehr Infos und zum Abstimmen.</p>`}
+    ${ad?`<div class="kal-add"><span class="dp-muted" id="kalst">Andere Termine anlegen:</span><button type="button" class="ghost" data-kalgo="gross">Großveranstaltung</button><button type="button" class="ghost" data-kalgo="aussen">Außerhaus</button><button type="button" class="ghost" data-kalgo="mondo">Mondo</button></div>`:""}`}
 function kalPdf(inp){const f=inp.files&&inp.files[0];inp.value="";if(!f)return;const dt=new DataTransfer();dt.items.add(f);$("evfile").files=dt.files;$("evfile").dispatchEvent(new Event("change"));
   const st=$("kalst");if(st)st.textContent="Lese die PDF…";const t=setInterval(()=>{const x=$("evstatus").textContent;if(/Lese/.test(x))return;clearInterval(t);renderArea();toast(x)},300)}
 function kalDel(id){const fy=(S.events||[]).some(x=>x&&x.id===id);
@@ -6345,6 +6361,9 @@ function kalDupFix(){if(AX.fx&&AX.fx.ja16||!DP.got)return;const ts=id=>{const m=
     toast("Doppelter Jahresauftakt entfernt.")}
   AX.fx=Object.assign({},AX.fx,{ja16:Date.now()});axSave()}
 function kalClick(T,g){let b;
+  if(b=g("data-kaloff")){const v=+b.dataset.kaloff;AS.kalOff=v?(AS.kalOff||0)+v:0;renderArea();return}
+  if(b=g("data-kalsel")){AS.kalSel=b.dataset.kalsel||null;renderArea();if(AS.kalSel)setTimeout(()=>{const d=document.querySelector(".kc-det");if(d)d.scrollIntoView({behavior:"smooth",block:"nearest"})},30);return}
+  if(b=g("data-kalgo2")){AS.tab.dienst=b.dataset.kalgo2;setArea("dienst");return}
   if(b=g("data-kalgo")){AS.tab[b.dataset.kalgo]="ev";setArea(b.dataset.kalgo);return}
   if(b=g("data-kaldel")){if(DP_STAFF||!dpAdmin())return;const id=b.dataset.kaldel;if(AS.delq!=="kal"+id){AS.delq="kal"+id;renderArea();return}AS.delq=null;kalDel(id);renderArea();toast("Termin gelöscht.");return}
   dpClick(T,g)}
@@ -6786,7 +6805,7 @@ window.CASA_X={S,AS,AREAS,AREA_TABS,AX:()=>AX,AREA:()=>AREA,P:()=>P,dpTabs,setAr
    ".hs-nl button{flex:none;display:grid;gap:2px;text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;max-width:260px}",
    ".hs-nl button b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hs-nl button small{color:var(--muted);font-size:12.5px}",
    ".hs-nl button.today{border-color:var(--accent);border-width:2px}",
-   "@media (max-width:600px){.hs-head h2{font-size:26px}.hs-tiles{gap:10px}.hs-tile{padding:14px;min-height:128px;gap:4px}.hs-tile b{font-size:18px;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}.hs-tile span{display:none}.hs-tile svg{width:34px;height:34px}.hs-tile em{font-size:11.5px;line-height:1.3}}"
+   "@media (max-width:600px){.hs-head h2{font-size:24px}.hs-head img{width:44px;height:auto}.hs-box{gap:12px!important}.hs-tiles{gap:8px}.hs-tile{padding:12px;min-height:92px;gap:3px;border-radius:14px}.hs-tile b{font-size:16.5px;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}.hs-tile span{display:none}.hs-tile svg{width:26px;height:26px;margin-bottom:0}.hs-tile em{font-size:11px;line-height:1.25}.hs-nl button{padding:7px 11px}.hs-nl button b{font-size:14px}}",".qs-open{display:none!important}",".qs-ans{display:grid;gap:8px;margin:4px 0 10px}.qs-a{display:grid;gap:6px;text-align:left;padding:12px 14px;border:2px solid var(--accent);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}.qs-a small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}.qs-a p{margin:0;font-size:15px;line-height:1.4}.qs-a b.go{color:var(--accent);font-size:14px}"
   ].join("\n");document.head.appendChild(st)}
   var IC='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
   /* was es alles gibt */
@@ -6819,20 +6838,56 @@ window.CASA_X={S,AS,AREAS,AREA_TABS,AX:()=>AX,AREA:()=>AREA,P:()=>P,dpTabs,setAr
       try{X.mProds().forEach(function(p){if(!p||!p.name)return;L.push({g:"Mondo Karte",t:p.name+(p.size?" "+p.size:""),s:"Mondo",r:+p.price?X.eur(+p.price):"",k:"preis speise getrank karte "+(p.ab||""),go:function(){areaTab("mondo","plan")}})})}catch(e){}}
     try{var PP=X.dpPeople();Object.keys(PP).forEach(function(id){var q=PP[id];if(!q||!q.n)return;L.push({g:"Mitarbeiter",t:q.n,s:"Dienstplan",k:"team mitarbeiter schicht",go:function(){areaTab("dienst",X.LIM()?"dplan":"leute")}})})}catch(e){}
     return L}
-  var Q={L:[],hit:[],sel:0};
+  /* Hilfe für Fragen (Robin 26.12.2026): kennt die App und sagt, wo was ist. Keine echte KI, läuft komplett in der App */
+  var ADM=function(){return !X.LIM()&&!X.staff()};
+  function tb(k){var b=document.querySelector('#tbar [data-tb="'+k+'"]');if(b)b.click()}
+  function ftab(id){foyer(function(){var b=$(id);if(b)b.click()})}
+  var HELP=[
+   {k:"mitarbeiter einstellen freischalten konto zugang anmelden neu team rolle admin rechte",a:"Unten auf „Team“ tippen. Oben stehen alle, die sich angemeldet haben und auf Freischaltung warten, da auf „Freischalten“ tippen. Daneben stellst du die Rolle ein (Mitarbeiter oder Admin).",go:function(){tb("teambtn")},l:"Team öffnen",ad:1},
+   {k:"mitarbeiter eintragen name namen hinzufugen liste ohne konto umbenennen",a:"Im Dienstplan unter „Mitarbeiter“ trägst du alle mit Vor- und Nachnamen ein, auch ohne Konto. Mit „Name ändern“ legst du fest, wie jemand überall heißt.",go:function(){areaTab("dienst","leute")},l:"Mitarbeiter öffnen",ad:1},
+   {k:"umsatz kasse einnahmen verdient kassenbericht abrechnung fruher alte vergangene veranstaltung datum tag",a:"Foyer öffnen, dann siehst du unter „Abgeschlossen“ alle früheren Veranstaltungen mit Kassenumsatz. Antippen öffnet den Verbrauch mit Kassenbericht. Mehr Zahlen stehen im Foyer-Menü unter „Statistiken“.",go:function(){X.setArea("foyer")},l:"Foyer öffnen",ad:1},
+   {k:"mondo umsatz abrechnung restaurant bezahlt rechnungen",a:"Im Mondo unter „Abrechnung“ steht der Umsatz der gewählten Veranstaltung, unter „Bezahlte Rechnungen“ jede einzelne Zahlung.",go:function(){areaTab("mondo","abr")},l:"Mondo Abrechnung öffnen",ad:1},
+   {k:"schichten einteilen dienstplan verteilen wer arbeitet",a:"Im Dienstplan unter „Einteilen“ tippst du bei jedem Termin die Namen an. Grün kann, gelb vielleicht, rot kann nicht. Danach „Dienstplan fertig, allen Bescheid geben“.",go:function(){areaTab("dienst","einteilen")},l:"Einteilen öffnen",ad:1},
+   {k:"abstimmung beenden schliessen vorbei frist ende",a:"Im Kalender oder im Dienstplan unter „Einteilen“ steht bei jeder Woche „Abstimmung beenden“. Danach können die Mitarbeiter nicht mehr abstimmen.",go:function(){X.setArea("kal")},l:"Kalender öffnen",ad:1},
+   {k:"abstimmen kann wann zeit eintragen verfugbar frei",a:"Unten auf „Kalender“ tippen und bei jedem Termin „Kann“, „Vielleicht“ oder „Nein“ antippen. Danach kannst du noch einen Kommentar schreiben.",go:function(){X.setArea("kal")},l:"Kalender öffnen"},
+   {k:"meine schichten wann arbeite ich eingeteilt handy kalender apple google",a:"Im Dienstplan unter „Meine Schichten“ stehen nur deine Schichten. Mit „Apple Kalender“ oder „Google Kalender“ kommen sie in den Handykalender.",go:function(){areaTab("dienst","meine")},l:"Meine Schichten öffnen"},
+   {k:"termine pdf hochladen veranstaltungen monat importieren neue termin anlegen",a:"Unten auf „Kalender“ tippen, dann oben „Termine-PDF hochladen“. Großveranstaltungen, Außerhaus und Mondo legst du dort über die Knöpfe darunter an.",go:function(){X.setArea("kal")},l:"Kalender öffnen",ad:1},
+   {k:"termin loschen entfernen doppelt",a:"Im Kalender steht bei jedem Termin „Löschen“, zweimal tippen.",go:function(){X.setArea("kal")},l:"Kalender öffnen",ad:1},
+   {k:"drucker bondrucker einrichten ip testdruck bon druckt nicht",a:"Unten auf „Einstellungen“, dann „Drucker“. Da stehen alle Bondrucker mit Testdruck. Unten speichern nicht vergessen.",go:function(){tb("fprnbtn");setTimeout(function(){var r=document.querySelector('#fprnbox [data-set="prn"]');if(r)r.click()},50)},l:"Drucker öffnen",ad:1},
+   {k:"hell dunkel ansicht farbe nachtmodus",a:"Unten auf „Einstellungen“ und dann „Ansicht“ antippen.",go:function(){tb("fprnbtn")},l:"Einstellungen öffnen"},
+   {k:"abmelden konto email passwort ausloggen neues",a:"Unten auf „Einstellungen“, dann „Mein Konto“. Da kannst du dich abmelden oder ein neues Konto erstellen.",go:function(){tb("fprnbtn");setTimeout(function(){var r=document.querySelector('#fprnbox [data-set="acc"]');if(r)r.click()},50)},l:"Mein Konto öffnen"},
+   {k:"veranstaltung starten abschliessen beenden wechseln foyer heute",a:"Foyer öffnen. Läuft schon eine Veranstaltung, bist du direkt drin, oben im grünen Balken stehen „Wechseln“ und „Abschließen“. Sonst bei der Veranstaltung von heute auf „Starten“ tippen.",go:function(){X.setArea("foyer")},l:"Foyer öffnen"},
+   {k:"reservierung tisch pause reservieren buchen gast",a:"Foyer öffnen und im Tischplan auf den Tisch tippen. Da trägst du Namen, Getränke und Bezahlung ein.",go:function(){ftab("tab-plan")},l:"Pausenreservierung öffnen"},
+   {k:"packliste glaser eindecken tischkarten kuhlhaus kiste",a:"In der Pausenreservierung stehen über dem Plan die Knöpfe „Packliste“ und „Tischkarten“.",go:function(){ftab("tab-pack")},l:"Packliste öffnen"},
+   {k:"kasse zahlen kassenbestand schubladen geld 500 rausnehmen",a:"Im Foyer unter „Verbrauch“ gibt es „Kassenbestand 1“ zum Zählen. Danach steht da, welche Scheine raus müssen, damit 500 € drin bleiben.",go:function(){ftab("tab-abr")},l:"Verbrauch öffnen",ad:1},
+   {k:"verbrauch zahlen gezahlt bericht schublade fehlt",a:"Im Foyer unter „Verbrauch“ trägst du ein, was aus den Schubladen fehlt. Getränke aus der Pausenreservierung kommen automatisch dazu.",go:function(){ftab("tab-abr")},l:"Verbrauch öffnen"},
+   {k:"inventur zahlen bestand lager",a:"Auf der Startseite „Bestand“ öffnen, dann „Inventur“ und „Inventur machen“. Die Felder sind schon mit dem erwarteten Bestand ausgefüllt, du änderst nur, was anders ist.",go:function(){areaTab("inv","inventur")},l:"Inventur öffnen",ad:1},
+   {k:"lieferung lieferschein bestellung eingang ware",a:"Im Bestand unter „Bestellung eintragen“. Den Lieferschein kannst du als PDF oder Foto einlesen.",go:function(){areaTab("inv","lief")},l:"Bestellung eintragen öffnen",ad:1},
+   {k:"getrankekarte karte preise drucken",a:"Bei jedem Termin im Mondo, bei Großveranstaltungen und Außerhaus gibt es den Knopf „Getränkekarte“. Die feste Foyer-Karte steht im Foyer-Menü.",go:function(){areaTab("mondo","ev")},l:"Mondo Veranstaltungen öffnen",ad:1},
+   {k:"cocktailstation theke oben unten gerat umstellen station speisen nummer",a:"Cocktailstation auf der Startseite öffnen. Mit dem Regler-Knopf oben stellst du um, ob das Gerät bestellt oder mixt und an welcher Theke es steht.",go:function(){var b=document.querySelector(".hs-tile[data-hsbar]");if(b)b.click()},l:"Cocktailstation öffnen"},
+   {k:"orderman handy bestellen mondo tisch kellner bedienung",a:"Im Mondo unter „Orderman“ oder einfach im Tischplan auf einen Tisch tippen.",go:function(){areaTab("mondo","plan")},l:"Mondo öffnen"},
+   {k:"geloscht weg wiederherstellen alte stande sicherung verloren",a:"Im Foyer bei „Veranstaltung wählen“ ganz unten „Alte Stände und Gelöschtes“. Da ist jeder Stand gesichert.",go:function(){X.setArea("foyer");setTimeout(function(){X.openEvStart()},60)},l:"Veranstaltung wählen öffnen",ad:1},
+   {k:"info nachricht alle schicken whatsapp mitteilung",a:"Im Dienstplan unter „Infos“ schreibst du eine Nachricht an alle. Die sehen sie beim nächsten Öffnen oben.",go:function(){areaTab("dienst","news")},l:"Infos öffnen"},
+   {k:"push benachrichtigung handy nachricht erinnerung",a:"Benachrichtigungen schaltet jeder einmal auf dem Handy ein, der Hinweis kommt im Dienstplan. Was verschickt wird, stellen Admins im Dienstplan unter „Push“ ein.",go:function(){areaTab("dienst",ADM()?"push":"wann")},l:"Dienstplan öffnen"}
+  ];
+  var STOP=" wo wie was wann kann ich man finde finden den die das der dem des ein eine einen als von im in mit mache machen bitte und oder ist sind dann mein meine meinen fur zu auf bei gibt es hier da soll muss will ich mal noch ";
+  function help(v){var toks=v.split(/\s+/).filter(function(t){return t.length>2&&STOP.indexOf(" "+t+" ")<0});if(!toks.length)return [];
+    return HELP.filter(function(h){return !h.ad||ADM()}).map(function(h){var K=" "+h.k+" ",sc=0;toks.forEach(function(t){if(K.indexOf(" "+t)>=0)sc+=2;else if(t.length>=5&&K.indexOf(t.slice(0,5))>=0)sc+=1});return [sc,h]}).filter(function(a){return a[0]>=2}).sort(function(a,b){return b[0]-a[0]}).slice(0,2).map(function(a){return a[1]})}
+  var Q={L:[],hit:[],sel:0,ans:[]};
   function score(x,toks){var T=fold(x.t),A=T+" "+fold(x.s)+" "+fold(x.k);for(var i=0;i<toks.length;i++)if(A.indexOf(toks[i])<0)return -1;
     var q=toks.join(" "),sc=0;if(T===q)sc+=100;else if(T.indexOf(q)===0)sc+=60;else if((" "+T).indexOf(" "+toks[0])>=0)sc+=40;else if(T.indexOf(toks[0])>=0)sc+=20;
     if(x.g==="Bereiche"||x.g==="Foyer")sc+=15;if(x.old)sc-=10;return sc}
   var ORD=["Bereiche","Foyer","Veranstaltungen","Reservierungen Mondo","Offene Rechnungen Mondo","Mitarbeiter","Produkte","Mondo Karte","Bestand","Abgeschlossen"];
   function render(){var v=fold($("qs-q").value).trim(),box=$("qs-l");
-    if(!v){Q.hit=[];box.innerHTML="";return}
-    else{var toks=v.split(/\s+/);Q.hit=Q.L.map(function(x){return [score(x,toks),x]}).filter(function(a){return a[0]>=0}).sort(function(a,b){return b[0]-a[0]}).slice(0,40).map(function(a){return a[1]});
+    if(!v){Q.hit=[];Q.ans=[];box.innerHTML='<div class="qs-e">Such nach Namen, Produkten oder Terminen. Oder stell eine Frage, z. B. „Wo schalte ich einen Mitarbeiter frei?“</div>';return}
+    Q.ans=help(v.replace(/[?!.,]/g," "));var ah=Q.ans.length?'<div class="qs-ans">'+Q.ans.map(function(h,i){return '<button type="button" class="qs-a" data-qa="'+i+'"><small>Antwort</small><p>'+E(h.a)+'</p><b class="go">'+E(h.l)+' ›</b></button>'}).join("")+'</div>':"";
+    {var toks=v.split(/\s+/);Q.hit=Q.L.map(function(x){return [score(x,toks),x]}).filter(function(a){return a[0]>=0}).sort(function(a,b){return b[0]-a[0]}).slice(0,40).map(function(a){return a[1]});
       Q.hit.sort(function(a,b){return ORD.indexOf(a.g)-ORD.indexOf(b.g)})}
     if(Q.sel>=Q.hit.length)Q.sel=0;
-    if(!Q.hit.length){box.innerHTML='<div class="qs-e">Nichts gefunden. Versuch es mit einem anderen Wort.</div>';return}
+    if(!Q.hit.length){box.innerHTML=ah||'<div class="qs-e">Nichts gefunden. Versuch es mit einem anderen Wort oder frag z. B. „Wo finde ich den Umsatz?“</div>';return}
     var h="",g="";Q.hit.forEach(function(x,i){if(x.g!==g){g=x.g;h+='<div class="qs-h">'+E(g)+'</div>'}
       h+='<button type="button" class="qs-r" data-qi="'+i+'" aria-selected="'+(i===Q.sel)+'"><span><b>'+E(x.t)+'</b><small>'+E(x.s)+'</small></span>'+(x.r?'<i>'+E(x.r)+'</i>':'')+'</button>'});
-    box.innerHTML=h}
+    box.innerHTML=ah+h}
   function mark(){var bs=document.querySelectorAll("#qs .qs-r");bs.forEach(function(b,i){b.setAttribute("aria-selected",i===Q.sel)});var c=bs[Q.sel];if(c)c.scrollIntoView({block:"nearest"})}
   function open(ev){X=window.CASA_X;if(!X)return;var i=$("qs-q");i.value="";var qd=$("qs"),an=ev&&ev.currentTarget&&ev.currentTarget.getBoundingClientRect?ev.currentTarget.getBoundingClientRect():null;qd.style.paddingTop=an?Math.max(8,an.top-4)+"px":"";qd.hidden=false;try{i.focus({preventScroll:true})}catch(e){i.focus()}
     /* Fokus sofort im Antippen, sonst öffnet das iPhone die Tastatur nicht (Wunsch Robin 22.12.2026) */
@@ -6847,9 +6902,9 @@ window.CASA_X={S,AS,AREAS,AREA_TABS,AX:()=>AX,AREA:()=>AREA,P:()=>P,dpTabs,setAr
     box.innerHTML='<h3>Als Nächstes</h3><div class="hs-nl">'+L.map(function(x){var td=x.d===t;return '<button type="button" class="'+(td?"today":"")+'" data-hsa="'+x.a+'"><b>'+E(x.t||"Termin")+'</b><small>'+(td?"Heute":dLbl(x.d))+', '+E(x.s)+'</small></button>'}).join("")+'</div>'}
   function init(){if($("qs")||!window.CASA_X)return;X=window.CASA_X;css();
     var d=document.createElement("div");d.id="qs";d.hidden=true;d.setAttribute("role","dialog");d.setAttribute("aria-label","Suchen");
-    d.innerHTML='<div class="qs-box"><div class="qs-in">'+IC+'<input id="qs-q" type="search" placeholder="Was suchst du?" autocomplete="off" enterkeyhint="go"><button type="button" class="qs-x" id="qs-x">Schließen</button></div><div class="qs-l" id="qs-l"></div></div>';
+    d.innerHTML='<div class="qs-box"><div class="qs-in">'+IC+'<input id="qs-q" type="search" placeholder="Suchen oder Frage stellen" autocomplete="off" enterkeyhint="go"><button type="button" class="qs-x" id="qs-x">Schließen</button></div><div class="qs-l" id="qs-l"></div></div>';
     document.body.appendChild(d);
-    d.addEventListener("click",function(e){if(e.target===d||e.target.closest("#qs-x")){close();return}var r=e.target.closest("[data-qi]");if(r)pick(+r.dataset.qi)});
+    d.addEventListener("click",function(e){if(e.target===d||e.target.closest("#qs-x")){close();return}var a=e.target.closest("[data-qa]");if(a){var hh=Q.ans[+a.dataset.qa];close();try{hh.go()}catch(x){console.error(x)}return}var r=e.target.closest("[data-qi]");if(r)pick(+r.dataset.qi)});window.CASA_QS=open;
     $("qs-q").addEventListener("input",function(){Q.sel=0;render()});
     $("qs-q").addEventListener("keydown",function(e){if(e.key==="ArrowDown"){e.preventDefault();Q.sel=Math.min(Q.hit.length-1,Q.sel+1);mark()}else if(e.key==="ArrowUp"){e.preventDefault();Q.sel=Math.max(0,Q.sel-1);mark()}else if(e.key==="Enter"){e.preventDefault();pick(Q.sel)}else if(e.key==="Escape"){e.preventDefault();close()}});
     document.addEventListener("keydown",function(e){var tg=e.target,inp=tg&&(tg.tagName==="INPUT"||tg.tagName==="TEXTAREA"||tg.isContentEditable);
@@ -6858,7 +6913,7 @@ window.CASA_X={S,AS,AREAS,AREA_TABS,AX:()=>AX,AREA:()=>AREA,P:()=>P,dpTabs,setAr
     var mac=/Mac|iPhone|iPad/.test(navigator.platform||"");
     var hb=document.querySelector(".hs-box"),hh=document.querySelector(".hs-head");
     if(hb&&hh){var b=document.createElement("button");b.type="button";b.className="qs-open";b.innerHTML=IC+'<span>Suchen</span>';b.setAttribute("aria-label","Suchen");b.addEventListener("click",open);hh.after(b);
-      var n=document.createElement("div");n.className="hs-next";n.id="hsnext";n.hidden=true;b.after(n);
+      var n=document.createElement("div");n.className="hs-next";n.id="hsnext";n.hidden=true;var tl=document.querySelector(".hs-tiles");if(tl)tl.after(n);else b.after(n);
       n.addEventListener("click",function(e){var x=e.target.closest("[data-hsa]");if(!x)return;var a=x.dataset.hsa;if(a==="foyer")X.setArea("foyer");else areaTab(a,"ev")});
       new MutationObserver(next).observe($("hubstart"),{attributes:true,attributeFilter:["hidden"]});next()}
     var ab=$("areabtn");if(ab){var s=document.createElement("button");s.type="button";s.className="qs-side";s.title="Suchen";s.innerHTML=IC+'<span class="lbl">Suchen</span>';s.addEventListener("click",open);ab.after(s)}
