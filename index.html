@@ -1020,20 +1020,20 @@ body.area-foyer .offarea,body.area-foyer #view-area,body:not(.area-foyer) .foyer
 #teammodal,#fprnmodal{z-index:200}
 /* Fenster selbst scrollen, nicht die Seite dahinter (Robin 26.12.2026) */.modal>.modal-box{max-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 html:has(.modal:not([hidden])),body:has(.modal:not([hidden])){overflow:hidden}
-body:has(.modal:not([hidden])) #tbar{display:none}.hs-head img{width:58px;height:58px;object-fit:contain}
+/* Leiste bleibt auch bei offenen Fenstern (Robin 26.12.2026) */.modal{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}.modal>.modal-box{max-height:calc(100dvh - 108px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}.hs-head img{width:58px;height:58px;object-fit:contain}
 .hs-head h2{margin:0;font-family:var(--f-ui);font-size:32px}.hs-head small{color:var(--muted);font-size:17px}
 .hs-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 .hs-tile.hs-kal,#hsmb,#hsdd{display:none!important}
 #tab-ev,#tab-cal{display:none!important}
 /* feste Leiste unten (Robin 26.12.2026) */
-#tbar{position:fixed;left:0;right:0;bottom:0;z-index:190;display:flex;justify-content:space-around;align-items:stretch;background:var(--surface);border-top:1px solid var(--line);padding:4px max(6px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));box-shadow:0 -4px 18px rgba(0,0,0,.08)}
+#tbar{position:fixed;left:0;right:0;bottom:0;z-index:300;display:flex;justify-content:space-around;align-items:stretch;background:var(--surface);border-top:1px solid var(--line);padding:4px max(6px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));box-shadow:0 -4px 18px rgba(0,0,0,.08)}
 #tbar button{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:var(--ink);font:inherit;font-size:11.5px;font-weight:600;padding:6px 2px;border-radius:12px;cursor:pointer}
 #tbar button svg{width:24px;height:24px}#tbar button.on{color:var(--red,#c40003)}#tbar button:active{background:var(--line)}
 #tbar button[hidden]{display:none}
 body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 #hubstart,#evstart{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
 .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
-body.om-on #tbar,body.modal-open #tbar,body:has(#barov:not([hidden])) #tbar,body:has(#authgate:not([hidden])) #tbar,body:has(#namegate:not([hidden])) #tbar,body.print-list #tbar,body.print-bons #tbar{display:none}
+body.om-on #tbar,body:has(#barov:not([hidden])) #tbar,body:has(#authgate:not([hidden])) #tbar,body:has(#namegate:not([hidden])) #tbar,body.print-list #tbar,body.print-bons #tbar{display:none}
 body.om-on,body:has(#barov:not([hidden])){padding-bottom:0}
 @media print{#tbar{display:none!important}}
 .kal-t{display:flex;flex-wrap:wrap;gap:2px 12px;margin:4px 0 6px;font-size:14px}
@@ -1266,11 +1266,11 @@ body.f-pos .toast{z-index:60}
 .bar-posgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bar-posgrid button{text-align:center!important;display:flex;align-items:center;justify-content:center;min-height:130px;font-size:24px!important;padding:16px 10px!important}
 /* Kein Doppeltipp-Zoom beim schnellen Antippen (Handy) */
 #barov,#barpop,#barov *,#barpop *{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-#barov{height:100dvh;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+#barov{height:100dvh;padding-bottom:calc(16px + env(safe-area-inset-bottom));padding-top:max(16px,env(safe-area-inset-top,0px))}
 .bar-ic{display:inline-flex;align-items:center;justify-content:center;padding:8px 10px}
 .bar-send button{display:inline-flex;align-items:center;justify-content:center;gap:10px}
 .bar-n{font-size:26px;font-weight:900;line-height:1}
-@media (max-width:700px){#barov{padding:10px;gap:10px;overflow:hidden}
+@media (max-width:700px){#barov{padding:10px;padding-top:max(10px,env(safe-area-inset-top,0px));gap:10px;overflow:hidden}
   .bar-top{flex-wrap:nowrap}.bar-top h2{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar-top button{padding:8px 10px;font-size:14px}
   .bar-grid{grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px;min-height:0}
   .bar-tile{min-height:0;font-size:21px;padding:8px;border-radius:14px}
@@ -2813,7 +2813,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="26.12. L";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="26.12. M";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -5040,9 +5040,9 @@ function barRender(){const o=$("barov");if(o.hidden)return;if(BAR.mode!=="statio
   if(BAR.mode==="station"){const k="st"+barIsFs();if(o.dataset.k===k&&o.querySelector(".bar-ss"))return;o.dataset.k=k;o.classList.add("bar-idle");
     o.innerHTML=`<div class="bar-bg"></div>${barSaver()}`+top("")+`<button class="bar-corner br ghost bar-ic" data-bartest title="Ton testen" aria-label="Ton testen"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="bar-corner bl">Neue Bestellungen springen hier automatisch auf. Tab einfach offen lassen.</div>`;barTick();return}
   const n=Object.values(BAR.cart).reduce((a,b)=>a+b,0);
-  o.innerHTML=top(BAR_POS[BAR.pos]+(barTwo()?", "+barM().st[BAR.st].n:""))+`<div class="bar-menu" role="group" aria-label="Karte">${Object.entries(BAR_MENUS).map(([k,v])=>`<button data-barmenu="${k}" aria-pressed="${BAR.menu===k}">${esc(v.n)}</button>`).join("")}</div>${barGrid(barDrinks())}${barFood().length?`<h3 class="bar-sh">Speisen${BAR.st==="o"?" (Bon mitgeben, unten abholen)":""}</h3>${barGrid(barFood(),"food")}`:""}${Object.entries(barX()).map(([k,ids])=>`<h3 class="bar-sh">${k==="o"?"Von oben":"Von unten"} (Bon mitgeben)</h3>${barGrid(ids,"food")}`).join("")}
+  o.innerHTML=top(BAR_POS[BAR.pos]+(barTwo()?", "+barM().st[BAR.st].n:""))+`<div class="bar-menu" role="group" aria-label="Karte">${Object.entries(BAR_MENUS).map(([k,v])=>`<button data-barmenu="${k}" aria-pressed="${BAR.menu===k}">${esc(v.n)}</button>`).join("")}</div>${barGrid(barDrinks())}${barFood().length?`<h3 class="bar-sh">Speisen (Bon mitgeben${BAR.st==="o"?", unten abholen":""})</h3>${barGrid(barFood(),"food")}`:""}${Object.entries(barX()).map(([k,ids])=>`<h3 class="bar-sh">${k==="o"?"Von oben":"Von unten"} (Bon mitgeben)</h3>${barGrid(ids,"food")}`).join("")}
     <div class="bar-send"><button class="ghost" data-barclr${n?"":" disabled"} title="Löschen" aria-label="Alles löschen"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn-solid" data-barsend${n?"":" disabled"} title="Nach hinten schicken" aria-label="Nach hinten schicken"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M3 11.5 21 3l-8.5 18-2.2-7.3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10.3 13.7 21 3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>${n?`<span class="bar-n">${n}</span>`:""}</button></div>`}
-function barGrid(ids,c){return `<div class="bar-grid${c?" "+c:""}">${ids.filter(id=>P[id]||BAR_EXTRA[id]).map(id=>{const q=BAR.cart[id]||0;const lk=BAR_LOOK[id]||["#888","#444"];return `<button class="bar-tile${q?" on":""}" data-barp="${id}" style="--c1:${lk[0]};--c2:${lk[1]}">${barIcon(id)}<span class="bar-nm">${esc(barName(id))}</span>${q?`<span class="q">${q}</span>`:""}</button>`}).join("")}</div>`}
+function barGrid(ids,c){const L=ids.filter(id=>P[id]||BAR_EXTRA[id]);return `<div class="bar-grid${c?" "+c:""}" style="flex:${Math.max(1,Math.ceil(L.length/2))} 1 0">${L.map(id=>{const q=BAR.cart[id]||0;const lk=BAR_LOOK[id]||["#888","#444"];return `<button class="bar-tile${q?" on":""}" data-barp="${id}" style="--c1:${lk[0]};--c2:${lk[1]}">${barIcon(id)}<span class="bar-nm">${esc(barName(id))}</span>${q?`<span class="q">${q}</span>`:""}</button>`}).join("")}</div>`}
 function barIsFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
 function barFs(){const d=document,el=d.documentElement;
   if(barIsFs()){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}
