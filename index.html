@@ -966,7 +966,14 @@ table.list td .sz{color:var(--muted)}
 .agspin{width:26px;height:26px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:agsp 1s linear infinite;justify-self:center}
 @keyframes agsp{to{transform:rotate(360deg)}}
 #teambtn .badge{margin-left:auto;background:var(--accent);color:var(--on-accent);border-radius:99px;font-size:12px;padding:1px 7px}
-.tmlist{display:grid;gap:8px;max-height:50vh;overflow:auto}
+.tmlist{display:grid;gap:4px}
+/* Team als ganze Seite, kompakt (Robin 26.12.2026) */
+#teammodal{padding:0;place-items:stretch;background:var(--bg)}
+#teammodal>.modal-box{max-width:none;width:100%;height:100%;max-height:none!important;border:0;border-radius:0;box-shadow:none;padding:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(84px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));align-content:start;gap:8px}
+#teammodal>.modal-box>*{width:100%;max-width:900px;margin-inline:auto}
+.tm-head{display:flex;align-items:center;gap:10px}.tm-head h2{margin:0}
+#teammodal .tmrow{padding:6px 10px;gap:8px;border-radius:8px;font-size:14px}#teammodal .tmrow .who b{font-size:15px;word-break:normal}#teammodal .tmrow .who small{font-size:12px}
+#teammodal .tmrow select,#teammodal .tmrow button{padding:4px 8px;font-size:13px}#teammodal .rm-btns{display:none}
 .tmrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .tmrow .who{flex:1;min-width:160px;display:grid}
 .tmrow .who b{word-break:break-all}
@@ -1644,9 +1651,8 @@ body.lan .hs-tile:not([data-area="mondo"]){display:none}
   </div>
   <button class="aglocal" type="button" id="aglocal">Ohne Konto nur auf diesem Gerät arbeiten</button>
 </div></div>
-<div class="modal" id="teammodal" hidden role="dialog" aria-modal="true" aria-labelledby="tmtitle"><div class="modal-box" style="max-width:560px">
-  <h2 id="tmtitle">Team</h2>
-  <p>Wer hier freigeschaltet ist, sieht und bearbeitet alle Bestellungen, Abrechnungen und Statistiken live.</p>
+<div class="modal" id="teammodal" hidden role="dialog" aria-modal="true" aria-labelledby="tmtitle"><div class="modal-box">
+  <div class="tm-head"><button class="ghost es-back" type="button" id="tmback" aria-label="Zurück"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="tmtitle">Team</h2></div>
   <div id="tmbody"></div>
   <div class="rm-btns"><button class="btn-solid" id="tmclose">Schließen</button></div>
 </div></div>
@@ -2816,7 +2822,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="26.12. R";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="26.12. S";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -4369,15 +4375,16 @@ async function fbEnter(){
   const up=[["config/history",()=>S.history&&S.history.length?{items:S.history}:null],["config/events",()=>S.events&&S.events.length?{items:S.events,month:S.evMonth||""}:null],["config/products",()=>S.custom&&S.custom.length?{items:S.custom}:null]];
   for(const [path,get] of up){const d=get();if(!d)continue;try{const s=await db.doc(path).get({source:"server"});if(!s.exists)await db.doc(path).set(clone(d))}catch(e){}}
 }
-function openTeam(){renderTeam();$("teammodal").hidden=false;$("tmclose").onclick=()=>$("teammodal").hidden=true;$("teammodal").onclick=e=>{if(e.target.id==="teammodal")$("teammodal").hidden=true}}
+function openTeam(){renderTeam();$("teammodal").hidden=false;$("tmclose").onclick=()=>$("teammodal").hidden=true;$("tmback").onclick=()=>{$("teammodal").hidden=true;setTimeout(tbarSync,30)};$("teammodal").onclick=e=>{if(e.target.id==="teammodal")$("teammodal").hidden=true}}
 async function renderTeam(){
   const fs=FB.fs,box=$("tmbody");let team=[];
   try{const q=await fs.collection("team").get();team=q.docs.map(d=>Object.assign({uid:d.id},d.data()))}catch(e){}
   {const nm=await teamNames();team.forEach(m=>{const n=m.aname||nm[m.uid];if(n&&n!==m.name){m.name=n;fs.doc("team/"+m.uid).update({name:n}).catch(()=>{})}})}
   const req=FB.requests||[];const dt=t=>t?new Date(t).toLocaleDateString("de-DE"):"";
   box.innerHTML=(req.length?`<p class="tmh">Wartet auf Freischaltung</p><div class="tmlist">${req.map(r=>`<div class="tmrow"><div class="who"><b>${esc(r.name||r.email||"")}</b><small>${r.name?esc(r.email||"")+", ":""}seit ${dt(r.ts)}</small></div><button class="ok" data-ok="${esc(r.uid)}">Freischalten</button><button data-ok="${esc(r.uid)}" data-as="demo">Als Demo</button><button data-no="${esc(r.uid)}">Ablehnen</button></div>`).join("")}</div>`:`<p class="agok">Gerade wartet niemand auf Freischaltung.</p>`)
-   +`<p class="tmh">Freigeschaltet</p><div class="tmlist">${team.sort((a,b)=>(b.role==="dev")-(a.role==="dev")).map(m=>{const me=m.uid===FB.user.uid,isDev=FB.role==="dev",locked=m.role==="dev"&&!isDev;
-     const lab=({dev:"Developer, verwaltet das Tool",admin:"Admin",demo:"Demo, sieht nur Beispieldaten",staff:"Wird gleich Mitarbeiter"})[m.role]||"Mitarbeiter, sieht Verbrauch ohne Summen, Pause, Cocktailstation und Dienstplan";
+   +(()=>{let P=[];try{P=dpPeople().filter(p=>p.x)}catch(e){}return P.length?`<p class="tmh">Noch nicht angemeldet (${P.length})</p><div class="tmlist">${P.map(p=>`<div class="tmrow"><div class="who"><b>${esc(p.n)}</b><small>Steht im Dienstplan, hat noch kein Konto</small></div></div>`).join("")}</div>`:""})()
+   +`<p class="tmh">Freigeschaltet (${team.length})</p><div class="tmlist">${team.sort((a,b)=>(b.role==="dev")-(a.role==="dev")).map(m=>{const me=m.uid===FB.user.uid,isDev=FB.role==="dev",locked=m.role==="dev"&&!isDev;
+     const lab=({dev:"Developer",admin:"Admin",demo:"Demo",staff:"Mitarbeiter"})[m.role]||"Mitarbeiter";
      return `<div class="tmrow"><div class="who"><b>${esc(m.name||m.email||m.uid)}</b><small>${m.name?esc(m.email||"")+", ":""}${lab}</small></div>${me?`<small class="agok">Das bist du</small>`:locked?`<small class="agok">Kann nur der Developer ändern</small>`:`<select data-role-of="${esc(m.uid)}" aria-label="Rolle von ${esc(m.email||"")}"><option value="member"${!["admin","demo","dev"].includes(m.role)?" selected":""}>Mitarbeiter</option><option value="admin"${m.role==="admin"?" selected":""}>Admin</option><option value="demo"${m.role==="demo"?" selected":""}>Demo</option>${isDev?`<option value="dev"${m.role==="dev"?" selected":""}>Developer</option>`:""}</select><button data-del="${esc(m.uid)}">Entfernen</button>`}</div>`}).join("")}</div>`;
   box.querySelectorAll("[data-ok]").forEach(b=>b.onclick=async()=>{const r=req.find(x=>x.uid===b.dataset.ok);if(!r)return;b.disabled=true;
     try{const bt=fs.batch();const role=b.dataset.as==="demo"?"demo":b.dataset.as==="staff"?"staff":"member";bt.set(fs.doc("team/"+r.uid),{email:r.email||"",name:r.name||"",role,ts:Date.now(),by:FB.user.email||""});bt.delete(fs.doc("requests/"+r.uid));await bt.commit();toast((r.email||"Konto")+(role==="demo"?" hat jetzt einen Demo-Zugang.":role==="staff"?" sieht jetzt nur den Dienstplan.": " ist als Mitarbeiter freigeschaltet."))}catch(e){toast("Freischalten hat nicht geklappt.")}renderTeam()});

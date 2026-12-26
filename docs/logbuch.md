@@ -7,6 +7,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - V 26.12. E: Startseite hat oben links drei Striche mit Cocktailstation, Bondrucker, Hell/Dunkel, Team und Abmelden
 - V 26.12. F: Kreuz-Bestellungen zwischen den Theken. Oben auch Speisen, unten auch Pils und Radler vom Fass. Gast bekommt Bon mit Nummer am Drucker seiner Theke und holt an der anderen ab, dort ist die Bestellung gelb gestrichelt mit „! Bon von oben/unten, Gast kommt mit Zettel“. Neuer zweiter Bondrucker „obere Theke“ im Foyer unter „Bondrucker“. Offen: Drucker oben einrichten
 - V 26.12. G: Glühwein wird unten gemacht. Unten normal auf der Karte, oben unter „Von unten (Bon mitgeben)“
+- V 26.12. S: Team geht als ganze Seite auf, kompakter, mit Zurück-Pfeil und zeigt auch alle Namen, die noch nicht angemeldet sind
 - V 26.12. R: Leiste unten nur noch Start, Kalender, Team (nur Admins) und Einstellungen. In Einstellungen Hell/Dunkel, alle Bondrucker (Foyer, oben, Mondo Theke und Küche), Mein Konto mit Abmelden und die Version
 - V 26.12. Q: Hinweise auf der Startseite wieder etwas länger mit Pfeil („Du musst noch für 11. bis 17. Januar abstimmen“, „Du bist eingeteilt am Sa 16.01.“)
 - V 26.12. O/P: Zurück-Pfeil oben links auf jeder Seite. Startseite zeigt Hinweise nur noch als kurze Stichworte (Bitte abstimmen, 10 neue Termine, Du bist eingeteilt), Details beim Antippen im Dienstplan. „Als Nächstes“ springt nicht mehr hin und her (feste Reihenfolge, doppelte raus)
