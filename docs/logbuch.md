@@ -7,6 +7,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - V 26.12. E: Startseite hat oben links drei Striche mit Cocktailstation, Bondrucker, Hell/Dunkel, Team und Abmelden
 - V 26.12. F: Kreuz-Bestellungen zwischen den Theken. Oben auch Speisen, unten auch Pils und Radler vom Fass. Gast bekommt Bon mit Nummer am Drucker seiner Theke und holt an der anderen ab, dort ist die Bestellung gelb gestrichelt mit „! Bon von oben/unten, Gast kommt mit Zettel“. Neuer zweiter Bondrucker „obere Theke“ im Foyer unter „Bondrucker“. Offen: Drucker oben einrichten
 - V 26.12. G: Glühwein wird unten gemacht. Unten normal auf der Karte, oben unter „Von unten (Bon mitgeben)“
+- V 26.12. Z: Startseite wieder ruhiger, sechs Bereiche als Liste untereinander, nur Rot, keine kleine Schrift mehr (bunte Kacheln gefielen Robin nicht)
 - V 26.12. X/Y: Startseite fest ohne Wischen, sechs Kacheln (Außerhaus und „Als Nächstes“ weg), höchstens 5 Hinweise, Begrüßung mit Datum, neues Design mit farbigen Symbolen, Foyer rot hervorgehoben
 - V 26.12. V/W: Suchen unten in der Leiste mit eingebauter Hilfe für Fragen (z. B. „Wo schalte ich einen Mitarbeiter frei?“, „Wo finde ich den Umsatz?“), Startseite kompakter, Kacheln weiter oben, „Als Nächstes“ unter die Kacheln. Kalender klein als Zwei-Wochen-Raster, antippen zeigt Infos und Abstimmung. Offen: echte KI würde einen kostenpflichtigen Schlüssel und einen Server brauchen
 - V 26.12. U: Einstellungen als ganze Seite mit Liste (Ansicht, Drucker, Mein Konto, Version). Drucker und Konto öffnen eigene Seiten mit Zurück-Pfeil
