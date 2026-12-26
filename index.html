@@ -2759,7 +2759,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="23.12. C";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="26.12. A";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -4232,7 +4232,7 @@ async function fbStart(){
       if(s.exists){const r=(s.data()||{}).role||"member";{const an=(s.data()||{}).aname;if(an&&u.displayName!==an)u.updateProfile({displayName:an}).then(()=>{nameSync();if(DP.av[u.uid]){DP.av[u.uid].name=an;dpSaveAv()}}).catch(()=>{})}
         if(FB.role&&FB.role!==r){location.reload();return}
         FB.role=r;document.body.classList.toggle("lim",r==="member");if(r==="member"&&!["abr","plan","pack"].includes(S.tab))S.tab="plan";if(r==="member"&&!["foyer","dienst"].includes(AREA))setArea("foyer");if(r==="demo"){enterDemo();return}if(r==="staff"){enterStaff();return}
-        fbEnter();nameCheck();
+        fbEnter();nameCheck();pushRefresh();
         if((FB.role==="admin"||FB.role==="dev")&&!reqUnsub){/* Wunsch Robin 21.12.2026: Pausenreservierung für alle, "Nur Dienstplan" wird Mitarbeiter */fs.collection("team").get().then(q=>q.docs.forEach(d=>{if((d.data()||{}).role==="staff")d.ref.update({role:"member"}).catch(()=>{})})).catch(()=>{});$("teambtn").hidden=false;$("teambtn").onclick=openTeam;
           reqUnsub=fs.collection("requests").onSnapshot(q=>{FB.requests=q.docs.map(d=>Object.assign({uid:d.id},d.data()));const n=FB.requests.length;$("teamcount").hidden=!n;$("teamcount").textContent=n;if(!$("teammodal").hidden)renderTeam()},()=>{})}
       }else{
@@ -5971,7 +5971,7 @@ function dpAttach(staff){pdb=fbAdapter(FB.fs);DP_STAFF=!!staff;const err=()=>{DP
     if(main)dpMain(main);else{DP.got=true;if(!DP_STAFF&&dpAdmin())dpSaveMain();dpRerender()}},err);
   if(staff)return;
   FB.fs.collection("team").get().then(async q=>{const nm=await teamNames();q.docs.forEach(d=>{const v=d.data()||{};DP.team[d.id]={name:v.aname||nm[d.id]||v.name||"",email:v.email||"",role:v.role||"member"}});DP.teamGot=true;dpNames1();dpRerender()}).catch(()=>{})}
-function enterStaff(){setTimeout(nameCheck,0);DP_STAFF=true;document.body.classList.add("staffonly");agShow("none");$("teambtn").hidden=true;setSync(navigator.onLine!==false,"Dienstplan");dpAttach(true);setArea("dienst")}
+function enterStaff(){setTimeout(nameCheck,0);pushRefresh();DP_STAFF=true;document.body.classList.add("staffonly");agShow("none");$("teambtn").hidden=true;setSync(navigator.onLine!==false,"Dienstplan");dpAttach(true);setArea("dienst")}
 /* Namen (Wunsch Robin 21.12.2026): Admins ändern Namen (Team-Dokument aname, config/names), Namen ohne Konto stehen in plan/main ppl.
    Wer sich anmeldet und noch nicht zugeordnet ist, wählt seinen Namen aus den freien aus (ppl[id].uid = Konto, Schichten wandern mit) */
 /* Einmalig: Robins Liste der WhatsApp-Gruppe (21.12.2026). Wer schon mit gleichem Namen drin ist, kommt nicht doppelt */
@@ -6067,9 +6067,30 @@ function dpNotes(){const out=[];const me=dpMe();const L=dpEvents();const now=Dat
       const due=Object.keys(obj(L.reduce((o,e)=>(o[dpMon(e.date)]=1,o),{}))).filter(k=>dpFrist(k)<=now&&!obj(DP.wk[k]).pub&&dpAdd(k,6)>=t&&!s.x["pub_"+k]);
       due.slice(0,1).forEach(k=>out.push({c:"warn",go:"einteilen",seen:"pub_"+k,h:`<b>Abstimmung für die ${dpWkName(k)} ist vorbei</b><small>Jetzt einteilen und auf „Dienstplan fertig“ tippen, dann sehen alle ihre Schichten.</small>`}))}}
   return out}
-function dpNoteHtml(skip){const l=dpNotes().filter(n=>n.go!==skip);return l.length?`<div class="dp-notes">${l.map(n=>`<div class="dp-note ${n.c}"><button type="button" class="dp-note-go" data-dpgo="${n.go}">${n.h}</button>${n.seen?`<button type="button" class="dp-note-x" data-dpseen="${n.seen}" aria-label="Ausblenden" title="Ausblenden">×</button>`:""}</div>`).join("")}</div>`:""}
+/* Push-Nachrichten (seit 26.12.2026, wie in der KTG-App): Gerät meldet sich mit Firebase Cloud Messaging an, Token in push/<uid>.
+   Verschickt wird kostenlos per GitHub Action (scripts/push/send.mjs), kein Blaze-Tarif. Der Service Worker macht nur Push, kein Zwischenspeichern. */
+const PUSH_VAPID="";/* öffentlicher Web-Push-Schlüssel aus der Firebase-Konsole (Cloud Messaging, Web-Push-Zertifikate) */
+const PUSH_LS="casahub_push";
+function pushLs(v){try{if(v===undefined)return localStorage.getItem(PUSH_LS)||"";localStorage.setItem(PUSH_LS,v)}catch(e){return ""}}
+function pushIOSInstall(){return /iphone|ipad|ipod/i.test(navigator.userAgent)&&!(window.matchMedia&&matchMedia("(display-mode: standalone)").matches||navigator.standalone===true)}
+function pushOk(){return !!PUSH_VAPID&&"serviceWorker" in navigator&&"Notification" in window&&!!(FB&&FB.user&&FB.fs)}
+function pushShow(){return !!PUSH_VAPID&&!!(FB&&FB.user)&&!pushLs()&&!("Notification" in window&&Notification.permission==="denied")}
+async function pushToken(ask){if(!pushOk())return null;if(ask){const p=await Notification.requestPermission();if(p!=="granted")return false}else if(Notification.permission!=="granted")return null;
+  await loadScript("https://www.gstatic.com/firebasejs/"+FB_VER+"/firebase-messaging-compat.js");
+  const reg=await navigator.serviceWorker.register("firebase-messaging-sw.js");await navigator.serviceWorker.ready;
+  const m=firebase.messaging();const tok=await m.getToken({vapidKey:PUSH_VAPID,serviceWorkerRegistration:reg});if(!tok)return null;
+  await FB.fs.doc("push/"+FB.user.uid).set({tokens:firebase.firestore.FieldValue.arrayUnion(tok),ts:Date.now(),name:dpMe().n},{merge:true});
+  if(!FB.pushFg){FB.pushFg=1;m.onMessage(p=>{const n=p.notification||{};toast((n.title?n.title+": ":"")+(n.body||""))})}return tok}
+async function pushEnable(){if(pushIOSInstall()){toast("Auf dem iPhone gehen Benachrichtigungen nur, wenn der CaSa Hub über „Teilen“ und „Zum Home-Bildschirm“ installiert ist. Dann dort öffnen und hier tippen.");return}
+  if(!pushOk()){toast("Benachrichtigungen gehen auf diesem Gerät leider nicht.");return}
+  try{const t=await pushToken(true);if(t===false){toast("Benachrichtigungen wurden nicht erlaubt. Das lässt sich in den Einstellungen vom Handy ändern.");return}if(!t)throw 0;
+    pushLs("on");toast("Benachrichtigungen sind an.");dpRerender();dpNoteStart()}catch(e){toast("Einschalten hat nicht geklappt. Bitte später nochmal.")}}
+/* beim Start Token auffrischen, falls schon erlaubt */
+function pushRefresh(){if(pushLs()!=="on")return;setTimeout(()=>{pushToken(false).catch(()=>{})},4000)}
+function pushCard(){return pushShow()?`<div class="dp-notes"><div class="dp-note info"><button type="button" class="dp-note-go" data-dppush><b>Benachrichtigungen einschalten</b><small>Dann kommt aufs Handy, wenn es neue Termine oder Infos gibt, die Frist zum Abstimmen läuft oder du eingeteilt bist.</small></button><button type="button" class="dp-note-x" data-dppushx aria-label="Ausblenden" title="Ausblenden">×</button></div></div>`:""}
+function dpNoteHtml(skip){const l=dpNotes().filter(n=>n.go!==skip);return pushCard()+(l.length?`<div class="dp-notes">${l.map(n=>`<div class="dp-note ${n.c}"><button type="button" class="dp-note-go" data-dpgo="${n.go}">${n.h}</button>${n.seen?`<button type="button" class="dp-note-x" data-dpseen="${n.seen}" aria-label="Ausblenden" title="Ausblenden">×</button>`:""}</div>`).join("")}</div>`:"")}
 function dpNoteStart(){const el=$("dpnote");if(!el)return;let h="";try{h=dpNoteHtml()}catch(e){}el.innerHTML=h;el.hidden=!h}
-function dpNoteClick(T){const x=T.closest("[data-dpseen]");if(x){const w=x.dataset.dpseen;dpMark(w);if(AREA==="dienst"&&$("hubstart").hidden)renderArea();dpNoteStart();return true}
+function dpNoteClick(T){if(T.closest("[data-dppush]")){pushEnable();return true}if(T.closest("[data-dppushx]")){pushLs("x");if(AREA==="dienst"&&$("hubstart").hidden)renderArea();dpNoteStart();return true}const x=T.closest("[data-dpseen]");if(x){const w=x.dataset.dpseen;dpMark(w);if(AREA==="dienst"&&$("hubstart").hidden)renderArea();dpNoteStart();return true}
   const g=T.closest("[data-dpgo]");if(g){AS.tab.dienst=g.dataset.dpgo;if(AREA!=="dienst"||!$("hubstart").hidden)setArea("dienst");else renderArea();return true}return false}
 const DP_AV={ja:["Kann","ok"],vl:["Vielleicht","vl"],nein:["Kann nicht","no"]};
 function dpHead(e,extra){return `<div class="dp-head"><div class="dp-date"><b>${esc(e.wd?e.wd+", ":"")}${fdS(e.date)}${e.to?" bis "+fdS(e.to):""}${e.prio?` <span class="dp-prio">Wichtig</span>`:""}</b><span>${esc(e.name)}${e.room?`<small> ${esc(e.room)}</small>`:""}</span></div><div class="dp-time">${e.beg?`<b>Beginn ${esc(e.beg)}</b>`:`<b class="dp-muted">Zeit kommt noch</b>`}${e.end?`<small>bis ca. ${esc(e.end)}</small>`:""}${e.need?`<small>${e.need===1?"1 Person":e.need+" Leute"} gebraucht</small>`:""}</div>${extra||""}</div>`}

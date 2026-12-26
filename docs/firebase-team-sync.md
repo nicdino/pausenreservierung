@@ -52,3 +52,16 @@ match /plan/{doc} {
 }
 ```
 (`signedIn()` ggf. durch `request.auth != null` ersetzen, je nachdem wie die Hilfsfunktionen in den Regeln heißen.) Ohne die Regel funktioniert der Dienstplan nur auf dem jeweiligen Gerät, die App zeigt dann einen Hinweis.
+
+## Push-Nachrichten (seit 26.12.2026, kostenlos ohne Blaze)
+Wie in der KTG-App: kein Blaze-Tarif, keine Cloud Functions.
+- App: im Dienstplan und auf der Startseite „Benachrichtigungen einschalten“ (`pushEnable`). Das Gerät meldet sich bei Firebase Cloud Messaging an, der Token landet in `push/<uid>` (Feld `tokens`). `firebase-messaging-sw.js` im Hauptordner ist ein Service Worker nur für Push, ohne fetch-Handler, damit nichts zwischengespeichert wird. iPhone nur, wenn der CaSa Hub über „Zum Home-Bildschirm“ installiert ist.
+- Öffentlicher Web-Push-Schlüssel in `index.html`, Konstante `PUSH_VAPID` (Firebase-Konsole, Projekteinstellungen, Cloud Messaging, Web-Push-Zertifikate). Ist sie leer, ist Push in der App aus.
+- Verschicken: GitHub Action `.github/workflows/push.yml` alle 15 Minuten von 6 bis 23 Uhr, Skript `scripts/push/send.mjs` mit firebase-admin. Braucht das GitHub-Secret `FIREBASE_SERVICE_ACCOUNT` (JSON vom Dienstkonto, Firebase-Konsole, Projekteinstellungen, Dienstkonten, nie ins Repo). Das Repo ist öffentlich, GitHub Actions kostet dann nichts. Cloud Messaging ist bei Firebase kostenlos.
+- Was verschickt wird: neue Termine im Dienstplan, neue Infos, „Du bist eingeteilt“ wenn eine Woche fertig ist, Erinnerung zum Abstimmen Donnerstag ab 18 Uhr bis Freitag 12 Uhr (nur wer noch nicht alles beantwortet hat), für Admins „Abstimmung vorbei, jetzt einteilen“ und freitags ab 10 Uhr „Termine eintragen“. Gemerkt wird in `push/_state`, beim ersten Lauf wird nur der Stand gemerkt.
+- Firestore-Regel dazu:
+```
+match /push/{uid} {
+  allow read, write: if request.auth != null && request.auth.uid == uid;
+}
+```

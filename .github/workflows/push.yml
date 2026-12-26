@@ -1,0 +1,20 @@
+name: Push-Nachrichten Dienstplan
+# Kostenlos: öffentliches Repo, GitHub Actions + Firebase Cloud Messaging, kein Blaze-Tarif nötig.
+on:
+  schedule:
+    - cron: "*/15 5-21 * * *"   # alle 15 Minuten, 6 bis 23 Uhr (UTC-Zeiten)
+  workflow_dispatch: {}
+concurrency: { group: push, cancel-in-progress: false }
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults: { run: { working-directory: scripts/push } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund --ignore-scripts
+      - run: node send.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
