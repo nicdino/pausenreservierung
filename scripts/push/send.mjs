@@ -47,7 +47,7 @@ const av = {};
 const chat = [];
 for (const d of (await db.collection('plan').get()).docs) {
   if (d.id.startsWith('av_')) av[d.id.slice(3)] = (await readDoc(`plan/${d.id}`)) || {};
-  else if (d.id.startsWith('ch_')) { const m = await readDoc(`plan/${d.id}`); if (m && m.hl && m.t && m.x) chat.push(m); } // im Chat hervorgehobene Nachrichten
+  else if (d.id.startsWith('ch_')) { const m = await readDoc(`plan/${d.id}`); if (m && m.hl && m.t && (m.x || m.f)) { if (!m.x) m.x = m.f && /^image\//.test(m.f.ty || '') ? 'Hat ein Foto geschickt.' : 'Hat eine Datei geschickt.'; chat.push(m); } } // im Chat hervorgehobene Nachrichten
 }
 const team = Object.fromEntries((await db.collection('team').get()).docs.map(d => [d.id, d.data() || {}]));
 const tokens = {};

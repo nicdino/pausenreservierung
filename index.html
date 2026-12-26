@@ -1059,6 +1059,10 @@ html.fitv #view-area{display:flex;flex-direction:column;overflow:hidden;min-heig
 html.fitv .ch-wrap{flex:1 1 auto!important;height:auto!important;min-height:0!important}html.fitv .kc-rest{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 html.fitv .ch-list{overscroll-behavior:contain}
 #teammodal>.modal-box{display:flex!important;flex-direction:column;overflow:hidden!important}#teammodal>.modal-box>*{flex:none}#teammodal #tmbody{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.ch-send{flex:none;width:44px;height:44px;padding:0!important;display:grid!important;place-items:center;border-radius:22px!important}.ch-hl{flex:none;padding:0 10px!important}#chx{white-space:pre-wrap}#chx{min-width:0;flex:1}.ch-att{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.ch-img{display:block;border:0;padding:0;background:none;cursor:pointer;margin:2px 0;border-radius:10px;overflow:hidden;max-width:100%}.ch-img img{display:block;max-width:min(240px,100%);height:auto;border-radius:10px}
+.ch-file{display:flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;text-align:left;border-radius:10px;padding:8px 10px;cursor:pointer;margin:2px 0;max-width:100%}.ch-file span{display:grid;min-width:0}.ch-file b{overflow-wrap:anywhere;font-size:14px}.ch-file small{font-size:12px;color:var(--muted)}
+#chview{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:max(12px,env(safe-area-inset-top,0px)) 12px max(12px,env(safe-area-inset-bottom,0px))}#chview[hidden]{display:none}#chview img{max-width:100%;max-height:calc(100% - 70px);object-fit:contain;border-radius:6px}.chv-b{display:flex;gap:10px}.chv-b a{display:inline-flex;align-items:center;text-decoration:none;background:#fff;color:#111}
 .ch-wrap{display:flex;flex-direction:column;height:calc(100dvh - 170px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:300px}
 .ch-list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:4px 2px 10px}
 .ch-day{align-self:center;font-size:12px;font-weight:700;color:var(--muted);margin:8px 0 2px}
@@ -2861,7 +2865,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="26.12. Z9";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="26.12. Z10";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -6380,19 +6384,19 @@ function kalView(){const ad=!DP_STAFF&&dpAdmin();if(ad&&DP.got&&!dpT&&JSON.strin
 /* Gruppenchat (Wunsch Robin 26.12.2026): ersetzt die WhatsApp-Gruppe. Nachricht, von wem, wann. Admins können eine Nachricht hervorheben, nur dann kommt eine Push-Nachricht.
    Firestore plan/ch_<zeit>_<uid> {u,n,x,t,hl}, kommt über denselben Listener wie der Dienstplan. Gelesen merkt sich das Gerät (casahub_chat_seen) */
 const CH_LS="casahub_chat_seen";let CH_HL=false;
-const chatList=()=>Object.keys(obj(DP.ch)).map(k=>Object.assign({k},DP.ch[k])).filter(m=>m&&m.x&&m.t).sort((a,b)=>a.t-b.t).slice(-300);
+const chatList=()=>Object.keys(obj(DP.ch)).map(k=>Object.assign({k},DP.ch[k])).filter(m=>m&&(m.x||m.f)&&m.t).sort((a,b)=>a.t-b.t).slice(-300);
 function chatSeen(){return +localStorage.getItem(CH_LS)||0}
 function chatSync(){const L=chatList(),me=dpMe();const last=L.filter(m=>m.u!==me.id).pop();const dot=document.querySelector("#tbar .tb-dot");
   if(AREA==="chat"&&!document.getElementById("view-area").hidden){if(L.length)localStorage.setItem(CH_LS,String(L[L.length-1].t));chatPaint()}
   if(dot)dot.hidden=!(last&&last.t>chatSeen()&&AREA!=="chat");const un=AREA==="chat"&&!$("view-area").hidden?0:L.filter(m=>m.u!==me.id&&m.t>chatSeen()).length;const tn=document.querySelector("#tbar .tb-num");if(tn){tn.hidden=!un;tn.textContent=un>99?"99+":String(un)}if(dot&&un)dot.hidden=true}
 function chatMsg(m,me,prev){const mine=m.u===me.id;const d=new Date(m.t);const day=d.toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"numeric"});const pd=prev?new Date(prev.t).toDateString():"";
   const ad=!DP_STAFF&&dpAdmin();
-  return (pd!==d.toDateString()?`<div class="ch-day">${esc(day)}</div>`:"")+`<div class="ch-m${mine?" me":""}${m.hl?" hl":""}"><div class="ch-b">${mine?"":`<b>${esc(m.n||"Ohne Namen")}</b>`}${m.hl?`<em>Wichtig</em>`:""}<p>${esc(m.x)}</p><small>${d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})}${mine?` <button type="button" class="ch-del" data-chdel="${esc(m.k)}">${AS.delq==="ch"+m.k?"Wirklich löschen?":"Löschen"}</button>`:""}</small></div></div>`}
+  return (pd!==d.toDateString()?`<div class="ch-day">${esc(day)}</div>`:"")+`<div class="ch-m${mine?" me":""}${m.hl?" hl":""}"><div class="ch-b">${mine?"":`<b>${esc(m.n||"Ohne Namen")}</b>`}${m.hl?`<em>Wichtig</em>`:""}${chatAtt(m)}${m.x?`<p>${esc(m.x)}</p>`:""}<small>${d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})}${mine?` <button type="button" class="ch-del" data-chdel="${esc(m.k)}">${AS.delq==="ch"+m.k?"Wirklich löschen?":"Löschen"}</button>`:""}</small></div></div>`}
 function chatPaint(){const box=document.getElementById("chlist");if(!box)return;const me=dpMe();const L=chatList();const atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<80;
   box.innerHTML=L.length?L.map((m,i)=>chatMsg(m,me,L[i-1])).join(""):`<div class="m-empty">Noch keine Nachrichten. Schreib die erste.</div>`;if(atEnd||!box.dataset.init){box.scrollTop=box.scrollHeight;box.dataset.init=1}}
 function chatView(){const ad=!DP_STAFF&&dpAdmin();setTimeout(()=>{const L=chatList();if(L.length)localStorage.setItem(CH_LS,String(L[L.length-1].t));chatPaint();chatSync()},0);
   return `<div class="ch-wrap">${pdb?"":`<p class="dp-muted">Der Chat geht nur mit Anmeldung.</p>`}<div class="ch-list" id="chlist"></div>
-    <div class="ch-in">${ad?`<button type="button" class="ch-hl" data-chhl aria-pressed="${CH_HL}" title="Nachricht hervorheben, dann bekommen alle eine Benachrichtigung aufs Handy">${CH_HL?"Wichtig ✓":"Wichtig"}</button>`:""}<textarea id="chx" rows="1" maxlength="2000" placeholder="${CH_HL?"Wichtige Nachricht an alle, kommt aufs Handy":"Nachricht schreiben"}" aria-label="Nachricht"></textarea><button type="button" class="btn-solid ch-send" data-chsend aria-label="Senden">Senden</button></div></div>`}
+    <div class="ch-in">${ad?`<button type="button" class="ch-hl" data-chhl aria-pressed="${CH_HL}" title="Nachricht hervorheben, dann bekommen alle eine Benachrichtigung aufs Handy">${CH_HL?"Wichtig ✓":"Wichtig"}</button>`:""}<label class="ch-att" title="Foto oder Datei anhängen" aria-label="Foto oder Datei anhängen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg><input type="file" data-chfile hidden></label><textarea id="chx" rows="1" maxlength="2000" placeholder="${CH_HL?"Wichtig an alle":"Nachricht"}" aria-label="Nachricht"></textarea><button type="button" class="btn-solid ch-send" data-chsend aria-label="Senden" title="Senden"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div></div>`}
 async function chatSend(){const i=$("chx");const x=(i.value||"").trim();if(!x){i.focus();return}if(!pdb){toast("Der Chat geht nur mit Anmeldung.");return}
   const me=dpMe(),t=Date.now(),k="ch_"+t.toString(36)+"_"+me.id;const m=Object.assign({u:me.id,n:me.n,x:x.slice(0,2000),t},CH_HL?{hl:1}:{});
   DP.ch=obj(DP.ch);DP.ch[k]=m;i.value="";const hl=CH_HL;CH_HL=false;renderArea();setTimeout(()=>{const n=$("chx");if(n)n.focus()},30);
@@ -6400,7 +6404,38 @@ async function chatSend(){const i=$("chx");const x=(i.value||"").trim();if(!x){i
 function chatClick(T,g){let b;
   if(b=g("data-chsend")){chatSend();return}
   if(b=g("data-chhl")){CH_HL=!CH_HL;const v=$("chx").value;renderArea();const n=$("chx");if(n){n.value=v;n.focus()}return}
-  if(b=g("data-chdel")){const k=b.dataset.chdel;if(AS.delq!=="ch"+k){AS.delq="ch"+k;chatPaint();return}AS.delq=null;delete DP.ch[k];chatPaint();if(pdb)pdb.doc("plan/"+k).delete().catch(()=>toast("Löschen hat nicht geklappt."));return}}
+  if(b=g("data-chf")){chatOpenFile(b.dataset.chf);return}
+  if(b=g("data-chdel")){const k=b.dataset.chdel;if(AS.delq!=="ch"+k){AS.delq="ch"+k;chatPaint();return}AS.delq=null;const om=obj(DP.ch)[k];if(om&&om.f&&om.f.id&&pdb){const n=om.f.np||0;pdb.doc("config/chf_"+om.f.id).delete().catch(()=>{});for(let i=0;i<n;i++)pdb.doc("config/chf_"+om.f.id+"__p"+i).delete().catch(()=>{})}delete DP.ch[k];chatPaint();if(pdb)pdb.doc("plan/"+k).delete().catch(()=>toast("Löschen hat nicht geklappt."));return}}
+/* Fotos und Dateien im Chat (Wunsch Robin 26.12.2026): Datei liegt in config/chf_<id> (ohne Blaze, kein Firebase Storage, große Dateien teilt fbAdapter in Stücke),
+   die Nachricht hat f:{id,n,ty,sz,th,w,h,np}. Fotos werden verkleinert (max. 1600 px), th ist ein kleines Vorschaubild direkt in der Nachricht. Dateien bis 3 MB */
+const CHF={};
+function chatAtt(m){const f=m.f;if(!f||!f.id)return "";const th=typeof f.th==="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(f.th)?f.th:"";
+  if(th)return `<button type="button" class="ch-img" data-chf="${esc(m.k)}" aria-label="Foto öffnen"><img src="${th}" alt="Foto"${f.w&&f.h?` width="${+f.w}" height="${+f.h}"`:""}></button>`;
+  const kb=f.sz?(f.sz>1048576?(f.sz/1048576).toFixed(1).replace(".",",")+" MB":Math.max(1,Math.round(f.sz/1024))+" KB"):"";
+  return `<button type="button" class="ch-file" data-chf="${esc(m.k)}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/></svg><span><b>${esc(f.n||"Datei")}</b><small>${kb}${kb?", ":""}antippen zum Öffnen</small></span></button>`}
+function chatImg(file,max,q){return new Promise((ok,no)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const r=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));const w=Math.max(1,Math.round(im.naturalWidth*r)),h=Math.max(1,Math.round(im.naturalHeight*r));const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);ok({d:c.toDataURL("image/jpeg",q),w,h})};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error("bild"))};im.src=u})}
+function chatRead(file){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(file)})}
+async function chatFile(file){if(!file)return;if(!pdb){toast("Der Chat geht nur mit Anmeldung.");return}
+  const isImg=/^image\//.test(file.type)&&!/svg/.test(file.type);if(!isImg&&file.size>3*1048576){toast("Die Datei ist zu groß, höchstens 3 MB.");return}
+  toast(isImg?"Foto wird geschickt …":"Datei wird geschickt …");
+  let d,f;try{if(isImg){const big=await chatImg(file,1600,.8),sm=await chatImg(file,360,.6);d=big.d;f={th:sm.d,w:sm.w,h:sm.h,ty:"image/jpeg",n:(file.name||"Foto").replace(/\.[^.]+$/,"")+".jpg"}}else{d=await chatRead(file);f={ty:file.type||"application/octet-stream",n:file.name||"Datei"}}}
+  catch(e){toast(isImg?"Das Foto konnte nicht gelesen werden. Versuch es als Datei oder mach ein Bildschirmfoto.":"Die Datei konnte nicht gelesen werden.");return}
+  const me=dpMe(),t=Date.now(),id=t.toString(36)+Math.random().toString(36).slice(2,6),k="ch_"+t.toString(36)+"_"+me.id;const doc={d,n:f.n,ty:f.ty};
+  const j=JSON.stringify(doc).length;f.id=id;f.sz=Math.round(d.length*.75);f.np=j>300000?Math.ceil(j/300000):0;CHF[id]=doc;
+  const i=$("chx");const x=i?(i.value||"").trim().slice(0,2000):"";const m=Object.assign({u:me.id,n:me.n,x,t,f},CH_HL?{hl:1}:{});
+  DP.ch=obj(DP.ch);DP.ch[k]=m;if(i)i.value="";const hl=CH_HL;CH_HL=false;renderArea();
+  try{await pdb.doc("config/chf_"+id).set(doc);await pdb.doc("plan/"+k).set(m);toast(hl?"Wichtige Nachricht ist raus, alle bekommen sie aufs Handy.":isImg?"Foto ist raus.":"Datei ist raus.")}
+  catch(e){delete DP.ch[k];chatPaint();toast("Hat nicht geklappt. Zu groß oder kein Internet?")}}
+async function chatOpenFile(k){const m=obj(DP.ch)[k];if(!m||!m.f)return;const f=m.f;const img=/^image\//.test(f.ty||"");
+  let w=null;if(!img){try{w=window.open("","_blank")}catch(e){}}
+  let doc=CHF[f.id];if(!doc){toast("Wird geladen …");try{const s=await pdb.doc("config/chf_"+f.id).get();doc=s.exists?s.data():null;if(doc)CHF[f.id]=doc}catch(e){doc=null}}
+  if(!doc||typeof doc.d!=="string"||!/^data:[\w.+\/-]*;base64,/.test(doc.d)){if(w)w.close();toast("Die Datei ist nicht mehr da oder es fehlt Internet.");return}
+  const bin=atob(doc.d.slice(doc.d.indexOf(",")+1));const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
+  const ty=img?"image/jpeg":String(doc.ty||f.ty||"application/octet-stream").replace(/[^\w.+\/-]/g,"");const url=URL.createObjectURL(new Blob([a],{type:/html|xml|svg|javascript/.test(ty)?"application/octet-stream":ty}));
+  if(img){let v=$("chview");if(!v){v=document.createElement("div");v.id="chview";v.innerHTML=`<img alt="Foto"><div class="chv-b"><a class="ghost" download>Speichern</a><button type="button" class="btn-solid" data-chvx>Schließen</button></div>`;document.body.appendChild(v);v.addEventListener("click",e=>{if(e.target===v||e.target.closest("[data-chvx]"))v.hidden=true})}
+    v.querySelector("img").src=url;const dl=v.querySelector("a");dl.href=url;dl.download=f.n||"foto.jpg";v.hidden=false;return}
+  if(w){w.location.href=url}else{const l=document.createElement("a");l.href=url;l.download=f.n||"datei";l.target="_blank";document.body.appendChild(l);l.click();l.remove()}}
+document.addEventListener("change",e=>{const t=e.target;if(t&&t.matches&&t.matches("[data-chfile]")){const f=t.files&&t.files[0];t.value="";chatFile(f)}});
 document.addEventListener("keydown",e=>{if(e.target&&e.target.id==="chx"&&e.key==="Enter"&&!e.shiftKey&&!/Mobi|iPhone|Android/.test(navigator.userAgent)){e.preventDefault();chatSend()}});
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="chx"){e.target.style.height="auto";e.target.style.height=Math.min(140,e.target.scrollHeight)+"px"}});
 /* To-do-Liste (Wunsch Robin 26.12.2026): nur Admins, Überschrift und kleine Infos, abhaken wenn erledigt. Firestore plan/todo {items:[{id,h,x,by,t,done,dt}]}, lokal casahub_todo */
