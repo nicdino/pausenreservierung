@@ -2759,7 +2759,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="26.12. A";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="26.12. B";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -6069,7 +6069,7 @@ function dpNotes(){const out=[];const me=dpMe();const L=dpEvents();const now=Dat
   return out}
 /* Push-Nachrichten (seit 26.12.2026, wie in der KTG-App): Gerät meldet sich mit Firebase Cloud Messaging an, Token in push/<uid>.
    Verschickt wird kostenlos per GitHub Action (scripts/push/send.mjs), kein Blaze-Tarif. Der Service Worker macht nur Push, kein Zwischenspeichern. */
-const PUSH_VAPID="";/* öffentlicher Web-Push-Schlüssel aus der Firebase-Konsole (Cloud Messaging, Web-Push-Zertifikate) */
+const PUSH_VAPID="BDr87uvXwl_jTxJj6IXWFKNUdjdB3rF4TSr1HdMrem9vAU9sBGNXO_b6K1ofr7xQQxGj8YHUJn-k52jsy7OfTQo";/* öffentlicher Web-Push-Schlüssel aus der Firebase-Konsole (Cloud Messaging, Web-Push-Zertifikate) */
 const PUSH_LS="casahub_push";
 function pushLs(v){try{if(v===undefined)return localStorage.getItem(PUSH_LS)||"";localStorage.setItem(PUSH_LS,v)}catch(e){return ""}}
 function pushIOSInstall(){return /iphone|ipad|ipod/i.test(navigator.userAgent)&&!(window.matchMedia&&matchMedia("(display-mode: standalone)").matches||navigator.standalone===true)}
