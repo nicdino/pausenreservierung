@@ -7,6 +7,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - V 26.12. E: Startseite hat oben links drei Striche mit Cocktailstation, Bondrucker, Hell/Dunkel, Team und Abmelden
 - V 26.12. F: Kreuz-Bestellungen zwischen den Theken. Oben auch Speisen, unten auch Pils und Radler vom Fass. Gast bekommt Bon mit Nummer am Drucker seiner Theke und holt an der anderen ab, dort ist die Bestellung gelb gestrichelt mit „! Bon von oben/unten, Gast kommt mit Zettel“. Neuer zweiter Bondrucker „obere Theke“ im Foyer unter „Bondrucker“. Offen: Drucker oben einrichten
 - V 26.12. G: Glühwein wird unten gemacht. Unten normal auf der Karte, oben unter „Von unten (Bon mitgeben)“
+- V 26.12. U: Einstellungen als ganze Seite mit Liste (Ansicht, Drucker, Mein Konto, Version). Drucker und Konto öffnen eigene Seiten mit Zurück-Pfeil
 - V 26.12. T: Mitarbeiter dürfen ins Mondo: Tischplan, Orderman, Gästeliste und offene Rechnungen, bedienen und kassieren. Abrechnung, bezahlte Rechnungen, Veranstaltungen und Plan anpassen bleiben nur für Admins
 - V 26.12. S: Team geht als ganze Seite auf, kompakter, mit Zurück-Pfeil und zeigt auch alle Namen, die noch nicht angemeldet sind
 - V 26.12. R: Leiste unten nur noch Start, Kalender, Team (nur Admins) und Einstellungen. In Einstellungen Hell/Dunkel, alle Bondrucker (Foyer, oben, Mondo Theke und Küche), Mein Konto mit Abmelden und die Version

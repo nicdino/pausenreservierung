@@ -968,10 +968,13 @@ table.list td .sz{color:var(--muted)}
 #teambtn .badge{margin-left:auto;background:var(--accent);color:var(--on-accent);border-radius:99px;font-size:12px;padding:1px 7px}
 .tmlist{display:grid;gap:4px}
 /* Team als ganze Seite, kompakt (Robin 26.12.2026) */
-#teammodal{padding:0;place-items:stretch;background:var(--bg)}
-#teammodal>.modal-box{max-width:none;width:100%;height:100%;max-height:none!important;border:0;border-radius:0;box-shadow:none;padding:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(84px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));align-content:start;gap:8px}
-#teammodal>.modal-box>*{width:100%;max-width:900px;margin-inline:auto}
+#teammodal,#fprnmodal{padding:0;place-items:stretch;background:var(--bg)}
+#teammodal>.modal-box,#fprnmodal>.modal-box{max-width:none;width:100%;height:100%;max-height:none!important;border:0;border-radius:0;box-shadow:none;padding:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(84px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));align-content:start;gap:8px}
+#teammodal>.modal-box>*,#fprnmodal>.modal-box>*{width:100%;max-width:900px;margin-inline:auto}
 .tm-head{display:flex;align-items:center;gap:10px}.tm-head h2{margin:0}
+#fprnbox .m-firm{display:grid;gap:12px}
+.set-list{display:grid;gap:8px}.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;font:inherit;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer}.set-row b{display:block;font-size:17px}.set-row small{display:block;color:var(--muted);font-size:13px;margin-top:2px}.set-row i{font-style:normal;font-size:26px;color:var(--muted)}
+.set-card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}.set-ver{margin-top:6px}
 #teammodal .tmrow{padding:6px 10px;gap:8px;border-radius:8px;font-size:14px}#teammodal .tmrow .who b{font-size:15px;word-break:normal}#teammodal .tmrow .who small{font-size:12px}
 #teammodal .tmrow select,#teammodal .tmrow button{padding:4px 8px;font-size:13px}#teammodal .rm-btns{display:none}
 .tmrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
@@ -2822,7 +2825,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="26.12. T";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="26.12. U";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -4950,21 +4953,25 @@ function fyPrint(k,manual){const c=AX.printers.foyer;if(!manual&&!(c&&c.auto))re
   const [g,w]=fyOps(k,r,!!r.pr);printJobs([{p:"foyer",ops:g,html:fyHtml(g)},{p:"foyer",ops:w,html:fyHtml(w)}]);
   r.pr=Date.now();saveRes(k)}
 /* Einstellungen (Robin 26.12.2026): Ansicht, alle Bondrucker, Konto und Version an einer Stelle */
-function fyPrnOpen(){const ad=!LIM()&&!document.body.classList.contains("staffonly");const u=typeof FB!=="undefined"&&FB&&FB.user;const R0={dev:"Developer",admin:"Admin",member:"Mitarbeiter",staff:"Mitarbeiter",demo:"Demo"};
-  $("fprnbox").innerHTML=`<form class="m-firm" id="fprnform"><h3 class="m-h">Einstellungen</h3>
-    <fieldset class="m-prn"><legend>Ansicht</legend><button type="button" class="ghost" data-set="theme">${isDark()?"Auf Hell umstellen":"Auf Dunkel umstellen"}</button></fieldset>
-    ${ad?`<fieldset class="m-prn"><legend>Bondrucker</legend><p class="sub">Alle Drucker an einer Stelle. Eintragen, Testdruck machen und unten speichern.</p></fieldset>${prnBox("foyer")}${prnBox("fyo")}${prnBox("theke")}${prnBox("kueche")}
-    <div class="field"><label for="p-beleg">Mondo: Belege und Bewirtungsbelege drucken auf</label><select id="p-beleg" name="beleg"><option value="theke"${AX.printers.beleg==="theke"?" selected":""}>Drucker Theke</option><option value="kueche"${AX.printers.beleg==="kueche"?" selected":""}>Drucker Küche</option><option value="dialog"${AX.printers.beleg==="dialog"?" selected":""}>Druckfenster</option></select></div>`:""}
-    <fieldset class="m-prn"><legend>Mein Konto</legend>${u?`<div><b style="font-size:18px">${esc(u.displayName||"Ohne Namen")}</b><br><span class="dp-muted">${esc(u.email||"")}</span><br><small class="dp-muted">${esc(R0[FB.role]||"")}</small></div><button type="button" class="ghost" data-set="out">Abmelden</button><button type="button" class="ghost" data-set="new">Abmelden und neues Konto erstellen</button>`:`<p class="sub">Nicht angemeldet.</p><button type="button" class="ghost" data-set="login">Anmelden</button>`}</fieldset>
-    <p class="sub">Version ${esc(APP_STAND)}</p>
-    <div class="m-pay">${ad?`<button class="btn-solid" type="submit">Speichern</button>`:""}<button class="ghost" type="button" id="fprnx">Schließen</button></div></form>`;$("fprnmodal").hidden=false}
+function fyPrnOpen(pg){pg=pg||"";const ad=!LIM()&&!document.body.classList.contains("staffonly");const u=typeof FB!=="undefined"&&FB&&FB.user;const R0={dev:"Developer",admin:"Admin",member:"Mitarbeiter",staff:"Mitarbeiter",demo:"Demo"};
+  const back=`<button class="ghost es-back" type="button" data-set="${pg?"main":"close"}" aria-label="Zurück"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+  const row=(k,t,sub)=>`<button type="button" class="set-row" data-set="${k}"><span><b>${t}</b>${sub?`<small>${sub}</small>`:""}</span><i aria-hidden="true">›</i></button>`;
+  let h;
+  if(pg==="prn"&&ad)h=`<form class="m-firm" id="fprnform"><div class="tm-head">${back}<h2>Drucker</h2></div><p class="sub">Alle Bondrucker an einer Stelle. Eintragen, Testdruck machen und unten speichern.</p>${prnBox("foyer")}${prnBox("fyo")}${prnBox("theke")}${prnBox("kueche")}
+    <div class="field"><label for="p-beleg">Mondo: Belege und Bewirtungsbelege drucken auf</label><select id="p-beleg" name="beleg"><option value="theke"${AX.printers.beleg==="theke"?" selected":""}>Drucker Theke</option><option value="kueche"${AX.printers.beleg==="kueche"?" selected":""}>Drucker Küche</option><option value="dialog"${AX.printers.beleg==="dialog"?" selected":""}>Druckfenster</option></select></div>
+    <div class="m-pay"><button class="btn-solid" type="submit">Speichern</button></div></form>`;
+  else if(pg==="acc")h=`<div class="tm-head">${back}<h2>Mein Konto</h2></div>${u?`<div class="set-card"><b style="font-size:19px">${esc(u.displayName||"Ohne Namen")}</b><br><span class="dp-muted">${esc(u.email||"")}</span><br><small class="dp-muted">${esc(R0[FB.role]||"")}</small></div><button type="button" class="ghost" data-set="out">Abmelden</button><button type="button" class="ghost" data-set="new">Abmelden und neues Konto erstellen</button>`:`<p class="sub">Nicht angemeldet.</p><button type="button" class="btn-solid" data-set="login">Anmelden</button>`}`;
+  else h=`<div class="tm-head">${back}<h2>Einstellungen</h2></div><div class="set-list">${row("theme","Ansicht",isDark()?"Gerade dunkel, antippen für hell":"Gerade hell, antippen für dunkel")}${ad?row("prn","Drucker","Bondrucker Foyer, obere Theke, Mondo Theke und Küche"):""}${row("acc","Mein Konto",u?esc(u.displayName||u.email||""):"Nicht angemeldet")}</div><p class="sub set-ver">Version ${esc(APP_STAND)}</p>`;
+  $("fprnbox").innerHTML=h;$("fprnbox").scrollTop=0;$("fprnmodal").hidden=false}
 document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("#fprnbox [data-set]");if(!b)return;const k=b.dataset.set;
-  if(k==="theme"){$("themebtn").click();b.textContent=isDark()?"Auf Hell umstellen":"Auf Dunkel umstellen";return}
+  if(k==="theme"){$("themebtn").click();fyPrnOpen();return}
+  if(k==="main"||k==="prn"||k==="acc"){fyPrnOpen(k==="main"?"":k);return}
+  if(k==="close"){$("fprnmodal").hidden=true;setTimeout(tbarSync,30);return}
   if(k==="login"){$("loginbtn").click();return}
   if(k==="new")try{localStorage.setItem("casahub_reg","1")}catch(x){}
   try{await FB.auth.signOut()}catch(x){}location.reload()});
 $("fprnmodal").addEventListener("click",e=>{const T=e.target;const g=s=>T.closest("["+s+"]");if(T===$("fprnmodal")||T.closest("#fprnx")){$("fprnmodal").hidden=true;return}prnClick(g)});
-$("fprnmodal").addEventListener("submit",e=>{e.preventDefault();savePrn(e.target);$("fprnmodal").hidden=true;toast("Gespeichert.")});
+$("fprnmodal").addEventListener("submit",e=>{e.preventDefault();savePrn(e.target);fyPrnOpen();toast("Drucker gespeichert.")});
 $("fprnbtn").onclick=()=>{fyPrnOpen();sideOpen(false)};
 
 /* ---------- Cocktailstation (Foyer) ----------
