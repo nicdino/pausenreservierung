@@ -44,7 +44,11 @@ async function readDoc(path) {
 
 const main = (await readDoc('plan/main')) || {};
 const av = {};
-for (const d of (await db.collection('plan').get()).docs) if (d.id.startsWith('av_')) av[d.id.slice(3)] = (await readDoc(`plan/${d.id}`)) || {};
+const chat = [];
+for (const d of (await db.collection('plan').get()).docs) {
+  if (d.id.startsWith('av_')) av[d.id.slice(3)] = (await readDoc(`plan/${d.id}`)) || {};
+  else if (d.id.startsWith('ch_')) { const m = await readDoc(`plan/${d.id}`); if (m && m.hl && m.t && m.x) chat.push(m); } // im Chat hervorgehobene Nachrichten
+}
 const team = Object.fromEntries((await db.collection('team').get()).docs.map(d => [d.id, d.data() || {}]));
 const tokens = {};
 for (const d of (await db.collection('push').get()).docs) if (d.id !== '_state') { const t = (d.data() || {}).tokens; if (Array.isArray(t) && t.length) tokens[d.id] = t; }
@@ -86,7 +90,7 @@ if (quiet && !first) {
   // Beim allerersten Lauf nur merken, was schon da ist, damit keine alten Sachen verschickt werden
   st.ev = events.map(e => e.id); st.n = Math.max(0, ...news.map(x => x.t));
   Object.keys(wk).forEach(k => { if (wk[k] && wk[k].pub) st.pub[k] = wk[k].pub; });
-  st.init = Date.now();
+  st.init = Date.now(); st.ch = Math.max(0, ...chat.map(m => m.t));
   console.log('Erster Lauf, Stand gemerkt.');
 } else {
   // 1. Neue Termine im Dienstplan
@@ -102,6 +106,11 @@ if (quiet && !first) {
   const nn = news.filter(x => x.t > (st.n || 0)).sort((a, b) => a.t - b.t);
   if (C.news) for (const x of nn) await send(allUids.filter(u => u !== x.uid), `Info${x.by ? ' von ' + first1(x.by) : ''}`, x.x.length > 180 ? x.x.slice(0, 180) + ' …' : x.x, 'news');
   if (nn.length) st.n = Math.max(...nn.map(x => x.t));
+
+  // 2b. Im Chat hervorgehobene Nachrichten (nur die kommen aufs Handy, Wunsch Robin 26.12.2026)
+  const nc = chat.filter(m => m.t > (st.ch || 0)).sort((a, b) => a.t - b.t);
+  if (C.news) for (const m of nc) await send(allUids.filter(u => u !== m.u), `Wichtig von ${first1(m.n) || 'CaSa'}`, m.x.length > 180 ? m.x.slice(0, 180) + ' …' : m.x, 'chat');
+  if (nc.length) st.ch = Math.max(...nc.map(m => m.t));
 
   // 3. Dienstplan fertig: jeder Eingeteilte bekommt seine Schichten
   for (const k of Object.keys(wk)) {

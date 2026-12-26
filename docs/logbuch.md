@@ -7,6 +7,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - V 26.12. E: Startseite hat oben links drei Striche mit Cocktailstation, Bondrucker, Hell/Dunkel, Team und Abmelden
 - V 26.12. F: Kreuz-Bestellungen zwischen den Theken. Oben auch Speisen, unten auch Pils und Radler vom Fass. Gast bekommt Bon mit Nummer am Drucker seiner Theke und holt an der anderen ab, dort ist die Bestellung gelb gestrichelt mit „! Bon von oben/unten, Gast kommt mit Zettel“. Neuer zweiter Bondrucker „obere Theke“ im Foyer unter „Bondrucker“. Offen: Drucker oben einrichten
 - V 26.12. G: Glühwein wird unten gemacht. Unten normal auf der Karte, oben unter „Von unten (Bon mitgeben)“
+- V 26.12. Z3/Z4: Push nur noch drei Nachrichten (Jetzt abstimmen einmal pro Woche, Dienstplan ist draußen, wichtige Nachrichten). Neuer Gruppenchat unten in der Leiste, Admins können Nachrichten als „Wichtig“ schicken, nur die kommen aufs Handy. Offen: mit echten Konten testen, Firebase-Regel für plan/ erlaubt Mitarbeitern schon das Schreiben
 - V 26.12. Z2: Robin automatisch bei jedem Termin eingeteilt (hellgrün), zählt nicht bei „Dazu gebraucht“, raus mit „Kann nicht“ oder Abwählen
 - V 26.12. Z: Startseite wieder ruhiger, sechs Bereiche als Liste untereinander, nur Rot, keine kleine Schrift mehr (bunte Kacheln gefielen Robin nicht)
 - V 26.12. X/Y: Startseite fest ohne Wischen, sechs Kacheln (Außerhaus und „Als Nächstes“ weg), höchstens 5 Hinweise, Begrüßung mit Datum, neues Design mit farbigen Symbolen, Foyer rot hervorgehoben
