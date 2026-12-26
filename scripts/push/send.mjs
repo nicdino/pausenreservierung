@@ -30,8 +30,8 @@ const dm = iso => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
 const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 const wd = iso => WD[new Date(`${iso}T12:00:00Z`).getUTCDay()];
 const wkName = k => `Woche ${dm(k)} bis ${dm(add(k, 6))}`;
-// Frist zum Abstimmen: Freitag vor der Woche, 12 Uhr (wie DP_FR_H in der App)
-const fristOver = k => today > add(k, -3) || (today === add(k, -3) && hour >= 12);
+// Abstimmung beendet der Admin selbst (wk[k].cl, seit 26.12.2026)
+const fristOver = k => !!(main.wk && main.wk[k] && main.wk[k].cl);
 
 // Daten liegen als JSON-Text im Feld j, große Dokumente in Teilen (__p0, __p1 …)
 async function readDoc(path) {
@@ -124,17 +124,12 @@ if (quiet && !first) {
       if (st.fr[key].includes(u)) continue;
       const ans = (av[u] || {}).ev || {};
       const open = inWk.filter(e => !ans[e.id]).length;
-      if (open) await send([u], 'Noch bis Freitag 12 Uhr abstimmen', `${open === 1 ? 'Ein Termin ist' : open + ' Termine sind'} in der ${wkName(k)} noch offen. Tipp an, wann du kannst.`, 'fr' + k);
+      if (open) await send([u], 'Bitte abstimmen', `${open === 1 ? 'Ein Termin ist' : open + ' Termine sind'} in der ${wkName(k)} noch offen. Tipp an, wann du kannst.`, 'fr' + k);
       st.fr[key].push(u);
     }
   }
 
-  // 5. Für Admins: Abstimmung vorbei, jetzt einteilen
-  for (const k of [...new Set(events.map(e => mon(e.date)))]) {
-    if ((wk[k] && wk[k].pub) || !fristOver(k) || k <= today || st.adm['pub_' + k]) continue; // nur Wochen, die noch nicht angefangen haben
-    if (C.adm) await send(admins, 'Abstimmung vorbei', `Jetzt die ${wkName(k)} einteilen und auf „Dienstplan fertig“ tippen.`, 'adm' + k);
-    st.adm['pub_' + k] = Date.now();
-  }
+  // 5. entfällt: Admins beenden die Abstimmung selbst
 
   // 6. Für Admins: Freitag ab 10 Uhr, Termine für die übernächste Woche bis Montag eintragen
   if (C.admEv && (wday || 7) === (+C.admEvD || 5) && hour >= (+C.admEvH || 0)) {
