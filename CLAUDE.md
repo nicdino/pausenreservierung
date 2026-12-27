@@ -76,7 +76,7 @@ Nico und Robin arbeiten beide mit Claude Code an diesem Repo, jeder in seinen ei
 
 ## Arbeitsweise
 
-- Änderungen an `index.html` direkt auf `main` committen und pushen, Nico und Robin wollen nichts manuell hochladen.
+- Seit 27.12.2026 (Wunsch Nico): Änderungen an der App landen erst auf der Testversion (Branch `staging`, https://nicdino.github.io/pausenreservierung/staging/), außer Nico oder Robin sagen ausdrücklich „direkt live“. Sagt einer „übernehmen“ oder „live stellen“, kommt der Stand von `staging` nach `main` (mergen, nicht überschreiben). Das gilt für Nico und Robin gleich. Vorher immer `main` nach `staging` mergen, damit die Testversion nichts von Live verliert. `CLAUDE.md` und `docs/` gehen immer direkt auf `main`, sonst sieht die andere Sitzung sie nicht. Pushen macht Claude selbst, Nico und Robin wollen nichts manuell hochladen.
 - Die Datei ist riesig: gezielt mit `grep` suchen und mit kleinen Edits arbeiten, nie komplett neu schreiben.
 - Nach jeder Änderung die Skripte auf Syntaxfehler prüfen (z. B. jeden `<script>`-Block mit `node` und `new Function(...)` parsen). Zusätzlich die Seite einmal mit Playwright laden und auf Fehler (`pageerror`) prüfen, weil manche Fehler erst beim Ausführen auffallen (22.12.2026: loses `async` legte die ganze App lahm).
 - Bestehende Daten der Nutzer nicht kaputt machen: neue Felder immer mit Fallback lesen (`a.kb2.date||a.date` usw.).
