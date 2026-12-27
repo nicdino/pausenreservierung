@@ -3564,7 +3564,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="27.12. E13b";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="27.12. E14";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -5074,7 +5074,7 @@ function attachDb(){
     if(!DEMO&&!AX.fx.mordClr1){AX.mord={};AX.fx=Object.assign({},AX.fx,{mordClr1:Date.now()});axSave()}
     axFix27();axFixJaR();axFixJa();axFixJa("ja27c");gkGot.ax=true;gkFixSp();waFix();
     axRerender()},()=>{});
-  startPrintHub();barListen();
+  barMenuListen();startPrintHub();barListen();
 }
 
 /* ---------- Show-Modus der Druckzentrale ----------
@@ -5625,11 +5625,11 @@ const BAR_ALIAS={sp_pils05:"sp_pils",sp_radler05:"sp_radler"};
 const BAR_MENUS={std:{n:"Cocktails",ids:BAR_IDS},broet:{n:"Aperol, Lillet und Brötchen",ids:["aperol","lillet","gluehwein","b_gluehwein0","b_kaffee","b_schinken","b_kaese","b_salami","b_lachs"]},
   /* Zwei Theken mit je eigenem Laptop (Session Possible 27.12.2026, Wunsch Robin). Jedes Gerät wählt seine Theke (localStorage casahub_bar_st) */
   /* 26.12.2026 (Robin): unten Getränke plus Speisen (eigene Auswahl), Speisen gehen mit Nummer an die Speisenausgabe (k, nur als Station, so:1) und als Bon an den Foyer-Drucker. Oben dieselben Getränke plus Pils und Radler vom Fass */
-  /* 27.12.2026 (Robin): unten alles direkt ohne Bon (Speisen nur mit Nummer an die Speisenausgabe, nofb), nur Bier vom Fass gibt unten einen Bon zum Abholen oben */
+  /* 27.12.2026: unten Getränke direkt ohne Bon, Speisen mit Bon am unteren Drucker (Nico, der Gast steht unten) und Nummer an die Speisenausgabe, dazu Bier vom Fass gibt unten einen Bon zum Abholen oben */
   /* 27.12.2026 (Robin): oben Aperol, Lillet und Longdrinks ohne Bon an die obere Mixstation, dazu die 4 Speisen und die warmen Getränke (Glühwein, Glühapfel, Glühwein alkoholfrei, Heißer Limoncello, je 6 €), alles wird unten gemacht: Bon oben am Drucker fyo, Bestellung erscheint unten an der Cocktailstation */
   /* Kreuz-Bestellungen (Robin 26.12.): oben Essen bestellen, unten Pils und Radler. Gast bekommt Bon mit Nummer am Drucker seiner Theke (prn), holt an der anderen Theke ab, dort ist die Bestellung markiert (x) */
-  sp:{n:"Zwei Theken (Session Possible)",st:{u:{n:"Untere Theke",prn:"foyer",ids:["aperol","lillet","ginto","havana","gluehwein","gluehapfel0","b_gluehwein0","sp_limo"],food:["sp_kuerbis","sp_gulasch","sp_wrap_h","sp_wrap_v"],nofb:1,x:{o:["sp_pils","sp_pils05","sp_radler","sp_radler05"]},xn:{o:"Bier vom Fass (Bon mitgeben, oben abholen)"}},
-    o:{n:"Obere Theke",prn:"fyo",ids:["aperol","lillet","ginto","havana","sp_pils","sp_pils05","sp_radler","sp_radler05"],food:["sp_kuerbis","sp_gulasch","sp_wrap_h","sp_wrap_v"],x:{u:["gluehwein","gluehapfel0","b_gluehwein0","sp_limo"]},xn:{u:"Warme Getränke (Bon mitgeben, unten abholen)"}},k:{n:"Speisenausgabe",so:1,ids:[]}}}};
+  sp:{n:"Zwei Theken (Session Possible)",st:{u:{n:"Untere Theke",prn:"foyer",ids:["aperol","lillet","ginto","havana","gluehwein","gluehapfel0","b_gluehwein0","sp_limo"],food:["sp_kuerbis","sp_gulasch","sp_wrap_h","sp_wrap_v"],x:{o:["sp_pils","sp_pils05","sp_radler","sp_radler05"]},xn:{o:"Bier vom Fass (Bon mitgeben, oben abholen)"}},
+    o:{n:"Obere Theke",prn:"fyo",ids:["aperol","lillet","ginto","havana","sp_pils","sp_pils05","sp_radler","sp_radler05"],food:["sp_kuerbis","sp_gulasch","sp_wrap_h","sp_wrap_v"],x:{u:["gluehwein","gluehapfel0","b_gluehwein0","sp_limo"]},xn:{u:"Warme Getränke (Bon mitgeben, unten abholen)"}},k:{n:"Speisenausgabe",so:1,prn:"foyer",ids:[]}}}};
 BAR.menu="std";BAR.mun=null;try{BAR.st=localStorage.getItem("casahub_bar_st")||null}catch(e){}
 const barM=()=>BAR_MENUS[BAR.menu]||BAR_MENUS.std;
 const barTwo=()=>!!barM().st;
@@ -5719,7 +5719,7 @@ function barRender(){const o=$("barov");if(o.hidden)return;if(BAR.mode!=="statio
   if(BAR.mode==="station"){const k="st"+barIsFs();if(o.dataset.k===k&&o.querySelector(".bar-ss"))return;o.dataset.k=k;o.classList.add("bar-idle");
     o.innerHTML=`<div class="bar-bg"></div>${barSaver()}`+top("")+`<button class="bar-corner br ghost bar-ic" data-bartest title="Ton testen" aria-label="Ton testen"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="bar-corner bl">Neue Bestellungen springen hier automatisch auf. Tab einfach offen lassen.</div>`;barTick();return}
   const n=Object.values(BAR.cart).reduce((a,b)=>a+b,0);
-  o.innerHTML=top(BAR_POS[BAR.pos]+(barTwo()?", "+barM().st[BAR.st].n:""))+`<div class="bar-menu" role="group" aria-label="Karte">${Object.entries(BAR_MENUS).map(([k,v])=>`<button data-barmenu="${k}" aria-pressed="${BAR.menu===k}">${esc(v.n)}</button>`).join("")}</div>${barDrinks().length?barGrid(barDrinks()):""}${barFood().length?`<h3 class="bar-sh">${(barM().st&&barM().st[BAR.st]||{}).nofb?"Speisen":`Speisen (Bon mitgeben${BAR.st==="o"?", unten abholen":""})`}</h3>${barGrid(barFood(),"food")}`:""}${Object.entries(barX()).map(([k,ids])=>`<h3 class="bar-sh">${esc(((barM().st[BAR.st]||{}).xn||{})[k]||((k==="o"?"Von oben":"Von unten")+" (Bon mitgeben)"))}</h3>${barGrid(ids,"food")}`).join("")}
+  o.innerHTML=top(BAR_POS[BAR.pos]+(barTwo()?", "+barM().st[BAR.st].n:""))+`<div class="bar-menu" role="group" aria-label="Karte">${Object.entries(BAR_MENUS).map(([k,v])=>`<button data-barmenu="${k}" aria-pressed="${BAR.menu===k}">${esc(v.n)}</button>`).join("")}</div>${barDrinks().length?barGrid(barDrinks()):""}${barFood().length?`<h3 class="bar-sh">Speisen (Bon mitgeben${BAR.st==="o"?", unten abholen":""})</h3>${barGrid(barFood(),"food")}`:""}${Object.entries(barX()).map(([k,ids])=>`<h3 class="bar-sh">${esc(((barM().st[BAR.st]||{}).xn||{})[k]||((k==="o"?"Von oben":"Von unten")+" (Bon mitgeben)"))}</h3>${barGrid(ids,"food")}`).join("")}
     <div class="bar-send"><button class="ghost" data-barclr${n?"":" disabled"} title="Löschen" aria-label="Alles löschen"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn-solid" data-barsend${n?"":" disabled"} title="Nach hinten schicken" aria-label="Nach hinten schicken"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M3 11.5 21 3l-8.5 18-2.2-7.3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10.3 13.7 21 3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>${n?`<span class="bar-n">${n}</span>`:""}</button></div>`}
 function barGrid(ids,c){const L=ids.filter(id=>P[id]||BAR_EXTRA[id]);return `<div class="bar-grid${c?" "+c:""}" style="flex:${Math.max(1,Math.ceil(L.length/2))} 1 0">${L.map(id=>{const q=BAR.cart[id]||0;const lk=BAR_LOOK[id]||BAR_LOOK[BAR_ALIAS[id]]||["#888","#444"];return `<button class="bar-tile${q?" on":""}" data-barp="${id}" style="--c1:${lk[0]};--c2:${lk[1]}">${barIcon(id)}<span class="bar-nm${barName(id).length>15?" lg":""}">${esc(barName(id))}</span>${q?`<span class="q">${q}</span>`:""}</button>`}).join("")}</div>`}
 function barIsFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
@@ -5749,7 +5749,7 @@ async function barSend(){const items={...BAR.cart};if(!Object.keys(items).length
   let ref=null;const gs=Object.entries(G);
   if(gs.length){const nr=await barNr(),ok=[];
     for(const [t,it] of gs){try{await put(it,t,nr,(t==="k"?BAR.st!=="u":t!==BAR.st)?BAR.st:"");ok.push([t,it])}catch(e){Object.assign(BAR.cart,it)}}
-    if(ok.length){const me=barM().st&&barM().st[BAR.st]||{},pr=ok.filter(([t])=>!(t==="k"&&me.nofb));if(pr.length){barNrBon(nr,pr);toast("Nummer "+nr+" geschickt, Bon kommt")}else toast("Nummer "+nr+" an die Speisenausgabe geschickt")}
+    if(ok.length){barNrBon(nr,ok);toast("Nummer "+nr+" geschickt, Bon kommt")}
     if(ok.length<gs.length){barRender();toast("Ein Teil ist nicht angekommen, keine Verbindung. Bitte nochmal tippen.")}}
   if(!Object.keys(dr).length)return;
   try{ref=await put(dr,barTwo()?BAR.st||"":"")}
@@ -5811,7 +5811,7 @@ function barListen(){const on=BAR.mode==="station"&&typeof FB!=="undefined"&&FB&
       if(barTwo()&&x.st&&x.st!==BAR.st)return;seen.add(d.id);
       if(!BAR.open.has(d.id)){BAR.open.set(d.id,x);neu=true}if(x.bq===1)d.ref.update({bq:2}).catch(()=>{})});
     [...BAR.open.keys()].forEach(k=>{if(!seen.has(k))BAR.open.delete(k)});if(neu)barBeep();barPop();barRender()},()=>{if(BAR.un){BAR.un();BAR.un=null}setTimeout(barListen,5000)})}
-setInterval(barListen,15000);
+setInterval(()=>{barMenuListen();barListen()},15000);/* Karte gleich mitladen, sonst weiß ein frisch geladener Laptop nicht, dass es zwei Theken gibt */
 $("barbtn").onclick=()=>{barOpen();sideOpen(false)};
 $("gkbtn").onclick=()=>{gkOpen("__foyer");sideOpen(false)};
 $("barov").addEventListener("click",e=>{const T=e.target;let b;
@@ -6009,7 +6009,10 @@ async function pqPoll(){BRG.t=0;PQ.hub=await localBridge(AX.printers.theke);cons
   try{const qs=await FB.fs.collection("config").where("pq","==",1).get({source:"server"});qs.docs.forEach(d=>pqAdd(d.ref,d.data()));PQ.fail=0}
   catch(e){if(++PQ.fail===3&&navigator.onLine!==false)toast("Druckzentrale hat keine Verbindung zur Cloud. Bitte die Seite neu laden (F5).")}}
 /* Bon erst „abholen“ (pq 1 → 2 in einer Transaktion). Laufen zwei Druckzentralen (zweiter Tab, zweiter Laptop), druckt nur die, die ihn zuerst geholt hat. Sonst kam jeder Bon doppelt */
-function pqAdd(ref,d){if(!PQ.hub||PQ.seen.has(ref.id))return;PQ.seen.add(ref.id);
+/* Zwei Laptops mit Druck-Brücke (oben und unten, Nico 27.12.2026): vorher druckte, wer den Bon zuerst hatte, dann kam er an der falschen Theke raus oder gar nicht.
+   Jetzt nimmt der Laptop sofort die Bons seiner Theke, ein Gerät ohne feste Theke wartet 1,2 Sekunden, der Laptop der anderen Theke springt erst nach 4 Sekunden ein (falls nur einer läuft) */
+function pqWait(k){const m=barM();if(!m.st||!Object.values(m.st).some(x=>x.prn===k))return 0;const me=BAR.mode==="station"&&m.st[BAR.st];return !me?1200:me.prn===k?0:4000}
+async function pqAdd(ref,d){if(!PQ.hub||PQ.seen.has(ref.id))return;PQ.seen.add(ref.id);const w=pqWait(d.k);if(w)await waitMs(w);
   FB.fs.runTransaction(async tx=>{const s=await tx.get(ref);if(!s.exists||s.data().pq!==1)return false;tx.update(ref,{pq:2});return true})
     .then(ok=>{if(!ok)return;PQ.list.push({ref,d});PQ.list.sort((x,y)=>(+x.d.t||0)-(+y.d.t||0));pqRun()},()=>{})}
 async function pqRun(){if(PQ.busy)return;PQ.busy=true;
