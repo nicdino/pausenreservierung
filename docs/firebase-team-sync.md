@@ -76,7 +76,8 @@ match /priv/{doc} {
   allow read, write: if member() && doc == request.auth.uid;
 }
 ```
-- `plan/pf_<uid>`: was das ganze Team sieht. Spitzname `nk`, Foto `ph` (224 px, liegt direkt im Dokument), `bio`, Können `sk`, meistens frei `dy` (Mo bis So), `tv` = `alle` oder `chef`. Die Nummer `tel` steht hier nur, wenn die Person „Alle“ gewählt hat.
+- `plan/pf_<uid>`: was das ganze Team sieht. Spitzname `nk`, Foto `ph` (256 px, liegt direkt im Dokument), `pb` = Stand vom großen Foto, `bio`, Können `sk`, meistens frei `dy` (Mo bis So), `tv` = `alle` oder `chef`. Die Nummer `tel` steht hier nur, wenn die Person „Alle“ gewählt hat.
+- `config/pfb_<uid>`: dasselbe Foto groß (bis 960 px, `{d,t}`), wird erst geladen, wenn jemand das Bild antippt. Geht mit der vorhandenen Regel für `config`, es braucht keine neue. Wird das Foto entfernt, geht es mit weg.
 - `priv/<uid>`: Nummer `tel` und Notfallkontakt `sos`. Lesen kann das nur die Person selbst und Admins.
 - `priv/n_<uid>`: Notiz über eine Person, nur Admins. Die Person selbst kommt durch die Regel nicht ran.
 - `plan/hs`: vergangene Schichten (`h.<terminId>` = Datum, Name, Zeiten, Leute), weil alte Termine nach zwei Monaten aus dem Kalender fallen. Die App eines Admins schreibt es beim Öffnen fort, daraus kommen Schichten und Stunden pro Monat. Stunden sind ungefähr (Dienstbeginn bis „Ende ca.“).

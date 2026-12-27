@@ -2032,8 +2032,31 @@ textarea.n-inp{height:auto;padding:12px 14px;resize:none;line-height:1.4}
 @media (hover:hover) and (pointer:fine){.n-hr:hover .n-h3{color:var(--redi)}}
 .n-ich{display:grid;gap:14px}
 @media (min-width:900px){.n-ich{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start}.n-me1{grid-column:1;grid-row:1/4;padding:24px}.n-me3{grid-column:2}.n-me2{grid-column:2;grid-row:1}.n-me4{grid-column:2}}
-.n-photo{position:relative;cursor:pointer;flex:none}
-.n-photo i{position:absolute;right:-3px;bottom:-3px;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3.5px var(--s1);transition:transform .16s var(--eo)}.n-photo i svg{width:18px;height:18px}.n-photo:active i{transform:scale(.92)}
+.n-photo{position:relative;flex:none}
+.n-photo .n-phc{position:absolute;right:-3px;bottom:-3px;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3.5px var(--s1);transition:transform .16s var(--eo)}.n-photo .n-phc::before{content:"";position:absolute;inset:-6px}.n-photo .n-phc svg{width:18px;height:18px;position:relative}.n-photo .n-phc:active{transform:scale(.92)}
+/* Foto zuschneiden und groß ansehen */
+#nphin{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+#ncrop,.n-nu.out:has(>.n-crw){position:fixed;inset:0;z-index:520;display:grid;background:rgba(0,0,0,.7);animation:n-fade .2s var(--ez);touch-action:none;overscroll-behavior:contain;-webkit-user-select:none;user-select:none}
+.n-nu.out:has(>.n-crw){opacity:0;transition:opacity .18s ease-out;pointer-events:none}
+.n-crw{display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--s1);color:var(--ink);animation:n-crin .32s var(--ed)}@keyframes n-crin{from{transform:translateY(28px)}}
+.n-crh{display:flex;align-items:center;gap:8px;padding:calc(8px + var(--sat)) 8px 8px 20px;flex:none}.n-crh .n-h2{flex:1}
+.n-crst{position:relative;flex:1;min-height:180px;overflow:hidden;background:#000;cursor:grab;touch-action:none;outline-offset:-3px}.n-crst.drag{cursor:grabbing}
+.n-crst canvas{position:absolute;left:50%;top:50%;transform-origin:center;max-width:none;will-change:transform;pointer-events:none}
+.n-crm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 0 200vmax rgba(0,0,0,.56);pointer-events:none}
+.n-crt{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:28px;text-align:center;text-wrap:balance;color:#fff;background:#000}.n-crt[hidden]{display:none}.n-crt.err .n-crl{display:none}.n-crt span{max-width:30ch}
+.n-crl{width:22px;height:22px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:n-crsp .8s linear infinite;flex:none}@keyframes n-crsp{to{transform:rotate(1turn)}}.n-btn .n-crl{width:17px;height:17px}
+.n-crb{padding:10px 16px calc(16px + var(--sab));display:grid;gap:12px;flex:none}.n-crb .n-btn{min-height:50px}
+.n-crz{display:flex;align-items:center;gap:6px}.n-crz input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--red);touch-action:none}
+.n-cre{margin:0;color:var(--redi);font-size:14px;line-height:1.35}.n-cre[hidden]{display:none}#ncrop.busy :is(.n-crst,.n-crz,[data-n=photo]){pointer-events:none;opacity:.6}
+@media (min-width:700px){#ncrop,.n-nu.out:has(>.n-crw){place-items:center}.n-crw{width:460px;max-width:calc(100vw - 40px);height:min(660px,calc(100dvh - 40px));border-radius:24px;overflow:hidden;box-shadow:var(--sh)}.n-crb{padding:12px 20px 20px}}
+#nbig,.n-nbig{position:fixed;inset:0;z-index:510;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;overscroll-behavior:contain;color:#fff;-webkit-user-select:none;user-select:none;padding:calc(62px + var(--sat)) 16px calc(28px + var(--sab))}.n-nbig{pointer-events:none}
+.n-bib{position:absolute;inset:0;background:rgba(0,0,0,.95);animation:n-fade .24s ease-out}
+.n-bip{position:relative;flex:none;width:min(100vw - 32px,100dvh - 270px,560px);min-width:200px;aspect-ratio:1;border-radius:7%;overflow:hidden;cursor:grab;will-change:transform;-webkit-touch-callout:none}.n-bip>*{width:100%!important;height:100%!important;object-fit:cover;display:block;pointer-events:none}
+.n-bit{position:relative;display:grid;justify-items:center;margin-top:18px;text-align:center}.n-bit b{font-size:21px;font-weight:700}.n-bit span{color:rgba(255,255,255,.72)}
+.n-bia{position:relative;display:flex;gap:10px;margin-top:18px}.n-bia .n-btn{background:rgba(255,255,255,.15);color:#fff}
+.n-bix{position:absolute!important;z-index:2;right:12px;top:calc(10px + var(--sat));color:#fff!important;background:rgba(255,255,255,.14);border-radius:50%!important}
+.n-bit,.n-bia,.n-bix{animation:n-fade .3s .08s var(--ez) backwards}.n-nbig :is(.n-bit,.n-bia,.n-bix){opacity:0;transition:opacity .14s ease-out}
+@media (prefers-reduced-motion:reduce){.n-crw,#ncrop,.n-bib,.n-bit,.n-bia,.n-bix{animation:none}}
 .n-pgs{height:5px;border-radius:3px;background:var(--s3);overflow:hidden;margin-top:11px;max-width:170px}.n-pgs i{display:block;height:100%;background:var(--gold);transform-origin:left;transition:transform .35s var(--eo)}
 .n-ffs{margin-top:16px}
 .n-ff{display:flex;align-items:center;gap:12px;min-height:54px;border-top:1px solid var(--line);cursor:text}
@@ -2324,6 +2347,8 @@ textarea.n-inp{height:auto;padding:12px 14px;resize:none;line-height:1.4}
 .n-stgo .n-row .n-d{flex:none}.n-stgo .n-row .n-d:not(.n){background:var(--red);color:#fff;border-radius:12px}
 @media (min-width:700px){.n-stgo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;max-width:1240px}.n-stgo .n-areas{grid-column:1/-1;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}.n-stgo .n-ar{padding:18px 6px 15px}.n-stgo .n-stc{gap:16px}.n-stgo .n-card{padding:18px 20px}}
 @media (min-width:700px) and (max-width:999.9px){.n-stgo .n-areas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* sieben Felder: vier oben, drei breitere unten, damit keine Lücke bleibt */
+@media (max-width:999.9px){.n-stgo .n-areas.n-a7{grid-template-columns:repeat(12,minmax(0,1fr))}.n-a7>.n-ar{grid-column:span 3}.n-a7>.n-ar:nth-child(n+5){grid-column:span 4}}
 .n-stgo .n-fy{background:var(--s2);margin:2px -6px 6px;padding:12px;border-radius:16px}.n-stgo .n-row+.n-fy{margin-top:6px}.n-stgo .n-fy+.n-row{border-top:0}.n-stgo .n-fyc .n-vote button{background:var(--s3)}
 .n-stgo .n-card.n-hint{padding:4px 4px 4px 16px}
 /* Einblenden etwas deutlicher und weicher */
@@ -3535,14 +3560,14 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="27.12. E10";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="27.12. E10b";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
 (function(){if(!/^https?:$/.test(location.protocol)||(window.claude&&window.claude.use))return;
   const url=location.origin+location.pathname;let last=Date.now(),neu=null,busyT=null;
   ["pointerdown","keydown","input"].forEach(ev=>addEventListener(ev,()=>{last=Date.now()},true));
-  const busy=()=>{const a=document.activeElement;return (a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||Date.now()-last<60000};
+  const busy=()=>{const a=document.activeElement;return (a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||Date.now()-last<60000||!!document.getElementById("ncrop")||(window.nPickT||0)>Date.now()};
   const go=()=>{try{sessionStorage.setItem("casahub_upd",neu||"")}catch(e){}location.reload()};
   const banner=()=>{let b=document.getElementById("updbar");if(!b){b=document.createElement("div");b.id="updbar";b.innerHTML=`<span>Neue Version ist da.</span><button type="button">Jetzt aktualisieren</button>`;b.querySelector("button").onclick=go;document.body.appendChild(b)}};
   const tryGo=()=>{if(!neu)return;if(!busy()){go();return}banner();clearTimeout(busyT);busyT=setTimeout(tryGo,15000)};
@@ -4008,7 +4033,7 @@ const NAV=[];
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-back]")){e.preventDefault();e.stopPropagation();navBack()}},true);
 /* Zurück-Taste am Handy und Wischgeste (Nico 27.12.2026, wie in der KTG-App): ein Platzhalter im Browser-Verlauf fängt „Zurück“ ab.
    Erst schließt es ein offenes Fenster oder Menü, Orderman geht einen Schritt zurück, sonst wie der Zurück-Pfeil (navBack). Auf der Startseite geht es wirklich raus. */
-function hwOv(){return [...document.querySelectorAll(".modal,#evmenu,#barov,#nbot,#om,#nre")].filter(m=>!m.hidden&&getComputedStyle(m).display!=="none")}
+function hwOv(){return [...document.querySelectorAll(".modal,#evmenu,#barov,#nbot,#om,#nre,#chview")].filter(m=>!m.hidden&&getComputedStyle(m).display!=="none")}
 function hwSig(){return hwOv().length+"|"+document.body.classList.contains("side-open")+"|"+(typeof S!=="undefined"?S.sel:"")+"|"+(typeof OM!=="undefined"?[OM.n,OM.bill,OM.menu,OM.setup,OM.pay,OM.move].join(","):"")}
 function hwClose(m){if(m.id==="nre"){nReClose();return}const before=hwSig();
   if(m.id==="om"){if(OM.pay){OM.pay=null;omRender()}else if(OM.move){OM.move=false;omRender()}else if((OM.menu||OM.setup)&&OM.who){OM.menu=false;OM.setup=false;omRender()}else if(OM.bill){OM.bill=false;omRender()}else if(OM.n!=null&&!OM.plan){const b=m.querySelector('[data-om="tables"]');if(b)b.click();else{OM.n=null;omRender()}}else omClose();return}
@@ -4019,7 +4044,7 @@ function hwClose(m){if(m.id==="nre"){nReClose();return}const before=hwSig();
   const x=m.querySelector('#qs-x,#tmclose,#lbclose,#oclose,[data-close],[aria-label="Schließen"],[data-acc="x"]')||[...m.querySelectorAll("button")].find(b=>/^(×|✕|Schließen|Abbrechen|Fertig)$/.test(b.textContent.trim()));
   if(x){x.click();if(hwSig()!==before)return}
   m.hidden=true;if(!hwOv().some(o=>o.classList.contains("modal")))document.body.classList.remove("modal-open")}
-function hwBack(){if(NS.stack.length){if(NS.stack.length>1){NS.stack.pop();nDraw(true)}else nClose();return true}if(FP.open&&FP.up){NA.kup();return true}const ov=hwOv();if(ov.length){hwClose(ov[ov.length-1]);return true}
+function hwBack(){if($("ncrop")){nCropX();return true}if($("nbig")){nBigX();return true}if(NS.stack.length){if(NS.stack.length>1){NS.stack.pop();nDraw(true)}else nClose();return true}if(FP.open&&FP.up){NA.kup();return true}const ov=hwOv();if(ov.length){hwClose(ov[ov.length-1]);return true}
   if(document.body.classList.contains("side-open")){sideOpen(false);return true}
   if(AREA==="foyer"&&S.sel!=null&&$("hubstart").hidden){S.sel=null;S.confirmClear=false;renderAll();return true}
   if(document.body.classList.contains("p3full")){document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));return true}
@@ -6865,7 +6890,14 @@ function chatAtt(m){const f=m.f;if(!f||!f.id)return "";const th=typeof f.th==="s
   if(th)return `<button type="button" class="ch-img" data-chf="${esc(m.k)}" aria-label="Foto öffnen"><img src="${th}" alt="Foto"${f.w&&f.h?` width="${+f.w}" height="${+f.h}"`:""}></button>`;
   const kb=f.sz?(f.sz>1048576?(f.sz/1048576).toFixed(1).replace(".",",")+" MB":Math.max(1,Math.round(f.sz/1024))+" KB"):"";
   return `<button type="button" class="ch-file" data-chf="${esc(m.k)}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/></svg><span><b>${esc(f.n||"Datei")}</b><small>${kb}${kb?", ":""}antippen zum Öffnen</small></span></button>`}
-function chatDecode(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{ok({src:im,W:im.naturalWidth,H:im.naturalHeight,u})};im.onerror=async()=>{URL.revokeObjectURL(u);try{const bm=await createImageBitmap(file);ok({src:bm,W:bm.width,H:bm.height})}catch(e){no(e)}};im.src=u})}
+/* Foto lesen. Kann der Browser es nicht (HEIC, so speichern viele Samsung und iPhones), wird es mit lib/heic-to umgerechnet, das wird nur dann geladen (Nico 27.12.2026, Problem aus der KTG-App) */
+const imgLoad=(u,own)=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok({src:im,W:im.naturalWidth,H:im.naturalHeight,u:own?u:null});im.onerror=()=>{if(own)URL.revokeObjectURL(u);no(new Error("bild"))};im.src=u});
+async function chatDecode(file,wait){try{return await imgLoad(URL.createObjectURL(file),1)}catch(e){}
+  try{const bm=await createImageBitmap(file);return {src:bm,W:bm.width,H:bm.height}}catch(e){}
+  let h="";try{h=String.fromCharCode(...new Uint8Array(await file.slice(4,12).arrayBuffer()))}catch(e){throw Object.assign(new Error("lesen"),{code:"lesen"})}
+  if(!/^ftyp(he|mi|ms)/.test(h))throw Object.assign(new Error("format"),{code:"format"});if(wait)wait();
+  if(!window.HeicTo){await loadScript("lib/heic-to-1.6.7.js").catch(()=>{throw Object.assign(new Error("netz"),{code:"netz"})})}
+  return imgLoad(URL.createObjectURL(await window.HeicTo({blob:file,type:"image/jpeg",quality:.9})),1)}
 function chatDraw(b,max,q){const r=Math.min(1,max/Math.max(b.W,b.H));const w=Math.max(1,Math.round(b.W*r)),h=Math.max(1,Math.round(b.H*r));const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(b.src,0,0,w,h);return {d:c.toDataURL("image/jpeg",q),w,h}}
 /* Foto wird so lange kleiner gerechnet, bis es passt (Robin 26.12.2026: zu große Bilder trotzdem teilen) */
 async function chatImg(file,max,q){const b=await chatDecode(file);try{if(max<600)return chatDraw(b,max,q);let o;for(const [m,qq] of [[1600,.8],[1400,.72],[1200,.66],[1000,.6],[800,.55],[640,.5]]){o=chatDraw(b,m,qq);if(o.d.length<650000)break}return o}finally{if(b.u)URL.revokeObjectURL(b.u)}}
@@ -6877,7 +6909,7 @@ async function chatPdfShrink(file,lim){const lib=await pdfLib();if(!window.jspdf
     const d=out.output("datauristring").replace(/^data:application\/pdf;[^,]*,/,"data:application/pdf;base64,");if(d.length*.75<=lim||W===850)return d}}
 function chatRead(file){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(file)})}
 async function chatFile(file){if(!file)return;if(!pdb){toast("Der Chat geht nur mit Anmeldung.");return}
-  const LIM=8*1048576;let isImg=/^image\//.test(file.type)&&!/svg/.test(file.type);const isPdf=/pdf/i.test(file.type)||/\.pdf$/i.test(file.name||"");
+  const LIM=8*1048576;let isImg=/^image\//.test(file.type)&&!/svg/.test(file.type)||/\.hei[cf]$/i.test(file.name||"");const isPdf=/pdf/i.test(file.type)||/\.pdf$/i.test(file.name||"");
   if(!isImg&&!isPdf&&file.size>LIM){toast("Die Datei ist zu groß, höchstens 8 MB. Mach ein Foto oder Bildschirmfoto davon, das wird automatisch verkleinert.");return}
   toast(isImg?"Foto wird geschickt …":file.size>LIM?"Die PDF ist groß, sie wird verkleinert …":"Datei wird geschickt …");
   let d,f;try{if(isImg){try{const big=await chatImg(file,1600,.8),sm=await chatImg(file,360,.6);d=big.d;f={th:sm.d,w:sm.w,h:sm.h,ty:"image/jpeg",n:(file.name||"Foto").replace(/\.[^.]+$/,"")+".jpg"}}catch(e){if(file.size>LIM)throw e;isImg=false}}
@@ -7575,9 +7607,9 @@ function nNextL(){const t=isoD(),me=dpMe().id;const all=nEvs().filter(e=>e.date>
 function nNextBox(){const O=nOpenV(),L=nNextL(),a=nAd(),me=dpMe().id,boss=me===dpBoss(),t=isoD();return `<section class="n-card" data-k="next"><div class="n-ch"><h2 class="n-h3 n-sp">Als Nächstes</h2><button type="button" class="n-lnk" data-ng="${a?"dienst/woche":"dienst/meine"}">${a?"Woche":"Meine Schichten"}${nic("right")}</button></div>
   ${L.map(e=>{if(O[0]&&O[0].id===e.id)return nVoteRow(e,O.length);const mine=!boss&&e.as.includes(me),v=nMyV(e.id),end=e.end?" bis "+esc(e.end):"";return `<button type="button" class="n-row ${mine?"mine":""}" data-k="x${esc(e.id)}" data-n="event|${esc(e.id)}">${nDb(e.date,e.date!==t)}<span class="n-gr"><span class="n-h3 n-el" style="display:block">${esc(e.name)}</span><span class="n-sm n-mu n-el" style="display:block">${e.date===t?"Heute, ":""}${e.beg?(mine?esc(e.beg)+end:"ab "+esc(e.beg)):"Zeit offen"}, ${esc(AREAS[e.src]||"Foyer")}</span></span>${mine?`<span class="n-tag o">${nic("check")}Du bist dran</span>`:a&&nMiss(e)?`<span class="n-tag y">${nMiss(e)===1?"1 fehlt":nMiss(e)+" fehlen"}</span>`:!a&&v==="ja"?`<span class="n-tag">Zugesagt</span>`:""}</button>`}).join("")||`<p class="n-sm n-mu" style="padding:4px 0 6px">Noch keine kommenden Termine.${a?" Unter Termine, Monat lädst du die Termin-PDF hoch.":""}</p>`}</section>`}
 function nStartHtml(){const a=nAd();
-  const ar=nAreas().filter(x=>x[0]!=="todo").map(x=>[x[0],x[3]||x[1],x[2]]).concat(a?[["dienst/monat","Monat","month"],["foyer/stat","Statistik","chart"]]:[["foyer/pack","Packliste","list"]]).slice(0,8);
+  const ar=nAreas().filter(x=>x[0]!=="todo").map(x=>[x[0],x[3]||x[1],x[2]]).concat(a?[["dienst/monat","Monat","month"]]:[["foyer/pack","Packliste","list"]]).slice(0,8);
   return `<div class="n-top0"><button type="button" class="n-avb n-only-p" data-ng="ich" aria-label="Mein Profil"><span class="n-av" style="--z:42px">${nPic(dpMe().id)}</span></button><div class="n-ti"><h1 class="n-h1">Moin${FB&&FB.user?" "+esc(nNick(dpMe().id)):""}</h1><div class="n-sm n-mu">${new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})}</div></div>${a?`<button type="button" class="n-ib f n-only-m" data-ng="todo" aria-label="To-do">${nic("todo")}${nDot("todo")}</button>`:""}</div>
-  <div class="n-stgo n-en"><nav class="n-areas sta" style="--n:${ar.length}" aria-label="Bereiche">${ar.map(([k,n,i])=>`<button type="button" class="n-ar" data-ng="${k}">${nic(i)}<span class="n-el" style="max-width:100%">${n}</span></button>`).join("")}</nav>
+  <div class="n-stgo n-en"><nav class="n-areas sta${ar.length===7?" n-a7":""}" style="--n:${ar.length}" aria-label="Bereiche">${ar.map(([k,n,i])=>`<button type="button" class="n-ar" data-ng="${k}">${nic(i)}<span class="n-el" style="max-width:100%">${n}</span></button>`).join("")}</nav>
    <div class="n-stack-v n-stc">${nHintBox()}${nInfoBox()}${nTodayBox()}</div>
    <div class="n-stack-v n-stc">${nNextBox()}</div></div>`}
 function nStartDraw(){const b=$("hubstart");if(b.hidden)return;nPaint(b,"start",nStartHtml());nRoom()}
@@ -7807,7 +7839,7 @@ const nRoleOf=id=>({dev:"Developer",admin:"Admin",demo:"Demo"})[obj(DP.team[id])
 /* ---------- Profil von jemandem: überall antippbar ---------- */
 NA.person=(id,push)=>{if(id===dpMe().id){nGo("ich");return}nSheet(()=>{const p=nP(id),f=p.f,a=nAd(),tel=nTel(id),mail=nMail(id),t=isoD();const nx=nEvs().filter(e=>e.date>=t&&e.as.includes(id));const st=a&&id!==dpBoss();const s=st?nStat(id):null,ord=st?nOrder():[],pos=ord.indexOf(id)+1;const today=nToday().includes(id);
    const role=nRoleOf(id);return {t:"",a:a?`<button type="button" class="n-ib" data-n="pmenu|${esc(id)}" aria-label="Name ändern oder entfernen" title="Name ändern oder entfernen">${nic("pen")}</button>`:"",
-   b:`<div class="n-phead"><span class="n-avb">${nAv(id,104,{plain:1,st:1})}</span><div class="n-h1" style="margin-top:12px">${esc(p.nick)}</div><div class="n-mu">${p.nick!==p.n?esc(p.n)+(role?", "+role:""):role||(p.x?"noch nicht angemeldet":"Team")}</div>${today?`<div class="n-sm n-oki" style="margin-top:3px">heute im Dienst</div>`:""}</div>
+   b:`<div class="n-phead">${nAvBig(id,104,{st:1})}<div class="n-h1" style="margin-top:12px">${esc(p.nick)}</div><div class="n-mu">${p.nick!==p.n?esc(p.n)+(role?", "+role:""):role||(p.x?"noch nicht angemeldet":"Team")}</div>${today?`<div class="n-sm n-oki" style="margin-top:3px">heute im Dienst</div>`:""}</div>
    <div class="n-acts">${tel?`<a class="n-ar" href="tel:${esc(tel.replace(/[^\d+]/g,""))}">${nic("phone")}Anrufen</a>`:`<div class="n-ar" style="opacity:.5">${nic(f.tv==="chef"?"lock":"phone")}${f.tv==="chef"?"Nummer privat":"Keine Nummer"}</div>`}<button type="button" class="n-ar" data-ng="chat">${nic("chat")}Gruppenchat</button>${mail?`<a class="n-ar" href="mailto:${esc(mail)}">${nic("mail")}E-Mail</a>`:`<div class="n-ar" style="opacity:.5">${nic("mail")}E-Mail</div>`}</div>
    ${tel?`<div class="n-mu n-num" style="text-align:center;margin-top:12px">${esc(tel)}</div>`:""}${f.bio?`<p class="n-mu" style="text-align:center;margin:12px 6px 0;text-wrap:pretty">${esc(f.bio)}</p>`:""}
    ${(f.sk||[]).length?`<div class="n-flex" style="flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px">${nSkT(f)}</div>`:""}
@@ -7855,7 +7887,7 @@ document.addEventListener("change",async e=>{const t=e.target;if(!t.matches||!t.
 
 /* ---------- Ich: Profil und Einstellungen ---------- */
 function ichView(){const me=dpMe(),p=nP(me.id),f=p.f,pv=nPv(me.id),u=FB&&FB.user;const done=[f.ph,f.nk,pv.tel||f.tel,f.bio].filter(Boolean).length;const fld=(k,l,i,v,o={})=>`<label class="n-ff"><span class="n-ffi">${nic(i)}</span><span class="n-ffl">${l}</span><input value="${esc(v||"")}" ${o.ro?"readonly":`data-nmy="${k}"`} placeholder="${o.p||"hinzufügen"}" ${o.t?`type="${o.t}"`:""} maxlength="${o.m||120}" autocomplete="off"></label>`;const vis=f.tv==="alle"?"alle":"chef";
-  return `<div class="n-ich n-en"><section class="n-card n-me1" data-k="p"><div class="n-flex" style="gap:16px"><label class="n-photo" title="Foto ändern"><span class="n-avb">${nAv(me.id,92,{plain:1})}</span><i>${nic("cam")}</i><input type="file" accept="image/*" data-nphoto hidden></label><div class="n-sp" style="min-width:0"><div class="n-h1 n-el">${esc(p.nick)}</div><div class="n-mu n-el">${nRole()}</div>${done<4?`<div class="n-pgs" title="Profil zu ${done*25} % ausgefüllt"><i style="transform:scaleX(${done/4})"></i></div>`:""}</div>${f.ph?`<button type="button" class="n-ib" data-n="nophoto" aria-label="Foto entfernen" title="Foto entfernen">${nic("trash")}</button>`:""}</div>
+  return `<div class="n-ich n-en"><section class="n-card n-me1" data-k="p"><div class="n-flex" style="gap:16px"><div class="n-photo">${nHasPic(me.id)?nAvBig(me.id,92):`<button type="button" class="n-avb" data-n="photo" aria-label="Foto hinzufügen" title="Foto hinzufügen">${nAv(me.id,92,{plain:1})}</button>`}<button type="button" class="n-phc" data-n="photo" aria-label="${f.ph?"Foto ändern":"Foto hinzufügen"}" title="${f.ph?"Foto ändern":"Foto hinzufügen"}">${nic("cam")}</button></div><div class="n-sp" style="min-width:0"><div class="n-h1 n-el">${esc(p.nick)}</div><div class="n-mu n-el">${nRole()}</div>${done<4?`<div class="n-pgs" title="Profil zu ${done*25} % ausgefüllt"><i style="transform:scaleX(${done/4})"></i></div>`:""}</div>${f.ph?`<button type="button" class="n-ib" data-n="nophoto" aria-label="Foto entfernen" title="Foto entfernen">${nic("trash")}</button>`:""}</div>
    <div class="n-ffs">${fld("nk","Spitzname","star",f.nk,{p:esc(p.n.split(/\s+/)[0]),m:20})}${fld("n","Name","user",p.n,{ro:!u,p:"Vor- und Nachname"})}${fld("tel","Handy","phone",pv.tel||f.tel,{t:"tel",m:30})}${u?fld("mail","E-Mail","mail",u.email,{ro:1}):""}${fld("bio","Über mich","pen",f.bio)}${fld("sos","Notfallkontakt","bell",pv.sos,{p:"Name und Nummer"})}</div>
    <div class="n-row" style="border-top:1px solid var(--line);margin-top:4px"><span class="n-gr n-h3">Nummer sehen</span>${nSeg("tvis",[["alle","Alle"],["chef","Nur Admins"]],vis,"s")}</div><p class="n-xs n-mu3">Den Notfallkontakt sehen nur Admins.</p></section>
   <section class="n-card n-me2" data-k="k"><div class="n-ch"><div class="n-h3">Das kann ich</div></div><div class="n-flex" style="flex-wrap:wrap;gap:7px">${Object.entries(nSK).map(([k,[n,i]])=>{const on=(f.sk||[]).includes(k);return `<button type="button" class="n-chip ${on?"on":""}" data-n="mysk|${k}" aria-pressed="${on}">${nic(i)}${n}</button>`}).join("")}</div><div class="n-ch" style="margin-top:20px"><div class="n-h3">Da kann ich meistens</div></div>${nD7(f,1)}</section>
@@ -7869,9 +7901,93 @@ function ichView(){const me=dpMe(),p=nP(me.id),f=p.f,pv=nPv(me.id),u=FB&&FB.user
    ${u?`<button type="button" class="n-row" data-n="logout"><span class="n-redi">${nic("out")}</span><span class="n-gr n-h3 n-redi">Abmelden</span></button>`:`<button type="button" class="n-row" data-nc="#loginbtn"><span class="n-mu">${nic("user")}</span><span class="n-gr n-h3">Mit Team-Konto anmelden</span>${nic("right")}</button>`}</section></div>`}
 document.addEventListener("change",async e=>{const t=e.target;if(!t.matches)return;const me=dpMe();
   if(t.matches("[data-nmy]")){const k=t.dataset.nmy,v=t.value.trim();if(k==="n"){const u=FB&&FB.user;const n=v.replace(/\s+/g," ");if(!fullName(n)){toast("Bitte Vor- und Nachnamen eintragen.");t.value=nP(me.id).n;return}try{await u.updateProfile({displayName:n})}catch(x){}Object.values(DP.ppl).forEach(q=>{if(q&&q.uid===me.id)q.n=n});if(DP.team[me.id])DP.team[me.id].name=n;if(DP.av[me.id]){DP.av[me.id].name=n;dpSaveAv()}try{nameSync()}catch(x){}}
-    else if(k==="tel"){nPvSave(me.id,{tel:v});nPfSave({tel:nPf(me.id).tv==="alle"?v:""})}else if(k==="sos")nPvSave(me.id,{sos:v});else nPfSave({[k]:v});nRedraw();toast("Gespeichert","check")}
-  else if(t.matches("[data-nphoto]")){const f=t.files&&t.files[0];t.value="";if(!f)return;try{const b=await chatDecode(f);const s=Math.min(b.W,b.H),c=document.createElement("canvas");c.width=c.height=224;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,224,224);x.drawImage(b.src,(b.W-s)/2,(b.H-s)*.38,s,s,0,0,224,224);if(b.u)URL.revokeObjectURL(b.u);nPfSave({ph:c.toDataURL("image/jpeg",.82)});nRedraw();toast("Schönes Foto","check")}catch(x){toast("Das Foto konnte nicht gelesen werden. Nimm am besten ein Bildschirmfoto davon.")}}});
-NA.nophoto=()=>{const o=nPf(dpMe().id).ph;nPfSave({ph:""});nRedraw();toast("Foto entfernt","trash",()=>{nPfSave({ph:o});nRedraw()})};
+    else if(k==="tel"){nPvSave(me.id,{tel:v});nPfSave({tel:nPf(me.id).tv==="alle"?v:""})}else if(k==="sos")nPvSave(me.id,{sos:v});else nPfSave({[k]:v});nRedraw();toast("Gespeichert","check")}});
+NA.nophoto=async()=>{const me=dpMe().id,f=nPf(me),sm=f.ph;let big="";try{big=await nTmo(nPhBig(me),6000)}catch(e){}nPfSave({ph:"",pb:""});if(pdb)pdb.doc("config/pfb_"+me).delete().catch(()=>{});nRedraw();
+  toast("Foto entfernt","trash",()=>{nPhStore(sm,big).then(nRedraw).catch(()=>toast("Das Foto kam nicht zurück. Wähl es nochmal aus."))})};
+
+/* ---------- Profilbild: zuschneiden und groß ansehen (Wunsch Nico 27.12.2026) ----------
+   Klein (256 px) in plan/pf_<uid> Feld ph, groß (bis 960 px) in config/pfb_<uid> {d,t}, wird erst beim Antippen geladen, pb im Profil ist sein Stand.
+   Beide Fenster hängen direkt am body, nie in einer Karte oder einem Fenster: dort sperrt transform sie ein und Tippen geht ins Leere (Fehler aus der KTG-App) */
+const nPB={},nTmo=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(Object.assign(new Error("zeit"),{code:"zeit"})),ms))]);
+const nHasPic=id=>{const f=nPf(id);return nPhOk(f.ph)||!!DEMO&&Array.isArray(f.look)};
+const nAvBig=(id,z,o={})=>{const i=nAv(id,z,Object.assign({plain:1},o));return nHasPic(id)?`<button type="button" class="n-avb" data-n="big|${esc(id)}" aria-label="Foto von ${esc(nNick(id))} groß ansehen" title="Groß ansehen">${i}</button>`:`<span class="n-avb">${i}</span>`};
+async function nPhBig(id){const v=nPf(id).pb;if(!v||!pdb)return "";if(nPB[id]&&nPB[id].v===v)return nPB[id].d;const s=await pdb.doc("config/pfb_"+id).get(),d=s.exists?obj(s.data()):{};if(!nPhOk(d.d)||d.t!==v)return "";nPB[id]={v,d:d.d};return d.d}
+/* Speichern und beim Server nachsehen, ob es wirklich angekommen ist. Erst dann heißt es „gespeichert“ */
+async function nPhStore(sm,big){const me=dpMe().id,v=Date.now();clearTimeout(nPfT);nPfT=null;const f=Object.assign({},nPf(me),{ph:sm,pb:big?v:"",t:v});Object.keys(f).forEach(k=>{if(f[k]===""||f[k]==null)delete f[k]});
+  if(pdb){const J=[pdb.doc("plan/pf_"+me).set(f)];if(big)J.push(pdb.doc("config/pfb_"+me).set({d:big,t:v}));await nTmo(Promise.all(J),20000);
+    const s=await nTmo(pdb.doc("plan/pf_"+me).get({source:"server"}),12000);if(!s.exists||obj(s.data()).ph!==sm)throw Object.assign(new Error("fehlt"),{code:"fehlt"})}
+  DP.pf=obj(DP.pf);DP.pf[me]=f;if(big)nPB[me]={v,d:big};nFresh();dpLocal()}
+/* ein Feld zum Aussuchen für alles, liegt fest am body, damit es beim Neuzeichnen nicht verschwindet */
+const nPhIn=document.createElement("input");nPhIn.type="file";nPhIn.accept="image/*";nPhIn.id="nphin";nPhIn.tabIndex=-1;nPhIn.setAttribute("aria-hidden","true");document.body.appendChild(nPhIn);
+nPhIn.addEventListener("change",()=>{window.nPickT=0;const f=nPhIn.files&&nPhIn.files[0];if(f)nCrop(f)});nPhIn.addEventListener("cancel",()=>{window.nPickT=0});
+NA.photo=()=>{window.nPickT=Date.now()+3e5;nPhIn.value="";nPhIn.click()};
+/* Tab bleibt im Fenster, Escape schließt nur das oberste */
+addEventListener("keydown",e=>{const b=$("ncrop")||$("nbig");if(!b)return;if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();b.id==="ncrop"?nCropX():nBigX();return}
+  if(e.key==="Tab"){const l=[...b.querySelectorAll("button,input,[tabindex='0']")].filter(x=>!x.disabled&&x.offsetHeight);if(!l.length)return;const i=l.indexOf(document.activeElement),n=e.shiftKey?(i<=0?l.length-1:i-1):(i<0||i===l.length-1?0:i+1);e.preventDefault();e.stopImmediatePropagation();l[n].focus()}},true);
+
+/* ---------- Zuschneiden: schieben mit einem Finger, größer mit zwei Fingern, Mausrad oder Regler ---------- */
+let nCr=null;
+function nCropX(){const c=nCr;if(!c)return;nCr=null;cancelAnimationFrame(c.raf);removeEventListener("resize",c.fit);c.el.id="";c.el.classList.add("out");setTimeout(()=>c.el.remove(),nRM.matches?0:200);if(c.back&&c.back.isConnected)c.back.focus({preventScroll:true})}
+async function nCrop(file){nCropX();const el=document.createElement("div");el.id="ncrop";el.className="n-nu";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Foto zuschneiden");
+  el.innerHTML=`<div class="n-crw"><div class="n-crh"><div class="n-h2">Ausschnitt wählen</div><button type="button" class="n-ib" data-n="cropx" aria-label="Schließen">${nic("x")}</button></div>
+    <div class="n-crst" tabindex="0" aria-label="Foto verschieben, mit Pfeiltasten geht es auch"><div class="n-crm"></div><div class="n-crt" role="status"><i class="n-crl"></i><span>Foto wird geladen</span></div></div>
+    <div class="n-crb"><div class="n-crz"><button type="button" class="n-ib" data-n="cropz|-1" aria-label="Kleiner">${nic("minus")}</button><input type="range" min="0" max="1000" value="0" aria-label="Größe"><button type="button" class="n-ib" data-n="cropz|1" aria-label="Größer">${nic("plus")}</button></div>
+    <p class="n-cre" role="alert" hidden></p><div class="n-flex"><button type="button" class="n-btn n-sp" data-n="photo">Anderes Foto</button><button type="button" class="n-btn p n-sp" data-n="cropok" disabled>Speichern</button></div></div></div>`;
+  document.body.appendChild(el);const q=s=>el.querySelector(s),st=q(".n-crst"),sl=q("input"),ok=q("[data-n=cropok]"),msg=q(".n-crt");const c=nCr={el,st,back:document.activeElement,raf:0,x:0,y:0,z:1};q("[data-n=cropx]").focus({preventScroll:true});
+  const err=t=>{msg.hidden=false;msg.classList.add("err");msg.querySelector("span").textContent=t};
+  let b;try{b=typeof file==="string"?await imgLoad(file):await chatDecode(file,()=>{msg.querySelector("span").textContent="Foto wird umgewandelt, einen Moment"})}catch(x){if(nCr===c)err(x&&x.code==="lesen"?"Dein Handy gibt das Foto gerade nicht frei. Liegt es nur in der Cloud? Dann öffne es einmal in der Galerie und wähl es nochmal aus.":x&&x.code==="netz"?"Für dieses Foto brauchst du kurz Internet. Versuch es gleich nochmal.":"Dieses Foto lässt sich nicht öffnen. Nimm ein anderes oder mach ein Bildschirmfoto davon.");return}
+  if(nCr!==c){if(b.u)URL.revokeObjectURL(b.u);return}
+  /* große Handyfotos erst verkleinern, sonst streikt das iPhone */
+  const k=Math.min(1,2200/Math.max(b.W,b.H)),cv=document.createElement("canvas"),W=cv.width=Math.max(1,Math.round(b.W*k)),H=cv.height=Math.max(1,Math.round(b.H*k)),g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,H);g.imageSmoothingQuality="high";g.drawImage(b.src,0,0,W,H);if(b.u)URL.revokeObjectURL(b.u);
+  let V=1,z0=1,zm=1;const mm=Math.max(1,Math.min(6,Math.min(W,H)/160));
+  const lim=(p,L)=>Math.max(-L,Math.min(L,p)),Lx=z=>Math.max(0,(W*z-V)/2),Ly=z=>Math.max(0,(H*z-V)/2);
+  /* über den Rand hinaus geht es zäh, beim Loslassen zurück */
+  const soft=(p,L)=>{const l=lim(p,L);return l+(p-l)*.35},hard=(p,L)=>{const l=lim(p,L);return l+(p-l)/.35},zs=z=>z<z0?z0*Math.pow(z/z0,.4):z>zm?zm*Math.pow(z/zm,.3):z;
+  const draw=()=>{const z=zs(c.z);cv.style.transform=`translate(-50%,-50%) translate(${soft(c.x,Lx(z))}px,${soft(c.y,Ly(z))}px) scale(${z})`;if(document.activeElement!==sl||!c.sl)sl.value=mm>1?Math.round(Math.log(Math.max(1,Math.min(mm,c.z/z0)))/Math.log(mm)*1000):0};
+  const at=(z,px=0,py=0)=>{const n=z/c.z;c.x=px-(px-c.x)*n;c.y=py-(py-c.y)*n;c.z=z};
+  /* läuft weich ins Ziel und lässt sich jederzeit wieder greifen */
+  const settle=(tz)=>{cancelAnimationFrame(c.raf);const z=Math.max(z0,Math.min(zm,tz||c.z));if(tz)c.to={z,x:lim(c.x*z/c.z,Lx(z)),y:lim(c.y*z/c.z,Ly(z))};else{const zz=zs(c.z);c.x=soft(c.x,Lx(zz));c.y=soft(c.y,Ly(zz));c.z=zz;const n=z/zz;c.to={z,x:lim(c.x*n,Lx(z)),y:lim(c.y*n,Ly(z))}}
+    const T=c.to;if(nRM.matches){Object.assign(c,T);draw();return}let t0=performance.now();const step=t=>{const f=1-Math.exp(-Math.min(50,t-t0)/70);t0=t;c.z+=(T.z-c.z)*f;c.x+=(T.x-c.x)*f;c.y+=(T.y-c.y)*f;if(Math.abs(T.x-c.x)+Math.abs(T.y-c.y)<.3&&Math.abs(T.z-c.z)/T.z<.001){Object.assign(c,T);draw();return}draw();c.raf=requestAnimationFrame(step)};c.raf=requestAnimationFrame(step)};
+  c.fit=()=>{const r=st.getBoundingClientRect(),n=Math.max(120,Math.min(r.width,r.height)-36);cancelAnimationFrame(c.raf);const f=n/V;const neu=V===1;V=n;const q0=c.z/z0;z0=V/Math.min(W,H);zm=z0*mm;q(".n-crm").style.width=q(".n-crm").style.height=V+"px";if(neu){c.z=z0;c.x=0;c.y=lim((H*z0-V)*.12,Ly(z0))}else{c.z=Math.max(z0,Math.min(zm,z0*q0));c.x=lim(c.x*f,Lx(c.z));c.y=lim(c.y*f,Ly(c.z))}draw()};
+  const P=new Map(),mid=()=>{const r=st.getBoundingClientRect(),l=[...P.values()];const a=l[0],b2=l[1]||a;return {x:(a.x+b2.x)/2-r.left-r.width/2,y:(a.y+b2.y)/2-r.top-r.height/2,d:Math.hypot(a.x-b2.x,a.y-b2.y)}};let m0=null;
+  st.addEventListener("pointerdown",e=>{if(e.button||P.size>1)return;cancelAnimationFrame(c.raf);const z=zs(c.z);c.x=hard(soft(c.x,Lx(z)),Lx(z));c.y=hard(soft(c.y,Ly(z)),Ly(z));P.set(e.pointerId,{x:e.clientX,y:e.clientY});try{st.setPointerCapture(e.pointerId)}catch(_){}m0=mid();st.classList.add("drag")});
+  st.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});const m=mid();if(P.size===2&&m0.d>4)at(c.z*m.d/m0.d,m0.x,m0.y);c.x+=m.x-m0.x;c.y+=m.y-m0.y;m0=m;draw()});
+  const up=e=>{if(!P.delete(e.pointerId))return;if(P.size){m0=mid();return}st.classList.remove("drag");settle()};st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up);
+  st.addEventListener("wheel",e=>{e.preventDefault();cancelAnimationFrame(c.raf);const r=st.getBoundingClientRect(),z=Math.max(z0,Math.min(zm,c.z*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016))));at(z,e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);c.x=lim(c.x,Lx(z));c.y=lim(c.y,Ly(z));draw()},{passive:false});
+  sl.addEventListener("input",()=>{cancelAnimationFrame(c.raf);c.sl=1;const z=z0*Math.pow(mm,sl.value/1000);at(z);c.x=lim(c.x,Lx(z));c.y=lim(c.y,Ly(z));draw();c.sl=0});
+  st.addEventListener("keydown",e=>{const d={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(d){e.preventDefault();cancelAnimationFrame(c.raf);c.x=lim(c.x+d[0]*14,Lx(c.z));c.y=lim(c.y+d[1]*14,Ly(c.z));draw()}else if(e.key==="+"||e.key==="-"){e.preventDefault();c.zoom(e.key==="+"?1:-1)}});
+  c.zoom=d=>settle(Math.max(z0,Math.min(zm,(c.to&&c.raf?c.z:c.z)*(d>0?1.35:1/1.35))));
+  /* den Kreis als Quadrat ausschneiden */
+  c.out=(n,qu)=>{const z=c.z,s=V/z,o=document.createElement("canvas");o.width=o.height=n;const x=o.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,n,n);x.imageSmoothingQuality="high";x.drawImage(cv,W/2-(V/2+c.x)/z,H/2-(V/2+c.y)/z,s,s,0,0,n,n);return o.toDataURL("image/jpeg",qu)};c.px=()=>V/c.z;
+  c.now=()=>{cancelAnimationFrame(c.raf);const z=Math.max(z0,Math.min(zm,zs(c.z)));c.x=lim(c.x,Lx(z));c.y=lim(c.y,Ly(z));c.z=z;draw()};
+  st.prepend(cv);msg.hidden=true;if(mm<=1)el.querySelectorAll(".n-crz button,.n-crz input").forEach(x=>x.disabled=true);c.fit();addEventListener("resize",c.fit);cv.animate&&!nRM.matches&&cv.animate([{opacity:0},{opacity:1}],{duration:220,easing:"ease-out"});ok.disabled=false}
+NA.cropx=nCropX;NA.cropz=d=>{if(nCr&&nCr.zoom)nCr.zoom(+d)};
+NA.cropok=async()=>{const c=nCr;if(!c||!c.out||c.busy)return;c.now();c.busy=1;const b=c.el.querySelector("[data-n=cropok]"),e=c.el.querySelector(".n-cre");e.hidden=true;b.disabled=true;b.innerHTML='<i class="n-crl"></i>Speichert';c.el.classList.add("busy");
+  try{const sm=c.out(256,.84);let big="",n=Math.max(256,Math.min(960,Math.round(c.px())));for(const [f,q] of [[1,.86],[1,.78],[1,.68],[.8,.66],[.65,.6]]){big=c.out(Math.round(n*f),q);if(big.length<285000)break}
+    if(FB&&FB.user&&!DEMO&&navigator.onLine===false)throw Object.assign(new Error("netz"),{code:"netz"});await nPhStore(sm,big);if(nCr===c)nCropX();if($("nbig"))nBigX(1);nRedraw();toast("Foto gespeichert","check")}
+  catch(x){console.warn("Foto",x);c.busy=0;c.el.classList.remove("busy");b.disabled=false;b.textContent="Speichern";e.textContent=/permission/.test(String(x&&x.code))?"Das Speichern ist für dein Konto nicht erlaubt. Sag Nico Bescheid.":"Noch nicht gespeichert, das Internet hakt. Dein Ausschnitt bleibt hier, tipp gleich nochmal auf Speichern.";e.hidden=false}};
+
+/* ---------- Groß ansehen: wächst aus dem kleinen Bild, nach oben oder unten wegwischen schließt ---------- */
+let nBg=null;
+NA.big=(id,b)=>{if($("nbig")||!nHasPic(id))return;const p=nP(id),mine=id===dpMe().id,src=b&&b.querySelector?b.querySelector(".n-av")||b:null;const el=document.createElement("div");el.id="nbig";el.className="n-nu";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Foto von "+p.nick);
+  el.innerHTML=`<div class="n-bib"></div><button type="button" class="n-ib n-bix" data-n="bigx" aria-label="Schließen">${nic("x")}</button><div class="n-bip">${nPic(id)}</div><div class="n-bit"><b>${esc(p.nick)}</b>${p.nick!==p.n?`<span>${esc(p.n)}</span>`:""}</div>${mine&&nPhOk(p.f.ph)?`<div class="n-bia">${p.f.pb?`<button type="button" class="n-btn" data-n="recrop">Zuschneiden</button>`:""}<button type="button" class="n-btn" data-n="photo">Neues Foto</button></div>`:""}`;
+  document.body.appendChild(el);const pic=el.querySelector(".n-bip"),bg=el.querySelector(".n-bib"),B=nBg={el,id,src,back:document.activeElement};el.querySelector(".n-bix").focus({preventScroll:true});
+  const E="cubic-bezier(.32,.72,0,1)";
+  /* vom kleinen Kreis zum großen Bild, zurück denselben Weg */
+  B.from=()=>{const s=B.src&&B.src.isConnected?B.src:document.querySelector(`[data-n="big|${CSS.escape(id)}"] .n-av`);if(!s)return null;const r=s.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return null;const w=pic.offsetWidth,c=pic.getBoundingClientRect(),m=new DOMMatrix(getComputedStyle(pic).transform),cx=c.left+c.width/2-m.m41,cy=c.top+c.height/2-m.m42;return {transform:`translate(${r.left+r.width/2-cx}px,${r.top+r.height/2-cy}px) scale(${r.width/w})`,borderRadius:"50%"}};
+  if(!nRM.matches){const f=B.from()||{transform:"scale(.9)",borderRadius:"50%",opacity:0};pic.animate([f,{transform:"none",borderRadius:"7%",opacity:1}],{duration:340,easing:E})}
+  nPhBig(id).then(d=>{if(!d||nBg!==B)return;return imgLoad(d).then(i=>{const o=pic.querySelector("img");if(o&&nBg===B)o.src=i.src.src})}).catch(()=>{});
+  let y0=null,x0=0,v=0,last=0,lt=0,moved=false;const cur=()=>new DOMMatrix(getComputedStyle(pic).transform);
+  el.addEventListener("pointerdown",e=>{if(e.button||!e.isPrimary||e.target.closest("button"))return;const m=cur();pic.getAnimations().forEach(a=>a.cancel());bg.getAnimations().forEach(a=>a.cancel());y0=e.clientY-m.m42;x0=e.clientX-m.m41;last=e.clientY;lt=e.timeStamp;v=0;moved=false;B.x=m.m41;B.y=m.m42;pic.style.transform=`translate(${m.m41}px,${m.m42}px)`;try{el.setPointerCapture(e.pointerId)}catch(_){}});
+  el.addEventListener("pointermove",e=>{if(y0===null)return;const dy=e.clientY-y0,dx=e.clientX-x0;if(!moved&&Math.hypot(dx-B.x,dy-B.y)<6)return;moved=true;v=(e.clientY-last)/Math.max(8,e.timeStamp-lt)*1000;last=e.clientY;lt=e.timeStamp;const k=Math.min(1,Math.abs(dy)/(innerHeight*.6));pic.style.transform=`translate(${dx}px,${dy}px) scale(${1-k*.18})`;bg.style.opacity=1-k*.85});
+  const end=e=>{if(y0===null)return;const dy=e.clientY-y0;y0=null;if(e.type==="pointerup"&&!moved){if(!e.target.closest||!document.elementsFromPoint(e.clientX,e.clientY).includes(pic))nBigX();return}
+    const vv=e.timeStamp-lt>50?0:v,fl=Math.abs(vv)>450;if(e.type!=="pointercancel"&&(fl?Math.sign(vv)===Math.sign(dy):Math.abs(dy)>innerHeight*.16)){nBigX();return}
+    const f=getComputedStyle(pic).transform,o=getComputedStyle(bg).opacity;pic.style.transform=bg.style.opacity="";if(!nRM.matches){pic.animate([{transform:f},{transform:"none"}],{duration:280,easing:E});bg.animate([{opacity:o},{opacity:1}],{duration:200})}};
+  el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);el.addEventListener("wheel",e=>e.preventDefault(),{passive:false})};
+function nBigX(now){const B=nBg;if(!B)return;nBg=null;const el=B.el,pic=el.querySelector(".n-bip"),bg=el.querySelector(".n-bib");el.id="";el.classList.add("out","n-nbig");if(B.back&&B.back.isConnected)B.back.focus({preventScroll:true});if(now===1||nRM.matches){el.remove();return}
+  const f=getComputedStyle(pic),a={transform:f.transform==="none"?"translate(0px,0px)":f.transform,borderRadius:f.borderRadius},t=B.from();bg.animate([{opacity:getComputedStyle(bg).opacity},{opacity:0}],{duration:220,easing:"ease-out",fill:"forwards"});
+  pic.animate(t?[a,t]:[Object.assign({opacity:1},a),Object.assign({},a,{opacity:0})],{duration:t?260:180,easing:"cubic-bezier(.32,.72,0,1)",fill:"forwards"}).finished.finally(()=>el.remove());setTimeout(()=>el.remove(),600)}
+NA.bigx=()=>nBigX();NA.recrop=async()=>{const me=dpMe().id;let d="";try{d=await nTmo(nPhBig(me),8000)}catch(e){}if(d)nCrop(d);else toast("Das große Foto ist gerade nicht da. Kein Internet?")};
 NA.tvis=v=>{const me=dpMe().id,tel=nPv(me).tel||nPf(me).tel||"";if(tel&&!nPv(me).tel)nPvSave(me,{tel});nPfSave({tv:v,tel:v==="alle"?tel:""});nRedraw()};
 NA.mysk=k=>{const l=(nPf(dpMe().id).sk||[]).slice(),i=l.indexOf(k);i<0?l.push(k):l.splice(i,1);nPfSave({sk:l});nRedraw()};
 NA.avail=i=>{const d=[0,1,2,3,4,5,6].map(j=>obj2(nPf(dpMe().id).dy)[j]?1:0);d[i]=d[i]?0:1;nPfSave({dy:d});nRedraw()};
@@ -8369,7 +8485,7 @@ window.CASA_X={S,AS,AREAS,AREA_TABS,AX:()=>AX,AREA:()=>AREA,P:()=>P,dpTabs,setAr
    {k:"mitarbeiter einstellen freischalten konto zugang anmelden neu team rolle admin rechte",a:"Unter „Team“, „Zugang“. Oben stehen alle, die auf Freischaltung warten, da auf den grünen Haken tippen. Darunter stellst du die Rolle ein.",go:"team/zugang",l:"Zugang öffnen",ad:1},
    {k:"mitarbeiter eintragen name namen hinzufugen liste ohne konto umbenennen",a:"Unter „Team“ auf das Plus tippen. Geht auch ohne Konto. Zum Umbenennen die Person antippen und oben auf den Stift.",go:"team/leute",l:"Team öffnen",ad:1},
    {k:"stunden schichten monat wieviel gearbeitet wer war viel lange nicht fair",a:"Unter „Team“, „Stunden“ siehst du Schichten und Stunden von allen, diesen und letzten Monat. Oben steht, wer als Nächstes dran ist. Mehr Monate stehen im Profil der Person.",go:"team/stunden",l:"Stunden öffnen",ad:1},
-   {k:"profil foto profilbild spitzname telefonnummer nummer handy konnen uber mich",a:"Unter „Ich“. Da stellst du Foto, Spitzname, Nummer und was du kannst ein. Bei „Nummer sehen“ legst du fest, wer deine Nummer sieht.",go:"ich",l:"Mein Profil öffnen"},
+   {k:"profil foto profilbild spitzname telefonnummer nummer handy konnen uber mich",a:"Unter „Ich“. Da stellst du Foto, Spitzname, Nummer und was du kannst ein. Fürs Foto auf die Kamera tippen, den Ausschnitt mit den Fingern zurechtschieben und speichern. Tippst du auf ein Foto, wird es groß. Bei „Nummer sehen“ legst du fest, wer deine Nummer sieht.",go:"ich",l:"Mein Profil öffnen"},
    {k:"nummer telefon anrufen kollege wer ist profil ansehen",a:"Tipp irgendwo auf das Gesicht, im Chat, im Dienstplan oder unter „Team“. Dann geht das Profil auf.",go:"team",l:"Team öffnen"},
    {k:"umsatz kasse einnahmen verdient kassenbericht abrechnung fruher alte vergangene veranstaltung datum tag",a:"Im Foyer unter „Heute“ stehen rechts alle abgeschlossenen Abende mit Umsatz. Antippen öffnet den Abend. Mehr Zahlen gibt es unter „Statistik“.",go:"foyer/heute",l:"Foyer öffnen",ad:1},
    {k:"mondo umsatz abrechnung restaurant bezahlt rechnungen",a:"Im Mondo unter „Abrechnung“ steht der Umsatz, unter „Bezahlt“ jede einzelne Zahlung.",go:"mondo/abr",l:"Mondo Abrechnung öffnen",ad:1},
