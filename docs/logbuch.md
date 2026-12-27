@@ -22,6 +22,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 - V 27.12. B: Zurück-Taste am Handy und Wischen vom Rand gehen jetzt einen Schritt zurück statt die App zu schließen (wie in der KTG-App). Erst schließt es ein offenes Fenster oder das Menü, im Orderman einen Schritt zurück, sonst wie Robins Zurück-Pfeil (`navBack`). Auf der Startseite geht die App zu (`hwBack`)
 
 ## 27.12.2026, Robin
+- V 27.12. E10d direkt live (Session Possible heute): obere Theke hat jetzt Pils und Alster je 0,25 l und 0,5 l, gehen direkt an die obere Cocktailstation (dort wird gezapft). Unten bleibt Pils und Radler mit Bon wie bisher
 - Testversion V 27.12. E9: Cocktailstation Session Possible, obere Theke nur noch 4 Speisen und warme Getränke (Glühwein, Glühapfel, Glühwein alkoholfrei, Heißer Limoncello), alles mit Bon oben (Drucker obere Theke) und Bestellung unten an der Cocktailstation. Unten die warmen Getränke dazu
 - Testversion V 27.12. E10: oben bleiben Aperol, Lillet, Gin Tonic und Havana Cola, die gehen ohne Bon an die obere Mixstation
 - V 27.12. E11: untere Theke alles direkt ohne Bon, Speisen nur mit Nummer an die Speisenausgabe, nur Pils und Radler vom Fass geben einen Bon zum Abholen oben. Lange Namen auf den Bestellfeldern passen jetzt
