@@ -1081,6 +1081,9 @@ html.fitv .ch-list{overscroll-behavior:contain}
   .bar-send{gap:10px}.bar-send button{font-size:19px;padding:14px 8px}
   .bar-mode{margin:0}.bar-mode button{padding:18px;font-size:19px}
   .bar-card li{font-size:28px}.bar-card .bar-pos{font-size:34px}}
+/* Tablet und Laptop: alles passt ohne Scrollen, Kacheln werden kleiner (iPad, Session Possible 27.12.2026) */
+@media (min-width:701px){#barov:not(.bar-idle){overflow:hidden}#barov .bar-grid{min-height:0;grid-auto-rows:minmax(0,1fr);grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}#barov .bar-tile{min-height:0;padding:8px}#barov .bar-tile svg{max-height:100%;min-height:0;flex:1 1 auto}}
+body:has(#barov:not([hidden])) #ntoasts{z-index:1000;bottom:24px}
 #barov.bar-idle{background:#0b0a12;color:#fff;padding:0;overflow:hidden}
 /* Handy: Knöpfe am Wartebildschirm gut sichtbar und nicht unter der Uhrzeit-Leiste (Robin 27.12.2026) */
 @media (hover:none){.bar-idle .bar-top,.bar-corner{opacity:.85}}
@@ -3560,7 +3563,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="27.12. E10b";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="27.12. E10c";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -5719,7 +5722,8 @@ function barIsFs(){return !!(document.fullscreenElement||document.webkitFullscre
 function barFs(){const d=document,el=d.documentElement;
   if(barIsFs()){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}
   const go=el.requestFullscreen||el.webkitRequestFullscreen;
-  if(go)Promise.resolve(go.call(el)).catch(()=>toast("Vollbild geht hier nicht. Tipp: Seite über „Zum Startbildschirm“ als App ablegen."));
+  const no=()=>toast("Vollbild geht in diesem Browser nicht. Tipp: auf Teilen, dann „Zum Home-Bildschirm“ und den CaSa Hub von dort öffnen.");
+  if(go){try{Promise.resolve(go.call(el)).catch(no)}catch(e){no()}setTimeout(()=>{if(!barIsFs())no()},900)}
   else toast("Auf dem iPhone geht Vollbild nur als App: unten auf Teilen, dann „Zum Home-Bildschirm“ und den CaSa Hub von dort öffnen.")}
 ["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev,()=>{if(!$("barov").hidden)barRender()}));
 function barOpen(){$("barov").hidden=false;barMenuListen();barRender()}
