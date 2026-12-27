@@ -9,6 +9,11 @@
 <meta name="apple-mobile-web-app-title" content="CaSa Hub">
 
 <title>CaSa Hub</title>
+<script>/* Testseite /staging/ (Nico 27.12.2026): eigener Gerätespeicher mit Vorsilbe stg_, damit Live und Test sich nichts überschreiben */
+(function(){if(!/\/staging\//.test(location.pathname))return;window.CASA_STAGING=true;document.title="TEST CaSa Hub";
+  try{const L=window.localStorage,P="stg_",ks=()=>Object.keys(L).filter(k=>k.indexOf(P)===0);
+    const W={getItem:k=>L.getItem(P+k),setItem:(k,v)=>L.setItem(P+k,v),removeItem:k=>L.removeItem(P+k),clear:()=>ks().forEach(k=>L.removeItem(k)),key:i=>{const a=ks();return a[i]?a[i].slice(P.length):null},get length(){return ks().length}};
+    Object.defineProperty(window,"localStorage",{value:W,configurable:true})}catch(e){}})();</script>
 <link rel="icon" id="favi">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=3">
@@ -2874,7 +2879,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="27.12. C";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="27.12. D";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -4370,14 +4375,15 @@ function isLocalOnly(){try{return localStorage.getItem("casahub_local")==="1"}ca
 async function fbStart(){
   $("aglogo").src=CASA_LOGO;
   const lb=$("loginbtn");lb.hidden=false;
-  if(isLocalOnly()){$("logintxt").textContent="Team-Anmeldung";lb.title="Mit Team-Konto anmelden";lb.onclick=()=>{localOnly(false);location.reload()};return}
+  if(window.CASA_STAGING){const al=$("aglocal");if(al)al.hidden=true}
+  if(isLocalOnly()&&!window.CASA_STAGING){$("logintxt").textContent="Team-Anmeldung";lb.title="Mit Team-Konto anmelden";lb.onclick=()=>{localOnly(false);location.reload()};return}
   $("logintxt").textContent="Abmelden";lb.title="Abmelden";
   agShow("load");
   try{
     const b="https://www.gstatic.com/firebasejs/"+FB_VER+"/";
     await loadScript(b+"firebase-app-compat.js");
     await Promise.all([loadScript(b+"firebase-auth-compat.js"),loadScript(b+"firebase-firestore-compat.js")]);
-  }catch(e){agShow("none");setSync(false,"Offline, nur auf diesem Gerät");toast("Keine Verbindung. Du arbeitest erstmal nur auf diesem Gerät.");return}
+  }catch(e){if(window.CASA_STAGING){toast("Keine Verbindung. Die Testversion braucht Internet zum Anmelden.");return}agShow("none");setSync(false,"Offline, nur auf diesem Gerät");toast("Keine Verbindung. Du arbeitest erstmal nur auf diesem Gerät.");return}
   const app=firebase.initializeApp(FB_CONFIG);
   const fs=firebase.firestore();
   try{await fs.enablePersistence({synchronizeTabs:true})}catch(e){}
@@ -4409,7 +4415,7 @@ async function fbStart(){
     teamUnsub=fs.doc("team/"+u.uid).onSnapshot(s=>{
       if(s.exists){const r=(s.data()||{}).role||"member";{const an=(s.data()||{}).aname;if(an&&u.displayName!==an)u.updateProfile({displayName:an}).then(()=>{nameSync();if(DP.av[u.uid]){DP.av[u.uid].name=an;dpSaveAv()}}).catch(()=>{})}
         if(FB.role&&FB.role!==r){location.reload();return}
-        FB.role=r;document.body.classList.toggle("lim",r==="member");if(r==="member"&&!["abr","plan","pack"].includes(S.tab))S.tab="plan";if(r==="member"&&!["foyer","dienst"].includes(AREA))setArea("foyer");if(r==="demo"){enterDemo();return}if(r==="staff"){enterStaff();return}
+        FB.role=r;if(window.CASA_STAGING){if(r==="admin"||r==="dev"){enterDemo()}else{agShow("wait");{const w=$("agwait"),h=w.querySelector(".agh"),p=w.querySelectorAll(".agsub");if(h)h.textContent="Nur für Admins";if(p[0])p[0].textContent="Die Testversion ist nur für Robin, Thilo und Nico. Alle anderen nutzen die normale App.";if(p[1])p[1].hidden=true;$("agwho").textContent=u.email}}return}document.body.classList.toggle("lim",r==="member");if(r==="member"&&!["abr","plan","pack"].includes(S.tab))S.tab="plan";if(r==="member"&&!["foyer","dienst"].includes(AREA))setArea("foyer");if(r==="demo"){enterDemo();return}if(r==="staff"){enterStaff();return}
         fbEnter();nameCheck();pushRefresh();
         if((FB.role==="admin"||FB.role==="dev")&&!reqUnsub){/* Wunsch Robin 21.12.2026: Pausenreservierung für alle, "Nur Dienstplan" wird Mitarbeiter */fs.collection("team").get().then(q=>q.docs.forEach(d=>{if((d.data()||{}).role==="staff")d.ref.update({role:"member"}).catch(()=>{})})).catch(()=>{});$("teambtn").hidden=false;$("teambtn").onclick=openTeam;
           reqUnsub=fs.collection("requests").onSnapshot(q=>{FB.requests=q.docs.map(d=>Object.assign({uid:d.id},d.data()));const n=FB.requests.length;$("teamcount").hidden=!n;$("teamcount").textContent=n;if(!$("teammodal").hidden)renderTeam()},()=>{})}
@@ -4439,7 +4445,7 @@ function enterDemo(){
   S.res={};S.history=[];S.events=[];S.std=null;S.draft=null;S.layout=normLayout(clone(DEFAULT_LAYOUT));S.event={name:""};S.abr=newAbr();
   let has=false;try{has=!!localStorage.getItem(LSK)}catch(e){}
   if(has){lsLoad();if(S.abrLoaded){S.abr=Object.assign(newAbr(),S.abrLoaded);delete S.abrLoaded}loadDraft()}else demoSeed();
-  $("demobar").hidden=false;$("teambtn").hidden=true;agShow("none");setSync(false,"Demo, zählt nicht");
+  $("demobar").hidden=false;if(window.CASA_STAGING){const t=$("demobar").querySelector(".dtxt"),g=$("demobar").querySelector(".demo-tag");if(g)g.textContent="Test";if(t)t.textContent="Testversion mit Beispieldaten. Hier kannst du Neues ausprobieren, live ändert sich nichts.";setSync(false,"Testversion")}$("teambtn").hidden=true;agShow("none");setSync(false,"Demo, zählt nicht");
   $("demoreset").onclick=()=>{try{localStorage.removeItem(LSK);localStorage.removeItem(LSD)}catch(e){}demoSeed();S.sel=null;renderAll();toast("Beispieldaten sind wieder da.")};
   $("evname").value=S.event.name||"";renderAll()}
 async function fbEnter(){

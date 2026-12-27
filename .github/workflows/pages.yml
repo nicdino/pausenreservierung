@@ -1,0 +1,47 @@
+# Stellt die App online: main unter /pausenreservierung/, Branch staging unter /pausenreservierung/staging/ (Testversion, Nico 27.12.2026)
+name: Seite online stellen
+on:
+  push:
+    branches: [main, staging]
+  workflow_dispatch:
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  # Änderung auf staging: den Lauf auf main anstoßen, weil nur main auf GitHub Pages veröffentlichen darf
+  anstossen:
+    if: github.ref == 'refs/heads/staging'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run pages.yml --ref main -R "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+  online:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+      - uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: staging
+          path: site/staging
+      - run: rm -rf site/.git site/staging/.git site/.github site/staging/.github && touch site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
