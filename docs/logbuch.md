@@ -3,6 +3,8 @@
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
 ## 27.12.2026, Nico
+- Redesign, Entwurf 2 (Claude-Artefakt „CaSa Hub, neuer Entwurf für Handy und Laptop“ bei Nico, https://claude.ai/artifact/8h7HTJFN28CbxvbBazbgFQ, nur Entwurf mit Beispieldaten, an der App ist nichts geändert): eigener Aufbau für Handy (Leiste unten, Suche klein oben rechts) und Laptop (nur Seitenleiste). Startseite mit 3D-Foyer und „Abendlinie“ zum Ziehen (Aufbau bis Ende). Neu: eigenes Profil (Foto, Spitzname, Nummer, was ich kann, wann ich meistens kann), Person überall antippen zeigt Profil, Stunden und Schichten pro Person mit Vormonat, „Fair verteilen“ beim Einteilen. Offen: Nico und Robin schauen drüber, dann auf die Testversion übertragen
+- Beim Übertragen beachten: Nummern, Notizen und Stunden sind persönliche Daten, dafür erst die Firebase-Regeln anpassen (Notizen und Stunden nur Admins)
 - V 27.12. D: Testversion unter /staging/ (Branch `staging`, nur Admins und Developer, immer Beispieldaten, eigener Gerätespeicher `stg_`). Neue Action `pages.yml` stellt main und staging zusammen online. Offen: in GitHub Pages die Quelle auf „GitHub Actions“ umstellen.
 - Neue Regel: Änderungen gehen erst auf die Testversion, live nur auf Ansage („übernehmen“), gilt für Nico und Robin. Gelbes Schild „Staging“ unten links auf der Testversion.
 - Testversion V 27.12. D2: unter Einstellungen „Zur Testversion“ bzw. „Zur Live-Version“, nur Admins und Developer. Seit „übernehmen“ auch live (V 27.12. D2).

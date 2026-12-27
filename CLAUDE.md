@@ -97,7 +97,7 @@ Nico und Robin arbeiten beide mit Claude Code an diesem Repo, jeder in seinen ei
 - Mondo: Tischreservierung für Veranstaltungen und Bestellungen mit Bondruckern, siehe `docs/mondo.md`.
 - Weitere Abläufe im Saalbau digitalisieren. Ein Kollege baut einen größeren Hub (Veranstaltungen, Mitarbeiter, Schichtplanung, Bestand), die Pausenreservierung soll dort ein Unterpunkt pro Veranstaltung werden.
 - 3D-Modell: genaue Tischplätze vor Ort prüfen, siehe `docs/3d-modell-stand.md`.
-- Redesign (Wunsch Nico 27.12.2026): Entwurf als Claude-Artefakt bei Nico (dunkel, mehr Animationen, Icons statt Text, Leiste unten immer sichtbar), noch nicht live. Fest: das 3D-Modell vom Foyer bleibt bei jedem Umbau genau so drin (echte Maße, Tischnummern, Tisch antippen zum Zuordnen), geändert wird nur der Rahmen drumherum.
+- Redesign (Wunsch Nico 27.12.2026): Entwurf als Claude-Artefakt bei Nico (dunkel, mehr Animationen, Icons statt Text, Leiste unten immer sichtbar), noch nicht live. Fest: das 3D-Modell vom Foyer bleibt bei jedem Umbau genau so drin (echte Maße, Tischnummern, Tisch antippen zum Zuordnen), geändert wird nur der Rahmen drumherum. Entwurf 2 seit 27.12.2026 für Handy und Laptop (Artefakt „CaSa Hub, neuer Entwurf für Handy und Laptop“, https://claude.ai/artifact/8h7HTJFN28CbxvbBazbgFQ, dort liegt auch der ganze Code zum Übertragen). Wünsche von Nico dazu: nichts Übergroßes in der Mitte der Leiste, jeder hat ein eigenes Profil, Personen sind überall antippbar (Chat, Dienstplan), der Chef sieht Schichten und Stunden pro Person für diesen und den letzten Monat, keine Funktion darf wegfallen.
 
 ## Weitere Unterlagen
 
