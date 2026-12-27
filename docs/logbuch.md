@@ -21,6 +21,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 ## 27.12.2026, Robin
 - Testversion V 27.12. E6: dunkle Farben schlichter, Hintergrund schwarz, alles Lila jetzt neutral dunkelgrau
 - Testversion V 27.12. E7: Cocktailstation am Handy, Knöpfe (Umstellen, Vollbild, X) am Wartebildschirm lagen unter der Uhrzeit-Leiste und waren fast durchsichtig, jetzt mit Abstand und gut sichtbar. Auswahl-Seiten lassen sich am Handy wieder wischen. Live hat denselben Fehler, offen: übernehmen
+- V 27.12. E8: „Dienste“ heißt jetzt „Termine“, Kachel „Groß“ heißt „Großveranstaltungen“, Monats-Kachel „Monat“. Geprüft, dass alte To-dos und Abstimmungen in der neuen Oberfläche ankommen (gleiche Daten). Robin hat übernommen: Testversion ist jetzt live (staging nach main gemergt). Offen für Nico: Firebase-Regel für `priv/` (Nummer, Notfallkontakt, Notizen), siehe `docs/firebase-team-sync.md`
 - V 27.12. A: Team-Fenster ließ sich am iPhone nicht mehr scrollen (seit Z9, Höhe kam aus dem Inhalt). Jetzt feste Höhe über die ganze Seite
 
 ## 26.12.2026, Robin
