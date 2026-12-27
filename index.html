@@ -1580,6 +1580,10 @@ h2,h3,h4{font-family:var(--f-ui);letter-spacing:-.012em}
 .hb b,.pvt-r b{min-width:4.7em;text-align:right;font-variant-numeric:tabular-nums}.kpi b,.gv{font-variant-numeric:tabular-nums}
 .n-stgo .n-fy{container-type:inline-size}@container (max-width:345px){.n-stgo .n-vote{gap:5px}.n-stgo .n-vote button{font-size:12.5px;gap:4px;padding:0 3px}.n-stgo .n-vote button svg{width:15px;height:15px}}
 
+/* Quer wischen: hoch und runter rollt der Browser, quer gehört der App (wisch.js) */
+html,body,.hub,.hub>.wrap,.hub>.wrap>section:not(#view-plan),#ordbox,#om{touch-action:pan-y pinch-zoom}
+.n-kgrid,.n-kbl,.om-grid,#pack .tscroll,#pack .gl,.m-plan{touch-action:pan-y pinch-zoom}.n-seg.drag::before{transition:none}
+
 /* ---------- Bestellfenster in der Pause: rechts neben dem Plan, am Handy von unten ---------- */
 html,body{overflow-x:clip}.hub>.wrap{overflow-x:clip}
 .ordmodal{z-index:125;padding:0;background:rgba(10,4,6,.35);backdrop-filter:none;-webkit-backdrop-filter:none;overflow:hidden;display:flex;justify-content:flex-end}
@@ -2316,7 +2320,31 @@ textarea.n-inp{height:auto;padding:12px 14px;resize:none;line-height:1.4}
 /* Einblenden etwas deutlicher und weicher */
 @keyframes en{from{opacity:0;transform:translateY(14px)}}.n-en>*{animation:en .36s var(--ez) backwards;animation-delay:calc(min(var(--k,0),7)*40ms)}.n-en.fr>*{animation-name:enr}.n-en.bk>*{animation-name:enb}
 .n-bar i{animation:none}
-@media (prefers-reduced-motion:reduce){.n-en>*{animation:none}}</style>
+@media (prefers-reduced-motion:reduce){.n-en>*{animation:none}}
+
+/* ---------- Reagieren mit Emoji ---------- */
+[data-re]{-webkit-touch-callout:none}@media (hover:none){[data-re]{user-select:none;-webkit-user-select:none}.n-bub[data-re],.n-inf[data-re]{transition:transform .35s var(--ez)}.n-bub[data-re]:active,.n-inf[data-re]:active{transform:scale(.975)}}
+.n-re{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.n-rec{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:28px;min-width:34px;padding:0 9px;border-radius:14px;background:var(--s2);font-size:15px;line-height:1;transition:transform .2s var(--eo),background .15s ease}
+.n-rec b{font-size:12.5px;font-weight:650;color:var(--ink2)}.n-rec.on{background:var(--reds);box-shadow:inset 0 0 0 1.5px var(--redi)}.n-rec.on b{color:var(--ink)}.n-reac{color:var(--ink3)}.n-reac svg{width:19px;height:19px}.n-rec:active{transform:scale(.92)}
+@starting-style{.n-rec{transform:scale(0)}}
+.n-bub .n-re{position:absolute;bottom:-16px;left:10px;margin:0;gap:3px;flex-wrap:nowrap}.n-msg.mine .n-bub .n-re{left:auto;right:10px}.n-bub .n-rec{position:relative;height:25px;min-width:30px;padding:0 7px;border-radius:13px;font-size:14px;background:var(--s2);color:var(--ink);box-shadow:0 0 0 2.5px var(--bg)}.n-bub .n-rec.on{background:var(--s3);box-shadow:0 0 0 2.5px var(--bg)}.n-bub .n-rec::before{content:"";position:absolute;inset:-8px 0}
+.n-msg:has(.n-re){margin-bottom:15px}
+.n-rehov{display:none}@media (hover:hover) and (pointer:fine){.n-rehov{display:grid;place-items:center;position:absolute;top:50%;right:-40px;width:34px;height:34px;margin-top:-17px;border-radius:50%;color:var(--ink3);opacity:0;transition:opacity .15s ease}.n-msg.mine .n-rehov{right:auto;left:-40px}.n-rehov svg{width:20px;height:20px}.n-msg:hover .n-rehov,.n-rehov:focus-visible{opacity:1}.n-rehov:hover{background:var(--s2);color:var(--ink)}}
+.n-nre{position:fixed;inset:0;z-index:420}.n-rebg{position:absolute;inset:0;background:rgba(10,4,6,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:n-fade .18s var(--ez)}
+.n-rebar{position:absolute;display:flex;align-items:center;justify-content:space-between;height:54px;padding:0 7px;border-radius:27px;background:var(--s2);box-shadow:var(--sh);animation:n-rb .26s var(--ed)}@keyframes n-rb{from{opacity:0;transform:scale(.6) translateY(14px)}}
+.n-rebar button{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:27px;line-height:1;transition:transform .16s var(--eo),background .15s ease;animation:n-re .3s var(--eo) backwards;animation-delay:calc(50ms + var(--k)*28ms)}@keyframes n-re{from{opacity:0;transform:translateY(12px) scale(.4)}}
+.n-rebar button.on{background:var(--s3)}.n-rebar button:active{transform:scale(1.25)}@media (hover:hover) and (pointer:fine){.n-rebar button:hover{transform:scale(1.18)}}.n-rem{background:var(--s3);color:var(--ink2)}.n-rem svg{width:20px;height:20px}
+.n-rebar.full{height:auto;display:grid;grid-template-columns:repeat(6,1fr);justify-items:center;gap:4px;padding:10px;border-radius:26px;z-index:2}
+.n-recl{position:absolute;overflow:hidden;border-radius:18px;pointer-events:none}.n-recl>*{margin:0!important;max-width:none!important;width:100%;transform:none!important}.n-recl .n-re,.n-recl .n-rehov,.n-recl .n-del{display:none!important}.n-recl.mine .n-bub{background:var(--red);color:#fff;border-radius:18px 18px 6px 18px}.n-recl .n-inf{background:var(--s1);border-radius:18px;padding:12px}
+.n-reme{position:absolute;display:flex;flex-direction:column;min-width:170px;border-radius:17px;background:var(--s2);box-shadow:var(--sh);overflow:hidden;animation:n-rm .24s var(--ed) .05s backwards}@keyframes n-rm{from{opacity:0;transform:translateY(-8px) scale(.96)}}.n-reme:empty{display:none}
+.n-reme button{display:flex;align-items:center;gap:12px;height:48px;padding:0 16px;font-size:15px;font-weight:600}.n-reme button+button{border-top:1px solid var(--line)}.n-reme svg{width:20px;height:20px}.n-reme .hot{color:var(--redi)}
+.n-nre.out{opacity:0;transition:opacity .16s ease;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.n-rebar,.n-rebar button,.n-reme,.n-rebg{animation:none}}
+
+/* Knöpfe für die Kalender */
+.n-calb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.n-calb>*{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:13px;background:var(--s2);font-size:14px;font-weight:620;color:var(--ink);text-decoration:none;transition:transform .14s var(--eo),background .15s ease}.n-calb>*:active{transform:scale(.96)}.n-calb svg{width:18px;height:18px;flex:none}.n-calb .on{background:var(--oks);color:var(--oki)}.n-calk{display:grid}
+@media (hover:hover) and (pointer:fine){.n-calb>*:hover{background:var(--s3)}}@media (max-width:379.9px){.n-calb>*{gap:6px;font-size:13px}}
+.n-msg.hl{overflow:visible;white-space:normal}a.n-row{color:inherit;text-decoration:none}</style>
 </head>
 <body>
 
@@ -3469,7 +3497,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="27.12. E2";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="27.12. E3";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -3942,9 +3970,9 @@ const NAV=[];
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-back]")){e.preventDefault();e.stopPropagation();navBack()}},true);
 /* Zurück-Taste am Handy und Wischgeste (Nico 27.12.2026, wie in der KTG-App): ein Platzhalter im Browser-Verlauf fängt „Zurück“ ab.
    Erst schließt es ein offenes Fenster oder Menü, Orderman geht einen Schritt zurück, sonst wie der Zurück-Pfeil (navBack). Auf der Startseite geht es wirklich raus. */
-function hwOv(){return [...document.querySelectorAll(".modal,#evmenu,#barov,#qs,#om")].filter(m=>!m.hidden&&getComputedStyle(m).display!=="none")}
+function hwOv(){return [...document.querySelectorAll(".modal,#evmenu,#barov,#nbot,#om,#nre")].filter(m=>!m.hidden&&getComputedStyle(m).display!=="none")}
 function hwSig(){return hwOv().length+"|"+document.body.classList.contains("side-open")+"|"+(typeof S!=="undefined"?S.sel:"")+"|"+(typeof OM!=="undefined"?[OM.n,OM.bill,OM.menu,OM.setup,OM.pay,OM.move].join(","):"")}
-function hwClose(m){const before=hwSig();
+function hwClose(m){if(m.id==="nre"){nReClose();return}const before=hwSig();
   if(m.id==="om"){if(OM.pay){OM.pay=null;omRender()}else if(OM.move){OM.move=false;omRender()}else if((OM.menu||OM.setup)&&OM.who){OM.menu=false;OM.setup=false;omRender()}else if(OM.bill){OM.bill=false;omRender()}else if(OM.n!=null&&!OM.plan){const b=m.querySelector('[data-om="tables"]');if(b)b.click();else{OM.n=null;omRender()}}else omClose();return}
   if(m.id==="gkm"&&typeof gkClose==="function"){gkClose();return}
   if(m.id==="barov"){m.hidden=true;try{if(barIsFs())barFs()}catch(e){}return}
@@ -6596,9 +6624,9 @@ let dragSkipAt=0;
    Firestore: plan/main {o:{evId:{beg,need,as:[pid]}}, ppl:{pid:{n}}, list:[…], names:{pid:name}} schreibt Admin/Team,
    plan/av_<uid> {name, ev:{evId:"ja"|"vl"|"nein"}} schreibt jeder selbst. Lokal casahub_dienst_v1. */
 const DP_LS=()=>DEMO?"casahub_dienst_demo":"casahub_dienst_v1";
-let DP={o:{},ppl:{},list:null,names:{},wk:{},news:[],fx:{},push:{},av:{},team:{},pf:{},pv:{},hs:{},got:false,err:false};let pdb=null,dpT=null,dpAvT=null,DP_STAFF=false;
-try{const l=JSON.parse(localStorage.getItem(DP_LS())||"null");if(l&&typeof l==="object"){DP.o=obj(l.o);DP.ppl=obj(l.ppl);DP.av=obj(l.av);DP.list=Array.isArray(l.list)?l.list:null;DP.names=obj(l.names);DP.wk=obj(l.wk);DP.fx=obj(l.fx);DP.news=Array.isArray(l.news)?l.news:[];DP.push=obj(l.push);DP.pf=obj(l.pf);DP.hs=obj(l.hs)}}catch(e){}
-function dpLocal(){try{localStorage.setItem(DP_LS(),JSON.stringify({o:DP.o,ppl:DP.ppl,av:DP.av,list:DP.list,names:DP.names,wk:DP.wk,news:DP.news,fx:DP.fx,push:DP.push,pf:DP.pf,hs:DP.hs}))}catch(e){}}
+let DP={o:{},ppl:{},list:null,names:{},wk:{},news:[],fx:{},push:{},av:{},team:{},pf:{},pv:{},hs:{},re:{},got:false,err:false};let pdb=null,dpT=null,dpAvT=null,DP_STAFF=false;
+try{const l=JSON.parse(localStorage.getItem(DP_LS())||"null");if(l&&typeof l==="object"){DP.o=obj(l.o);DP.ppl=obj(l.ppl);DP.av=obj(l.av);DP.list=Array.isArray(l.list)?l.list:null;DP.names=obj(l.names);DP.wk=obj(l.wk);DP.fx=obj(l.fx);DP.news=Array.isArray(l.news)?l.news:[];DP.push=obj(l.push);DP.pf=obj(l.pf);DP.hs=obj(l.hs);DP.re=obj(l.re)}}catch(e){}
+function dpLocal(){try{localStorage.setItem(DP_LS(),JSON.stringify({o:DP.o,ppl:DP.ppl,av:DP.av,list:DP.list,names:DP.names,wk:DP.wk,news:DP.news,fx:DP.fx,push:DP.push,pf:DP.pf,hs:DP.hs,re:DP.re}))}catch(e){}}
 function dpMe(){const u=FB&&FB.user;return u?{id:u.uid,n:u.displayName||(u.email||"").split("@")[0]}:{id:"local",n:"Ich"}}
 function dpAdmin(){return !(FB&&FB.role)||FB.role==="admin"||FB.role==="dev"}
 function dpT2m(t){const m=/^(\d{1,2})[:.](\d{2})/.exec(t||"");return m?+m[1]*60+ +m[2]:null}
@@ -6629,8 +6657,8 @@ function dpSaveAv(){const me=dpMe();dpLocal();if(!pdb)return;const a=obj(DP.av[m
 function dpMain(d){if(dpT||!d)return;DP.o=obj(d.o);DP.ppl=obj(d.ppl);DP.list=Array.isArray(d.list)?d.list:null;DP.names=obj(d.names);DP.wk=obj(d.wk);DP.fx=obj(d.fx);DP.news=Array.isArray(d.news)?d.news:[];DP.push=obj(d.push);DP.got=true;dpLocal();dpNames1();
   if(!DP_STAFF&&dpAdmin()&&JSON.stringify(DP.list)!==JSON.stringify(dpList()))dpSaveMain();dpRerender()}
 function dpAttach(staff){pdb=fbAdapter(FB.fs);DP_STAFF=!!staff;const err=()=>{DP.err=true;dpRerender()};
-  pdb.collection("plan").onSnapshot(q=>{DP.err=false;let main=null;const ch={},pf={};q.docs.forEach(d=>{if(!d.exists)return;if(d.id.startsWith("ch_")){ch[d.id]=d.data();return}if(d.id.startsWith("pf_")){pf[d.id.slice(3)]=d.data();return}if(d.id==="hs"){DP.hs=obj(obj(d.data()).h);return}if(d.id==="todo"){if(!todoT){const v=d.data();TODO=Array.isArray(v&&v.items)?v.items:[];todoLocal()}return}if(d.id==="main")main=d.data();else if(d.id.startsWith("av_")&&!(dpAvT&&d.id==="av_"+dpMe().id))DP.av[d.id.slice(3)]=d.data()});
-    DP.ch=ch;if(nPfT)pf[dpMe().id]=nPf(dpMe().id);DP.pf=pf;nFresh();chatSync();if(AREA==="todo"&&!todoT)renderArea();nPvLoad();setTimeout(nHsSave,9000);
+  pdb.collection("plan").onSnapshot(q=>{DP.err=false;let main=null;const ch={},pf={},re={};q.docs.forEach(d=>{if(!d.exists)return;if(d.id.startsWith("ch_")){ch[d.id]=d.data();return}if(d.id.startsWith("pf_")){pf[d.id.slice(3)]=d.data();return}if(d.id.startsWith("re_")){re[d.id.slice(3)]=obj(obj(d.data()).r);return}if(d.id==="hs"){DP.hs=obj(obj(d.data()).h);return}if(d.id==="todo"){if(!todoT){const v=d.data();TODO=Array.isArray(v&&v.items)?v.items:[];todoLocal()}return}if(d.id==="main")main=d.data();else if(d.id.startsWith("av_")&&!(dpAvT&&d.id==="av_"+dpMe().id))DP.av[d.id.slice(3)]=d.data()});
+    DP.ch=ch;if(nReT)re[dpMe().id]=obj(obj(DP.re)[dpMe().id]);DP.re=re;if(nPfT)pf[dpMe().id]=nPf(dpMe().id);DP.pf=pf;nFresh();chatSync();if(AREA==="todo"&&!todoT)renderArea();nPvLoad();setTimeout(nHsSave,9000);
     if(main)dpMain(main);else{DP.got=true;if(!DP_STAFF&&dpAdmin())dpSaveMain();dpRerender()}},err);
   if(staff)return;
   FB.fs.collection("team").get().then(async q=>{const nm=await teamNames();q.docs.forEach(d=>{const v=d.data()||{};DP.team[d.id]={name:v.aname||nm[d.id]||v.name||"",email:v.email||"",role:v.role||"member"}});DP.teamGot=true;dpNames1();dpRerender()}).catch(()=>{})}
@@ -6670,7 +6698,7 @@ function dpGcal(e){const t=dpTimes(e);const d=t?t.join("/"):e.date.replace(/-/g,
 function dpIcs(list){const x=s=>String(s||"").replace(/[\\;,]/g,m=>"\\"+m).replace(/\n/g,"\\n");const now=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
   const ev=list.map(e=>{const t=dpTimes(e);return ["BEGIN:VEVENT","UID:casa-"+e.id.replace(/[^\w-]/g,"")+"@casahub","DTSTAMP:"+now,t?"DTSTART;TZID=Europe/Berlin:"+t[0]:"DTSTART;VALUE=DATE:"+e.date.replace(/-/g,""),t?"DTEND;TZID=Europe/Berlin:"+t[1]:"DTEND;VALUE=DATE:"+dpAdd(e.date,1).replace(/-/g,""),"SUMMARY:"+x(dpCalTxt(e)),"LOCATION:"+x("Saalbau Witten"+(e.room?", "+e.room:"")),"DESCRIPTION:"+x("Dienstplan CaSa Hub"),"BEGIN:VALARM","TRIGGER:-PT2H","ACTION:DISPLAY","DESCRIPTION:"+x(dpCalTxt(e)),"END:VALARM","END:VEVENT"].join("\r\n")});
   return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//CaSa Hub//Dienstplan//DE","CALSCALE:GREGORIAN","BEGIN:VTIMEZONE","TZID:Europe/Berlin","BEGIN:DAYLIGHT","TZOFFSETFROM:+0100","TZOFFSETTO:+0200","DTSTART:19700329T020000","RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU","END:DAYLIGHT","BEGIN:STANDARD","TZOFFSETFROM:+0200","TZOFFSETTO:+0100","DTSTART:19701025T030000","RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU","END:STANDARD","END:VTIMEZONE"].concat(ev,["END:VCALENDAR"]).join("\r\n")}
-function dpIcsGet(list,name){const blob=new Blob([dpIcs(list)],{type:"text/calendar;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name+".ics";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast("Datei öffnen, dann „Hinzufügen“ tippen.")}
+function dpIcsGet(list,name,txt){const blob=new Blob([dpIcs(list)],{type:"text/calendar;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name+".ics";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast(txt||"Datei öffnen, dann „Hinzufügen“ tippen.")}
 /* Wochen-Fristen (Wunsch Robin 21.12.2026): die Termine einer Woche (Mo bis So) stehen spätestens am Montag davor drin,
    abgestimmt wird bis Freitag vor der Woche 12 Uhr, dann kommt der Dienstplan. Kommentare pro Termin in plan/av_<uid> (c),
    Infos an alle in plan/main (news), fertige Wochen in plan/main (wk). Was schon gesehen wurde, merkt sich das Gerät (casahub_dp_seen) */
@@ -7236,6 +7264,8 @@ cam:'<path d="M4 7.5h3.5l1.5-2.5h6l1.5 2.5H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1
 pen:'<path d="m4 20 1-4.5L16 4.5l3.5 3.5L8.5 19Z"/>',
 sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
 moon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5Z"/>',
+smile:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.2c1.8 2.3 5.2 2.3 7 0M9 9.6v.3M15 9.6v.3"/>',
+copy:'<rect x="8.5" y="8.5" width="11.5" height="11.5" rx="3"/><path d="M15.5 8.5V6.5A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 2.5 2.5h2"/>',
 bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15ZM10 20.5h4"/>',
 out:'<path d="M14 4H5v16h9M10 12h11M17.5 8.5 21 12l-3.5 3.5"/>',
 lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
@@ -7399,7 +7429,7 @@ function nSync(){const [v,s]=nAt(),B=document.body,off=$("authgate")&&!$("authga
   const sl=nSubs(v);put("nsub",sl.length>1&&!(v==="foyer"&&s==="fpos"&&nPhone())?sl.map(([k,n])=>`<button type="button" class="n-chip ${s===k?"on":""}" data-ng="${v}/${k}">${nic(nSubIc[k]||"list")}${n}</button>`).join(""):"");
   if(N.last!==key){N.last=key;const on=$("nsub").querySelector(".on");if(on){const p=$("nsub");p.scrollLeft=on.offsetLeft-(p.clientWidth-on.offsetWidth)/2}
     if(!["dienst","team","ich","chat","todo","start"].includes(v)){const box=v==="foyer"?(s==="heute"?$("esbox"):s==="fpos"?null:$("view-"+s)):$("view-area");if(box&&!(v==="foyer"&&s==="heute"))nEnter2(box)}nGrow(v==="foyer"&&s==="stat"?$("statbox"):["team","dienst","ich"].includes(v)?$("view-area"):null);setTimeout(()=>{N.dir="no"},0)}
-  nRoom()}
+  nRoom();nEdges()}
 function nEnter2(box){if(nRM.matches||!box.animate)return;const d=N.dir;box.animate([{opacity:0,transform:d==="fr"?"translateX(24px)":d==="bk"?"translateX(-24px)":"translateY(14px)"},{opacity:1,transform:"none"}],{duration:300,easing:"cubic-bezier(.25,.1,.2,1)"})}
 const nRole=()=>({dev:"Developer",admin:"Admin",demo:"Demo"})[FB&&FB.role]||(FB&&FB.user?"Team":"Dieses Gerät");
 NA.search=()=>{if(window.CASA_QS)window.CASA_QS()};
@@ -7487,10 +7517,10 @@ NA.hintx=s=>{dpMark(s);nHeroDraw();if(AREA==="dienst")renderArea()};
 const nTodoRow=t=>`<button type="button" class="n-row ${t.done?"on":""}" data-k="td${esc(t.id)}" data-n="todo|${esc(t.id)}" style="min-height:44px;padding:7px 0;border:0" aria-pressed="${!!t.done}"><span class="n-ck">${nic("check")}</span><span class="n-gr"><span class="n-sm" style="font-weight:600">${esc(t.h||t.x)}</span></span></button>`;
 /* Startseite (Nico 27.12.2026): nur Bereiche, aktuelle Infos und was als Nächstes kommt. Die Pause steht im Foyer unter „Heute“.
    Bereiche stehen oben, damit sie immer an derselben Stelle liegen, egal wie viele Infos es gibt */
-function nInfoL(){const seen=(dpSeen()||{}).n||0,t=Date.now()-21*864e5;return dpNews().filter(n=>n.t>t).map(n=>({t:n.t,u:n.uid,n:n.by,x:n.x,neu:n.t>seen,go:n.wk?"dienst/meine":"dienst/news"})).concat(chatList().filter(m=>m.hl&&m.t>Date.now()-7*864e5).map(m=>({t:m.t,u:m.u,n:m.n,x:m.x||(m.f?"Foto oder Datei":""),go:"chat",hl:1}))).sort((a,b)=>b.t-a.t).slice(0,3)}
+function nInfoL(){const seen=(dpSeen()||{}).n||0,t=Date.now()-21*864e5;return dpNews().filter(n=>n.t>t).map(n=>({k:"n"+n.t,t:n.t,u:n.uid,n:n.by,x:n.x,neu:n.t>seen,go:n.wk?"dienst/meine":"dienst/news"})).concat(chatList().filter(m=>m.hl&&m.t>Date.now()-7*864e5).map(m=>({k:m.k,t:m.t,u:m.u,n:m.n,x:m.x||(m.f?"Foto oder Datei":""),go:"chat",hl:1}))).sort((a,b)=>b.t-a.t).slice(0,3)}
 const nWhen=t=>{const d=new Date(t),i=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");return i===isoD()?hm(t):i===dpAdd(isoD(),-1)?"gestern":nFd(i)};
 function nInfoBox(){const L=nInfoL(),a=nAd();return `<section class="n-card" data-k="infos"><div class="n-ch"><h2 class="n-h3 n-sp">Infos</h2>${a?`<button type="button" class="n-ib" data-n="newinfo" aria-label="Info an alle schreiben" title="Info an alle schreiben">${nic("plus")}</button>`:""}<button type="button" class="n-ib" data-ng="dienst/news" aria-label="Alle Infos" title="Alle Infos">${nic("right")}</button></div>
-  ${L.map(n=>`<button type="button" class="n-inf" data-k="i${n.t}" data-ng="${n.go}">${n.u?nAv(n.u,38,{plain:1}):`<span class="n-av" style="--z:38px">${nic("bell")}</span>`}<span class="n-sp" style="min-width:0"><span class="n-flex" style="gap:7px"><b class="n-el">${esc(n.u?nNick(n.u):n.n||"Robin")}</b><span class="n-xs n-mu3 n-num">${nWhen(n.t)}</span>${n.neu?`<span class="n-tag r">Neu</span>`:n.hl?`<span class="n-tag y">Wichtig</span>`:""}</span><span class="n-mu n-inftx">${esc(n.x)}</span></span></button>`).join("")||`<p class="n-sm n-mu" style="padding:4px 0 6px">Gerade gibt es nichts Neues.</p>`}</section>`}
+  ${L.map(n=>`<button type="button" class="n-inf" data-k="i${n.t}" data-re="${esc(n.k)}" data-ng="${n.go}">${n.u?nAv(n.u,38,{plain:1}):`<span class="n-av" style="--z:38px">${nic("bell")}</span>`}<span class="n-sp" style="min-width:0"><span class="n-flex" style="gap:7px"><b class="n-el">${esc(n.u?nNick(n.u):n.n||"Robin")}</b><span class="n-xs n-mu3 n-num">${nWhen(n.t)}</span>${n.neu?`<span class="n-tag r">Neu</span>`:n.hl?`<span class="n-tag y">Wichtig</span>`:""}</span><span class="n-mu n-inftx">${esc(n.x)}</span>${nReH(n.k,{plain:1})}</span></button>`).join("")||`<p class="n-sm n-mu" style="padding:4px 0 6px">Gerade gibt es nichts Neues.</p>`}</section>`}
 /* Eigene Schichten sind immer dabei, auch wenn sie erst nach den nächsten Terminen kommen */
 function nNextL(){const t=isoD(),me=dpMe().id;const all=nEvs().filter(e=>e.date>=t||(e.to&&e.to>=t));const L=all.slice(0,5);const m=me===dpBoss()?null:all.find(e=>e.as.includes(me)),o=nOpenV()[0];if(m&&!L.includes(m))L[4]=m;if(o&&!L.some(e=>e.id===o.id))L[L[4]===m?3:4]=all.find(e=>e.id===o.id)||o;return L.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)}
 function nNextBox(){const O=nOpenV(),L=nNextL(),a=nAd(),me=dpMe().id,boss=me===dpBoss(),t=isoD();return `<section class="n-card" data-k="next"><div class="n-ch"><h2 class="n-h3 n-sp">Als Nächstes</h2><button type="button" class="n-lnk" data-ng="${a?"dienst/woche":"dienst/meine"}">${a?"Woche":"Meine Schichten"}${nic("right")}</button></div>
@@ -7597,9 +7627,21 @@ const nPushCard=()=>pushShow()?`<div class="n-card n-flex" data-k="push" style="
 NA.pushon=()=>pushEnable();NA.pushoff=()=>{pushLs("x");nRedraw()};
 
 /* ---------- Meine Schichten ---------- */
-function nMeine(){const l=nMine(),me=dpMe().id;return `<div class="n-two n-en"><div class="n-stack-v">${l.map(e=>`<div class="n-card n-flex" data-k="m${esc(e.id)}">${nDb(e.date)}<button type="button" class="n-sp" data-n="event|${esc(e.id)}" style="min-width:0"><span class="n-h3 n-el" style="display:block">${esc(e.name)}</span><span class="n-sm n-mu n-num n-el" style="display:block">${e.beg?esc(e.beg)+(e.end?" bis ca. "+esc(e.end):""):"Zeit kommt noch"}</span></button><span class="n-only-t">${nAvs(e.as.filter(x=>x!==me),28,4)}</span><button type="button" class="n-ib f" data-n="ics|${esc(e.id)}" aria-label="In den Handykalender" title="In den Handykalender">${nic("cal")}</button></div>`).join("")||`<div class="n-card">${nEmpty("cal","Du bist gerade für keine Schicht eingeteilt")}</div>`}${l.length>1?`<button type="button" class="n-btn" data-n="ics|all">${nic("cal")}Alle in meinen Kalender</button>`:""}</div><div class="n-card">${nStatBlock(me)}</div></div>`}
-NA.ics=id=>{const l=nMine().filter(e=>id==="all"||e.id===id);if(!l.length)return;nSheet(()=>({t:id==="all"?"Alle Schichten":esc(l[0].name),b:`<div class="n-stack-v"><button type="button" class="n-btn w xl" data-n="icsok">${nic("cal")}Apple Kalender</button>${l.map(e=>`<a class="n-btn w xl" target="_blank" rel="noopener" href="${esc(dpGcal(e))}">${nic("cal")}Google Kalender${l.length>1?", "+nFd(e.date):""}</a>`).join("")}<p class="n-sm n-mu3">Mit Erinnerung zwei Stunden vorher.</p></div>`}));
-  NA.icsok=()=>{nClose();dpIcsGet(l,id==="all"?"CaSa-Schichten":"CaSa-Schicht-"+l[0].date)}};
+/* Eigene Schichten in den Handykalender: Apple und Samsung nehmen die Datei (.ics), Google einen Link pro Termin (Wunsch Nico 27.12.2026) */
+const nCalI={a:'<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>',
+  s:'<svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:none"><rect x="1" y="1" width="22" height="22" rx="7" fill="#1f5fe0"/><path d="M15.7 8.3c-.7-1-2-1.6-3.6-1.6-2 0-3.5 1-3.5 2.6 0 3.6 6.9 1.7 6.9 5 0 1.8-1.6 2.9-3.7 2.9-1.8 0-3.2-.7-3.9-1.9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  g:'<svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:none"><path fill="#4285f4" d="M22.6 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.31-4.74 3.31-8.1Z"/><path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.29-2.66l-3.57-2.77c-.98.66-2.24 1.06-3.72 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23Z"/><path fill="#fbbc05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84Z"/><path fill="#ea4335" d="M12 5.37c1.62 0 3.07.56 4.21 1.65l3.16-3.16A10.6 10.6 0 0 0 12 1 11 11 0 0 0 2.18 7.06L5.84 9.9C6.71 7.3 9.14 5.37 12 5.37Z"/></svg>'};
+const nCalN={a:"Apple",s:"Samsung",g:"Google"},nCalKey=e=>[e.id,e.date,e.beg||"",e.end||""].join("|");
+const nCalOk=()=>{try{return obj(JSON.parse(localStorage.getItem("casahub_calok")||"{}"))}catch(e){return {}}};
+function nCalSet(l,k){const o=nCalOk(),t=isoD();Object.keys(o).forEach(x=>{if((x.split("|").slice(-3)[0]||"")<t)delete o[x]});l.forEach(e=>{const x=nCalKey(e);o[x]=(o[x]||"").replace(k,"")+k});try{localStorage.setItem("casahub_calok",JSON.stringify(o))}catch(e){}}
+/* drei Knöpfe nebeneinander, Haken dran heißt auf diesem Gerät schon eingetragen */
+function nCalB(l,id){const o=nCalOk();return `<div class="n-calb" role="group" aria-label="In den Kalender eintragen">${["a","s","g"].map(k=>{const ok=l.every(e=>(o[nCalKey(e)]||"").includes(k)),lab=`${nCalN[k]} Kalender${ok?", schon eingetragen":""}`,in_=`${ok?`<span class="n-calk">${nic("check")}</span>`:nCalI[k]}${nCalN[k]}`;return k==="g"&&l.length===1?`<a class="${ok?"on":""}" target="_blank" rel="noopener" href="${esc(dpGcal(l[0]))}" data-calg="${esc(id)}" aria-label="${lab}">${in_}</a>`:`<button type="button" class="${ok?"on":""}" data-n="cal|${k}|${esc(id)}" aria-label="${lab}">${in_}</button>`}).join("")}</div>`}
+const nCalL=id=>nMine().filter(e=>id==="all"||e.id===id);
+NA.cal=(k,id)=>{const l=nCalL(id);if(!l.length)return;if(k==="g"){nSheet(()=>({t:"Google Kalender",b:`<p class="n-sm n-mu" style="margin-bottom:6px">Google nimmt immer nur einen Termin auf einmal. Tipp sie der Reihe nach an und dann auf „Speichern“.</p>${nCalL("all").map(e=>{const ok=(nCalOk()[nCalKey(e)]||"").includes("g");return `<a class="n-row" data-k="g${esc(e.id)}" target="_blank" rel="noopener" href="${esc(dpGcal(e))}" data-calg="${esc(e.id)}">${nDb(e.date)}<span class="n-gr"><span class="n-h3 n-el" style="display:block">${esc(e.name)}</span><span class="n-sm n-mu n-num">${e.beg?esc(e.beg)+(e.end?" bis "+esc(e.end):""):"Zeit kommt noch"}</span></span>${ok?`<span class="n-tag o">${nic("check")}Drin</span>`:`<span class="n-tag">Eintragen</span>`}</a>`}).join("")}`}));return}
+  dpIcsGet(l,id==="all"?"CaSa-Schichten":"CaSa-Schicht-"+l[0].date,k==="s"?"Datei antippen und Samsung Kalender auswählen.":"Datei antippen, dann „Hinzufügen“.");nCalSet(l,k);nRedraw()};
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-calg]");if(!a)return;nCalSet(nCalL(a.dataset.calg),"g");setTimeout(nRedraw,300)});
+function nMeine(){const l=nMine(),me=dpMe().id;return `<div class="n-two n-en"><div class="n-stack-v">${l.length>1?`<div class="n-card" data-k="all"><div class="n-h3">Alle ${l.length} Schichten in deinen Kalender</div><p class="n-sm n-mu" style="margin:3px 0 11px">Apple und Samsung erinnern dich zwei Stunden vorher.</p>${nCalB(l,"all")}</div>`:""}${l.map(e=>`<div class="n-card" data-k="m${esc(e.id)}"><div class="n-flex">${nDb(e.date)}<button type="button" class="n-sp" data-n="event|${esc(e.id)}" style="min-width:0"><span class="n-h3 n-el" style="display:block">${esc(e.name)}</span><span class="n-sm n-mu n-num n-el" style="display:block">${e.beg?esc(e.beg)+(e.end?" bis ca. "+esc(e.end):""):"Zeit kommt noch"}, ${esc(AREAS[e.src]||"Foyer")}</span></button>${nAvs(e.as.filter(x=>x!==me),28,3)}</div><div style="margin-top:12px">${nCalB([e],e.id)}</div></div>`).join("")||`<div class="n-card">${nEmpty("cal","Du bist gerade für keine Schicht eingeteilt")}<p class="n-sm n-mu3" style="text-align:center">Sobald du eingeteilt bist, kannst du die Schicht hier in deinen Apple, Samsung oder Google Kalender eintragen.</p></div>`}</div><div class="n-card">${nStatBlock(me)}</div></div>`}
+NA.ics=id=>{const l=nCalL(id);if(l.length)nSheet(()=>({t:id==="all"?"Alle Schichten":esc(l[0].name),b:`<p class="n-sm n-mu" style="margin-bottom:12px">In deinen Kalender eintragen. Apple und Samsung erinnern dich zwei Stunden vorher.</p>${nCalB(l,id)}`}))};
 
 /* ---------- Termin antippen ---------- */
 NA.event=(id,push)=>nSheet(()=>{const e=nE(id);if(!e)return null;const me=dpMe().id,a=nAd(),t=isoD(),fut=e.date>=t,zu=e.date<=t||dpClosed(dpMon(e.date))&&!a;const cm=nCm(id),cmo=Object.fromEntries(cm);
@@ -7659,7 +7701,7 @@ NA.evarea=a=>{N.na=a;nDraw()};
 NA.createev=()=>{const n=$("nev-n").value.trim(),d=$("nev-dd").value,z=$("nev-z").value;if(!n){$("nev-n").focus();return}if(!d){$("nev-dd").focus();return}const id="u"+Date.now();AX.events[N.na].push({id,d,t:n});axSave();if(z)dpO(id).beg=z;nFresh();dpSaveMain();nClose();N.mon=d.slice(0,7);N.wk=dpMon(d);nRedraw();toast(n+" steht im Kalender","cal")};
 
 /* ---------- Infos an alle ---------- */
-function nInfos(){const L=dpNews(),a=nAd();return `<div class="n-en" style="max-width:760px">${nPushCard()}<div class="n-stack-v">${L.map(n=>`<article class="n-card" data-k="n${n.t}"><div class="n-flex" style="margin-bottom:8px">${n.uid?nAv(n.uid,34):`<span class="n-mu3" style="width:24px">${nic("bell")}</span>`}<div class="n-sp"><div class="n-sm" style="font-weight:640">${esc(n.uid?nNick(n.uid):n.by||"Robin")}</div><div class="n-xs n-mu3 n-num">${new Date(n.t).toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"numeric"})}, ${hm(n.t)}</div></div>${n.wk?`<span class="n-tag o">${nic("cal")}Dienstplan</span>`:""}${a?`<button type="button" class="n-ib" data-n="delnews|${n.t}" aria-label="Info löschen" title="Löschen">${nic("trash")}</button>`:""}</div><p class="n-pre">${esc(n.x)}</p></article>`).join("")||nEmpty("bell","Noch keine Infos")}</div></div>`}
+function nInfos(){const L=dpNews(),a=nAd();return `<div class="n-en" style="max-width:760px">${nPushCard()}<div class="n-stack-v">${L.map(n=>`<article class="n-card" data-k="n${n.t}" data-re="n${n.t}"><div class="n-flex" style="margin-bottom:8px">${n.uid?nAv(n.uid,34):`<span class="n-mu3" style="width:24px">${nic("bell")}</span>`}<div class="n-sp"><div class="n-sm" style="font-weight:640">${esc(n.uid?nNick(n.uid):n.by||"Robin")}</div><div class="n-xs n-mu3 n-num">${new Date(n.t).toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"numeric"})}, ${hm(n.t)}</div></div>${n.wk?`<span class="n-tag o">${nic("cal")}Dienstplan</span>`:""}${a?`<button type="button" class="n-ib" data-n="delnews|${n.t}" aria-label="Info löschen" title="Löschen">${nic("trash")}</button>`:""}</div><p class="n-pre">${esc(n.x)}</p>${nReH("n"+n.t,{add:1})}</article>`).join("")||nEmpty("bell","Noch keine Infos")}</div></div>`}
 NA.newinfo=()=>nSheet(()=>({t:"Info an alle",b:`<textarea class="n-inp" id="ninfo" rows="5" maxlength="1000" placeholder="Was sollen alle wissen?"></textarea><p class="n-sm n-mu3" style="margin-top:10px">Kommt bei allen aufs Handy, die Benachrichtigungen anhaben.</p>`,f:`<button type="button" class="n-btn p w" data-n="saveinfo">${nic("send")}Abschicken</button>`}));
 NA.saveinfo=()=>{const x=$("ninfo").value.trim();if(!x){$("ninfo").focus();return}const me=dpMe();DP.news=dpNews().slice(0,40);DP.news.unshift({t:Date.now(),x:x.slice(0,1000),by:me.n,uid:me.id});dpSaveMain();nClose();nRedraw();toast("Info ist raus","send")};
 NA.delnews=t=>{const o=dpNews(),x=o.find(n=>n.t===+t);DP.news=o.filter(n=>n.t!==+t);dpSaveMain();renderArea();toast("Info gelöscht","trash",()=>{DP.news=dpNews().concat([x]);dpSaveMain();renderArea()})};
@@ -7674,7 +7716,7 @@ function dpView(tab){if(nAd()&&DP.got&&!dpT&&JSON.stringify(DP.list)!==JSON.stri
 const chatUnread=()=>{const me=dpMe().id,s=chatSeen();return chatList().filter(m=>m.u!==me&&m.t>s).length};
 function chatSync(){const L=chatList();if(AREA==="chat"&&!$("view-area").hidden&&$("hubstart").hidden){if(L.length)localStorage.setItem(CH_LS,String(L[L.length-1].t));chatPaint()}else if(!$("hubstart").hidden)nStartDraw();nSync()}
 function chatMsg(m,me,prev){const mine=m.u===me.id,d=new Date(m.t),nd=!prev||new Date(prev.t).toDateString()!==d.toDateString(),cont=!nd&&prev.u===m.u&&m.t-prev.t<12*6e4,td=new Date().toDateString(),yd=new Date(Date.now()-864e5).toDateString();const day=d.toDateString()===td?"Heute":d.toDateString()===yd?"Gestern":d.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"});
-  return (nd?`<div class="n-mday" data-k="d${d.toDateString()}">${day}</div>`:"")+`<div class="n-msg ${mine?"mine":""} ${cont?"cont":""} ${m.hl?"hl":""}" data-k="${esc(m.k)}">${mine?"":cont?'<span style="width:36px;flex:none"></span>':nAv(m.u,36)}<div class="n-bub">${mine||cont?"":`<button type="button" class="n-mn" data-n="person|${esc(m.u)}">${esc(nPM()[m.u]?nNick(m.u):m.n||"Ohne Namen")}</button>`}${m.hl?`<div class="n-hlb">${nic("bell")}Wichtig</div>`:""}${chatAtt(m)}${m.x?`<span class="n-pre">${esc(m.x)}</span>`:""}<time class="n-num">${hm(m.t)}${mine?`<button type="button" class="n-del" data-n="delmsg|${esc(m.k)}" aria-label="Nachricht löschen" title="Löschen">${nic("trash")}</button>`:""}</time></div></div>`}
+  return (nd?`<div class="n-mday" data-k="d${d.toDateString()}">${day}</div>`:"")+`<div class="n-msg ${mine?"mine":""} ${cont?"cont":""} ${m.hl?"hl":""}" data-k="${esc(m.k)}">${mine?"":cont?'<span style="width:36px;flex:none"></span>':nAv(m.u,36)}<div class="n-bub" data-re="${esc(m.k)}">${mine||cont?"":`<button type="button" class="n-mn" data-n="person|${esc(m.u)}">${esc(nPM()[m.u]?nNick(m.u):m.n||"Ohne Namen")}</button>`}${m.hl?`<div class="n-hlb">${nic("bell")}Wichtig</div>`:""}${chatAtt(m)}${m.x?`<span class="n-pre">${esc(m.x)}</span>`:""}<time class="n-num">${hm(m.t)}${mine?`<button type="button" class="n-del" data-n="delmsg|${esc(m.k)}" aria-label="Nachricht löschen" title="Löschen">${nic("trash")}</button>`:""}</time>${nReH(m.k)}<button type="button" class="n-rehov" data-n="reopen" aria-label="Reagieren" title="Reagieren">${nic("smile")}</button></div></div>`}
 function chatPaint(){const box=$("chlist");if(!box)return;const me=dpMe(),L=chatList(),atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<90||!box.dataset.init;nSet(box,`<div class="n-msgi">${L.map((m,i)=>chatMsg(m,me,L[i-1])).join("")||nEmpty("chat","Noch keine Nachrichten. Schreib die erste.")}</div>`);if(atEnd){box.scrollTo({top:1e7,behavior:box.dataset.init&&!nRM.matches?"smooth":"auto"});box.dataset.init=1}}
 function chatView(){const a=nAd();setTimeout(()=>{const L=chatList();if(L.length)localStorage.setItem(CH_LS,String(L[L.length-1].t));chatPaint();nSync()},0);
   return `<div class="n-chatw">${pdb?"":`<p class="n-sm n-mu" style="text-align:center;padding:8px">Der Chat geht nur mit Anmeldung.</p>`}<div class="n-msgs" id="chlist" data-keep></div>
@@ -7866,12 +7908,13 @@ function demoPeople(fs,meId){const L=[["robin","Robin Admin","admin",["#f0c5a2",
   const t=isoD(),W=x=>fs.doc(x[0]).set(x[1]),J=(p,v)=>W([p,{j:JSON.stringify(v),t:Date.now()}]);const dy=[[1,1,1,1,1,1,1],[0,1,0,1,1,1,0],[0,0,0,0,1,1,1],[0,0,1,0,1,1,0],[1,0,0,1,1,1,1],[0,1,0,0,1,1,1],[0,0,1,1,1,0,1],[1,1,0,0,1,1,0],[1,1,1,0,0,1,1],[0,0,0,1,1,1,1],[0,0,0,0,0,1,1],[0,1,1,0,1,0,1]];
   W(["team/"+meId,{name:dpMe().n,email:(FB.user&&FB.user.email)||"",role:"dev"}]);L.forEach(([id,n,role,look,sk,bio],i)=>{W(["team/"+id,{name:n,email:id+"@beispiel.de",role}]);const tel="0171 39200"+(11+i);const tv=i%3?"alle":"chef";J("plan/pf_"+id,Object.assign({look,sk,dy:dy[i],tv,bio},tv==="alle"?{tel}:{}));J("priv/"+id,{tel})});
   const ev=dpList(true),fut=ev.filter(e=>e.date>t),past=ev.filter(e=>e.date<=t);const mem=L.slice(2).map(x=>x[0]),w=[6,5,5,2,4,3,2.4,4,1.6,3];let sd=5;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;const o={};
-  past.forEach(e=>{const as=mem.map((id,i)=>[id,rnd()*w[i]]).sort((a,b)=>b[1]-a[1]).slice(0,e.date===t?5:4+Math.floor(rnd()*3)).map(x=>x[0]);o[e.id]={as,need:as.length}});
-  fut.slice(0,14).forEach((e,i)=>{o[e.id]={need:i%4===3?2:4,as:i===1?["aylin"]:[]}});
+  past.forEach(e=>{const as=mem.map((id,i)=>[id,rnd()*w[i]]).sort((a,b)=>b[1]-a[1]).slice(0,e.date===t?5:4+Math.floor(rnd()*3)).map(x=>x[0]);if(rnd()<.6)as.push(meId);o[e.id]={as,need:as.length}});
+  fut.slice(0,14).forEach((e,i)=>{o[e.id]={need:i%4===3?2:4,as:i===1?["aylin"]:i===2?[meId,"mara"]:i===5?[meId]:[]}});
   mem.forEach((id,i)=>{const a={},c={};fut.slice(0,9).forEach((e,j)=>{const r=rnd();if(j>5&&r<.6)return;if(r<.62)a[e.id]="ja";else if(r<.78)a[e.id]="vl";else if(r<.9)a[e.id]="nein"});past.slice(-8).forEach(e=>{a[e.id]=rnd()<.55+w[i]*.05?"ja":"nein"});if(id==="benno"&&fut[0])c[fut[0].id]="Gerne Aufbau";if(id==="tarik"&&fut[0]){a[fut[0].id]="vl";c[fut[0].id]="Erst ab 19 Uhr"}J("plan/av_"+id,{name:L.find(x=>x[0]===id)[1],ev:a,c,t:Date.now()})});
-  J("plan/main",{o,ppl:{x_1:{n:"Kim Voss"},x_2:{n:"Jona Peters"}},list:null,names:{},wk:{},news:[{t:Date.now()-9*36e5,x:"Neue Schürzen liegen im Lager. Bitte nach dem Dienst in den Wäschesack.",by:"Thilo Admin",uid:"thilo"}],fx:{names1:1,intro:{mara:1,aylin:1,tarik:1}},push:{}});
+  const nwT=Date.now()-9*36e5;J("plan/main",{o,ppl:{x_1:{n:"Kim Voss"},x_2:{n:"Jona Peters"}},list:null,names:{},wk:{},news:[{t:nwT,x:"Neue Schürzen liegen im Lager. Bitte nach dem Dienst in den Wäschesack.",by:"Thilo Admin",uid:"thilo"}],fx:{names1:1,intro:{mara:1,aylin:1,tarik:1}},push:{}});
   const hs={};[62,69,76,83,90,97,104,118,125,132,139,146].forEach((d,k)=>{const x=dpAdd(t,-d);hs["alt_"+k]={d:x,n:"Beispielabend",b:"18:30",e:"23:00",as:mem.map((id,i)=>[id,rnd()*w[i]]).sort((a,b)=>b[1]-a[1]).slice(0,4).map(q=>q[0]).concat(["robin"])}});J("plan/hs",{h:hs});
   const n=Date.now(),H=36e5;[["sophie",n-22*H,"Zwei Kisten Wild Berry stehen im Kühlhaus."],["robin",n-6*H,"Parken heute bitte hinten, vorne steht der Lieferwagen.",1],["mara",n-3*H,"Tische oben sind fertig eingedeckt."],["aylin",n-40*6e4,"Bringt jemand Kleingeld mit? 1er und 2er fehlen."],["lea",n-31*6e4,"Mach ich, bin in 10 Minuten da."]].forEach(([u,z,x,hl])=>J("plan/ch_"+z.toString(36)+"_"+u,Object.assign({u,n:L.find(q=>q[0]===u)[1],x,t:z},hl?{hl}:{})));
+  const ck=(u,z)=>"ch_"+z.toString(36)+"_"+u;[["lea",{[ck("robin",n-6*H)]:"👍"}],["mara",{[ck("robin",n-6*H)]:"👍",[ck("aylin",n-40*6e4)]:"🙈"}],["benno",{[ck("robin",n-6*H)]:"😂"}],["aylin",{[ck("lea",n-31*6e4)]:"❤️"}]].forEach(([u,r])=>J("plan/re_"+u,{t:n,r:Object.assign(r,u==="benno"?{}:{["n"+nwT]:"👍"})}));
   J("plan/todo",{items:[{id:"d1",h:"Bonrollen nachbestellen",x:"80 mm, noch zwei Stück da",by:"Robin Admin",t:n-2*864e5},{id:"d2",h:"Sektgläser leihen",x:"60 Stück fürs Neujahrskonzert",by:"Thilo Admin",t:n-864e5},{id:"d3",h:"Kühlhaus Licht defekt",x:"Hausmeister weiß Bescheid",by:"Robin Admin",t:n-5*864e5,done:1,dt:n-864e5}]});
   W(["requests/anf1",{email:"selin@beispiel.de",name:"Selin Arslan",ts:n-3*H}]);W(["requests/anf2",{email:"moritz@beispiel.de",name:"Moritz Lang",ts:n-20*H}]);W(["config/barmenu",{m:"sp",t:n}])}
 /* Bestand und Mondo mit ein paar Zahlen füllen, damit man was sieht */
@@ -7893,10 +7936,87 @@ function nCount(u,d){const T=[];u.querySelectorAll(nGrNum).forEach(el=>{const n=
 /* Statistik: beim Öffnen und wenn eine andere Veranstaltung gewählt wird, nicht bei jeder neuen Reservierung */
 function renderStats(){const k=[S.statSel,S.statMode,S.statView].join("|"),neu=renderStats.k!==k;renderStats.k=k;renderStatsNow();if(neu&&AREA==="foyer"&&S.tab==="stat")nGrow($("statbox"))}
 /* Umschalter in der Seite (Kassenbericht, Kasse 1, Kasse 2 und so weiter): was darunter steht, gleitet kurz rein */
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".seg button,.n-seg button");if(!b||nRM.matches||/^(hsort|theme|tvis)\|/.test(b.dataset.n||""))return;const sec=b.closest("#view-abr,#view-area,#pack");if(!sec)return;
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".seg button,.n-seg button");if(!b||N.wiGo||nRM.matches||b.dataset.pgang||/^(hsort|theme|tvis)\|/.test(b.dataset.n||""))return;const sec=b.closest("#view-abr,#view-area,#pack");if(!sec)return;
   const seg=b.parentElement,all=[...sec.querySelectorAll(".seg,.n-seg")],si=all.indexOf(seg),K=[...seg.children],i=K.indexOf(b),o=K.findIndex(x=>x.matches('.on,[aria-pressed="true"]'));if(i===o)return;
-  requestAnimationFrame(()=>{let x=sec.querySelectorAll(".seg,.n-seg")[si];if(!x)return;while(x.parentElement&&x.parentElement!==sec&&!(x.parentElement.parentElement===sec&&sec.children.length===1))x=x.parentElement;
-    while((x=x.nextElementSibling))if(x.animate&&x.offsetHeight)x.animate([{opacity:0,transform:`translateX(${i>o?22:-22}px)`},{opacity:1,transform:"none"}],{duration:280,easing:"cubic-bezier(.25,.1,.2,1)"})})},true);
+  requestAnimationFrame(()=>{const c=sec.querySelectorAll(".seg,.n-seg")[si];if(c)nBelow(c,sec).forEach(x=>x.animate([{opacity:0,transform:`translateX(${i>o?22:-22}px)`},{opacity:1,transform:"none"}],{duration:280,easing:"cubic-bezier(.25,.1,.2,1)"}))})},true);
+
+/* ---------- Quer wischen (Wunsch Nico 27.12.2026): was nebeneinander zur Auswahl steht, geht auch mit dem Finger ----------
+   Nach links wischen = das Nächste, nach rechts = das davor. Zuerst zählt der Umschalter auf der Seite, dann Woche oder Monat, sonst die Seiten oben in der Reihe.
+   Neue Stelle: in nWiCtl eintragen. Nicht im 3D-Foyer (da dreht man), nicht auf der Abstimmkarte (rechts kann, links kann nicht) */
+const nWiNo=".n-fyc,.n-al,.inv-btl,.plan3,canvas,.s3d,input[type=range],[data-nh],.modal,#nsheet,#mplansvg.editing";
+const nOnB=b=>b.matches('.on,[aria-pressed="true"]');
+/* alles, was unter dem Umschalter steht. Feste Leisten bleiben liegen */
+function nBelow(c,sec){let g=sec;for(;;){const k=[...g.children].filter(e=>e.offsetHeight);if(k.length===1&&k[0]!==c&&k[0].contains(c))g=k[0];else break}let x=c;while(x.parentElement&&x.parentElement!==g)x=x.parentElement;const o=[];while((x=x.nextElementSibling))if(x.offsetHeight&&x.animate&&!["fixed","sticky","absolute"].includes(getComputedStyle(x).position))o.push(x);return o}
+function nWiCtl(t){if(!t||!t.closest||t.closest(nWiNo))return null;/* kurze Seiten: auch darunter wischen geht */
+  const root=t.closest("#ordbox,#om,.hub>.wrap>section")||(t.closest(".hub")||t===document.body||t===document.documentElement?[...document.querySelectorAll(".hub>.wrap>section")].find(x=>x.offsetHeight):null);if(!root||t.closest("#ntop,#nsub"))return null;
+  const row=(sel,els,top)=>{const c=root.querySelector(sel);if(!c||!c.offsetHeight)return null;const f=()=>{const n=root.querySelector(sel);return n?els?els():nBelow(n,root):[]};return {c,sel,root,els:f,top,go(d){const B=[...root.querySelector(sel).children].filter(b=>b.tagName==="BUTTON"),b=B[B.findIndex(nOnB)+d];if(b)b.click()},has(d){const B=[...root.querySelector(sel).children].filter(b=>b.tagName==="BUTTON"),i=B.findIndex(nOnB);return i>=0&&!!B[i+d]}}};
+  const all=s=>()=>[...root.querySelectorAll(s)];
+  if(root.id==="ordbox")return row(".cats",all(".prods"));
+  if(root.id==="om")return root.querySelector("[data-ompage]")?row(".om-seg:has([data-ompage])",all(".om-grid")):null;
+  const [v,s]=nAt();
+  if(v==="foyer")return s==="pack"?row(".n-seg",null,1):s==="abr"?row("#abrseg",null,1):s==="fpos"?row(".n-cats"):null;
+  if(v==="mondo"&&AS.pos!=null)return row(".pos-sub");
+  if(v==="mondo"&&s==="plan")return AS.medit?null:row(".m-tool .seg");
+  if(v==="mondo"&&s==="abr")return row(".m-abrtop .seg",null,1);
+  if(v==="inv"){const r=row(".inv-grp",null,1);if(r)return r}
+  if(v==="dienst"&&s==="einteilen"){const r=row(".n-eil");if(r&&(r.has(1)||r.has(-1)))return r}
+  if(v==="dienst"&&["woche","monat","einteilen"].includes(s)){const a=s==="monat"?"mon":"week",h=()=>root.querySelector(".n-wkh");return h()?{c:h(),root,els:()=>nBelow(h(),root),go:d=>NA[a](d),has:()=>true}:null}
+  if(!["dienst","team","mondo","inv"].includes(v))return null;const L=nSubs(v).map(x=>x[0]),i=L.indexOf(s);if(i<0)return null;
+  return {root,page:1,top:1,els(){let x=root;while(x.children.length===1)x=x.children[0];return [...x.children].filter(e=>e.offsetHeight&&!["fixed","sticky"].includes(getComputedStyle(e).position))},go:d=>nGo(v+"/"+L[i+d]),has:d=>!!L[i+d]}}
+{let c=null,E=[],x0=0,y0=0,dx=0,on=false,last=0,lt=0,vx=0,id=0,W=1,I=0;
+  const put=()=>{const d=dx<0?1:-1,ok=c.has(d);const p=ok?dx:dx*.22;E.forEach(e=>{e.style.transform=`translateX(${p}px)`;e.style.opacity=ok?1-Math.min(.55,Math.abs(dx)/W*.9):""});if(c.c&&c.c.matches(".n-seg"))c.c.style.setProperty("--i",I-(ok?Math.max(-1,Math.min(1,dx/W)):dx/W*.15))};
+  const clear=()=>E.forEach(e=>{e.style.transform="";e.style.opacity=""});
+  document.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"||!e.isPrimary){if(c&&on)stop(null);c=null;return}if(e.clientX<18||e.clientX>innerWidth-18||document.documentElement.classList.contains("n-kb"))return;c=nWiCtl(e.target);if(!c)return;x0=last=e.clientX;y0=e.clientY;lt=e.timeStamp;dx=vx=0;on=false;id=e.pointerId;W=innerWidth});
+  document.addEventListener("pointermove",e=>{if(!c||e.pointerId!==id)return;if(N.lp){c=null;return}dx=e.clientX-x0;if(!on){const dy=Math.abs(e.clientY-y0);if(Math.abs(dx)<10&&dy<10)return;if(dy>Math.abs(dx)*.8){c=null;return}on=true;x0+=Math.sign(dx)*10;dx=e.clientX-x0;E=c.els();E.forEach(x=>x.getAnimations().forEach(a=>a.cancel()));if(c.c&&c.c.matches(".n-seg")){I=[...c.c.children].findIndex(nOnB);c.c.classList.add("drag")}}
+    vx=(e.clientX-last)/Math.max(8,e.timeStamp-lt)*1000;last=e.clientX;lt=e.timeStamp;put()},{passive:true});
+  /* loslassen: weit genug oder schnell genug heißt wechseln, zurückschnippen heißt doch nicht */
+  const stop=e=>{const k=c;c=null;if(!k||!on)return;on=false;N.wi=performance.now();const seg=k.c&&k.c.matches(".n-seg")?k.c:null;if(seg)seg.classList.remove("drag");const d=dx<0?1:-1,v=!e||e.type==="pointercancel"||e.timeStamp-lt>60?0:vx,to=Math.sign(v)===Math.sign(dx);
+    if(e&&e.type!=="pointercancel"&&k.has(d)&&(Math.abs(v)>380?to&&Math.abs(dx)>16:Math.abs(dx)>W*.26)){const L=E;E=[];const run=()=>{L.forEach(x=>{x.style.transform="";x.style.opacity=""});N.wiGo=1;try{k.go(d)}finally{N.wiGo=0}if(k.top)window.scrollTo(0,0);requestAnimationFrame(()=>{const m=k.root.querySelector(".m-plan");if(m&&!k.page){m.scrollLeft=d>0?0:m.scrollWidth;nEdge(m)}});if(nRM.matches||k.page)return;requestAnimationFrame(()=>k.els().forEach(x=>x.animate([{opacity:0,transform:`translateX(${d*W*.22}px)`},{opacity:1,transform:"none"}],{duration:270,easing:"cubic-bezier(.2,.7,.2,1)"})))};
+      if(nRM.matches||!L.length){run();return}const A=L.map(x=>x.animate([{transform:x.style.transform,opacity:x.style.opacity||1},{transform:`translateX(${-d*W*.55}px)`,opacity:0}],{duration:120,easing:"cubic-bezier(.3,0,.8,.6)",fill:"forwards"}));let done=false;const fin=()=>{if(done)return;done=true;A.forEach(a=>a.cancel());run()};A[0].onfinish=fin;setTimeout(fin,180);return}
+    if(seg)seg.style.setProperty("--i",I);if(!nRM.matches)E.forEach(x=>x.animate([{transform:x.style.transform,opacity:x.style.opacity||1},{transform:"none",opacity:1}],{duration:240,easing:"cubic-bezier(.23,1,.32,1)"}));clear();E=[]};
+  addEventListener("pointerup",e=>{if(e.pointerId===id)stop(e)});addEventListener("pointercancel",e=>{if(e.pointerId===id)stop(e)});
+  /* nach dem Wischen darf kein Tippen ausgelöst werden */
+  document.addEventListener("click",e=>{if(e.isTrusted&&N.wi&&performance.now()-N.wi<90){N.wi=0;e.preventDefault();e.stopPropagation()}},true)}
+/* Breite Pläne und Tabellen rollen selbst quer. Erst wenn sie am Rand sind, wird umgeschaltet (Android, am iPhone neben dem Plan wischen) */
+function nEdge(el){const m=el.scrollWidth-el.clientWidth;el.style.touchAction=m<3?"pan-y pinch-zoom":el.scrollLeft<2?"pan-y pan-right":el.scrollLeft>m-2?"pan-y pan-left":""}
+function nEdges(){document.querySelectorAll("#view-area .m-plan,#view-area table.gl,#pack .tscroll,#pack .gl").forEach(nEdge)}
+document.addEventListener("scroll",e=>{if(e.target.matches&&e.target.matches(".m-plan,.gl,.tscroll"))nEdge(e.target)},{capture:true,passive:true});
+
+/* ---------- Mit Emoji reagieren (Wunsch Nico 27.12.2026): Nachricht oder Info gedrückt halten, wie bei WhatsApp ----------
+   Jeder schreibt nur in sein eigenes Dokument plan/re_<uid> = {t, r:{<nachricht>:<emoji>}}, so überschreibt keiner den anderen.
+   Schlüssel ist bei Chat-Nachrichten der Name des Dokuments (ch_…), bei Infos „n“ und die Zeit */
+const RE_E=["👍","❤️","😂","😮","😢","🙏"],RE_M=["🔥","🎉","👏","💪","✅","👀","🥳","😍","😅","🤔","🙈","😴","🍻","🥂","🍕","☕","🚀","💯","👌","🤝","😎","🤯","👎","❌"];
+let nReT=null;
+function nRe(k){const m=new Map(),R=obj(DP.re);Object.keys(R).forEach(u=>{const e=obj(R[u])[k];if(typeof e==="string"&&e&&e.length<12)m.set(e,(m.get(e)||[]).concat(u))});return [...m].map(([e,ids])=>({e,ids})).sort((a,b)=>b.ids.length-a.ids.length)}
+/* Reaktionen unter der Nachricht. In Zeilen, die selbst ein Knopf sind, nur zum Ansehen */
+function nReH(k,o={}){const L=nRe(k),me=dpMe().id;if(!L.length&&!o.add)return "";const T=o.plain?"span":"button";return `<span class="n-re ${o.cls||""}" data-k="re">${L.map(x=>`<${T} ${o.plain?"":`type="button" data-n="rewho|${esc(k)}" aria-label="${esc(x.e)} von ${x.ids.map(i=>esc(nNick(i))).join(", ")}"`} class="n-rec ${x.ids.includes(me)?"on":""}" data-k="${esc(x.e)}">${esc(x.e)}${x.ids.length>1||o.add?`<b class="n-num">${x.ids.length}</b>`:""}</${T}>`).join("")}${o.add?`<button type="button" class="n-rec n-reac" data-n="reopen" data-k="add" aria-label="Reagieren" title="Reagieren">${nic("smile")}</button>`:""}</span>`}
+function nReDraw(){nFresh();if(!$("hubstart").hidden)nStartDraw();else if(AREA==="chat")chatPaint();else if(AREA==="dienst")renderArea();if(NS.stack.length)nDraw()}
+function nReSet(k,e){const me=dpMe().id;DP.re=obj(DP.re);const r=DP.re[me]=Object.assign({},DP.re[me]);if(!e||r[k]===e)delete r[k];else{delete r[k];r[k]=e}const K=Object.keys(r);K.slice(0,Math.max(0,K.length-300)).forEach(x=>delete r[x]);dpLocal();nReDraw();if(!pdb)return;clearTimeout(nReT);nReT=setTimeout(async()=>{nReT=null;try{await pdb.doc("plan/re_"+me).set({t:Date.now(),r})}catch(x){toast("Reaktion konnte nicht gespeichert werden.")}},250)}
+function nReClose(){const o=$("nre");if(!o)return;o.classList.add("out");o.id="nre_";setTimeout(()=>o.remove(),nRM.matches?0:170)}
+/* Leiste mit Emojis über der Nachricht, Hintergrund wird dunkel, die Nachricht bleibt hell stehen */
+function nReOpen(el){nReClose();const k=el.dataset.re,r=el.getBoundingClientRect(),me=dpMe().id,my=obj(obj(DP.re)[me])[k],W=innerWidth,H=innerHeight,m=obj(DP.ch)[k],own=m&&m.u===me;const tx=m?m.x:(dpNews().find(n=>"n"+n.t===k)||{}).x;
+  const h=Math.min(r.height,H*.42),bw=Math.min(344,W-20),left=Math.max(10,Math.min(W-bw-10,own?r.right-bw:r.left)),top=Math.max(nPhone()?52:14,Math.min(H-h-64-70,r.top-64));
+  const o=document.createElement("div");o.id="nre";o.className="n-nu n-nre";o.setAttribute("role","dialog");o.setAttribute("aria-label","Reagieren");
+  o.innerHTML=`<div class="n-rebg" data-n="reclose"></div><div class="n-rebar" style="left:${left}px;top:${top}px;width:${bw}px;transform-origin:${own?"85%":"15%"} 100%">${RE_E.map((e,i)=>`<button type="button" class="${my===e?"on":""}" data-n="react|${esc(k)}|${e}" style="--k:${i}" aria-label="${e}">${e}</button>`).join("")}<button type="button" class="n-rem" data-n="remore|${esc(k)}" style="--k:6" aria-label="Mehr Emojis">${nic("plus")}</button></div><div class="n-recl" style="left:${r.left}px;top:${top+64}px;width:${r.width}px;height:${h}px"></div><div class="n-reme" style="${own?`right:${W-r.right}px`:`left:${Math.max(10,r.left)}px`};top:${top+64+h+10}px">${tx?`<button type="button" data-n="recopy|${esc(k)}">${nic("copy")}Kopieren</button>`:""}${own?`<button type="button" class="hot" data-n="redel|${esc(k)}">${nic("trash")}Löschen</button>`:""}</div>`;
+  const c=el.cloneNode(true);c.removeAttribute("id");c.removeAttribute("data-re");c.querySelectorAll("[data-n]").forEach(x=>x.removeAttribute("data-n"));const cl=o.querySelector(".n-recl");if(own)cl.classList.add("mine");cl.append(c);document.body.append(o);
+  if(cl.animate&&!nRM.matches)cl.animate([{transform:`translateY(${r.top-top-64}px)`},{transform:"none"}],{duration:240,easing:"cubic-bezier(.32,.72,0,1)"})}
+NA.reclose=nReClose;
+NA.reopen=el=>{const x=el.closest("[data-re]");if(x)nReOpen(x)};
+NA.react=(k,e)=>{nReClose();nReSet(k,e)};
+NA.remore=k=>{const b=document.querySelector("#nre .n-rebar");if(!b)return;const my=obj(obj(DP.re)[dpMe().id])[k];b.classList.add("full");b.innerHTML=RE_E.concat(RE_M).map((e,i)=>`<button type="button" class="${my===e?"on":""}" data-n="react|${esc(k)}|${e}" style="--k:${Math.min(i,12)}" aria-label="${e}">${e}</button>`).join("");const r=b.getBoundingClientRect();if(r.bottom>innerHeight-10)b.style.top=Math.max(20,innerHeight-r.height-10)+"px"};
+NA.recopy=async k=>{const m=obj(DP.ch)[k],t=m?m.x:(dpNews().find(n=>"n"+n.t===k)||{}).x;nReClose();try{await navigator.clipboard.writeText(t||"");toast("Text kopiert","check")}catch(e){toast("Kopieren hat nicht geklappt.")}};
+NA.redel=k=>{nReClose();NA.delmsg(k)};
+NA.rewho=k=>nSheet(()=>{const L=nRe(k),me=dpMe().id;if(!L.length)return null;return {t:"Reaktionen",b:`<div>${L.flatMap(x=>x.ids.map(id=>[id,x.e])).map(([id,e])=>`<button type="button" class="n-row" data-k="${esc(id)}" data-n="${id===me?`reoff|${esc(k)}`:`person|${esc(id)}`}">${nAv(id,40,{plain:1})}<span class="n-gr"><span class="n-h3" style="display:block">${id===me?"Du":esc(nNick(id))}</span>${id===me?`<span class="n-sm n-mu">Antippen zum Wegnehmen</span>`:""}</span><span style="font-size:24px">${esc(e)}</span></button>`).join("")}</div>`}});
+NA.reoff=k=>nReSet(k,"");
+/* gedrückt halten, am Laptop Rechtsklick */
+{let t=0,x0=0,y0=0,lift=0;const off=()=>{clearTimeout(t);t=0};
+  document.addEventListener("pointerdown",e=>{off();if(e.pointerType==="mouse"||!e.isPrimary)return;const el=e.target.closest&&e.target.closest("[data-re]");if(!el||e.target.closest(".n-rec"))return;x0=e.clientX;y0=e.clientY;t=setTimeout(()=>{t=0;if(!el.isConnected)return;lift=1;N.lp=1;try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}nReOpen(el)},420)});
+  document.addEventListener("pointermove",e=>{if(t&&Math.hypot(e.clientX-x0,e.clientY-y0)>10)off()},{passive:true});
+  addEventListener("pointercancel",()=>{off();setTimeout(()=>{lift=0;N.lp=0},60)});addEventListener("pointerup",()=>{off();if(lift)setTimeout(()=>{lift=0;N.lp=0},350)});
+  /* das Loslassen nach dem Halten ist kein Tippen */
+  document.addEventListener("click",e=>{if(lift&&e.isTrusted){lift=0;N.lp=0;e.preventDefault();e.stopPropagation()}},true);
+  document.addEventListener("contextmenu",e=>{const el=e.target.closest&&e.target.closest("[data-re]");if(!el)return;if(e.pointerType==="mouse"&&String(getSelection()))return;e.preventDefault();off();if(!$("nre"))nReOpen(el)});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("nre")){e.stopPropagation();nReClose()}},true);addEventListener("resize",nReClose)}
 
 /* ---------- Bereiche öffnen und zeichnen ---------- */
 function setArea(a){{const q=$("qs");if(q)q.hidden=true}if(a==="kal"){a="dienst";AS.tab.dienst="woche"}if(!AREAS[a])a="foyer";
@@ -7930,9 +8050,10 @@ function hsBadges(){nSync()}
 const nAf=s=>esc(s).replace(/alkoholfrei(?![a-zäöüß])/i,m=>`<span class="af">${m}</span>`);
 
 /* ---------- Demo und Testversion: eigene Beispiel-Cloud ---------- */
-function demoStart(){TODO=[];DP=Object.assign(DP,{o:{},ppl:{},list:null,names:{},wk:{},news:[],fx:{},push:{},av:{},team:{},ch:{},pf:{},pv:{},hs:{},got:false,err:false});nFresh();N.pvOn=0;N.hsD=0;
+function demoStart(){TODO=[];DP=Object.assign(DP,{o:{},ppl:{},list:null,names:{},wk:{},news:[],fx:{},push:{},av:{},team:{},ch:{},pf:{},pv:{},hs:{},re:{},got:false,err:false});nFresh();N.pvOn=0;N.hsD=0;
   try{AX=normAX(JSON.parse(localStorage.getItem(AX_LS())||"null"))}catch(e){AX=normAX(null)}invLoad();
-  if(!FB)return;const neu=!FB.fs||!FB.fs.demo;if(neu)FB.fs=demoFs();if(FB.fs.empty())demoPeople(FB.fs,dpMe().id);demoArea();FB.pickDone=1;
+  if(!FB)return;const neu=!FB.fs||!FB.fs.demo;if(neu)FB.fs=demoFs();{/* neue Beispiele in der Testversion: alte einmal austauschen, damit man sie sieht */const V="4";try{if(localStorage.getItem("casahub_demov")!==V&&!FB.fs.empty())FB.fs.clear();localStorage.setItem("casahub_demov",V)}catch(e){}}
+  if(FB.fs.empty())demoPeople(FB.fs,dpMe().id);demoArea();FB.pickDone=1;
   if(neu){dpAttach(false);FB.fs.collection("requests").onSnapshot(q=>{FB.requests=q.docs.map(d=>Object.assign({uid:d.id},d.data()));if(AREA==="team")renderArea();nSync()});barMenuListen();barListen()}else nTeamLoad()}
 function demoReset(){try{["casahub_areas_demo","casahub_inv_demo","casahub_dienst_demo"].forEach(k=>localStorage.removeItem(k))}catch(e){}if(FB&&FB.fs&&FB.fs.demo)FB.fs.clear()}
 
