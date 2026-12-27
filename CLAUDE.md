@@ -47,6 +47,7 @@ Schreibweise immer und überall **CaSa** (z. B. „CaSa Hub“), nie „Casa“ 
 - Die Datei läuft auch als Claude-Artefakt. Firebase startet nur, wenn kein `window.claude` da ist.
 - Im Saalbau läuft das Tool meistens auf demselben Laptop. Kollegen nutzen den GitHub-Pages-Link.
 - Als App installierbar (`manifest.webmanifest`, Symbole in `icons/`). Der einzige Service Worker ist `firebase-messaging-sw.js`, nur für Push-Nachrichten und ohne fetch-Handler, damit nichts zwischengespeichert wird und Updates sofort ankommen. Symbol ist seit 21.12.2026 (V 21.12. U, Wunsch Robin) ganz rot mit weißem Dach und weißem CASA, damit es auf dem iPhone nicht wie ein Kasten im Kasten aussieht (Skript im Logbuch nicht nötig, einfach PNGs ersetzen), Pfade mit `?v=3`. Bei neuen Symbolen die Zahl hochzählen.
+- Zurück-Taste und Wischgeste am Handy (seit 27.12.2026): ein Platzhalter im Browser-Verlauf fängt „Zurück“ ab (`hwBack`): offenes Fenster oder Menü schließen, Orderman einen Schritt zurück, sonst `navBack` (Zurück-Pfeil, Stapel `NAV`). Nur auf der Startseite schließt sich die App.
 - Push-Nachrichten (seit 26.12.2026) kostenlos ohne Blaze wie in der KTG-App: Tokens in `push/<uid>`, Versand per GitHub Action `.github/workflows/push.yml` mit `scripts/push/send.mjs`, Secret `FIREBASE_SERVICE_ACCOUNT`, Schlüssel `PUSH_VAPID` in `index.html`. Details in `docs/firebase-team-sync.md`.
 
 ## Zusammenarbeit Nico und Robin

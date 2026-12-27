@@ -2865,7 +2865,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="27.12. A";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="27.12. B";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -3357,6 +3357,26 @@ function navBack(){NAV.pop();const k=NAV[NAV.length-1];document.querySelectorAll
   if(k==="evstart"){$("hubstart").hidden=true;if(AREA!=="foyer")setArea("foyer");else openEvStart();return}
   const [a,t]=k.split("|");if(AREA!==a||!$("hubstart").hidden)setArea(a);if(a==="foyer"){closeEvStart();if(t&&S.tab!==t){S.tab=t;renderAll()}}else if(t&&AS.tab[a]!==t)goTab(t);window.scrollTo(0,0)}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-back]")){e.preventDefault();e.stopPropagation();navBack()}},true);
+/* Zurück-Taste am Handy und Wischgeste (Nico 27.12.2026, wie in der KTG-App): ein Platzhalter im Browser-Verlauf fängt „Zurück“ ab.
+   Erst schließt es ein offenes Fenster oder Menü, Orderman geht einen Schritt zurück, sonst wie der Zurück-Pfeil (navBack). Auf der Startseite geht es wirklich raus. */
+function hwOv(){return [...document.querySelectorAll(".modal,#evmenu,#barov,#qs,#om")].filter(m=>!m.hidden&&getComputedStyle(m).display!=="none")}
+function hwSig(){return hwOv().length+"|"+document.body.classList.contains("side-open")+"|"+(typeof S!=="undefined"?S.sel:"")+"|"+(typeof OM!=="undefined"?[OM.n,OM.bill,OM.menu,OM.setup,OM.pay,OM.move].join(","):"")}
+function hwClose(m){const before=hwSig();
+  if(m.id==="om"){if(OM.pay){OM.pay=null;omRender()}else if(OM.move){OM.move=false;omRender()}else if((OM.menu||OM.setup)&&OM.who){OM.menu=false;OM.setup=false;omRender()}else if(OM.bill){OM.bill=false;omRender()}else if(OM.n!=null&&!OM.plan){const b=m.querySelector('[data-om="tables"]');if(b)b.click();else{OM.n=null;omRender()}}else omClose();return}
+  if(m.id==="gkm"&&typeof gkClose==="function"){gkClose();return}
+  if(m.id==="barov"){m.hidden=true;try{if(barIsFs())barFs()}catch(e){}return}
+  if(m.id==="evmenu"){closeEvMenu();return}
+  document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));if(hwSig()!==before)return;
+  const x=m.querySelector('#qs-x,#tmclose,#lbclose,#oclose,[data-close],[aria-label="Schließen"],[data-acc="x"]')||[...m.querySelectorAll("button")].find(b=>/^(×|✕|Schließen|Abbrechen|Fertig)$/.test(b.textContent.trim()));
+  if(x){x.click();if(hwSig()!==before)return}
+  m.hidden=true;if(!hwOv().some(o=>o.classList.contains("modal")))document.body.classList.remove("modal-open")}
+function hwBack(){const ov=hwOv();if(ov.length){hwClose(ov[ov.length-1]);return true}
+  if(document.body.classList.contains("side-open")){sideOpen(false);return true}
+  if(AREA==="foyer"&&S.sel!=null&&$("hubstart").hidden){S.sel=null;S.confirmClear=false;renderAll();return true}
+  if(document.body.classList.contains("p3full")){document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));return true}
+  if(navKey()==="start"||DP_STAFF&&NAV.length<2)return false;navBack();return true}
+(function(){if(!history.pushState)return;try{history.replaceState({casa:0},"");history.pushState({casa:1},"")}catch(e){return}
+  addEventListener("popstate",e=>{if(e.state&&e.state.casa===1)return;let ok=false;try{ok=hwBack()}catch(err){}if(ok)history.pushState({casa:1},"");else history.back()})})();
 /* Kalender und Chat am Handy ohne Wischen der ganzen Seite: oben bleibt stehen, nur innen wird gescrollt (Robin 26.12.2026) */
 function fitArea(){const box=$("view-area");if(!box)return;const hs=$("hubstart");const on=(AREA==="chat"||AREA==="kal")&&!box.hidden&&!(hs&&!hs.hidden)&&matchMedia("(max-width:900px)").matches;document.documentElement.classList.toggle("fitv",on);if(!on){box.style.height="";return}
   if(window.scrollY)window.scrollTo(0,0);const vv=window.visualViewport;const H=vv?vv.height:innerHeight;const kb=innerHeight-H>120;const tb=$("tbar");const tbh=!kb&&tb&&getComputedStyle(tb).display!=="none"?tb.getBoundingClientRect().height:0;box.style.height=Math.max(220,Math.round(H-box.getBoundingClientRect().top-tbh-6))+"px"}

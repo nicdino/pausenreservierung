@@ -2,6 +2,9 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 27.12.2026, Nico
+- V 27.12. B: Zurück-Taste am Handy und Wischen vom Rand gehen jetzt einen Schritt zurück statt die App zu schließen (wie in der KTG-App). Erst schließt es ein offenes Fenster oder das Menü, im Orderman einen Schritt zurück, sonst wie Robins Zurück-Pfeil (`navBack`). Auf der Startseite geht die App zu (`hwBack`)
+
 ## 27.12.2026, Robin
 - V 27.12. A: Team-Fenster ließ sich am iPhone nicht mehr scrollen (seit Z9, Höhe kam aus dem Inhalt). Jetzt feste Höhe über die ganze Seite
 
