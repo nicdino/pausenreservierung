@@ -2,6 +2,9 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 27.12.2026, Robin
+- V 27.12. A: Team-Fenster ließ sich am iPhone nicht mehr scrollen (seit Z9, Höhe kam aus dem Inhalt). Jetzt feste Höhe über die ganze Seite
+
 ## 26.12.2026, Robin
 - V 26.12. D: Cocktailstation für Session Possible 27.12. umgebaut. Untere Theke: Aperol Spritz, Lillet, Gin Tonic, Havana Cola, darunter eigene Auswahl „Speisen“ (Kürbissuppe, Gulaschsuppe, Wrap Hähnchen, Wrap vegetarisch). Obere Theke: dieselben Getränke plus Pils und Radler vom Fass. Neues Gerät „Speisenausgabe“ (bei „Mixen“ auswählen): Speisen von unten kommen dort mit Nummer an, gleichzeitig druckt der Foyer-Bondrucker einen einfachen Bon mit Nummer und Speisen. Offen: vor Ort testen, ob der Foyer-Drucker eingerichtet ist und die Druck-Brücke läuft
 - V 26.12. E: Startseite hat oben links drei Striche mit Cocktailstation, Bondrucker, Hell/Dunkel, Team und Abmelden
