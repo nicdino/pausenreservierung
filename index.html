@@ -2883,7 +2883,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="27.12. D2";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="27.12. D3";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -4419,7 +4419,7 @@ async function fbStart(){
     teamUnsub=fs.doc("team/"+u.uid).onSnapshot(s=>{
       if(s.exists){const r=(s.data()||{}).role||"member";{const an=(s.data()||{}).aname;if(an&&u.displayName!==an)u.updateProfile({displayName:an}).then(()=>{nameSync();if(DP.av[u.uid]){DP.av[u.uid].name=an;dpSaveAv()}}).catch(()=>{})}
         if(FB.role&&FB.role!==r){location.reload();return}
-        FB.role=r;if(window.CASA_STAGING){if(r==="admin"||r==="dev"){enterDemo()}else{agShow("wait");{const w=$("agwait"),h=w.querySelector(".agh"),p=w.querySelectorAll(".agsub");if(h)h.textContent="Nur für Admins";if(p[0])p[0].textContent="Die Testversion ist nur für Robin, Thilo und Nico. Alle anderen nutzen die normale App.";if(p[1])p[1].hidden=true;$("agwho").textContent=u.email}}return}document.body.classList.toggle("lim",r==="member");if(r==="member"&&!["abr","plan","pack"].includes(S.tab))S.tab="plan";if(r==="member"&&!["foyer","dienst"].includes(AREA))setArea("foyer");if(r==="demo"){enterDemo();return}if(r==="staff"){enterStaff();return}
+        FB.role=r;if(window.CASA_STAGING){if(r==="admin"||r==="dev"){/* Testversion schreibt nie in die echte Cloud (Cocktailstation, Drucker-Warteschlange nutzen sonst FB.fs direkt) */FB.fs=null;enterDemo()}else{agShow("wait");{const w=$("agwait"),h=w.querySelector(".agh"),p=w.querySelectorAll(".agsub");if(h)h.textContent="Nur für Admins";if(p[0])p[0].textContent="Die Testversion ist nur für Robin, Thilo und Nico. Alle anderen nutzen die normale App.";if(p[1])p[1].hidden=true;$("agwho").textContent=u.email}}return}document.body.classList.toggle("lim",r==="member");if(r==="member"&&!["abr","plan","pack"].includes(S.tab))S.tab="plan";if(r==="member"&&!["foyer","dienst"].includes(AREA))setArea("foyer");if(r==="demo"){enterDemo();return}if(r==="staff"){enterStaff();return}
         fbEnter();nameCheck();pushRefresh();
         if((FB.role==="admin"||FB.role==="dev")&&!reqUnsub){/* Wunsch Robin 21.12.2026: Pausenreservierung für alle, "Nur Dienstplan" wird Mitarbeiter */fs.collection("team").get().then(q=>q.docs.forEach(d=>{if((d.data()||{}).role==="staff")d.ref.update({role:"member"}).catch(()=>{})})).catch(()=>{});$("teambtn").hidden=false;$("teambtn").onclick=openTeam;
           reqUnsub=fs.collection("requests").onSnapshot(q=>{FB.requests=q.docs.map(d=>Object.assign({uid:d.id},d.data()));const n=FB.requests.length;$("teamcount").hidden=!n;$("teamcount").textContent=n;if(!$("teammodal").hidden)renderTeam()},()=>{})}
