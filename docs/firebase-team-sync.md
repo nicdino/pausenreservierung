@@ -67,3 +67,17 @@ match /push/{uid} {
   allow read, write: if request.auth != null && request.auth.uid == uid;
 }
 ```
+
+## Profile und private Angaben (seit 27.12.2026, erst auf der Testversion)
+Vor dem Übernehmen nach Live diese Regel in der Firebase-Konsole ergänzen, sonst lassen sich Nummer, Notfallkontakt und Notizen nicht speichern:
+```
+match /priv/{doc} {
+  allow read, write: if admin();
+  allow read, write: if member() && doc == request.auth.uid;
+}
+```
+- `plan/pf_<uid>`: was das ganze Team sieht. Spitzname `nk`, Foto `ph` (224 px, liegt direkt im Dokument), `bio`, Können `sk`, meistens frei `dy` (Mo bis So), `tv` = `alle` oder `chef`. Die Nummer `tel` steht hier nur, wenn die Person „Alle“ gewählt hat.
+- `priv/<uid>`: Nummer `tel` und Notfallkontakt `sos`. Lesen kann das nur die Person selbst und Admins.
+- `priv/n_<uid>`: Notiz über eine Person, nur Admins. Die Person selbst kommt durch die Regel nicht ran.
+- `plan/hs`: vergangene Schichten (`h.<terminId>` = Datum, Name, Zeiten, Leute), weil alte Termine nach zwei Monaten aus dem Kalender fallen. Die App eines Admins schreibt es beim Öffnen fort, daraus kommen Schichten und Stunden pro Monat. Stunden sind ungefähr (Dienstbeginn bis „Ende ca.“).
+- Stunden anderer Leute sehen Mitarbeiter in der App nicht, die Einteilung selbst (wer an welchem Abend da ist) steht für alle im Dienstplan.
