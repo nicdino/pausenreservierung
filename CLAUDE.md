@@ -111,6 +111,7 @@ Nico und Robin arbeiten beide mit Claude Code an diesem Repo, jeder in seinen ei
 
 ## Offene Ideen
 
+- Entschieden 27.12.2026 (Nico): Der Geist bleibt erstmal ohne echte KI. Die bräuchte einen kleinen Server für den Schlüssel und kostet pro Frage.
 - Entschieden 21.12.2026 (Robin): Getränkebestand im Mondo ist derselbe wie im Foyer (ein gemeinsamer Bestand). Kein Küchenmonitor, im Mondo bleibt es bei Bondruckern. Kein Schichttausch im Dienstplan, die Leute fragen selbst. Keine eigene Abend-Zusammenfassung, das läuft über den Kassenbericht.
 - Monats-PDF-Import: Format an einer echten PDF vom Saalbau prüfen und robust machen.
 - Erklärvideo für die Kollegen (YouTube „nicht gelistet“, mit Kapitel-Timestamps, kostenlose natürliche männliche Stimme, ruhig erzählend, kein ElevenLabs). Kollegen wollen keine schriftliche Anleitung. Bei Fragen zum Tool sind Nico und Robin die Ansprechpartner.
