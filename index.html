@@ -5808,7 +5808,7 @@ function barListen(){const on=BAR.mode==="station"&&typeof FB!=="undefined"&&FB&
   BAR.un=FB.fs.collection("config").where("bq",">=",1).onSnapshot(qs=>{let neu=false;const seen=new Set();
     qs.docs.forEach(d=>{const x=d.data();if(Date.now()-(+x.t||0)>3*3600000){d.ref.delete().catch(()=>{});return}
       /* Bei zwei Theken nur die Bestellungen für diese Theke */
-      if(barTwo()&&x.st&&x.st!==BAR.st)return;seen.add(d.id);
+      if(barTwo()){const s=x.st||"";if(BAR.st==="k"?s!=="k":(s&&s!==BAR.st))return}seen.add(d.id);/* Speisenausgabe zeigt nur Speisen (27.12.2026) */
       if(!BAR.open.has(d.id)){BAR.open.set(d.id,x);neu=true}if(x.bq===1)d.ref.update({bq:2}).catch(()=>{})});
     [...BAR.open.keys()].forEach(k=>{if(!seen.has(k))BAR.open.delete(k)});if(neu)barBeep();barPop();barRender()},()=>{if(BAR.un){BAR.un();BAR.un=null}setTimeout(barListen,5000)})}
 setInterval(()=>{barMenuListen();barListen()},15000);/* Karte gleich mitladen, sonst weiß ein frisch geladener Laptop nicht, dass es zwei Theken gibt */
@@ -6009,8 +6009,8 @@ async function pqPoll(){BRG.t=0;PQ.hub=await localBridge(AX.printers.theke);cons
   try{const qs=await FB.fs.collection("config").where("pq","==",1).get({source:"server"});qs.docs.forEach(d=>pqAdd(d.ref,d.data()));PQ.fail=0}
   catch(e){if(++PQ.fail===3&&navigator.onLine!==false)toast("Druckzentrale hat keine Verbindung zur Cloud. Bitte die Seite neu laden (F5).")}}
 /* Bon erst „abholen“ (pq 1 → 2 in einer Transaktion). Laufen zwei Druckzentralen (zweiter Tab, zweiter Laptop), druckt nur die, die ihn zuerst geholt hat. Sonst kam jeder Bon doppelt */
-/* Zwei Laptops mit Druck-Brücke (oben und unten, Nico 27.12.2026): vorher druckte, wer den Bon zuerst hatte, dann kam er an der falschen Theke raus oder gar nicht.
-   Jetzt nimmt der Laptop sofort die Bons seiner Theke, ein Gerät ohne feste Theke wartet 1,2 Sekunden, der Laptop der anderen Theke springt erst nach 4 Sekunden ein (falls nur einer läuft) */
+/* Zwei Laptops mit Druck-Brücke (oben und unten, aus E14 der Testversion, Session Possible 27.12.2026 direkt live): vorher druckte, wer den Bon zuerst hatte.
+   Jetzt nimmt der Laptop sofort die Bons seiner Theke, ein Gerät ohne feste Theke wartet 1,2 Sekunden, der Laptop der anderen Theke springt erst nach 4 Sekunden ein */
 function pqWait(k){const m=barM();if(!m.st||!Object.values(m.st).some(x=>x.prn===k))return 0;const me=BAR.mode==="station"&&m.st[BAR.st];return !me?1200:me.prn===k?0:4000}
 async function pqAdd(ref,d){if(!PQ.hub||PQ.seen.has(ref.id))return;PQ.seen.add(ref.id);const w=pqWait(d.k);if(w)await waitMs(w);
   FB.fs.runTransaction(async tx=>{const s=await tx.get(ref);if(!s.exists||s.data().pq!==1)return false;tx.update(ref,{pq:2});return true})
