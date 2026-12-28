@@ -2410,7 +2410,15 @@ html.n-kb .n-ghost,body.n-om-on .n-ghost,body.p3full .n-ghost,body.n-stdedit .n-
 /* Datums-Kästchen: Tag, Zahl, Monat (Wunsch Nico 27.12.2026) */
 .n-d i,.n-wdl i{font-style:normal;display:block;font-size:10px;font-weight:720;letter-spacing:.05em;line-height:1;text-transform:uppercase;color:var(--redi);margin-top:3px}
 .n-d span{margin-bottom:2px}.n-d b{font-size:18px;line-height:1}.n-fyc .n-d{height:58px}.n-eic .n-d,.n-row .n-d,.n-card .n-d{height:56px}.n-bor .n-d{width:40px!important;height:52px!important}.n-stgo .n-row .n-d:not(.n) i,.n-d:not(.n) i{color:inherit;opacity:.85}
-@media (min-width:1100px){.n-wdl i{display:inline-block;margin:0;font-size:11px}}</style>
+@media (min-width:1100px){.n-wdl i{display:inline-block;margin:0;font-size:11px}}.abr-prc{margin:10px 0;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--card,transparent)}
+.abr-prc summary{cursor:pointer;font-weight:700;padding:4px 0}.abr-prcn{font-weight:600;font-size:.85em;color:var(--accent,#c0202d);margin-left:6px}
+.abr-prcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px;margin:8px 0}
+.abr-prcg label{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--line)}
+.abr-prcg label span{display:flex;flex-direction:column;font-size:.92em}.abr-prcg label small{opacity:.7;font-size:.8em}
+.abr-prcg label.chg span{color:var(--accent,#c0202d);font-weight:700}.abr-prcg input{width:84px;text-align:right}
+.abr-prc h4{margin:14px 0 6px}.abr-exr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}.abr-exr small{opacity:.7}
+.abr-exf{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.abr-exf #ex-n{flex:1 1 220px}.abr-exf #ex-p{width:90px}
+</style>
 </head>
 <body>
 
@@ -3563,7 +3571,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="27.12. E10e";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="28.12. A";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -3716,8 +3724,10 @@ const pnum=v=>{let s=String(v==null?"":v).replace(/\s|€/g,"");if(s.includes(",
 const eurIn=v=>v===""||v==null?"":String(v);
 
 /* Zeilen im Tool: feste Zeilen der Vorlage plus eigene Produkte */
-function abrRows(){
-  const secs=KB_MAP.sections.map((s,si)=>({title:s.title,rows:s.rows.map(r=>{const p=r.ids.length&&P[r.ids[0]];return {key:r.key,name:r.name,price:p?p.price:r.price,row:r.row,sec:si}})}));
+function abrRows(){const A=S.abr||{},PR=A.pr&&typeof A.pr==="object"?A.pr:{};
+  const secs=KB_MAP.sections.map((s,si)=>({title:s.title,rows:s.rows.map(r=>{const p=r.ids.length&&P[r.ids[0]];const np=p?p.price:r.price;return {key:r.key,name:r.name,price:PR[r.key]!=null&&isFinite(+PR[r.key])?+PR[r.key]:np,np,row:r.row,sec:si}})}));
+  /* Produkte nur für diesen Abend (S.abr.ex, Wunsch Robin 28.12.2026), zählen nicht in den Bestand */
+  (Array.isArray(A.ex)?A.ex:[]).forEach(x=>{if(!x||!x.k||!secs[+x.sec||0])return;secs[+x.sec||0].rows.push({key:x.k,name:x.n||"Produkt",price:+x.p||0,np:+x.p||0,ex:1,sec:+x.sec||0})});
   (S.custom||[]).forEach(c=>{const p=P[c.id];if(!p)return;const si=CAT2SEC[p.cat];if(si==null)return;secs[si].rows.push({key:"c:"+c.id,name:p.name,price:p.price,custom:c.id,sec:si})});
   /* Aus der Foyer-Kasse: Produkte ohne eigene Zeile in der Vorlage (0,1-l-Wein, Schnaps) */
   [...new Set([...Object.keys(S.abr.cnt||{}),...Object.keys(pauseCounts())])].filter(k=>k.startsWith("x:")).forEach(k=>{const p=P[k.slice(2)];if(!p)return;let si=CAT2SEC[p.cat];if(si==null)si=CAT2SEC.wein;const nm=p.ln||p.name;secs[si].rows.push({key:k,name:nm+(p.size&&!nm.includes(p.size)?" "+p.size:""),price:p.price,sec:si})});
@@ -3787,8 +3797,18 @@ function cashGrid(which,n,editable,opt){
     <div class="cimg">${denomSvg(d)}</div><div class="cinfo"><b>${dName(d)}</b><small class="num" data-csum>${c?eur(c*d.v):"&nbsp;"}</small>${opt?`<small class="cof">von ${+opt.have[k]||0} gezählt</small>${lk?`<button class="lockb" data-unlock="${k}">von dir festgelegt ✕</button>`:""}`:""}</div>
     ${editable?`<div class="cstep"><button class="ghost" data-cdec aria-label="${dName(d)} weniger">−</button><input class="num" inputmode="numeric" data-cin="${which}" value="${c||""}" placeholder="0" aria-label="Anzahl ${dName(d)}"><button class="ghost" data-cinc aria-label="${dName(d)} mehr">+</button></div>`:`<div class="cfix num">${c}×</div>`}</div>`}).join("")}</div>`;
 }
+/* Preise nur für diesen Abend (Wunsch Robin 28.12.2026): S.abr.pr = {Zeile: Preis}, S.abr.ex = [{k,n,p,sec}] */
+function abrPrcHtml(t){const A=S.abr,PR=A.pr&&typeof A.pr==="object"?A.pr:{},EX=Array.isArray(A.ex)?A.ex:[];const n=Object.keys(PR).length+EX.length;
+  const rows=t.secs.flatMap(s=>s.rows.filter(r=>!r.ex&&!r.custom&&!String(r.key).startsWith("x:")));
+  return `<details class="abr-prc"${S.abrPrcOpen?" open":""}><summary>Preise nur für diesen Abend${n?` <span class="abr-prcn">${n} geändert</span>`:""}</summary>
+    <p class="hint">Für die seltenen Abende mit anderen Preisen. Gilt nur für diese Veranstaltung, sonst bleibt alles wie immer.</p>
+    <div class="abr-prcg">${rows.map(r=>`<label class="${PR[r.key]!=null?"chg":""}"><span>${esc(r.name)}${PR[r.key]!=null?`<small>sonst ${eur(r.np)}</small>`:""}</span><input class="num" inputmode="decimal" data-prc="${esc(r.key)}" value="${esc(String(r.price.toFixed(2)).replace(".",","))}"></label>`).join("")}</div>
+    ${n?`<button class="ghost" data-prcreset>Alle Preise zurück auf normal</button>`:""}
+    <h4>Nur heute dabei</h4>${EX.map(x=>`<div class="abr-exr"><span>${esc(x.n)} <small>${eur(+x.p||0)}, ${esc((KB_MAP.sections[+x.sec||0]||{}).title||"")}</small></span><button class="linkbtn danger" data-exdel="${esc(x.k)}">Entfernen</button></div>`).join("")||`<p class="hint">Noch nichts.</p>`}
+    <div class="abr-exf"><input id="ex-n" placeholder="Produkt, z. B. Pils vom Fass 0,25 l"><input id="ex-p" class="num" inputmode="decimal" placeholder="Preis"><select id="ex-s">${KB_MAP.sections.map((s,i)=>`<option value="${i}"${s.title==="Bier"?" selected":""}>${esc(s.title)}</option>`).join("")}</select><button class="btn-solid" data-exadd>Dazu</button></div>
+    <p class="hint">Was hier dazukommt, zählt nicht in den Bestand.</p></details>`}
 function renderAbr(){
-  ensureDate();const a=S.abr;const sub=LIM()?"bericht":a.sub||"bericht";
+  ensureDate();spFixLive();const a=S.abr;const sub=LIM()?"bericht":a.sub||"bericht";
   ["bericht","kb1","kb2"].forEach(x=>{const b=$("ab-"+x);if(b)b.setAttribute("aria-pressed",sub===x)});
   const t=abrTotals();let h="";
   if(sub==="bericht"){
@@ -3800,7 +3820,7 @@ function renderAbr(){
       <div class="kpi"><span>Bar</span><b class="num" id="abr-bar">${eur(t.bar)}</b><small class="num" id="abr-cardsum">Karte zusammen ${eur(t.card)}</small></div></div>
     <div class="abr-tools"><label class="abr-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="search" id="abr-q" placeholder="Produkt suchen, z. B. Pils" value="${esc(S.abrQ||"")}" aria-label="Produkt suchen" autocomplete="off"></label>
       <label class="abr-only"><input type="checkbox" id="abr-only"${S.abrOnly?" checked":""}> Nur gezählte</label>
-      <div class="abr-undo" id="abr-undo">${undoHtml()}</div></div>
+      <div class="abr-undo" id="abr-undo">${undoHtml()}</div></div>${LIM()?"":abrPrcHtml(t)}
     <div class="abr-pos"><nav class="abr-rail" aria-label="Kategorien">
       <button type="button" data-cat="all" aria-pressed="${S.abrCat==="all"}"><span>Alle</span><small class="num" id="abr-allsum">${eur(t.sum)}</small></button>
       ${t.secs.map((s,si)=>`<button type="button" data-cat="${si}" aria-pressed="${S.abrCat===si}"><span>${esc(s.title)}</span><small class="num" data-ssum="${si}">${s.sum?eur(s.sum):""}</small></button>`).join("")}</nav>
@@ -3873,7 +3893,15 @@ function addCount(key,n){if(!n)return;ensureDate();const cur=S.abr.cnt[key]||0;c
   const row=document.querySelector(`.arow[data-k="${CSS.escape(key)}"]`);if(row){row.classList.remove("flash");void row.offsetWidth;row.classList.add("flash")}}
 
 $("abrseg").addEventListener("click",e=>{const b=e.target.closest("[data-sub]");if(!b)return;S.abr.sub=b.dataset.sub;renderAbr();window.scrollTo(0,0)});
+$("abr").addEventListener("change",e=>{const i=e.target.closest("[data-prc]");if(!i)return;const k=i.dataset.prc,r=abrRows().flatMap(s=>s.rows).find(x=>x.key===k);if(!r)return;
+  const v=Math.round(pnum(i.value)*100)/100;S.abr.pr=S.abr.pr&&typeof S.abr.pr==="object"?S.abr.pr:{};if(!(v>=0)||!String(i.value).trim()||Math.abs(v-r.np)<0.005)delete S.abr.pr[k];else S.abr.pr[k]=v;
+  S.abrPrcOpen=true;saveAbr();renderAbr()});
+$("abr").addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("abr-prc"))S.abrPrcOpen=e.target.open},true);
 $("abr").addEventListener("click",e=>{const t=e.target;
+  if(t.closest("[data-prcreset]")){S.abr.pr={};saveAbr();renderAbr();toast("Wieder die normalen Preise");return}
+  if(t.closest("[data-exadd]")){const nm=($("ex-n").value||"").trim(),pv=Math.round(pnum($("ex-p").value)*100)/100;if(!nm){$("ex-n").focus();toast("Erst den Namen eintippen.");return}if(!(pv>0)){$("ex-p").focus();toast("Preis fehlt.");return}
+    S.abr.ex=(Array.isArray(S.abr.ex)?S.abr.ex:[]).concat({k:"e:"+Date.now().toString(36),n:nm,p:pv,sec:+$("ex-s").value||0});S.abrPrcOpen=true;saveAbr();renderAbr();toast(nm+" ist dabei");return}
+  {const d=t.closest("[data-exdel]");if(d){const k=d.dataset.exdel;if(S.abr.cnt[k]){toast("Erst die Anzahl auf 0 stellen, dann entfernen.");return}S.abr.ex=(S.abr.ex||[]).filter(x=>x.k!==k);saveAbr();renderAbr();return}}
   const row=t.closest(".arow");
   if(row&&(t.closest("[data-aadd]")||t.closest("[data-asub]"))){const inp=row.querySelector("[data-ain]");clearTimeout(inp._t);inp._t=null;const v=parseInt(inp.value,10);const n=isFinite(v)&&v>0?v:1;
     addCount(row.dataset.k,t.closest("[data-asub]")?-n:n);inp.value="";return}
@@ -4340,6 +4368,16 @@ function histFix1(){if(DEMO||!Array.isArray(S.history))return;let ch=false;
   L.forEach(h=>{if(h.date==="2026-12-06"&&/silent\s*night/i.test(h.name||"")&&!h.todoOk){h.todoOk=1;ch=true}});
   if(!ch)return;S.history=L;if(mode==="db")saveDoc("config/history",{items:S.history});else lsSave()}
 /* Einmalig (Wunsch Robin 18.12.2026): „Volksbühne (2)“ vom 15.12. ist die richtige, wird zu „Volksbühne“, die wiederhergestellte alte fliegt raus */
+/* Einmalig (Robin 28.12.2026): Session Possible 27.12.2026 hatte andere Preise. Flaschenbier 3,50 €, Aperol und Lillet 8 €, dazu Pils vom Fass 0,25 l für 3 € (nicht im Bestand) */
+const SP_PR={pils:3.5,pils0:3.5,radler:3.5,radler0:3.5,weizen:3.5,weizen0:3.5,hell0:3.5,aperol:8,lillet:8};
+const isSPev=(n,d)=>/session\s*possible/i.test(n||"")&&String(d||"").slice(0,10)==="2026-12-27";
+function spApply(a){if(!a||a.fxsp)return false;a.pr=Object.assign({},SP_PR,a.pr&&typeof a.pr==="object"?a.pr:{});a.ex=Array.isArray(a.ex)?a.ex:[];
+  if(!a.ex.some(x=>x&&x.k==="e:spfass"))a.ex.push({k:"e:spfass",n:"Pils vom Fass 0,25 l",p:3,sec:1});a.fxsp=1;return true}
+function spFixLive(){try{if(DEMO||ARCH()||!S.abr||!S.event||!isSPev(S.event.name,S.event.date||S.abr.date))return;if(spApply(S.abr))saveAbr()}catch(e){}}
+function spFixHist(){try{if(DEMO||ARCH()||!Array.isArray(S.history))return;let ch=false;
+  S.history.forEach(h=>{if(!h||!isSPev(h.name,h.date)||!h.abrRaw||h.abrRaw.fxsp)return;const kr=S.res,ka=S.abr;
+    try{spApply(h.abrRaw);S.abr=Object.assign(newAbr(),clone(h.abrRaw));S.res=clone(h.data||{});h.abr=abrSnap();h.edited=Date.now();ch=true}finally{S.res=kr;S.abr=ka}});
+  if(ch){if(mode==="db")saveDoc("config/history",{items:S.history});else lsSave()}}catch(e){}}
 function histFix3(){if(DEMO||!Array.isArray(S.history)||ARCH())return;const D="2026-12-15";const isV=h=>h&&h.date===D&&/^volksb/i.test(h.name||"");
   const two=S.history.find(h=>isV(h)&&/\(2\)\s*$/.test(h.name));if(!two)return;
   S.history=S.history.filter(h=>h===two||!isV(h));two.name=two.name.replace(/\s*\(2\)\s*$/,"");
@@ -5064,8 +5102,8 @@ function attachDb(){
   db.doc("config/stdlayout").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.tables))S.std=clone(d)}},()=>{});
   db.doc("config/inv").onSnapshot(snap=>{if(invT)return;if(snap.exists)invRemote(snap.data());if(!INV.z&&!DEMO)invStartZero()},()=>{});
   db.doc("config/products").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.custom=clone(d.items);buildProducts(S.custom);brotMigrate();renderAll();if(S.addOpen)renderAddForm()}}},()=>{});
-  db.doc("config/abr").onSnapshot(snap=>{if(snap.exists&&!abrT){const d=snap.data();if(d&&typeof d==="object"){const sub=LV().abr.sub;LV().abr=Object.assign(newAbr(),clone(d));LV().abr.sub=sub;if(typeof FP!=="undefined"&&FP.open&&!ARCH())fposRender();if(S.tab==="abr"&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#abr")))renderAbr();if(S.tab==="kh")renderKh()}}},()=>{});
-  db.doc("config/history").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){const before=histGot?null:(S.history||[]).slice();histBaseSet(d.items,d.del);S.history=clone(d.items).filter(h=>!HDEL.has(histKey(h)));if(before){setTimeout(()=>bakInitial(before),4000);histRescue(before)}histFix1();histFix2();histFix3();kt2Fix();histGot=true;setTimeout(invVbFix,0);setTimeout(ktFix,50);if(S.tab==="stat")renderStats()}}},()=>{});
+  db.doc("config/abr").onSnapshot(snap=>{if(snap.exists&&!abrT){const d=snap.data();if(d&&typeof d==="object"){const sub=LV().abr.sub;LV().abr=Object.assign(newAbr(),clone(d));LV().abr.sub=sub;setTimeout(spFixLive,300);if(typeof FP!=="undefined"&&FP.open&&!ARCH())fposRender();if(S.tab==="abr"&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#abr")))renderAbr();if(S.tab==="kh")renderKh()}}},()=>{});
+  db.doc("config/history").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){const before=histGot?null:(S.history||[]).slice();histBaseSet(d.items,d.del);S.history=clone(d.items).filter(h=>!HDEL.has(histKey(h)));if(before){setTimeout(()=>bakInitial(before),4000);histRescue(before)}histFix1();histFix2();histFix3();kt2Fix();histGot=true;setTimeout(spFixHist,200);setTimeout(invVbFix,0);setTimeout(ktFix,50);if(S.tab==="stat")renderStats()}}},()=>{});
   db.doc("config/events").onSnapshot(snap=>{if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.items)){S.events=clone(d.items);S.evMonth=d.month||"";gkGot.ev=true;gkFixSp();nFresh();nRedraw()}}},()=>{});
   db.doc("config/event").onSnapshot(snap=>{if(snap.exists){LV().event=clone(snap.data());renderSummary();setTimeout(ktFix,50);if(!$("evstart").hidden&&AREA==="foyer")renderEvStart()}},()=>{});
   db.doc("config/areas").onSnapshot(snap=>{if(!snap.exists)return;const d=snap.data();if(!d||!d.events)return;
@@ -8434,7 +8472,7 @@ addEventListener("scroll",()=>{if(document.body.classList.contains("b-fit")&&win
 
 /* ---------- Start ---------- */
 function setSync(on,txt){$("syncdot").classList.toggle("on",on);$("synctxt").textContent=txt}
-lsLoad();if(S.abrLoaded){S.abr=Object.assign(newAbr(),S.abrLoaded);delete S.abrLoaded}loadDraft();brotMigrate();histFix1();histFix2();histFix3();setSync(false,"Gespeichert auf diesem Gerät");
+lsLoad();if(S.abrLoaded){S.abr=Object.assign(newAbr(),S.abrLoaded);delete S.abrLoaded}loadDraft();brotMigrate();histFix1();histFix2();histFix3();setTimeout(()=>{spFixHist();spFixLive()},300);setSync(false,"Gespeichert auf diesem Gerät");
 {let a="foyer";try{a=localStorage.getItem("casahub_area")||"foyer"}catch(e){}if(!AREAS[a])a="foyer";AREA=a;Object.keys(AREAS).forEach(k=>document.body.classList.toggle("area-"+k,k===a));$("areaname").textContent=AREAS[a];}
 invLoad();invGot=true;invKbFix();if(mode!=="db")invVbFix();nInit();renderAll();if(AREA!=="foyer")renderArea();if(!STD_EDITOR)showStart();
 /* Schnittstelle für Zusatzskripte am Ende der Datei (Suche, Startseite) */
