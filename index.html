@@ -3571,7 +3571,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="28.12. A";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="28.12. B";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -5543,10 +5543,21 @@ function resTables(ev,print){const L=resRows(ev);const byN=L.slice().sort((a,b)=
   <h3 class="gl-h">Zum Eindecken, nach Tischen</h3>
   <table class="gl"><thead><tr>${print?"<th>Fertig</th>":""}<th>Tisch</th><th>Personen</th><th>Plätze</th><th>Name</th><th>Umstellen und Hinweis</th></tr></thead><tbody>${byT.map(r=>`<tr${r.more?' class="more"':""}>${ck}<td><b>${tl(r)}</b></td><td class="c"><b>${r.pers||"?"}</b></td><td class="c">${r.pl||""}</td><td>${esc(r.name)}</td><td>${r.more?`<b>${r.more} ${r.more===1?"Platz":"Plätze"} zu wenig, Tisch dazustellen</b>${r.note?"<br>":""}`:""}${esc(r.note)}</td></tr>`).join("")}</tbody>
   <tfoot><tr>${print?"<td></td>":""}<td><b>${L.length} ${L.length===1?"Tisch":"Tische"}</b></td><td class="c"><b>${sumP}</b></td><td colspan="3">Personen insgesamt</td></tr></tfoot></table>`}
+/* Reservierungen mit Tischplan (Wunsch Robin 28.12.2026): Tisch antippen öffnet nur das Reservieren, keine Bestellung */
+function rsvPlan(ev){if(AS.reg!=="in"&&AS.reg!=="ter")AS.reg="in";const R=mRes(ev.id);const n=AS.rsel;const t=n!=null?mTby(n):null;const r=t?R[n]:null;
+  const side=t?`<h3 class="m-h">${esc(tLabel(n))}</h3><p class="sub">${t.pl} Plätze${r?", reserviert für "+esc(r.name):""}</p><form id="mrsvform" class="pos-res">
+      <div class="field"><label for="mr-name">Name</label><input id="mr-name" autocomplete="off" value="${esc(r?r.name:"")}" placeholder="Auf wen läuft der Tisch?"></div>
+      <div class="field"><label for="mr-pers">Personen</label><input id="mr-pers" inputmode="numeric" value="${esc(r?r.pers:t.pl)}"></div>
+      <div class="field"><label for="mr-note">Notiz</label><input id="mr-note" autocomplete="off" value="${esc(r?r.note||"":"")}" placeholder="z. B. Telefon, Uhrzeit, Wünsche"></div>
+      <div class="m-pay"><button class="btn-solid" type="submit">Speichern</button><button class="ghost" type="button" data-mrsvx>Abbrechen</button></div>
+      ${r?`<button class="ghost danger" type="button" data-mrsvdel>${AS.delq==="rsv"?"Wirklich löschen? Nochmal tippen":"Reservierung löschen"}</button>`:""}</form>`
+    :`<h3 class="m-h">Tisch reservieren</h3><p class="sub">Tisch im Plan antippen, Name und Personen eintragen, fertig.</p>`;
+  return `<div class="m-tool"><div class="seg" role="group" aria-label="Bereich"><button data-mreg="in" aria-pressed="${AS.reg==="in"}">Innen</button><button data-mreg="ter" aria-pressed="${AS.reg==="ter"}">Terrasse</button></div></div>
+    <div class="m-planwrap m-rsv"><div><div class="m-plan">${mPlanSvg()}</div><div class="legend" style="margin-top:8px"><span><i></i>frei</span><span><i class="r"></i>reserviert</span></div></div><aside class="m-side">${side}</aside></div>`}
 function resView(){const ev=mEv();if(!ev)return evBar();const L=resRows(ev);
-  if(!L.length)return evBar()+`<div class="m-empty">Für ${esc(ev.t)} ist noch nichts reserviert. Im Tischplan einen Tisch antippen und „Reservieren“ wählen.</div>`;
+  if(!L.length)return evBar()+rsvPlan(ev)+`<div class="m-empty">Für ${esc(ev.t)} ist noch nichts reserviert.</div>`;
   const more=L.filter(r=>r.more).length;
-  return evBar()+`<div class="gl-top"><div><h3 class="m-h">Gästeliste ${esc(ev.t)}</h3><p class="sub">${fdW(ev.d)}, ${fdS(ev.d)}. ${L.length} ${L.length===1?"Reservierung":"Reservierungen"}, ${L.reduce((a,r)=>a+r.pers,0)} Personen${more?`. Bei ${more===1?"einem Tisch":more+" Tischen"} reichen die Plätze nicht.`:""}</p></div>
+  return evBar()+rsvPlan(ev)+`<div class="gl-top"><div><h3 class="m-h">Gästeliste ${esc(ev.t)}</h3><p class="sub">${fdW(ev.d)}, ${fdS(ev.d)}. ${L.length} ${L.length===1?"Reservierung":"Reservierungen"}, ${L.reduce((a,r)=>a+r.pers,0)} Personen${more?`. Bei ${more===1?"einem Tisch":more+" Tischen"} reichen die Plätze nicht.`:""}</p></div>
     <button class="btn-solid gl-print" data-mresprint>Gästeliste drucken</button></div>${resTables(ev,false)}`}
 function printResList(){const ev=mEv();if(!ev)return;if(!resRows(ev).length){toast("Noch keine Reservierungen");return}
   $("printout").innerHTML=`<div class="glp"><h2>Gästeliste Mondo, ${esc(ev.t)}</h2><p>${fdW(ev.d)}, ${fdS(ev.d)}. Gedruckt am ${fdS(isoD())} um ${hm(Date.now())} Uhr</p>${resTables(ev,true)}</div>`;
@@ -7047,9 +7058,12 @@ $("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closes
   if(g("data-mprodreset")){if(AS.delq!=="prod"){AS.delq="prod";renderArea();return}delete AX.mprod.all;AS.delq=null;AS.dedit=null;axSave();toast("Ursprüngliche Mondo-Karte wieder da");renderArea();return}
   if(b=g("data-mdish")){e.stopPropagation();const L=mProdsEdit(ev.id);AX.mprod.all=L.filter(p=>p.id!==b.dataset.mdish);if(AS.dedit===b.dataset.mdish)AS.dedit=null;axSave();renderArea();return}
   if(b=g("data-mt")){if(Date.now()-dragSkipAt<400)return;const v=b.dataset.mt;
+    if(AREA==="mondo"&&AS.tab.mondo==="res"&&AS.pos==null){if(v!=="T"){AS.rsel=+v;AS.delq=null;renderArea();setTimeout(()=>{const i=$("mr-name");if(i){i.scrollIntoView({block:"nearest"});if(!i.value)i.focus()}},60)}return}
     if(AS.medit&&!AS.pos){if(v!=="T"){AS.esel=+v;AS.delq=null;renderArea()}return}
     omPlan(v==="T"?"T":+v);return}
   if(g("data-mresprint")){printResList();return}
+  if(g("data-mrsvx")){AS.rsel=null;AS.delq=null;renderArea();return}
+  if(g("data-mrsvdel")){if(AS.delq!=="rsv"){AS.delq="rsv";renderArea();return}if(AX.mres[ev.id]){delete AX.mres[ev.id][AS.rsel]}axSave();AS.delq=null;AS.rsel=null;toast("Reservierung gelöscht");renderArea();return}
   if(g("data-pback")){AS.pos=null;AS.split=null;AS.resEdit=false;AS.ub=null;renderArea();window.scrollTo(0,0);return}
   if(b=g("data-pmain")){const m=b.dataset.pmain;if((MG.find(x=>x.id===AS.grp)||{}).main!==m)AS.grp=MG.find(x=>x.main===m).id;renderArea();return}
   if(b=g("data-pgrp")){AS.grp=b.dataset.pgrp;renderArea();return}
@@ -7137,6 +7151,8 @@ $("view-area").addEventListener("pointerup",dragEnd);$("view-area").addEventList
 $("view-area").addEventListener("input",e=>{if(e.target.id==="pos-onote"){const ev=mEv();const bill=ev&&mBill(ev.id,AS.pos);if(bill){bill.on=e.target.value;clearTimeout(e.target._t);e.target._t=setTimeout(axSave,600)}}});
 $("view-area").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("g[data-mt]")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
 $("view-area").addEventListener("submit",e=>{e.preventDefault();const f=e.target;const ev=mEv();
+  if(f.id==="mrsvform"&&AS.rsel!=null){const name=$("mr-name").value.trim();if(!name){toast("Bitte einen Namen eintragen");$("mr-name").focus();return}
+    (AX.mres[ev.id]=AX.mres[ev.id]||{})[AS.rsel]={name,pers:$("mr-pers").value.trim(),note:$("mr-note").value.trim()};axSave();toast(`${tLabel(AS.rsel)} reserviert für ${name}`);AS.rsel=null;renderArea();return}
   if(f.id==="mresform"){const name=$("mr-name").value.trim();if(!name){toast("Bitte einen Namen eintragen");$("mr-name").focus();return}
     (AX.mres[ev.id]=AX.mres[ev.id]||{})[AS.pos]={name,pers:$("mr-pers").value.trim(),note:$("mr-note").value.trim()};axSave();toast(`${tLabel(AS.pos)} reserviert für ${name}`);AS.resEdit=false;renderArea();return}
   if(f.id==="mdishform"){const name=$("md-name").value.trim();const pr=$("md-price").value.replace(/\s|€/g,"").replace(",",".");const price=pr===""?0:parseFloat(pr);const size=$("md-size").value.trim();const dd=$("md-desc");const desc=dd?dd.value.trim():"";const ab=($("md-ab")||{value:""}).value.trim();const gs=$("md-gang");const gang=gs?+gs.value||0:0;
@@ -7500,7 +7516,7 @@ const nSubIc={woche:"cal",meine:"user",einteilen:"wand",monat:"month",news:"bell
 function nSubs(v){const a=nAd();return (v==="dienst"?[["woche","Woche"],["meine","Meine"],a&&["einteilen","Einteilen"],["monat","Monat"],["news","Infos"],a&&["push","Aufs Handy"]]
   :v==="team"?[["leute","Leute"],a&&["stunden","Stunden"],a&&["zugang","Zugang"]]
   :v==="foyer"?[["heute","Heute"],["plan","Pause"],a&&["fpos","Kasse"],["pack","Packliste"],["abr",a?"Abrechnung":"Verbrauch"],a&&["gk","Getränkekarte"],a&&["stat","Statistik"]]
-  :v==="mondo"?[["plan","Tische"],["om","Orderman"],["res","Gäste"],["open","Offen"],a&&["paid","Bezahlt"],a&&["abr","Abrechnung"],a&&["ev","Termine"]]
+  :v==="mondo"?[["plan","Tische"],["om","Orderman"],["res","Reservierungen"],["open","Offen"],a&&["paid","Bezahlt"],a&&["abr","Abrechnung"],a&&["ev","Termine"]]
   :v==="inv"?[["ist","Bestand"],["inventur","Inventur"],["lief","Lieferung"],["bestand","Laut Kasse"],["rech","Gemischt"],["verlauf","Verlauf"],["prod","Produkte"]]:[]).filter(Boolean)}
 /* wo bin ich gerade */
 function nAt(){if(!$("hubstart").hidden)return ["start",""];const g=$("gkm");if(g&&!g.hidden&&AREA==="foyer")return ["foyer","gk"];if(!$("evstart").hidden)return ["foyer","heute"];
@@ -7518,7 +7534,7 @@ function nGo(p){let [v,s]=String(p).split("/");const was=nAt();if(!s&&v===N.ar&&
 /* Seiten, die genau auf den Bildschirm passen und selbst nicht rollen */
 const nFit=()=>{const [v,s]=nAt();return v==="chat"||(v==="foyer"&&(s==="plan"||s==="fpos"))||(v==="mondo"&&AS.pos!=null)};
 const nTi={dienst:{woche:"Termine",meine:"Meine Schichten",einteilen:"Einteilen",monat:"Monat",news:"Infos",push:"Aufs Handy"},team:{leute:"Team",stunden:"Stunden",zugang:"Zugang"},
-  foyer:{heute:"Foyer",plan:"Pause",fpos:"Kasse",pack:"Packliste",abr:"Abrechnung",gk:"Getränkekarte",stat:"Statistik"},mondo:{plan:"Mondo",om:"Orderman",res:"Gäste",open:"Offene Rechnungen",paid:"Bezahlt",abr:"Abrechnung",ev:"Termine"},
+  foyer:{heute:"Foyer",plan:"Pause",fpos:"Kasse",pack:"Packliste",abr:"Abrechnung",gk:"Getränkekarte",stat:"Statistik"},mondo:{plan:"Mondo",om:"Orderman",res:"Reservierungen",open:"Offene Rechnungen",paid:"Bezahlt",abr:"Abrechnung",ev:"Termine"},
   inv:{ist:"Bestand",bestand:"Laut Kasse",inventur:"Inventur",lief:"Lieferung",rech:"Gemischte Kisten",verlauf:"Verlauf",prod:"Produkte"},chat:{chat:"Chat"},todo:{todo:"To-do"},gross:{ev:"Großveranstaltungen"},aussen:{ev:"Außerhaus"},ich:{"":"Ich"}};
 const nShort={"Großveranstaltungen":"Großveranst.","Getränkekarte":"Karte","Offene Rechnungen":"Offen","Gemischte Kisten":"Gemischt"};
 /* Zahlen am Menü */
