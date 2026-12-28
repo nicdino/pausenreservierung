@@ -3,6 +3,7 @@
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
 ## 28.12.2026, Robin
+- Kurzlink Mondo-Tischreservierung: /mondo-tischreservierung/ leitet zu WhatsApp an Thilo weiter
 - FEHLER von V 28.12. A (Claude): die einmalige Preis-Korrektur für Session Possible lief beim Öffnen der Abrechnung, bevor die Abrechnung aus der Cloud geladen war, und speicherte eine leere Abrechnung über die echte. Gezählte Kasse und Kassenbericht von Session Possible waren weg. V 28.12. D direkt live: läuft nur noch, wenn die Abrechnung aus der Cloud da ist und Inhalt hat. Neu unter Foyer, Heute, „Alte Stände und Gelöschtes“: bei Zwischenständen des laufenden Abends „In den laufenden Abend“, holt Kasse und Kassenbericht aus der Sicherung zurück. Offen: Robin holt den letzten vollen Stand zurück
 - V 28.12. A bis C direkt live (Robin hat es so gesagt), auch auf der Testversion
 - Abrechnung, Kassenbericht: aufklappbar „Preise nur für diesen Abend“. Preise einzelner Zeilen nur für diese Veranstaltung ändern und Produkte nur für diesen Abend dazunehmen (zählen nicht in den Bestand). Session Possible 27.12.2026 trägt die App einmal selbst ein: Flaschenbier 3,50 €, Aperol und Lillet 8 €, dazu Pils vom Fass 0,25 l für 3 €. Offen: Robin prüft den Kassenbericht und trägt die Anzahl Pils vom Fass ein
