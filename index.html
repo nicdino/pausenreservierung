@@ -3572,7 +3572,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="28.12. B";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="28.12. C";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -5408,7 +5408,16 @@ const evSort=l=>l.slice().sort((a,b)=>(a.d||"").localeCompare(b.d||""));
 /* Test-Veranstaltung im Mondo (Wunsch Robin 13.12.2026): steht immer ganz vorne, zum Ausprobieren, lässt sich leeren */
 const M_TEST={id:"__test",d:isoD(),t:"Test",test:true};
 function mEv(){if(AS.ev==="__test")return M_TEST;const l=evSort(AX.events.mondo);if(!l.length)return null;let e=l.find(x=>x.id===AS.ev);if(!e){const t=isoD();e=l.find(x=>(x.e||x.d)>=t)||l[l.length-1];AS.ev=e.id}return e}
-const mRes=id=>obj(AX.mres[id]);
+/* Wiederkehrende Reservierungen (Wunsch Robin 28.12.2026) liegen in AX.mres.__rec = {id:{n,name,pers,time,note,from,rr:{t:"w",k}|{t:"m",nth,wd},x:[Tage ohne]}} und erscheinen an jedem passenden Mondo-Termin */
+const WD_L=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
+const dOf=d=>new Date(d+"T12:00:00");
+function recHit(r,d){if(!r||!r.rr||!r.from||d<r.from)return false;if(Array.isArray(r.x)&&r.x.includes(d))return false;const a=dOf(r.from),b=dOf(d);
+  if(r.rr.t==="w"){const days=Math.round((b-a)/864e5);return days%(7*(+r.rr.k||1))===0}
+  if(r.rr.t==="m"){if(b.getDay()!==+r.rr.wd)return false;const nth=Math.ceil(b.getDate()/7);if(+r.rr.nth===-1){const c=new Date(b);c.setDate(c.getDate()+7);return c.getMonth()!==b.getMonth()}return nth===+r.rr.nth}return false}
+function recTxt(rr){if(!rr)return "";if(rr.t==="w")return +rr.k>1?`alle ${rr.k} Wochen`:"jede Woche";if(rr.t==="m")return `jeden ${+rr.nth===-1?"letzten":rr.nth+"."} ${WD_L[+rr.wd]} im Monat`;return ""}
+function mRes(id){const own=obj(AX.mres[id]);const R=obj(obj(AX.mres).__rec);const ks=Object.keys(R);if(!ks.length||id==="__rec")return own;
+  const e=(AX.events.mondo||[]).find(x=>x&&x.id===id)||(id==="__test"&&typeof M_TEST!=="undefined"?M_TEST:null);if(!e||!e.d)return own;
+  const out=Object.assign({},own);ks.forEach(k=>{const r=R[k];if(!r||r.n==null||out[r.n]||!recHit(r,e.d))return;out[r.n]=Object.assign({},r,{rec:k})});return out}
 const tLabel=n=>n==="T"?"Theke":"Tisch "+n;
 const cents=v=>Math.round(v*100);
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -5535,23 +5544,31 @@ function mPlanView(){const ev=mEv();if(!ev)return evBar();const R=mRes(ev.id);co
 
 /* Gästeliste: Reservierungen pro Veranstaltung, nach Name (Eingang) und nach Tisch (Eindecken) */
 function resRows(ev){const R=mRes(ev.id);return Object.keys(R).map(n=>{const t=mTby(isNaN(+n)?n:+n);const r=R[n];const p=+r.pers||0;const pl=t?t.pl:0;
-  return {n:isNaN(+n)?n:+n,name:r.name||"",pers:p,note:r.note||"",pl,ter:t&&t.r==="ter",more:pl&&p>pl?p-pl:0}})}
+  return {n:isNaN(+n)?n:+n,name:r.name||"",pers:p,note:[r.rec?recTxt(r.rr):"",r.note||""].filter(Boolean).join(", "),time:r.time||"",pl,ter:t&&t.r==="ter",more:pl&&p>pl?p-pl:0}})}
 function resTables(ev,print){const L=resRows(ev);const byN=L.slice().sort((a,b)=>a.name.localeCompare(b.name,"de"));const byT=L.slice().sort((a,b)=>(a.ter-b.ter)||(+a.n-+b.n));
   const tl=r=>tLabel(r.n)+(r.ter?" (Terrasse)":"");const ck=print?`<td class="ck">☐</td>`:"";
   const sumP=L.reduce((a,r)=>a+r.pers,0);
   return `<h3 class="gl-h">Für den Eingang, nach Namen</h3>
-  <table class="gl"><thead><tr>${print?"<th>Da</th>":""}<th>Name</th><th>Personen</th><th>Tisch</th><th>Hinweis</th></tr></thead><tbody>${byN.map(r=>`<tr>${ck}<td><b>${esc(r.name)}</b></td><td class="c">${r.pers||"?"}</td><td><b>${tl(r)}</b></td><td>${esc(r.note)}</td></tr>`).join("")}</tbody></table>
+  <table class="gl"><thead><tr>${print?"<th>Da</th>":""}<th>Name</th><th>Uhrzeit</th><th>Personen</th><th>Tisch</th><th>Hinweis</th></tr></thead><tbody>${byN.map(r=>`<tr>${ck}<td><b>${esc(r.name)}</b></td><td class="c">${esc(r.time||"")}</td><td class="c">${r.pers||"?"}</td><td><b>${tl(r)}</b></td><td>${esc(r.note)}</td></tr>`).join("")}</tbody></table>
   <h3 class="gl-h">Zum Eindecken, nach Tischen</h3>
   <table class="gl"><thead><tr>${print?"<th>Fertig</th>":""}<th>Tisch</th><th>Personen</th><th>Plätze</th><th>Name</th><th>Umstellen und Hinweis</th></tr></thead><tbody>${byT.map(r=>`<tr${r.more?' class="more"':""}>${ck}<td><b>${tl(r)}</b></td><td class="c"><b>${r.pers||"?"}</b></td><td class="c">${r.pl||""}</td><td>${esc(r.name)}</td><td>${r.more?`<b>${r.more} ${r.more===1?"Platz":"Plätze"} zu wenig, Tisch dazustellen</b>${r.note?"<br>":""}`:""}${esc(r.note)}</td></tr>`).join("")}</tbody>
   <tfoot><tr>${print?"<td></td>":""}<td><b>${L.length} ${L.length===1?"Tisch":"Tische"}</b></td><td class="c"><b>${sumP}</b></td><td colspan="3">Personen insgesamt</td></tr></tfoot></table>`}
 /* Reservierungen mit Tischplan (Wunsch Robin 28.12.2026): Tisch antippen öffnet nur das Reservieren, keine Bestellung */
+function rsvRepOpts(d,rr){const x=dOf(d),wd=x.getDay(),nth=Math.ceil(x.getDate()/7);const nx=new Date(x);nx.setDate(nx.getDate()+7);const last=nx.getMonth()!==x.getMonth();
+  const o=[["","Nur dieses Mal"],["w1","Jede Woche"],["w2","Alle 2 Wochen"],["w3","Alle 3 Wochen"],["w4","Alle 4 Wochen"],[`m${nth}_${wd}`,`Jeden ${nth}. ${WD_L[wd]} im Monat`]];if(last)o.push([`m-1_${wd}`,`Jeden letzten ${WD_L[wd]} im Monat`]);
+  const cur=!rr?"":rr.t==="w"?"w"+rr.k:`m${rr.nth}_${rr.wd}`;if(cur&&!o.some(q=>q[0]===cur))o.push([cur,recTxt(rr)]);
+  return o.map(([v,l])=>`<option value="${v}"${v===cur?" selected":""}>${esc(l)}</option>`).join("")}
 function rsvPlan(ev){if(AS.reg!=="in"&&AS.reg!=="ter")AS.reg="in";const R=mRes(ev.id);const n=AS.rsel;const t=n!=null?mTby(n):null;const r=t?R[n]:null;
   const side=t?`<h3 class="m-h">${esc(tLabel(n))}</h3><p class="sub">${t.pl} Plätze${r?", reserviert für "+esc(r.name):""}</p><form id="mrsvform" class="pos-res">
       <div class="field"><label for="mr-name">Name</label><input id="mr-name" autocomplete="off" value="${esc(r?r.name:"")}" placeholder="Auf wen läuft der Tisch?"></div>
-      <div class="field"><label for="mr-pers">Personen</label><input id="mr-pers" inputmode="numeric" value="${esc(r?r.pers:t.pl)}"></div>
+      <div class="field"><label>Datum</label><input value="${esc(fdW(ev.d)+", "+fdS(ev.d))}" disabled></div>
+      <div class="field"><label for="mr-time">Uhrzeit</label><input id="mr-time" type="time" step="900" value="${esc(r?r.time||"":"")}"></div>
+      <div class="field"><label for="mr-pers">Personen</label><input id="mr-pers" inputmode="numeric" value="${esc(r?r.pers||"":"")}" placeholder="${t.pl} Plätze am Tisch"></div>
+      <div class="field"><label for="mr-rep">Wiederholen</label><select id="mr-rep">${rsvRepOpts(ev.d,r&&r.rec?r.rr:null)}</select></div>
       <div class="field"><label for="mr-note">Notiz</label><input id="mr-note" autocomplete="off" value="${esc(r?r.note||"":"")}" placeholder="z. B. Telefon, Uhrzeit, Wünsche"></div>
       <div class="m-pay"><button class="btn-solid" type="submit">Speichern</button><button class="ghost" type="button" data-mrsvx>Abbrechen</button></div>
-      ${r?`<button class="ghost danger" type="button" data-mrsvdel>${AS.delq==="rsv"?"Wirklich löschen? Nochmal tippen":"Reservierung löschen"}</button>`:""}</form>`
+      ${r&&r.rec?`<p class="sub">Wiederkehrend, ${esc(recTxt(r.rr))}, seit ${esc(fdS(r.from))}. Ändern gilt für alle Termine.</p><button class="ghost danger" type="button" data-mrsvskip>Nur an diesem Tag nicht</button>`:""}
+      ${r?`<button class="ghost danger" type="button" data-mrsvdel>${AS.delq==="rsv"?"Wirklich löschen? Nochmal tippen":r.rec?"Ganz löschen, alle Termine":"Reservierung löschen"}</button>`:""}</form>`
     :`<h3 class="m-h">Tisch reservieren</h3><p class="sub">Tisch im Plan antippen, Name und Personen eintragen, fertig.</p>`;
   return `<div class="m-tool"><div class="seg" role="group" aria-label="Bereich"><button data-mreg="in" aria-pressed="${AS.reg==="in"}">Innen</button><button data-mreg="ter" aria-pressed="${AS.reg==="ter"}">Terrasse</button></div></div>
     <div class="m-planwrap m-rsv"><div><div class="m-plan">${mPlanSvg()}</div><div class="legend" style="margin-top:8px"><span><i></i>frei</span><span><i class="r"></i>reserviert</span></div></div><aside class="m-side">${side}</aside></div>`}
@@ -7066,7 +7083,9 @@ $("view-area").addEventListener("click",e=>{const T=e.target;const g=s=>T.closes
     omPlan(v==="T"?"T":+v);return}
   if(g("data-mresprint")){printResList();return}
   if(g("data-mrsvx")){AS.rsel=null;AS.delq=null;renderArea();return}
-  if(g("data-mrsvdel")){if(AS.delq!=="rsv"){AS.delq="rsv";renderArea();return}if(AX.mres[ev.id]){delete AX.mres[ev.id][AS.rsel]}axSave();AS.delq=null;AS.rsel=null;toast("Reservierung gelöscht");renderArea();return}
+  if(g("data-mrsvdel")){if(AS.delq!=="rsv"){AS.delq="rsv";renderArea();return}const cur=mRes(ev.id)[AS.rsel];
+    if(cur&&cur.rec){const rec=AX.mres.__rec=Object.assign({},obj(AX.mres.__rec));delete rec[cur.rec]}else if(AX.mres[ev.id]){delete AX.mres[ev.id][AS.rsel]}axSave();AS.delq=null;AS.rsel=null;toast("Reservierung gelöscht");renderArea();return}
+  if(g("data-mrsvskip")){const cur=mRes(ev.id)[AS.rsel];if(cur&&cur.rec){const rec=AX.mres.__rec=Object.assign({},obj(AX.mres.__rec));const o=rec[cur.rec];if(o)rec[cur.rec]=Object.assign({},o,{x:(o.x||[]).concat(ev.d)})}axSave();AS.rsel=null;toast("An diesem Tag frei");renderArea();return}
   if(g("data-pback")){AS.pos=null;AS.split=null;AS.resEdit=false;AS.ub=null;renderArea();window.scrollTo(0,0);return}
   if(b=g("data-pmain")){const m=b.dataset.pmain;if((MG.find(x=>x.id===AS.grp)||{}).main!==m)AS.grp=MG.find(x=>x.main===m).id;renderArea();return}
   if(b=g("data-pgrp")){AS.grp=b.dataset.pgrp;renderArea();return}
@@ -7154,8 +7173,15 @@ $("view-area").addEventListener("pointerup",dragEnd);$("view-area").addEventList
 $("view-area").addEventListener("input",e=>{if(e.target.id==="pos-onote"){const ev=mEv();const bill=ev&&mBill(ev.id,AS.pos);if(bill){bill.on=e.target.value;clearTimeout(e.target._t);e.target._t=setTimeout(axSave,600)}}});
 $("view-area").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("g[data-mt]")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
 $("view-area").addEventListener("submit",e=>{e.preventDefault();const f=e.target;const ev=mEv();
-  if(f.id==="mrsvform"&&AS.rsel!=null){const name=$("mr-name").value.trim();if(!name){toast("Bitte einen Namen eintragen");$("mr-name").focus();return}
-    (AX.mres[ev.id]=AX.mres[ev.id]||{})[AS.rsel]={name,pers:$("mr-pers").value.trim(),note:$("mr-note").value.trim()};axSave();toast(`${tLabel(AS.rsel)} reserviert für ${name}`);AS.rsel=null;renderArea();return}
+  if(f.id==="mrsvform"&&AS.rsel!=null){const name=$("mr-name").value.trim(),time=$("mr-time").value,pers=$("mr-pers").value.trim(),rep=$("mr-rep").value;
+    if(!name){toast("Bitte einen Namen eintragen");$("mr-name").focus();return}if(!time){toast("Bitte eine Uhrzeit eintragen");$("mr-time").focus();return}if(!(+pers>0)){toast("Bitte die Personen eintragen");$("mr-pers").focus();return}
+    const cur=mRes(ev.id)[AS.rsel],data={name,pers,time,note:$("mr-note").value.trim()};
+    if(rep){const rr=rep[0]==="w"?{t:"w",k:+rep.slice(1)}:{t:"m",nth:+rep.slice(1).split("_")[0],wd:+rep.split("_")[1]};const rec=AX.mres.__rec=Object.assign({},obj(AX.mres.__rec));
+      const id=cur&&cur.rec?cur.rec:"r"+Date.now().toString(36);const old=rec[id];rec[id]=Object.assign({},data,{n:AS.rsel,rr,from:old&&old.from&&old.from<=ev.d&&recHit(Object.assign({},old,{rr}),ev.d)?old.from:ev.d,x:old&&old.x||[]});
+      if(AX.mres[ev.id])delete AX.mres[ev.id][AS.rsel];toast(`${tLabel(AS.rsel)} für ${name}, ${recTxt(rr)}`)}
+    else{if(cur&&cur.rec){const rec=AX.mres.__rec=Object.assign({},obj(AX.mres.__rec));const o=rec[cur.rec];if(o)rec[cur.rec]=Object.assign({},o,{x:(o.x||[]).concat(ev.d)})}
+      (AX.mres[ev.id]=AX.mres[ev.id]||{})[AS.rsel]=data;toast(`${tLabel(AS.rsel)} reserviert für ${name}`)}
+    axSave();AS.rsel=null;renderArea();return}
   if(f.id==="mresform"){const name=$("mr-name").value.trim();if(!name){toast("Bitte einen Namen eintragen");$("mr-name").focus();return}
     (AX.mres[ev.id]=AX.mres[ev.id]||{})[AS.pos]={name,pers:$("mr-pers").value.trim(),note:$("mr-note").value.trim()};axSave();toast(`${tLabel(AS.pos)} reserviert für ${name}`);AS.resEdit=false;renderArea();return}
   if(f.id==="mdishform"){const name=$("md-name").value.trim();const pr=$("md-price").value.replace(/\s|€/g,"").replace(",",".");const price=pr===""?0:parseFloat(pr);const size=$("md-size").value.trim();const dd=$("md-desc");const desc=dd?dd.value.trim():"";const ab=($("md-ab")||{value:""}).value.trim();const gs=$("md-gang");const gang=gs?+gs.value||0:0;
