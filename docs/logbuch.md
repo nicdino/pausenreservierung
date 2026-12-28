@@ -2,6 +2,12 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 28.12.2026, Robin
+- V 28.12. A bis C direkt live (Robin hat es so gesagt), auch auf der Testversion
+- Abrechnung, Kassenbericht: aufklappbar „Preise nur für diesen Abend“. Preise einzelner Zeilen nur für diese Veranstaltung ändern und Produkte nur für diesen Abend dazunehmen (zählen nicht in den Bestand). Session Possible 27.12.2026 trägt die App einmal selbst ein: Flaschenbier 3,50 €, Aperol und Lillet 8 €, dazu Pils vom Fass 0,25 l für 3 €. Offen: Robin prüft den Kassenbericht und trägt die Anzahl Pils vom Fass ein
+- Mondo: Reiter „Gäste“ heißt jetzt „Reservierungen“ und hat den Tischplan. Tisch antippen öffnet dort nur das Reservieren, keine Getränke (in „Tische“ geht weiter direkt der Orderman auf). Reservieren braucht Uhrzeit und Personen, Datum ist der Termin. Wiederholen geht (jede Woche, alle 2, 3 oder 4 Wochen, jeden n-ten oder letzten Wochentag im Monat), erscheint an jedem passenden Mondo-Termin auf der Gästeliste, „Nur an diesem Tag nicht“ nimmt einen Tag raus. Offen: Wiederholungen treffen nur Tage, die als Mondo-Termin eingetragen sind
+- Flyer „Das Mondo lebt“ dreimal auf A4 quer als PDF gebaut (aus Canva, Druckqualität), liegt nicht im Repo
+
 ## 27.12.2026, Nico
 - V 27.12. E10e direkt live (Session Possible, Fehler am Abend): Speisenausgabe zeigte auch Pils von oben, jetzt nur noch Bestellungen mit `st` `k`. Bons vom Handy kamen unten nicht raus (Druckfenster am Handy), weil sich zwei Laptops mit Druck-Brücke die Bons weggenommen haben: Teil aus E14 (`pqWait`, Karte `barMenuListen` beim Start und alle 15 s) jetzt auch live. Der Rest von E11 bis E14 liegt weiter auf der Testversion.
 - V 27.12. E10c direkt live (Session Possible): Cocktailstation passt auf Tablet und Laptop ohne Scrollen (Kacheln werden kleiner, 4 nebeneinander auch am iPad hochkant). Vollbild-Knopf sagt jetzt Bescheid, wenn der Browser kein Vollbild kann, Hinweise liegen über der Cocktailstation statt dahinter.
