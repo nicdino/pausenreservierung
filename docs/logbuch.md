@@ -2,6 +2,9 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 29.12.2026, Robin
+- V 29.12. A direkt live: Pottbrenner Mini 2 cl 2,50 €, Flasche 0,5 l 25 €
+
 ## 28.12.2026, Robin
 - Kurzlink Mondo-Tischreservierung: /mondo-tischreservierung/ leitet zu WhatsApp an Thilo weiter
 - FEHLER von V 28.12. A (Claude): die einmalige Preis-Korrektur für Session Possible lief beim Öffnen der Abrechnung, bevor die Abrechnung aus der Cloud geladen war, und speicherte eine leere Abrechnung über die echte. Gezählte Kasse und Kassenbericht von Session Possible waren weg. V 28.12. D direkt live: läuft nur noch, wenn die Abrechnung aus der Cloud da ist und Inhalt hat. Neu unter Foyer, Heute, „Alte Stände und Gelöschtes“: bei Zwischenständen des laufenden Abends „In den laufenden Abend“, holt Kasse und Kassenbericht aus der Sicherung zurück. Offen: Robin holt den letzten vollen Stand zurück
