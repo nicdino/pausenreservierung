@@ -5,6 +5,7 @@ Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 ## 30.12.2026, Robin
 - Testversion V 30.12. B: „Bearbeiten“ neben „Starten“ (Foyer, Heute) und im Kalender: Name, Datum, Einlass, Beginn, Pause, Ende für alle Termine änderbar (Foyer schreibt in `S.events`, andere in `AX.events` Felder `ein`, `vb`, `pau`, `ende`). Achtung: eine neue Termin-PDF überschreibt geänderte Foyer-Termine
 - Testversion V 30.12. C: großer Kalender zum Datum wählen (`nCal`), markiert Tage mit Terminen, am Laptop breiteres Fenster mit Namen. Offen: Robin testet, dann live
+- Testversion V 30.12. D: Termine eintragen nur noch per rotem Knopf „Neuer Termin“ (Mondo, Groß, Außerhaus unter Termine, Foyer bei „Kommt als Nächstes“), Fenster mit Kalender, Einlass, Beginn, Pause, Ende. Foyer-Termine jetzt auch von Hand (`S.events`)
 - V 30.12. A direkt live: Uhrzeit überall als Auswahlliste statt Uhr (Mondo-Reservierung in Viertelstunden 10 bis 23:45, Kassenbestand 1 und 2 in halben Stunden, neuer Termin „Dienst ab“), weil die Uhr auf Robins Android-Handy keinen OK-Knopf hatte. Daten unverändert. Getestet nur mit Pixel-7-Nachbau, nicht am echten Android
 
 ## 29.12.2026, Robin
