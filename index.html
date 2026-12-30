@@ -2420,6 +2420,7 @@ html.n-kb .n-ghost,body.n-om-on .n-ghost,body.p3full .n-ghost,body.n-stdedit .n-
 .abr-prc h4{margin:14px 0 6px}.abr-exr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}.abr-exr small{opacity:.7}
 .abr-exf{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.abr-exf #ex-n{flex:1 1 220px}.abr-exf #ex-p{width:90px}
 .bak-bs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:560px){.n-hm{display:none}}
 </style>
 </head>
 <body>
@@ -3578,7 +3579,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="30.12. A";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="30.12. B";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -6794,7 +6795,7 @@ function dpBoss(){if(DP.fx&&DP.fx.boss)return DP.fx.boss;const P=dpPeople().filt
 const dpHelp=e=>(e.as||[]).filter(x=>x!==e.boss).length;
 function dpList(all){const t=all?"":isoD();const out=[];const B=dpBoss();const pack=(e,x)=>{const o=obj(DP.o[e.id]);const r=Object.assign({id:e.id,date:e.date,wd:e.wd||dpWd(e.date),name:e.name||"",room:e.room||"",to:e.to||"",beg:o.beg==="-"?"":(o.beg||e.beginn||""),end:o.end==="-"?"":(o.end||e.end||""),ab:Array.isArray(o.ab)?o.ab.slice():[],src:e.src||"",ein:e.einlass||"",vb:e.vb||"",pau:e.pause||"",ende:e.ende||"",need:+o.need||0,prio:o.prio!=null?!!o.prio:!!e.prio,as:Array.isArray(o.as)?o.as.slice():[]},x||{});if(B){r.boss=B;if(!r.as.includes(B)&&!o.bx&&dpAv(B,e.id)!=="nein")r.as.unshift(B)}return r};
   (S.events||[]).filter(e=>e&&e.date>=t&&!e.noCasa).forEach(e=>/* Arbeitsbeginn ist der Einlass, eine Person baut eine Stunde vorher auf (Robin 26.12.2026) */out.push(pack({id:e.id,date:e.date,wd:e.wd,name:e.name,room:e.room,beginn:e.einlass||e.beginn,einlass:e.einlass,vb:e.beginn,pause:e.pause,ende:e.ende,end:dpEnd(e),src:"foyer"})));
-  ["gross","aussen","mondo"].forEach(a=>(obj(AX.events)[a]||[]).forEach(x=>{if(!x||!x.d||(x.e||x.d)<t)return;out.push(pack({id:x.id,date:x.d,to:x.e||"",name:(a==="mondo"&&x.s?x.s+", ":"")+(x.t||""),room:AREAS[a],prio:1,src:a}))}));
+  ["gross","aussen","mondo"].forEach(a=>(obj(AX.events)[a]||[]).forEach(x=>{if(!x||!x.d||(x.e||x.d)<t)return;out.push(pack({id:x.id,date:x.d,to:x.e||"",name:(a==="mondo"&&x.s?x.s+", ":"")+(x.t||""),room:AREAS[a],prio:1,src:a,einlass:x.ein||"",vb:x.vb||"",pause:x.pau||"",ende:x.ende||""}))}));
   return out.sort((a,b)=>(a.date+(a.beg||""))<(b.date+(b.beg||""))?-1:1)}
 function dpEvents(){const t=isoD();return DP_STAFF?(DP.list||[]).filter(e=>e.date>=t):dpList()}
 function dpPeople(){const P={};const add=(id,n,x)=>{if(!id||!n)return;P[id]=Object.assign(P[id]||{id},{n:(P[id]&&P[id].n)||n},x||{})};
@@ -7737,7 +7738,7 @@ function renderEvStart(){const e=S.event||{},on=!!e.name,a=nAd(),cur=e.evId;cons
    <nav class="n-areas n-fo" aria-label="Foyer">${tiles.map(([k,n,i])=>`<button type="button" class="n-ar" ${k==="@prn"?'data-n="prn"':`data-ng="${k}"`}>${nic(i)}<span class="n-el" style="max-width:100%">${n}</span></button>`).join("")}</nav>
    ${on&&a&&!ARCH()?`<div class="n-card n-flex" data-k="close"><div class="n-sp"><div class="n-h3">Abend abschließen</div><div class="n-sm n-mu">${cnt?"Kasse ist gezählt":"Kasse ist noch nicht gezählt"}</div></div><button type="button" class="n-btn s" data-es="close">${nic("flag")}Abschließen</button></div>`:""}
    ${nTodayBox()}</div>
-   <div class="n-stack-v"><div class="n-card" data-k="ups"><div class="n-ch"><div class="n-h3">Kommt als Nächstes</div></div>${ups.slice(0,8).map(x=>{const m=evMeta(x);const hi=histIdxFor(x);return `<div class="n-row" data-k="u${esc(x.id)}">${nDb(x.date)}<span class="n-gr"><span class="n-h3 n-el" style="display:block">${esc(x.name)}</span><span class="n-sm n-mu3 n-el" style="display:block">${esc([x.einlass?"Einlass "+x.einlass:"",m.where].filter(Boolean).join(", "))||"&nbsp;"}</span></span>${hi>=0?`<button type="button" class="n-btn s" data-es-hist="${hi}">Ansehen</button>`:`<button type="button" class="n-btn s ${!on&&x===ups[0]?"p":""}" data-es-ev="${esc(x.id)}">Starten</button>`}</div>`}).join("")||`<p class="n-sm n-mu">Noch keine kommenden Termine. Unter Termine, Monat die Termin-PDF hochladen, dann stehen sie hier.</p>`}
+   <div class="n-stack-v"><div class="n-card" data-k="ups"><div class="n-ch"><div class="n-h3">Kommt als Nächstes</div></div>${ups.slice(0,8).map(x=>{const m=evMeta(x);const hi=histIdxFor(x);return `<div class="n-row" data-k="u${esc(x.id)}">${nDb(x.date)}<span class="n-gr"><span class="n-h3 n-el" style="display:block">${esc(x.name)}</span><span class="n-sm n-mu3 n-el" style="display:block">${esc([x.einlass?"Einlass "+x.einlass:"",m.where].filter(Boolean).join(", "))||"&nbsp;"}</span></span>${hi>=0?`<button type="button" class="n-btn s" data-es-hist="${hi}">Ansehen</button>`:`${a?`<button type="button" class="n-btn s" data-n="editev|${esc(x.id)}" title="Name, Datum und Uhrzeit ändern" aria-label="Bearbeiten">${nic("pen")}<span class="n-hm">Bearbeiten</span></button>`:""}<button type="button" class="n-btn s ${!on&&x===ups[0]?"p":""}" data-es-ev="${esc(x.id)}">Starten</button>`}</div>`}).join("")||`<p class="n-sm n-mu">Noch keine kommenden Termine. Unter Termine, Monat die Termin-PDF hochladen, dann stehen sie hier.</p>`}
      <div class="n-flex" style="border-top:1px solid var(--line);margin-top:6px;padding-top:14px"><input class="n-inp n-sp" id="es-name" placeholder="Nicht dabei? Name eintippen" autocomplete="off" aria-label="Name der Veranstaltung" style="min-width:0"><button type="button" class="n-btn s" data-es="own">Starten</button></div></div>
    ${H.length?`<div class="n-card" data-k="hist"><div class="n-ch"><div class="n-h3">Abgeschlossen</div><button type="button" class="n-lnk" data-n="histall">${N.histAll?"Weniger":"Alle "+H.length}${nic(N.histAll?"down":"right")}</button></div>${(LL=>{const MK=histMark(LL,`<div class="n-invmark">Ab hier wird der Warenbestand notiert</div>`);return LL.map(([x,i],j)=>{const o=histTodo(x),ks=x.abr&&x.abr.sum;return MK[j]+`<button type="button" class="n-row" data-k="h${i}" data-es-hist="${i}">${nDb(x.date||isoD())}<span class="n-gr"><span class="n-h3 n-el" style="display:block">${esc(x.name||"Ohne Namen")}</span><span class="n-sm n-mu3 n-num n-el" style="display:block">${ks?eur(ks):"Kassenbericht leer"}${x.res?", "+x.res+" Tische":""}</span></span><span class="n-tag ${o.c==="ok"?"o":/zu viel|fehlen in/.test(o.t)?"r":"y"}" title="${esc(o.t)}">${nic(o.c==="ok"?"check":"info")}${o.c==="ok"?"stimmt":/Kassenbericht fehlt/.test(o.t)?"Bericht fehlt":/gezählt/.test(o.t)?"Kasse zählen":esc(o.t.split(" ")[0]+" € "+(/zu viel/.test(o.t)?"zu viel":"fehlen"))}</span></button>`}).join("")})(H.map((x,i)=>[x,i]).reverse().slice(0,N.histAll?200:5))}</div>`:""}
    ${mode==="db"&&a?`<button type="button" class="n-btn" data-bakopen="1">${nic("undo")}Alte Stände und Gelöschtes</button>`:""}</div></div>`;
@@ -7841,11 +7842,21 @@ NA.event=(id,push)=>nSheet(()=>{const e=nE(id);if(!e)return null;const me=dpMe()
 NA.gk=id=>{nClose();gkOpen(id)};
 NA.toein=id=>{const e=nE(id);if(!e)return;N.ev=id;N.wk=dpMon(e.date);nGo("dienst/einteilen")};
 NA.editev=id=>nSheet(()=>{const e=nE(id);if(!e)return null;const ax=["gross","aussen","mondo"].includes(e.src);
-  return {t:"Termin ändern",b:`<div class="n-stack-v">${ax?`<label class="n-fl"><span>Name</span><input class="n-inp" id="nev-t" value="${esc((AX.events[e.src].find(x=>x.id===id)||{}).t||"")}"></label><label class="n-fl"><span>Datum</span><input class="n-inp" type="date" id="nev-d" value="${esc(e.date)}"></label>`:`<p class="n-sm n-mu">Name und Zeiten kommen aus der Termin-PDF vom Saalbau. Lad eine neue PDF hoch, dann sind sie aktuell.</p>`}
+  const fe=ax?null:(S.events||[]).find(x=>x.id===id);const nm=ax?(AX.events[e.src].find(x=>x.id===id)||{}).t||"":fe?fe.name||"":e.name;
+  const tf=(k,l,v,pz)=>`<label class="n-fl"><span>${l}</span>${pz?`<select class="n-inp" id="nev-${k}"><option value="">offen</option><option value="keine"${v==="keine"?" selected":""}>keine Pause</option>${tSel("",v==="keine"?"":v,15,6,24).replace(/^<select ><option value="">Uhrzeit wählen<\/option>/,"").replace(/<\/select>$/,"")}</select>`:tSel(`class="n-inp" id="nev-${k}"`,v,15,6,24).replace(">Uhrzeit wählen<",">offen<")}</label>`;
+  return {t:"Termin ändern",b:`<div class="n-stack-v">${ax||fe?`<label class="n-fl"><span>Name</span><input class="n-inp" id="nev-t" value="${esc(nm)}"></label><label class="n-fl"><span>Datum</span><input class="n-inp" type="date" id="nev-d" value="${esc(e.date)}"></label>
+   <div class="n-g22">${tf("ein","Einlass",e.ein)}${tf("vb","Beginn",e.vb)}${tf("pau","Pause",e.pau,1)}${tf("ende","Ende",e.ende)}</div>`:`<p class="n-sm n-mu">Diesen Termin gibt es nicht mehr in der Liste.</p>`}
    <div class="n-nsel">${dpTimeSel("nbeg",id,e.beg,"Dienst ab")}${dpTimeSel("nend",id,e.end,"Ende ca.")}</div>
    <div class="n-row"><span class="n-gr n-h3">Leute gebraucht</span>${nStep("need|"+esc(id),e.need||0)}</div><div class="n-row"><span class="n-gr n-h3">Wichtig</span>${nSw("prio|"+esc(id),e.prio,"Wichtig")}</div></div>`,
    f:`<div class="n-flex">${nHold("delev|"+esc(id),"Löschen","trash")}<button type="button" class="n-btn p n-sp" data-n="saveev|${esc(id)}">Fertig</button></div>`}},{push:1});
-NA.saveev=id=>{const e=nE(id),t=$("nev-t"),d=$("nev-d");if(e&&t&&d){const x=AX.events[e.src].find(y=>y.id===id);if(x&&d.value&&t.value.trim()){x.d=d.value;x.t=t.value.trim();if(x.e&&x.e<x.d)delete x.e;axSave();dpSaveMain()}}nClose();nRedraw();toast("Gespeichert","check")};
+NA.saveev=id=>{const e=nE(id),t=$("nev-t"),d=$("nev-d");const g=k=>$("nev-"+k)?$("nev-"+k).value:null;
+  if(e&&t&&d&&d.value&&t.value.trim()){
+    if(["gross","aussen","mondo"].includes(e.src)){const x=AX.events[e.src].find(y=>y.id===id);if(x){x.d=d.value;x.t=t.value.trim();if(x.e&&x.e<x.d)delete x.e;
+        [["ein","ein"],["vb","vb"],["pau","pau"],["ende","ende"]].forEach(([k,f])=>{const v=g(k);if(v!=null){if(v)x[f]=v;else delete x[f]}});axSave()}}
+    else{const x=(S.events||[]).find(y=>y.id===id);if(x){x.name=t.value.trim();if(x.date!==d.value){x.date=d.value;const D=new Date(d.value+"T12:00:00");if(!isNaN(D))x.wd=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"][D.getDay()]}
+        [["ein","einlass"],["vb","beginn"],["pau","pause"],["ende","ende"]].forEach(([k,f])=>{const v=g(k);if(v!=null)x[f]=v});S.events.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);saveEvents()}}
+    dpSaveMain();N.evC=null}
+  nClose();nRedraw();if(!$("evstart").hidden)renderEvStart();toast("Gespeichert","check")};
 NA.need=(id,n)=>{const o=dpO(id);o.need=Math.max(0,(+o.need||0)+ +n);dpSaveMain();nRedraw()};
 NA.prio=id=>{const e=nE(id),o=dpO(id);o.prio=e?!e.prio:!o.prio;dpSaveMain();nRedraw()};
 NA.delev=id=>{const e=nE(id);kalDel(id);nClose();nRedraw();toast((e?e.name:"Termin")+" gelöscht","trash")};
