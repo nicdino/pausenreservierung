@@ -2421,6 +2421,19 @@ html.n-kb .n-ghost,body.n-om-on .n-ghost,body.p3full .n-ghost,body.n-stdedit .n-
 .abr-exf{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.abr-exf #ex-n{flex:1 1 220px}.abr-exf #ex-p{width:90px}
 .bak-bs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:560px){.n-hm{display:none}}
+.n-cal{border:1px solid var(--line);border-radius:16px;padding:10px;background:var(--s2)}
+.n-calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.n-calh b{font-size:1.05rem}
+.n-calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.n-calw{text-align:center;font-size:.75rem;color:var(--mu,#888);padding:2px 0}
+.n-cald{min-height:44px;border:0;border-radius:10px;background:var(--s1);color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:5px 2px;gap:2px;cursor:pointer;font:inherit;overflow:hidden;position:relative}
+.n-cald b{font-size:.95rem;font-weight:600}
+.n-cald.past{opacity:.45}.n-cald.td b{color:var(--red,#d0021b)}
+.n-cald.has{box-shadow:inset 0 0 0 2px rgba(240,170,0,.55)}
+.n-cald.on{background:var(--red,#d0021b);color:#fff;box-shadow:none}.n-cald.on .n-calev{background:rgba(255,255,255,.25);color:#fff}
+.n-calev{display:none;font-style:normal;font-size:.68rem;line-height:1.25;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:1px 5px;border-radius:5px;background:rgba(240,170,0,.22)}
+.n-cald.has::after{content:"";position:absolute;bottom:5px;width:6px;height:6px;border-radius:50%;background:#f0aa00}
+.n-cald.on.has::after{background:#fff}
+@media (min-width:1100px){#nsheet:has(.n-cal){width:min(820px,92vw)}.n-cald{min-height:78px;align-items:stretch;padding:6px}.n-cald b{text-align:left}.n-calev{display:block}.n-cald.has::after{display:none}}
 </style>
 </head>
 <body>
@@ -3579,7 +3592,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="30.12. B";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="30.12. C";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -6249,7 +6262,7 @@ function evView(a){const l=evSort(AX.events[a]);const t=isoD();let lastM="";
     return mh+`<div class="m-evrow${(e.e||e.d)<t?" past":""}"><span class="d">${fdS(e.d)}${e.e?` bis ${fdS(e.e)}`:""}<small>${fdW(e.d)}</small></span>
       <span class="t">${e.s?`<small>${esc(e.s)}</small>`:""}<b>${esc(e.t)}</b>${e.k?`<span class="m-tag">${esc(e.k)}</span>`:""}${e.q?`<span class="m-tag q">noch unsicher</span>`:""}${a==="mondo"?`<small>${nr?nr+" Tische reserviert":"Noch keine Reservierung"}</small>`:""}</span>
       <span class="m-evbtns">${a==="mondo"?`<button class="btn-solid" data-mevopen="${esc(e.id)}">Tischplan</button>`:""}<button class="ghost${AX.gk[e.id]?" gk-has":""}" data-gk="${esc(e.id)}">Getränkekarte${AX.gk[e.id]?" ✓":""}</button><button class="ghost" data-mevedit="${esc(e.id)}">Ändern</button><button class="ghost danger" data-mevdel="${esc(e.id)}">${AS.delq===e.id?"Sicher?":"Löschen"}</button></span></div>`}).join("");
-  return intro+`<form class="m-add" id="mevadd"><div class="field"><label for="mea-d">Datum</label><input type="date" id="mea-d" required></div><div class="field m-grow"><label for="mea-t">Titel</label><input id="mea-t" autocomplete="off" required placeholder="Name der Veranstaltung"></div><button class="btn-solid" type="submit">Termin eintragen</button></form>`
+  return intro+`<form class="m-add" id="mevadd"><div class="field"><span class="lbl2">Datum</span>${nCal("mea-d","")}</div><div class="field m-grow"><label for="mea-t">Titel</label><input id="mea-t" autocomplete="off" required placeholder="Name der Veranstaltung"></div><button class="btn-solid" type="submit">Termin eintragen</button></form>`
     +(rows||`<div class="m-empty">Noch keine Termine.</div>`)}
 
 
@@ -7841,14 +7854,14 @@ NA.event=(id,push)=>nSheet(()=>{const e=nE(id);if(!e)return null;const me=dpMe()
    f:a?`<div class="n-flex"><button type="button" class="n-btn" data-n="gk|${esc(id)}" aria-label="Getränkekarte" title="Getränkekarte">${nic("menu")}</button><button type="button" class="n-btn" data-n="editev|${esc(id)}" aria-label="Termin ändern" title="Termin ändern">${nic("pen")}</button>${fut?`<button type="button" class="n-btn p n-sp" data-n="toein|${esc(id)}">${nic("wand")}Einteilen</button>`:""}</div>`:""}},{push:!!push&&push!=="0"&&typeof push==="string"});
 NA.gk=id=>{nClose();gkOpen(id)};
 NA.toein=id=>{const e=nE(id);if(!e)return;N.ev=id;N.wk=dpMon(e.date);nGo("dienst/einteilen")};
-NA.editev=id=>nSheet(()=>{const e=nE(id);if(!e)return null;const ax=["gross","aussen","mondo"].includes(e.src);
+NA.editev=id=>{const e0=nE(id);if(e0){nCalNew("nev-d",e0.date);N.cal["nev-d"].skip=id}nSheet(()=>{const e=nE(id);if(!e)return null;const ax=["gross","aussen","mondo"].includes(e.src);
   const fe=ax?null:(S.events||[]).find(x=>x.id===id);const nm=ax?(AX.events[e.src].find(x=>x.id===id)||{}).t||"":fe?fe.name||"":e.name;
   const tf=(k,l,v,pz)=>`<label class="n-fl"><span>${l}</span>${pz?`<select class="n-inp" id="nev-${k}"><option value="">offen</option><option value="keine"${v==="keine"?" selected":""}>keine Pause</option>${tSel("",v==="keine"?"":v,15,6,24).replace(/^<select ><option value="">Uhrzeit wählen<\/option>/,"").replace(/<\/select>$/,"")}</select>`:tSel(`class="n-inp" id="nev-${k}"`,v,15,6,24).replace(">Uhrzeit wählen<",">offen<")}</label>`;
-  return {t:"Termin ändern",b:`<div class="n-stack-v">${ax||fe?`<label class="n-fl"><span>Name</span><input class="n-inp" id="nev-t" value="${esc(nm)}"></label><label class="n-fl"><span>Datum</span><input class="n-inp" type="date" id="nev-d" value="${esc(e.date)}"></label>
+  return {t:"Termin ändern",b:`<div class="n-stack-v">${ax||fe?`<label class="n-fl"><span>Name</span><input class="n-inp" id="nev-t" value="${esc(nm)}"></label><div class="n-fl"><span>Datum</span>${nCal("nev-d",e.date)}</div>
    <div class="n-g22">${tf("ein","Einlass",e.ein)}${tf("vb","Beginn",e.vb)}${tf("pau","Pause",e.pau,1)}${tf("ende","Ende",e.ende)}</div>`:`<p class="n-sm n-mu">Diesen Termin gibt es nicht mehr in der Liste.</p>`}
    <div class="n-nsel">${dpTimeSel("nbeg",id,e.beg,"Dienst ab")}${dpTimeSel("nend",id,e.end,"Ende ca.")}</div>
    <div class="n-row"><span class="n-gr n-h3">Leute gebraucht</span>${nStep("need|"+esc(id),e.need||0)}</div><div class="n-row"><span class="n-gr n-h3">Wichtig</span>${nSw("prio|"+esc(id),e.prio,"Wichtig")}</div></div>`,
-   f:`<div class="n-flex">${nHold("delev|"+esc(id),"Löschen","trash")}<button type="button" class="n-btn p n-sp" data-n="saveev|${esc(id)}">Fertig</button></div>`}},{push:1});
+   f:`<div class="n-flex">${nHold("delev|"+esc(id),"Löschen","trash")}<button type="button" class="n-btn p n-sp" data-n="saveev|${esc(id)}">Fertig</button></div>`}},{push:1})};
 NA.saveev=id=>{const e=nE(id),t=$("nev-t"),d=$("nev-d");const g=k=>$("nev-"+k)?$("nev-"+k).value:null;
   if(e&&t&&d&&d.value&&t.value.trim()){
     if(["gross","aussen","mondo"].includes(e.src)){const x=AX.events[e.src].find(y=>y.id===id);if(x){x.d=d.value;x.t=t.value.trim();if(x.e&&x.e<x.d)delete x.e;
@@ -7892,7 +7905,24 @@ function nMonat(){const ym=N.mon||(N.mon=(nEvs().find(e=>e.date>=isoD())||{date:
   <div class="n-mgrid">${["Mo","Di","Mi","Do","Fr","Sa","So"].map(w=>`<div class="n-xs n-mu3" style="text-align:center">${w}</div>`).join("")}${cells.map(d=>`<div class="n-md ${d.slice(0,7)!==ym?"o":""} ${d===t?"t":""}"><span class="n-num">${+d.slice(8)}</span>${on(d).map(e=>`<button type="button" class="n-me_ ${e.date<t?"past":""} ${e.as.includes(dpMe().id)?"mine":""}" data-n="event|${esc(e.id)}" title="${esc(e.name)}">${nic(nAIc[e.src]||"foyer")}<span class="n-el">${esc(e.name)}</span></button>`).join("")}</div>`).join("")}</div>
   <div class="n-only-p n-card" style="margin-top:14px;padding:4px 16px">${list.map(e=>`<button type="button" class="n-row" data-k="${esc(e.id)}" data-n="event|${esc(e.id)}">${nDb(e.date)}<span class="n-gr"><span class="n-h3 n-el" style="display:block">${esc(e.name)}</span><span class="n-sm n-mu3">${esc(AREAS[e.src]||"")}${e.beg?", "+esc(e.beg):""}</span></span>${nic("right")}</button>`).join("")||nEmpty("cal","Nichts geplant")}</div></div>`}
 NA.mon=n=>{const d=new Date(N.mon+"-15T12:00:00");d.setMonth(d.getMonth()+ +n);N.mon=dpIso(d).slice(0,7);renderArea()};
-NA.newev=a=>{N.na=typeof a==="string"&&AX.events[a]?a:N.na||"gross";nSheet(()=>({t:"Neuer Termin",b:`<div class="n-stack-v">${nSeg("evarea",[["gross","Groß","spot"],["aussen","Außerhaus","van"],["mondo","Mondo","fork"]],N.na,"w")}<label class="n-fl"><span>Name</span><input class="n-inp" id="nev-n" placeholder="Name der Veranstaltung" autocomplete="off"></label><div class="n-g22"><label class="n-fl"><span>Datum</span><input class="n-inp" type="date" id="nev-dd" value="${dpAdd(isoD(),14)}"></label><label class="n-fl"><span>Dienst ab</span>${tSel('class="n-inp" id="nev-z"',"",15,6,24)}</label></div><p class="n-sm n-mu3">Ab dann können alle abstimmen. Termine im Foyer kommen über die PDF vom Saalbau.</p></div>`,f:`<button type="button" class="n-btn p w" data-n="createev">Anlegen</button>`}))};
+/* Großer Kalender zum Datum wählen, zeigt schon belegte Tage (Robin 30.12.2026) */
+function nCalNew(id,v){N.cal=N.cal||{};N.cal[id]={v:v||"",m:(v||isoD()).slice(0,7)}}
+function nCal(id,v){N.cal=N.cal||{};if(!N.cal[id])nCalNew(id,v);const c=N.cal[id];return `<div class="n-cal" data-ncal="${esc(id)}"><input type="hidden" id="${esc(id)}" value="${esc(c.v)}">${nCalIn(id)}</div>`}
+function nCalIn(id){const c=N.cal[id],[y,mo]=c.m.split("-").map(Number);const first=new Date(y,mo-1,1),days=new Date(y,mo,0).getDate(),off=(first.getDay()+6)%7,td=isoD();
+  const by={};(nEvs()||[]).forEach(e=>{if(!e||!e.date||e.id===c.skip)return;const a=e.date,b=e.to&&e.to>a?e.to:a;let d=a;for(let i=0;i<40&&d<=b;i++){(by[d]=by[d]||[]).push(e);d=dpAdd(d,1)}});
+  const MN=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+  let h=`<div class="n-calh"><button type="button" class="n-btn s" data-ncm="${esc(id)}|-1" aria-label="Monat zurück">‹</button><b>${MN[mo-1]} ${y}</b><button type="button" class="n-btn s" data-ncm="${esc(id)}|1" aria-label="Monat vor">›</button></div><div class="n-calg">${["Mo","Di","Mi","Do","Fr","Sa","So"].map(w=>`<span class="n-calw">${w}</span>`).join("")}`;
+  for(let i=0;i<off;i++)h+=`<span></span>`;
+  for(let d=1;d<=days;d++){const k=y+"-"+String(mo).padStart(2,"0")+"-"+String(d).padStart(2,"0");const L=by[k]||[];
+    h+=`<button type="button" class="n-cald${k===c.v?" on":""}${k===td?" td":""}${k<td?" past":""}${L.length?" has":""}" data-ncd="${esc(id)}|${k}" title="${esc(L.map(e=>e.name).join(", "))}"><b>${d}</b>${L.slice(0,2).map(e=>`<i class="n-calev s-${esc(e.src||"foyer")}">${esc(e.name)}</i>`).join("")}${L.length>2?`<i class="n-calev">+${L.length-2}</i>`:""}</button>`}
+  h+=`</div>`;const S2=c.v&&by[c.v]||[];
+  h+=c.v?`<div class="n-sm ${S2.length?"n-goldi":"n-mu"}" style="margin-top:8px">${nFd(c.v)}${S2.length?", da ist schon "+S2.map(e=>esc(e.name)+" ("+esc(AREAS[e.src]||"Foyer")+")").join(", "):", noch frei"}</div>`:`<div class="n-sm n-mu" style="margin-top:8px">Tag antippen</div>`;
+  return h}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ncd],[data-ncm]");if(!b)return;e.preventDefault();e.stopPropagation();
+  const [id,x]=(b.dataset.ncd||b.dataset.ncm).split("|");const c=N.cal&&N.cal[id];if(!c)return;
+  if(b.dataset.ncd){c.v=x;c.m=x.slice(0,7)}else{const [y,m]=c.m.split("-").map(Number);const D=new Date(y,m-1+(+x),1);c.m=D.getFullYear()+"-"+String(D.getMonth()+1).padStart(2,"0")}
+  const w=document.querySelector(`.n-cal[data-ncal="${id}"]`);if(w){w.innerHTML=`<input type="hidden" id="${esc(id)}" value="${esc(c.v)}">`+nCalIn(id)}},true);
+NA.newev=a=>{nCalNew("nev-dd",dpAdd(isoD(),14));N.na=typeof a==="string"&&AX.events[a]?a:N.na||"gross";nSheet(()=>({t:"Neuer Termin",b:`<div class="n-stack-v">${nSeg("evarea",[["gross","Groß","spot"],["aussen","Außerhaus","van"],["mondo","Mondo","fork"]],N.na,"w")}<label class="n-fl"><span>Name</span><input class="n-inp" id="nev-n" placeholder="Name der Veranstaltung" autocomplete="off"></label><div class="n-fl"><span>Datum</span>${nCal("nev-dd")}</div><label class="n-fl"><span>Dienst ab</span>${tSel('class="n-inp" id="nev-z"',"",15,6,24)}</label><p class="n-sm n-mu3">Ab dann können alle abstimmen. Termine im Foyer kommen über die PDF vom Saalbau.</p></div>`,f:`<button type="button" class="n-btn p w" data-n="createev">Anlegen</button>`}))};
 NA.evarea=a=>{N.na=a;nDraw()};
 NA.createev=()=>{const n=$("nev-n").value.trim(),d=$("nev-dd").value,z=$("nev-z").value;if(!n){$("nev-n").focus();return}if(!d){$("nev-dd").focus();return}const id="u"+Date.now();AX.events[N.na].push({id,d,t:n});axSave();if(z)dpO(id).beg=z;nFresh();dpSaveMain();nClose();N.mon=d.slice(0,7);N.wk=dpMon(d);nRedraw();toast(n+" steht im Kalender","cal")};
 
