@@ -3577,7 +3577,7 @@ function packBonOps(){const u=packData("unten"),o=packData("oben");const T=k=>(u
     Object.keys(S.res).filter(k=>!isEmpty(S.res[k])).sort(byNum).forEach(k=>{const it=S.res[k].items||{};const l=late.filter(x=>it[x]>0).map(x=>it[x]+"x "+P[x].name);if(l.length)b.push({s:"Tisch "+lbl(k)+" ("+(floorOf(k.slice(1))==="oben"?"oben":"unten")+"): "+l.join(", ")})});
     b.push({tear:1});bons.push(b)}
   return bons}
-const APP_STAND="29.12. A";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
+const APP_STAND="30.12. A";/* bei Änderungen hochzählen, damit man sieht, ob der Browser die neue Version hat */
 {const pv=document.getElementById("packver");if(pv)pv.textContent="V "+APP_STAND}
 /* Neue Version automatisch laden (Wunsch Robin 14.12.2026): alle 2 Minuten und beim Zurückkommen in den Tab nachsehen.
    Ist gerade nichts in Arbeit (kein Feld aktiv, 60 s nichts getippt), wird sofort neu geladen, sonst kommt ein Hinweis mit Knopf */
@@ -3839,7 +3839,7 @@ function renderAbr(){
     h+=`</div></div><p class="hint abr-tip">Zahl eintippen und <b>Enter</b>, dann geht es zum nächsten Produkt. Pfeiltasten zählen eins hoch oder runter. Flaschen aus der Pausenreservierung sind schon drin.</p>`;
   }else if(sub==="kb1"){
     const total=kbSum(a.kb1.n);const soll=pnum(a.start)+t.bar;const diff=Math.round((total-soll)*100)/100;
-    h+=`<div class="abr-meta"><label><span>Datum</span><input value="${esc(deDate(a.date))}" disabled></label><label><span>Uhrzeit</span><span class="trow"><input type="time" id="kb1-time" value="${esc(a.kb1.time)}" step="1800"><button class="ghost" data-now="kb1">Jetzt</button></span></label>
+    h+=`<div class="abr-meta"><label><span>Datum</span><input value="${esc(deDate(a.date))}" disabled></label><label><span>Uhrzeit</span><span class="trow">${tSel('id="kb1-time"',a.kb1.time,30)}<button class="ghost" data-now="kb1">Jetzt</button></span></label>
       <label><span>Anfangsbestand vorher</span><input class="num" id="abr-start" inputmode="decimal" value="${esc(eurIn(a.start))}">${a.startFrom?`<small class="sub">übernommen aus Kassenbestand 2 von „${esc(a.startFrom)}“</small>`:""}</label></div>
       <p class="hint abr-tip">Jeden Schein und jede Münze zählen und die Anzahl eintragen.</p>
       ${cashGrid("kb1",a.kb1.n,true)}
@@ -3850,9 +3850,9 @@ function renderAbr(){
     const have=a.kb1.n;const tot1=kbSum(have);const prop=kb2Proposal();const keep=prop.keep;const lock=a.kb2.lock||{};const out={};let outSum=0;
     DENOMS.forEach(d=>{const k=dkey(d.v);const o=Math.max(0,(+have[k]||0)-(+keep[k]||0));if(o){out[k]=o;outSum+=o*d.v}});
     const keepSum=kbSum(keep);const nl=Object.keys(lock).length;
-    h+=`<div class="abr-meta"><label><span>Nächste Veranstaltung</span><input id="kb2-event" value="${esc(a.kb2.event||"")}" placeholder="Name der nächsten Veranstaltung"></label><label><span>Datum</span><input type="date" id="kb2-date" value="${esc(a.kb2.date||a.date)}"></label><label><span>Uhrzeit</span><span class="trow"><input type="time" id="kb2-time" value="${esc(a.kb2.time)}" step="1800"><button class="ghost" data-now="kb2">Jetzt</button></span></label>
+    h+=`<div class="abr-meta"><label><span>Nächste Veranstaltung</span><input id="kb2-event" value="${esc(a.kb2.event||"")}" placeholder="Name der nächsten Veranstaltung"></label><label><span>Datum</span><input type="date" id="kb2-date" value="${esc(a.kb2.date||a.date)}"></label><label><span>Uhrzeit</span><span class="trow">${tSel('id="kb2-time"',a.kb2.time,30)}<button class="ghost" data-now="kb2">Jetzt</button></span></label>
       <label><span>Soll für nächstes Mal in der Kasse</span><span class="tstep"><button class="ghost" data-tstep="-100" aria-label="100 Euro weniger">−100</button><input class="num" id="abr-target" inputmode="decimal" value="${esc(eurIn(a.target))}"><button class="ghost" data-tstep="100" aria-label="100 Euro mehr">+100</button></span></label></div>`;
-    if(tot1&&!a.kb2.time){a.kb2.time=roundHalf();saveAbr();h=h.replace('id="kb2-time" value=""','id="kb2-time" value="'+a.kb2.time+'"')}
+    if(tot1&&!a.kb2.time){a.kb2.time=roundHalf();saveAbr();h=h.replace(tSel('id="kb2-time"',"",30),tSel('id="kb2-time"',a.kb2.time,30))}
     if(!tot1)h+=`<div class="empty">Zähl zuerst die Kasse unter „Kassenbestand 1“. Dann steht hier, was raus muss.</div>`;
     else{
       const outRow=d=>{const o=out[dkey(d.v)];return `<div class="trow2"><div class="cimg ${d.k==="c"?"coin":""}">${denomSvg(d)}</div><span class="tn">${d.k==="n"?`${d.v}-€-Schein`:d.v>=1?`${d.v}-€-Münze`:`${Math.round(d.v*100)}-Cent-Münze`}</span><b class="tc num">${o} Stück</b><span class="ts num">${eur(o*d.v)}</span></div>`};
@@ -5346,6 +5346,9 @@ const FIRM0={name:"CaSa Catering Saalbau Witten",sub:"Restaurant Mondo",addr:"Be
 /* Bondrucker: mode "dialog" = Druckfenster, "epos" = Epson mit ePOS-Print im Netzwerk, "bridge" = Druck-Brücke (tools/druckbruecke.js) an Port 9100 */
 const PRN0={theke:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180"},kueche:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180"},foyer:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180",auto:false,ad:"16.01. Jahresauftakt im Mondo. Jetzt Tisch reservieren, direkt an der Theke oder online.",wa:"+49 1514 4526541",wat:"Wir freuen uns, dass Sie einen Tisch reservieren möchten.\n\n*Bitte ausfüllen:*\n*Name:* \n*Personen:* \n*Uhrzeit:* \n\nTischreservierung für den Jahresauftakt am 16.01. im Mondo"},fyo:{mode:"dialog",ip:"",usb:"",bridge:"http://localhost:9180"},beleg:"theke"};
 /* WhatsApp-Link für den QR-Code auf dem Gast-Bon (Werbung, Wunsch Robin 22.12.2026). 0171… wird zu 49171… */
+/* Uhrzeit als Auswahlliste statt <input type="time">: auf manchen Android-Handys hatte die Uhr keinen OK-Knopf (Robin 30.12.2026) */
+function tSel(at,v,st,from,to){v=v||"";const o=[];for(let m=(from||0)*60;m<(to||24)*60;m+=st||30)o.push(String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0"));if(v&&!o.includes(v))o.unshift(v);
+  return `<select ${at}><option value="">Uhrzeit wählen</option>${o.map(t=>`<option value="${t}"${t===v?" selected":""}>${t} Uhr</option>`).join("")}</select>`}
 function waUrl(n,t){n=String(n||"").replace(/[^0-9+]/g,"");if(!n)return "";n=n.replace(/^\+/,"").replace(/^00/,"").replace(/^0/,"49");return "https://wa.me/"+n+(t?"?text="+encodeURIComponent(t):"")}
 const DISH0=[];
 /* Mondo-Karte (Getränkekarte „Das Mondo lebt“, Stand 03.12.2026). Eigene Preise, unabhängig von Foyer, Großveranstaltungen und Außerhaus.
@@ -5571,7 +5574,7 @@ function rsvPlan(ev){if(AS.reg!=="in"&&AS.reg!=="ter")AS.reg="in";const R=mRes(e
   const side=t?`<h3 class="m-h">${esc(tLabel(n))}</h3><p class="sub">${t.pl} Plätze${r?", reserviert für "+esc(r.name):""}</p><form id="mrsvform" class="pos-res">
       <div class="field"><label for="mr-name">Name</label><input id="mr-name" autocomplete="off" value="${esc(r?r.name:"")}" placeholder="Auf wen läuft der Tisch?"></div>
       <div class="field"><label>Datum</label><input value="${esc(fdW(ev.d)+", "+fdS(ev.d))}" disabled></div>
-      <div class="field"><label for="mr-time">Uhrzeit</label><input id="mr-time" type="time" step="900" value="${esc(r?r.time||"":"")}"></div>
+      <div class="field"><label for="mr-time">Uhrzeit</label>${(()=>{const v=r?r.time||"":"",o=[];for(let m=10*60;m<24*60;m+=15)o.push(String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0"));if(v&&!o.includes(v))o.unshift(v);return `<select id="mr-time"><option value="">Uhrzeit wählen</option>${o.map(t=>`<option value="${t}"${t===v?" selected":""}>${t} Uhr</option>`).join("")}</select>`})()}</div>
       <div class="field"><label for="mr-pers">Personen</label><input id="mr-pers" inputmode="numeric" value="${esc(r?r.pers||"":"")}" placeholder="${t.pl} Plätze am Tisch"></div>
       <div class="field"><label for="mr-rep">Wiederholen</label><select id="mr-rep">${rsvRepOpts(ev.d,r&&r.rec?r.rr:null)}</select></div>
       <div class="field"><label for="mr-note">Notiz</label><input id="mr-note" autocomplete="off" value="${esc(r?r.note||"":"")}" placeholder="z. B. Telefon, Uhrzeit, Wünsche"></div>
@@ -6285,7 +6288,7 @@ function mAbrView(){const ev=mEv();if(!ev)return evBar();const a=mAbr(ev);const 
     h+=t.secs.length?t.secs.map(x=>`<h3 class="gl-h">${esc(x.title)}</h3><table class="gl m-abrtab"><thead><tr><th>Artikel</th><th>Preis</th><th>Anzahl</th><th>Summe</th></tr></thead><tbody>${x.rows.map(r=>`<tr><td>${esc(r.name)}</td><td class="c">${eur(r.price)}</td><td class="c"><b>${r.tot}</b></td><td class="c">${eur(r.price*r.tot)}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="2"><b>Summe ${esc(x.title)}</b></td><td class="c"><b>${x.rows.reduce((v,r)=>v+r.tot,0)}</b></td><td class="c"><b>${eur(x.sum)}</b></td></tr></tfoot></table>`).join("")
       :`<div class="m-empty">Noch nichts bezahlt. Alles, was im Mondo bezahlt wird, landet automatisch hier.</div>`;
   }else if(sub==="kb1"){const total=kbSum(a.kb1.n);const soll=pnum(a.start)+t.bar;const diff=Math.round((total-soll)*100)/100;
-    h+=`<form class="abr-meta m-abrform"><label><span>Datum</span><input value="${esc(fdS(a.date||ev.d))}" disabled></label><label><span>Uhrzeit</span><span class="trow"><input type="time" data-mabrf="kb1.time" value="${esc(a.kb1.time)}" step="1800"><button class="ghost" type="button" data-mabrnow="kb1">Jetzt</button></span></label>
+    h+=`<form class="abr-meta m-abrform"><label><span>Datum</span><input value="${esc(fdS(a.date||ev.d))}" disabled></label><label><span>Uhrzeit</span><span class="trow">${tSel('data-mabrf="kb1.time"',a.kb1.time,30)}<button class="ghost" type="button" data-mabrnow="kb1">Jetzt</button></span></label>
       <label><span>Anfangsbestand vorher</span><input class="num" data-mabrf="start" inputmode="decimal" value="${esc(eurIn(a.start))}">${a.startFrom?`<small class="sub">übernommen aus Kassenbestand 2 von „${esc(a.startFrom)}“</small>`:""}</label></form>
       <p class="hint abr-tip">Jeden Schein und jede Münze zählen und die Anzahl eintragen.</p>
       <form class="m-cashform"><button type="submit" hidden disabled></button>${cashGrid("mkb1",a.kb1.n,true)}</form>
@@ -6295,7 +6298,7 @@ function mAbrView(){const ev=mEv();if(!ev)return evBar();const a=mAbr(ev);const 
   }else{const have=a.kb1.n;const tot1=kbSum(have);const prop=kb2Proposal(a);const keep=prop.keep;const lock=a.kb2.lock||{};const out={};let outSum=0;
     DENOMS.forEach(d=>{const k=dkey(d.v);const o=Math.max(0,(+have[k]||0)-(+keep[k]||0));if(o){out[k]=o;outSum+=o*d.v}});const keepSum=kbSum(keep);
     h+=`<form class="abr-meta m-abrform"><label><span>Nächste Veranstaltung</span><input data-mabrf="kb2.event" value="${esc(a.kb2.event||(nx?nx.t:""))}" placeholder="Name der nächsten Veranstaltung"></label><label><span>Datum</span><input type="date" data-mabrf="kb2.date" value="${esc(a.kb2.date||(nx?nx.d:""))}"></label>
-      <label><span>Uhrzeit</span><span class="trow"><input type="time" data-mabrf="kb2.time" value="${esc(a.kb2.time)}" step="1800"><button class="ghost" type="button" data-mabrnow="kb2">Jetzt</button></span></label>
+      <label><span>Uhrzeit</span><span class="trow">${tSel('data-mabrf="kb2.time"',a.kb2.time,30)}<button class="ghost" type="button" data-mabrnow="kb2">Jetzt</button></span></label>
       <label><span>Soll für nächstes Mal in der Kasse</span><span class="tstep"><button class="ghost" type="button" data-mabrtstep="-100" aria-label="100 Euro weniger">−100</button><input class="num" data-mabrf="target" inputmode="decimal" value="${esc(eurIn(a.target))}"><button class="ghost" type="button" data-mabrtstep="100" aria-label="100 Euro mehr">+100</button></span></label></form>`;
     if(!tot1)h+=`<div class="empty">Zähl zuerst die Kasse unter „Kassenbestand 1“. Dann steht hier, was raus muss.</div>`;
     else h+=`<div class="block take"><h3>1. Aus der Kasse nehmen</h3>
@@ -7875,7 +7878,7 @@ function nMonat(){const ym=N.mon||(N.mon=(nEvs().find(e=>e.date>=isoD())||{date:
   <div class="n-mgrid">${["Mo","Di","Mi","Do","Fr","Sa","So"].map(w=>`<div class="n-xs n-mu3" style="text-align:center">${w}</div>`).join("")}${cells.map(d=>`<div class="n-md ${d.slice(0,7)!==ym?"o":""} ${d===t?"t":""}"><span class="n-num">${+d.slice(8)}</span>${on(d).map(e=>`<button type="button" class="n-me_ ${e.date<t?"past":""} ${e.as.includes(dpMe().id)?"mine":""}" data-n="event|${esc(e.id)}" title="${esc(e.name)}">${nic(nAIc[e.src]||"foyer")}<span class="n-el">${esc(e.name)}</span></button>`).join("")}</div>`).join("")}</div>
   <div class="n-only-p n-card" style="margin-top:14px;padding:4px 16px">${list.map(e=>`<button type="button" class="n-row" data-k="${esc(e.id)}" data-n="event|${esc(e.id)}">${nDb(e.date)}<span class="n-gr"><span class="n-h3 n-el" style="display:block">${esc(e.name)}</span><span class="n-sm n-mu3">${esc(AREAS[e.src]||"")}${e.beg?", "+esc(e.beg):""}</span></span>${nic("right")}</button>`).join("")||nEmpty("cal","Nichts geplant")}</div></div>`}
 NA.mon=n=>{const d=new Date(N.mon+"-15T12:00:00");d.setMonth(d.getMonth()+ +n);N.mon=dpIso(d).slice(0,7);renderArea()};
-NA.newev=a=>{N.na=typeof a==="string"&&AX.events[a]?a:N.na||"gross";nSheet(()=>({t:"Neuer Termin",b:`<div class="n-stack-v">${nSeg("evarea",[["gross","Groß","spot"],["aussen","Außerhaus","van"],["mondo","Mondo","fork"]],N.na,"w")}<label class="n-fl"><span>Name</span><input class="n-inp" id="nev-n" placeholder="Name der Veranstaltung" autocomplete="off"></label><div class="n-g22"><label class="n-fl"><span>Datum</span><input class="n-inp" type="date" id="nev-dd" value="${dpAdd(isoD(),14)}"></label><label class="n-fl"><span>Dienst ab</span><input class="n-inp" type="time" id="nev-z" step="900"></label></div><p class="n-sm n-mu3">Ab dann können alle abstimmen. Termine im Foyer kommen über die PDF vom Saalbau.</p></div>`,f:`<button type="button" class="n-btn p w" data-n="createev">Anlegen</button>`}))};
+NA.newev=a=>{N.na=typeof a==="string"&&AX.events[a]?a:N.na||"gross";nSheet(()=>({t:"Neuer Termin",b:`<div class="n-stack-v">${nSeg("evarea",[["gross","Groß","spot"],["aussen","Außerhaus","van"],["mondo","Mondo","fork"]],N.na,"w")}<label class="n-fl"><span>Name</span><input class="n-inp" id="nev-n" placeholder="Name der Veranstaltung" autocomplete="off"></label><div class="n-g22"><label class="n-fl"><span>Datum</span><input class="n-inp" type="date" id="nev-dd" value="${dpAdd(isoD(),14)}"></label><label class="n-fl"><span>Dienst ab</span>${tSel('class="n-inp" id="nev-z"',"",15,6,24)}</label></div><p class="n-sm n-mu3">Ab dann können alle abstimmen. Termine im Foyer kommen über die PDF vom Saalbau.</p></div>`,f:`<button type="button" class="n-btn p w" data-n="createev">Anlegen</button>`}))};
 NA.evarea=a=>{N.na=a;nDraw()};
 NA.createev=()=>{const n=$("nev-n").value.trim(),d=$("nev-dd").value,z=$("nev-z").value;if(!n){$("nev-n").focus();return}if(!d){$("nev-dd").focus();return}const id="u"+Date.now();AX.events[N.na].push({id,d,t:n});axSave();if(z)dpO(id).beg=z;nFresh();dpSaveMain();nClose();N.mon=d.slice(0,7);N.wk=dpMon(d);nRedraw();toast(n+" steht im Kalender","cal")};
 

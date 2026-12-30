@@ -2,6 +2,9 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 30.12.2026, Robin
+- V 30.12. A direkt live: Uhrzeit überall als Auswahlliste statt Uhr (Mondo-Reservierung in Viertelstunden 10 bis 23:45, Kassenbestand 1 und 2 in halben Stunden, neuer Termin „Dienst ab“), weil die Uhr auf Robins Android-Handy keinen OK-Knopf hatte. Daten unverändert. Getestet nur mit Pixel-7-Nachbau, nicht am echten Android
+
 ## 29.12.2026, Robin
 - V 29.12. A direkt live: Pottbrenner Mini 2 cl 2,50 €, Flasche 0,5 l 25 €
 
