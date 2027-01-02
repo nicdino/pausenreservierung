@@ -2,6 +2,9 @@
 
 Neueste Einträge oben. Kurz halten: Datum, wer, was gemacht, was offen ist.
 
+## 02.01.2027, Robin
+- Direkt live V 02.01. A: Tische stehen immer auf ihrer echten Etage (`fixFloor` in `normLayout`, Etage aus dem Standardplan nach Nummer). Tisch 6 stand im gespeicherten Plan oben, dadurch landete er in den Listen oben. Reservierungen unverändert
+
 ## 30.12.2026, Robin
 - Testversion V 30.12. B: „Bearbeiten“ neben „Starten“ (Foyer, Heute) und im Kalender: Name, Datum, Einlass, Beginn, Pause, Ende für alle Termine änderbar (Foyer schreibt in `S.events`, andere in `AX.events` Felder `ein`, `vb`, `pau`, `ende`). Achtung: eine neue Termin-PDF überschreibt geänderte Foyer-Termine
 - Testversion V 30.12. C: großer Kalender zum Datum wählen (`nCal`), markiert Tage mit Terminen, am Laptop breiteres Fenster mit Namen. Offen: Robin testet, dann live
